@@ -21,6 +21,8 @@ use Google\Service\TravelImpactModel\ComputeDetailedFlightEmissionsRequest;
 use Google\Service\TravelImpactModel\ComputeDetailedFlightEmissionsResponse;
 use Google\Service\TravelImpactModel\ComputeFlightEmissionsRequest;
 use Google\Service\TravelImpactModel\ComputeFlightEmissionsResponse;
+use Google\Service\TravelImpactModel\ComputeScope3DetailedFlightEmissionsRequest;
+use Google\Service\TravelImpactModel\ComputeScope3DetailedFlightEmissionsResponse;
 use Google\Service\TravelImpactModel\ComputeScope3FlightEmissionsRequest;
 use Google\Service\TravelImpactModel\ComputeScope3FlightEmissionsResponse;
 use Google\Service\TravelImpactModel\ComputeTypicalFlightEmissionsRequest;
@@ -88,6 +90,54 @@ class Flights extends \Google\Service\Resource
     $params = ['postBody' => $postBody];
     $params = array_merge($params, $optParams);
     return $this->call('computeFlightEmissions', [$params], ComputeFlightEmissionsResponse::class);
+  }
+  /**
+   * Retrieves detailed GHG emissions estimates for a set of flight segments for
+   * Scope 3 reporting. The response will contain all entries that match the input
+   * Scope3FlightSegment flight segments, in the same order provided. For each
+   * flight segment, the estimates will be computed using the following cascading
+   * logic (using the first one that is available): 1. TIM-based emissions given
+   * origin, destination, carrier, flightNumber, departureDate, and cabinClass. 2.
+   * Typical flight emissions given origin, destination, year in departureDate,
+   * and cabinClass. 3. Distance-based emissions calculated using distanceKm, year
+   * in departureDate, and cabinClass. Detailed Flight Emissions are transparent
+   * per-passenger greenhouse gas emission estimates supplemented by comprehensive
+   * metadata detailing the calculation methodology, emissions breakdown, contrail
+   * impact, and data provenance. They are available only for Tier 1 emissions
+   * (TIM-based). Details on how emission estimates are computed are in
+   * [GitHub](https://github.com/google/travel-impact-model). If there is a future
+   * flight requested in this calendar year, we do not support Tier 1 emissions
+   * and will fallback to Tier 2 or 3 emissions. If the requested future flight is
+   * not in this calendar year, we will return an empty response. We recommend
+   * that for future flights, computeFlightEmissions API is used instead. If there
+   * are no estimates available for a certain flight with any of the three
+   * methods, the response will return a Scope3FlightWithDetailedEmissions object
+   * with empty emission fields. The request will still be considered successful.
+   * Generally, missing emissions estimates occur when the flight is unknown to
+   * the server (e.g. no specific flight exists, or typical flight emissions are
+   * not available for the requested pair). The request will fail with an
+   * `INVALID_ARGUMENT` error with a message describing the issue if: * The
+   * request contains more than 100 flight legs. * The input flight leg is missing
+   * one or more identifiers. For example, missing origin/destination without a
+   * valid distance for TIM-based or typical flight emissions, or missing distance
+   * for distance-based emissions. * The flight date is before 2019 (Scope 3 data
+   * is only available for 2019 and after). * The flight distance is 0 or lower. *
+   * Missing cabin class. Because the request is processed with fallback logic, it
+   * is possible that misconfigured requests return valid emissions estimates
+   * using fallback methods. Consequently, one should check the source of the
+   * returned emissions (source) to confirm the results are as expected.
+   * (flights.computeScope3DetailedFlightEmissions)
+   *
+   * @param ComputeScope3DetailedFlightEmissionsRequest $postBody
+   * @param array $optParams Optional parameters.
+   * @return ComputeScope3DetailedFlightEmissionsResponse
+   * @throws \Google\Service\Exception
+   */
+  public function computeScope3DetailedFlightEmissions(ComputeScope3DetailedFlightEmissionsRequest $postBody, $optParams = [])
+  {
+    $params = ['postBody' => $postBody];
+    $params = array_merge($params, $optParams);
+    return $this->call('computeScope3DetailedFlightEmissions', [$params], ComputeScope3DetailedFlightEmissionsResponse::class);
   }
   /**
    * Retrieves GHG emissions estimates for a set of flight segments for Scope 3
