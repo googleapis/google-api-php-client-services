@@ -70,6 +70,10 @@ class TravelImpactModel extends \Google\Service
               'path' => 'v1/flights:computeFlightEmissions',
               'httpMethod' => 'POST',
               'parameters' => [],
+            ],'computeScope3DetailedFlightEmissions' => [
+              'path' => 'v1/flights:computeScope3DetailedFlightEmissions',
+              'httpMethod' => 'POST',
+              'parameters' => [],
             ],'computeScope3FlightEmissions' => [
               'path' => 'v1/flights:computeScope3FlightEmissions',
               'httpMethod' => 'POST',
