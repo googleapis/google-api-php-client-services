@@ -52,7 +52,7 @@ class PlaceActionTypeMetadata extends \Google\Model
    */
   public const PLACE_ACTION_TYPE_SHOP_ONLINE = 'SHOP_ONLINE';
   /**
-   * The action type is booking an appointment with a Solopneuer partner.
+   * The action type is booking an appointment with a solopreneur partner.
    */
   public const PLACE_ACTION_TYPE_SOLOPRENEUR_APPOINTMENT = 'SOLOPRENEUR_APPOINTMENT';
   /**
