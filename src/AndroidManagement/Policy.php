@@ -71,7 +71,9 @@ class Policy extends \Google\Collection
    */
   public const ASSIST_CONTENT_POLICY_ASSIST_CONTENT_ALLOWED = 'ASSIST_CONTENT_ALLOWED';
   /**
-   * Unspecified. Defaults to AUTO_DATE_AND_TIME_ZONE_USER_CHOICE.
+   * Unspecified. If autoTimeRequired is true, the user can't set the date and
+   * time manually, as described in autoTimeRequired. Otherwise, defaults to
+   * AUTO_DATE_AND_TIME_ZONE_USER_CHOICE.
    */
   public const AUTO_DATE_AND_TIME_ZONE_AUTO_DATE_AND_TIME_ZONE_UNSPECIFIED = 'AUTO_DATE_AND_TIME_ZONE_UNSPECIFIED';
   /**

@@ -47,7 +47,10 @@ class KioskCustomization extends \Google\Model
    */
   public const POWER_BUTTON_ACTIONS_POWER_BUTTON_BLOCKED = 'POWER_BUTTON_BLOCKED';
   /**
-   * Unspecified, defaults to INFO_AND_NOTIFICATIONS_DISABLED.
+   * Unspecified. Defaults to NOTIFICATIONS_AND_SYSTEM_INFO_ENABLED if
+   * kioskCustomLauncherEnabled is true and powerButtonActions and
+   * systemNavigation are also unspecified. Otherwise, defaults to
+   * NOTIFICATIONS_AND_SYSTEM_INFO_DISABLED.
    */
   public const STATUS_BAR_STATUS_BAR_UNSPECIFIED = 'STATUS_BAR_UNSPECIFIED';
   /**
@@ -80,7 +83,9 @@ class KioskCustomization extends \Google\Model
    */
   public const SYSTEM_ERROR_WARNINGS_ERROR_AND_WARNINGS_MUTED = 'ERROR_AND_WARNINGS_MUTED';
   /**
-   * Unspecified, defaults to NAVIGATION_DISABLED.
+   * Unspecified. Defaults to NAVIGATION_ENABLED if kioskCustomLauncherEnabled
+   * is true and powerButtonActions and statusBar are also unspecified.
+   * Otherwise, defaults to NAVIGATION_DISABLED.
    */
   public const SYSTEM_NAVIGATION_SYSTEM_NAVIGATION_UNSPECIFIED = 'SYSTEM_NAVIGATION_UNSPECIFIED';
   /**
