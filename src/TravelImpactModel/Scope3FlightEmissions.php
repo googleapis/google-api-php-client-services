@@ -25,15 +25,15 @@ class Scope3FlightEmissions extends \Google\Model
   public const SOURCE_SCOPE3_DATA_TYPE_UNSPECIFIED = 'SCOPE3_DATA_TYPE_UNSPECIFIED';
   /**
    * TIM-based emissions given origin, destination, carrier, flight number,
-   * departure date, and year.
+   * departure date, and year (Tier 1).
    */
   public const SOURCE_TIM_EMISSIONS = 'TIM_EMISSIONS';
   /**
-   * Typical flight emissions given origin, destination, and year.
+   * Typical flight emissions given origin, destination, and year (Tier 2).
    */
   public const SOURCE_TYPICAL_FLIGHT_EMISSIONS = 'TYPICAL_FLIGHT_EMISSIONS';
   /**
-   * Distance-based emissions based on the distance traveled and year.
+   * Distance-based emissions based on the distance traveled and year (Tier 3).
    */
   public const SOURCE_DISTANCE_BASED_EMISSIONS = 'DISTANCE_BASED_EMISSIONS';
   protected $flightType = Scope3FlightSegment::class;

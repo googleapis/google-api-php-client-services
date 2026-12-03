@@ -71,9 +71,12 @@ class Scope3FlightSegment extends \Google\Model
    */
   public $destination;
   /**
-   * Optional. Distance in kilometers, e.g. `2423`, from [`1`, `1e12`) km. This
+   * Optional. Distance in kilometers, e.g. `2423`, from `1`, `1e12`) km. This
    * is used to match a flight to distance-based emissions when origin and
-   * destination are not provided or there are no matching typical flights.
+   * destination are not provided or there are no matching TIM-based or typical
+   * flight emissions. Note that distance is not computed from [origin and
+   * destination, so this field must be explicitly provided if you want to
+   * request or fall back to distance-based emissions.
    *
    * @var string
    */
@@ -188,9 +191,12 @@ class Scope3FlightSegment extends \Google\Model
     return $this->destination;
   }
   /**
-   * Optional. Distance in kilometers, e.g. `2423`, from [`1`, `1e12`) km. This
+   * Optional. Distance in kilometers, e.g. `2423`, from `1`, `1e12`) km. This
    * is used to match a flight to distance-based emissions when origin and
-   * destination are not provided or there are no matching typical flights.
+   * destination are not provided or there are no matching TIM-based or typical
+   * flight emissions. Note that distance is not computed from [origin and
+   * destination, so this field must be explicitly provided if you want to
+   * request or fall back to distance-based emissions.
    *
    * @param string $distanceKm
    */
