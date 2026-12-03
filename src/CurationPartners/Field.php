@@ -111,7 +111,9 @@ class Field extends \Google\Model
    */
   public const DIMENSION_MONTH = 'MONTH';
   /**
-   * The visibility of the package fee (e.g. disclosed or non-disclosed).
+   * The visibility of the package fee (e.g. disclosed or non-disclosed). For
+   * curation partners, this is only populated if they are the owner of the
+   * package.
    */
   public const DIMENSION_PACKAGE_FEE_VISIBILITY = 'PACKAGE_FEE_VISIBILITY';
   /**
