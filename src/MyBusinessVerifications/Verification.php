@@ -53,6 +53,10 @@ class Verification extends \Google\Model
    */
   public const METHOD_TRUSTED_PARTNER = 'TRUSTED_PARTNER';
   /**
+   * Verify the location via offline video verification.
+   */
+  public const METHOD_OFFLINE_VIDEO = 'OFFLINE_VIDEO';
+  /**
    * Default value, will result in errors.
    */
   public const STATE_STATE_UNSPECIFIED = 'STATE_UNSPECIFIED';
@@ -135,7 +139,7 @@ class Verification extends \Google\Model
    * The method of the verification.
    *
    * Accepted values: VERIFICATION_METHOD_UNSPECIFIED, ADDRESS, EMAIL,
-   * PHONE_CALL, SMS, AUTO, TRUSTED_PARTNER
+   * PHONE_CALL, SMS, AUTO, TRUSTED_PARTNER, OFFLINE_VIDEO
    *
    * @param self::METHOD_* $method
    */
