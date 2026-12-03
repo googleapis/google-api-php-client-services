@@ -52,6 +52,10 @@ class VerificationOption extends \Google\Model
    * Verify the location via a trusted partner.
    */
   public const VERIFICATION_METHOD_TRUSTED_PARTNER = 'TRUSTED_PARTNER';
+  /**
+   * Verify the location via offline video verification.
+   */
+  public const VERIFICATION_METHOD_OFFLINE_VIDEO = 'OFFLINE_VIDEO';
   protected $addressDataType = AddressVerificationData::class;
   protected $addressDataDataType = '';
   /**
@@ -62,6 +66,8 @@ class VerificationOption extends \Google\Model
   public $announcement;
   protected $emailDataType = EmailVerificationData::class;
   protected $emailDataDataType = '';
+  protected $offlineVideoDataType = OfflineVideoVerificationData::class;
+  protected $offlineVideoDataDataType = '';
   /**
    * Set only if the method is PHONE_CALL or SMS. Phone number that the PIN will
    * be sent to.
@@ -125,6 +131,22 @@ class VerificationOption extends \Google\Model
     return $this->emailData;
   }
   /**
+   * Set only if the method is `OFFLINE_VIDEO`.
+   *
+   * @param OfflineVideoVerificationData $offlineVideoData
+   */
+  public function setOfflineVideoData(OfflineVideoVerificationData $offlineVideoData)
+  {
+    $this->offlineVideoData = $offlineVideoData;
+  }
+  /**
+   * @return OfflineVideoVerificationData
+   */
+  public function getOfflineVideoData()
+  {
+    return $this->offlineVideoData;
+  }
+  /**
    * Set only if the method is PHONE_CALL or SMS. Phone number that the PIN will
    * be sent to.
    *
@@ -145,7 +167,7 @@ class VerificationOption extends \Google\Model
    * Method to verify the location.
    *
    * Accepted values: VERIFICATION_METHOD_UNSPECIFIED, ADDRESS, EMAIL,
-   * PHONE_CALL, SMS, AUTO, TRUSTED_PARTNER
+   * PHONE_CALL, SMS, AUTO, TRUSTED_PARTNER, OFFLINE_VIDEO
    *
    * @param self::VERIFICATION_METHOD_* $verificationMethod
    */

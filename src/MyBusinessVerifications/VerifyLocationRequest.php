@@ -52,6 +52,10 @@ class VerifyLocationRequest extends \Google\Model
    * Verify the location via a trusted partner.
    */
   public const METHOD_TRUSTED_PARTNER = 'TRUSTED_PARTNER';
+  /**
+   * Verify the location via offline video verification.
+   */
+  public const METHOD_OFFLINE_VIDEO = 'OFFLINE_VIDEO';
   protected $contextType = ServiceBusinessContext::class;
   protected $contextDataType = '';
   /**
@@ -181,7 +185,7 @@ class VerifyLocationRequest extends \Google\Model
    * Required. Verification method.
    *
    * Accepted values: VERIFICATION_METHOD_UNSPECIFIED, ADDRESS, EMAIL,
-   * PHONE_CALL, SMS, AUTO, TRUSTED_PARTNER
+   * PHONE_CALL, SMS, AUTO, TRUSTED_PARTNER, OFFLINE_VIDEO
    *
    * @param self::METHOD_* $method
    */
