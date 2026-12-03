@@ -48,7 +48,8 @@ class GoogleChromeManagementV1ChromeAppRequest extends \Google\Model
   public $displayName;
   /**
    * Output only. A link to an image that can be used as an icon for the
-   * product.
+   * product. The link is temporary and may stop working after some time. Don't
+   * store it; request the data again for a current link.
    *
    * @var string
    */
@@ -135,7 +136,8 @@ class GoogleChromeManagementV1ChromeAppRequest extends \Google\Model
   }
   /**
    * Output only. A link to an image that can be used as an icon for the
-   * product.
+   * product. The link is temporary and may stop working after some time. Don't
+   * store it; request the data again for a current link.
    *
    * @param string $iconUri
    */
