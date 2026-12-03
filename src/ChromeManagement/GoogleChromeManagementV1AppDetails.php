@@ -87,7 +87,9 @@ class GoogleChromeManagementV1AppDetails extends \Google\Collection
   public $homepageUri;
   /**
    * Output only. A link to an image that can be used as an icon for the
-   * product.
+   * product. For Chrome Web Store items, the link is temporary and may stop
+   * working after some time. Don't store it; get the app details again for a
+   * current link.
    *
    * @var string
    */
@@ -304,7 +306,9 @@ class GoogleChromeManagementV1AppDetails extends \Google\Collection
   }
   /**
    * Output only. A link to an image that can be used as an icon for the
-   * product.
+   * product. For Chrome Web Store items, the link is temporary and may stop
+   * working after some time. Don't store it; get the app details again for a
+   * current link.
    *
    * @param string $iconUri
    */
