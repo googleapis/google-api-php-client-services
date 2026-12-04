@@ -36,13 +36,13 @@ class GenerateAlertPolicyRequest extends \Google\Model
    */
   public const CHANNEL_FORMAT_CHANNEL_FORMAT_UNSPECIFIED = 'CHANNEL_FORMAT_UNSPECIFIED';
   /**
-   * Format for email notifications. Uses the requester's language preference
-   * and renders a rich HTML template.
+   * Format for email notifications (including email-based integrations such as
+   * PagerDuty). Renders a rich HTML template in the requested `language`.
    */
   public const CHANNEL_FORMAT_EMAIL = 'EMAIL';
   /**
-   * Format for external integration channels, such as Slack, Jira, and
-   * PagerDuty. Always uses en-US and renders a concise Markdown template.
+   * Format for external integration channels that do not render HTML, such as
+   * Slack and Jira. Always uses en-US and renders a concise Markdown template.
    */
   public const CHANNEL_FORMAT_INTEGRATION = 'INTEGRATION';
   /**
@@ -61,23 +61,20 @@ class GenerateAlertPolicyRequest extends \Google\Model
    */
   public $alertType;
   /**
-   * Optional. Channel format to generate the alert policy for, which determines
-   * both the template format and language. `EMAIL` always uses the requester's
-   * language preference with a rich HTML template, and `INTEGRATION` always
-   * uses en-US with a concise Markdown template. Defaults to EMAIL behavior
-   * when unspecified.
+   * Optional. Channel format to generate the alert policy for. `EMAIL` renders
+   * a rich HTML template (using `language`, defaulting to the requester's
+   * language preference), and `INTEGRATION` always uses en-US with a concise
+   * Markdown template. Defaults to EMAIL behavior when unspecified.
    *
    * @var string
    */
   public $channelFormat;
   /**
-   * Optional. Deprecated: Prefer `channel_format`, which determines both the
-   * template format and language (`EMAIL` always uses the requester's language
-   * preference with a rich HTML template, and `INTEGRATION` always uses en-US
-   * with a concise Markdown template). Optional. Language to use for the alert
-   * policy. Defaults to USER_PREFERENCE.
+   * Optional. Language to use for the alert policy. Defaults to USER_PREFERENCE
+   * for `EMAIL` policies (can be set to `EN_US` for shared email channels such
+   * as PagerDuty email integrations). `INTEGRATION` policies always use `en-
+   * US`.
    *
-   * @deprecated
    * @var string
    */
   public $language;
@@ -102,11 +99,10 @@ class GenerateAlertPolicyRequest extends \Google\Model
     return $this->alertType;
   }
   /**
-   * Optional. Channel format to generate the alert policy for, which determines
-   * both the template format and language. `EMAIL` always uses the requester's
-   * language preference with a rich HTML template, and `INTEGRATION` always
-   * uses en-US with a concise Markdown template. Defaults to EMAIL behavior
-   * when unspecified.
+   * Optional. Channel format to generate the alert policy for. `EMAIL` renders
+   * a rich HTML template (using `language`, defaulting to the requester's
+   * language preference), and `INTEGRATION` always uses en-US with a concise
+   * Markdown template. Defaults to EMAIL behavior when unspecified.
    *
    * Accepted values: CHANNEL_FORMAT_UNSPECIFIED, EMAIL, INTEGRATION
    *
@@ -124,15 +120,13 @@ class GenerateAlertPolicyRequest extends \Google\Model
     return $this->channelFormat;
   }
   /**
-   * Optional. Deprecated: Prefer `channel_format`, which determines both the
-   * template format and language (`EMAIL` always uses the requester's language
-   * preference with a rich HTML template, and `INTEGRATION` always uses en-US
-   * with a concise Markdown template). Optional. Language to use for the alert
-   * policy. Defaults to USER_PREFERENCE.
+   * Optional. Language to use for the alert policy. Defaults to USER_PREFERENCE
+   * for `EMAIL` policies (can be set to `EN_US` for shared email channels such
+   * as PagerDuty email integrations). `INTEGRATION` policies always use `en-
+   * US`.
    *
    * Accepted values: USER_PREFERENCE, EN_US
    *
-   * @deprecated
    * @param self::LANGUAGE_* $language
    */
   public function setLanguage($language)
@@ -140,7 +134,6 @@ class GenerateAlertPolicyRequest extends \Google\Model
     $this->language = $language;
   }
   /**
-   * @deprecated
    * @return self::LANGUAGE_*
    */
   public function getLanguage()
