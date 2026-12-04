@@ -20,6 +20,14 @@ namespace Google\Service\DiscoveryEngine;
 class GoogleCloudDiscoveryengineV1alphaSearchRequest extends \Google\Collection
 {
   /**
+   * No query knowledge enhancement is applied. This is the default.
+   */
+  public const QUERY_KNOWLEDGE_ENHANCEMENT_QUERY_KNOWLEDGE_ENHANCEMENT_UNSPECIFIED = 'QUERY_KNOWLEDGE_ENHANCEMENT_UNSPECIFIED';
+  /**
+   * Enhance the query using media knowledge.
+   */
+  public const QUERY_KNOWLEDGE_ENHANCEMENT_QUERY_KNOWLEDGE_ENHANCEMENT_MEDIA = 'QUERY_KNOWLEDGE_ENHANCEMENT_MEDIA';
+  /**
    * Default option for unspecified/unknown values.
    */
   public const RANKING_EXPRESSION_BACKEND_RANKING_EXPRESSION_BACKEND_UNSPECIFIED = 'RANKING_EXPRESSION_BACKEND_UNSPECIFIED';
@@ -249,6 +257,13 @@ class GoogleCloudDiscoveryengineV1alphaSearchRequest extends \Google\Collection
   public $query;
   protected $queryExpansionSpecType = GoogleCloudDiscoveryengineV1alphaSearchRequestQueryExpansionSpec::class;
   protected $queryExpansionSpecDataType = '';
+  /**
+   * Optional. Selects the category of KG knowledge used to enhance the query
+   * before retrieval. Defaults to UNSPECIFIED, which disables enhancement.
+   *
+   * @var string
+   */
+  public $queryKnowledgeEnhancement;
   /**
    * Optional. The ranking expression controls the customized ranking on
    * retrieval documents. This overrides ServingConfig.ranking_expression. The
@@ -967,6 +982,26 @@ class GoogleCloudDiscoveryengineV1alphaSearchRequest extends \Google\Collection
   public function getQueryExpansionSpec()
   {
     return $this->queryExpansionSpec;
+  }
+  /**
+   * Optional. Selects the category of KG knowledge used to enhance the query
+   * before retrieval. Defaults to UNSPECIFIED, which disables enhancement.
+   *
+   * Accepted values: QUERY_KNOWLEDGE_ENHANCEMENT_UNSPECIFIED,
+   * QUERY_KNOWLEDGE_ENHANCEMENT_MEDIA
+   *
+   * @param self::QUERY_KNOWLEDGE_ENHANCEMENT_* $queryKnowledgeEnhancement
+   */
+  public function setQueryKnowledgeEnhancement($queryKnowledgeEnhancement)
+  {
+    $this->queryKnowledgeEnhancement = $queryKnowledgeEnhancement;
+  }
+  /**
+   * @return self::QUERY_KNOWLEDGE_ENHANCEMENT_*
+   */
+  public function getQueryKnowledgeEnhancement()
+  {
+    return $this->queryKnowledgeEnhancement;
   }
   /**
    * Optional. The ranking expression controls the customized ranking on

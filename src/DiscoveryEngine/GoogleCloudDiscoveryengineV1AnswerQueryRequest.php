@@ -56,6 +56,8 @@ class GoogleCloudDiscoveryengineV1AnswerQueryRequest extends \Google\Model
    * @var string
    */
   public $session;
+  protected $userInfoType = GoogleCloudDiscoveryengineV1UserInfo::class;
+  protected $userInfoDataType = '';
   /**
    * The user labels applied to a resource must meet the following requirements:
    * * Each resource can have multiple labels, up to a maximum of 64. * Each
@@ -74,12 +76,12 @@ class GoogleCloudDiscoveryengineV1AnswerQueryRequest extends \Google\Model
    */
   public $userLabels;
   /**
-   * A unique identifier for tracking visitors. For example, this could be
-   * implemented with an HTTP cookie, which should be able to uniquely identify
-   * a visitor on a single device. This unique identifier should not change if
-   * the visitor logs in or out of the website. This field should NOT have a
-   * fixed value such as `unknown_visitor`. The field must be a UTF-8 encoded
-   * string with a length limit of 128 characters. Otherwise, an
+   * Optional. A unique identifier for tracking visitors. For example, this
+   * could be implemented with an HTTP cookie, which should be able to uniquely
+   * identify a visitor on a single device. This unique identifier should not
+   * change if the visitor logs in or out of the website. This field should NOT
+   * have a fixed value such as `unknown_visitor`. The field must be a UTF-8
+   * encoded string with a length limit of 128 characters. Otherwise, an
    * `INVALID_ARGUMENT` error is returned.
    *
    * @var string
@@ -257,6 +259,24 @@ class GoogleCloudDiscoveryengineV1AnswerQueryRequest extends \Google\Model
     return $this->session;
   }
   /**
+   * Optional. Information about the end user. UserInfo.user_id is recorded in
+   * Cloud Audit Logs so that callers can correlate answer requests with their
+   * own user identifiers. It is not used to personalize the answer.
+   *
+   * @param GoogleCloudDiscoveryengineV1UserInfo $userInfo
+   */
+  public function setUserInfo(GoogleCloudDiscoveryengineV1UserInfo $userInfo)
+  {
+    $this->userInfo = $userInfo;
+  }
+  /**
+   * @return GoogleCloudDiscoveryengineV1UserInfo
+   */
+  public function getUserInfo()
+  {
+    return $this->userInfo;
+  }
+  /**
    * The user labels applied to a resource must meet the following requirements:
    * * Each resource can have multiple labels, up to a maximum of 64. * Each
    * label must be a key-value pair. * Keys have a minimum length of 1 character
@@ -284,12 +304,12 @@ class GoogleCloudDiscoveryengineV1AnswerQueryRequest extends \Google\Model
     return $this->userLabels;
   }
   /**
-   * A unique identifier for tracking visitors. For example, this could be
-   * implemented with an HTTP cookie, which should be able to uniquely identify
-   * a visitor on a single device. This unique identifier should not change if
-   * the visitor logs in or out of the website. This field should NOT have a
-   * fixed value such as `unknown_visitor`. The field must be a UTF-8 encoded
-   * string with a length limit of 128 characters. Otherwise, an
+   * Optional. A unique identifier for tracking visitors. For example, this
+   * could be implemented with an HTTP cookie, which should be able to uniquely
+   * identify a visitor on a single device. This unique identifier should not
+   * change if the visitor logs in or out of the website. This field should NOT
+   * have a fixed value such as `unknown_visitor`. The field must be a UTF-8
+   * encoded string with a length limit of 128 characters. Otherwise, an
    * `INVALID_ARGUMENT` error is returned.
    *
    * @param string $userPseudoId

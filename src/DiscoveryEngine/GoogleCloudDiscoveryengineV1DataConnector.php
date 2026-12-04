@@ -226,6 +226,18 @@ class GoogleCloudDiscoveryengineV1DataConnector extends \Google\Collection
   protected $alertPolicyConfigsType = GoogleCloudDiscoveryengineV1AlertPolicyConfig::class;
   protected $alertPolicyConfigsDataType = 'array';
   /**
+   * Optional. Existing Agent Identity `AuthProvider` resource name bound to
+   * this connector's MCP server instead of a Gemini Enterprise-managed
+   * provider. Supported only when `data_source` is `"custom_mcp"`. The
+   * `AuthProvider` must be in the same project and location as the
+   * `DataConnector` and in the `ENABLED` state. Its lifecycle is owned by the
+   * caller; Discovery Engine never mutates or deletes it. Format:
+   * `projects/{project}/locations/{location}/authProviders/{auth_provider}`
+   *
+   * @var string
+   */
+  public $authProvider;
+  /**
    * Optional. Indicates whether the connector is disabled for auto run. It can
    * be used to pause periodical and real time sync. Update: with the
    * introduction of incremental_sync_disabled, auto_run_disabled is used to
@@ -569,6 +581,28 @@ class GoogleCloudDiscoveryengineV1DataConnector extends \Google\Collection
   public function getAlertPolicyConfigs()
   {
     return $this->alertPolicyConfigs;
+  }
+  /**
+   * Optional. Existing Agent Identity `AuthProvider` resource name bound to
+   * this connector's MCP server instead of a Gemini Enterprise-managed
+   * provider. Supported only when `data_source` is `"custom_mcp"`. The
+   * `AuthProvider` must be in the same project and location as the
+   * `DataConnector` and in the `ENABLED` state. Its lifecycle is owned by the
+   * caller; Discovery Engine never mutates or deletes it. Format:
+   * `projects/{project}/locations/{location}/authProviders/{auth_provider}`
+   *
+   * @param string $authProvider
+   */
+  public function setAuthProvider($authProvider)
+  {
+    $this->authProvider = $authProvider;
+  }
+  /**
+   * @return string
+   */
+  public function getAuthProvider()
+  {
+    return $this->authProvider;
   }
   /**
    * Optional. Indicates whether the connector is disabled for auto run. It can

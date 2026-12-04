@@ -32,7 +32,9 @@ class GoogleCloudDiscoveryengineV1alphaDynamicTool extends \Google\Model
    */
   public $displayName;
   /**
-   * Optional. Whether the tool is enabled.
+   * Optional. Whether the tool is enabled. Because this is a proto3 `bool`,
+   * omitting it defaults to `false` (disabled), so callers declaring tools must
+   * pass `enabled: true` explicitly for the tool to be active.
    *
    * @var bool
    */
@@ -84,7 +86,9 @@ class GoogleCloudDiscoveryengineV1alphaDynamicTool extends \Google\Model
     return $this->displayName;
   }
   /**
-   * Optional. Whether the tool is enabled.
+   * Optional. Whether the tool is enabled. Because this is a proto3 `bool`,
+   * omitting it defaults to `false` (disabled), so callers declaring tools must
+   * pass `enabled: true` explicitly for the tool to be active.
    *
    * @param bool $enabled
    */
