@@ -23,7 +23,10 @@ use Google\Client;
  * Service definition for Merchant (reports_v1).
  *
  * <p>
- * Programmatically manage your Merchant Center Accounts.</p>
+ * Merchant API is the primary way merchants and partners send product,
+ * inventory, and pricing updates to Merchant Center. Its suite of specialized
+ * sub-APIs helps merchants grow across Google with promotions, loyalty, order
+ * tracking, issue resolution, and competitive insights.</p>
  *
  * <p>
  * For more information about this service, see the API
