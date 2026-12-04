@@ -121,7 +121,9 @@ class Users extends \Google\Service\Resource
     return $this->call('updateProfile', [$params], Profile::class);
   }
   /**
-   * Updates the user's settings details. (users.updateSettings)
+   * Updates the user's settings details. Setting enum fields to `*_UNSPECIFIED`
+   * values is not supported and returns an `INVALID_ARGUMENT` error.
+   * (users.updateSettings)
    *
    * @param string $name Identifier. The resource name of this Settings resource.
    * Format: `users/{user}/settings` Example: `users/1234567890/settings` or
