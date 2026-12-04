@@ -110,7 +110,10 @@ class FlightWithEmissions extends \Google\Collection
   /**
    * Optional. Per-passenger emission estimate numbers. Will not be present if
    * emissions could not be computed. For the list of reasons why emissions
-   * could not be computed, see ComputeFlightEmissions.
+   * could not be computed, see ComputeFlightEmissions. This value represents
+   * the sum of well-to-tank and tank-to-wake emissions. It includes SLCP
+   * emissions and the SAF adjustment when a SAF mandate applies to the flight.
+   * For a detailed breakdown, use the computeDetailedFlightEmissions API.
    *
    * @param EmissionsGramsPerPax $emissionsGramsPerPax
    */

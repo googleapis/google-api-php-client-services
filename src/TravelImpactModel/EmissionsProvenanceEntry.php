@@ -77,6 +77,29 @@ class EmissionsProvenanceEntry extends \Google\Model
   /**
    * Strategy unspecified.
    */
+  public const FUEL_BURN_CORRECTION_STRATEGY_STRATEGY_UNSPECIFIED = 'STRATEGY_UNSPECIFIED';
+  /**
+   * The fuel burn correction factor is based on the origin and destination
+   * airport pair and year.
+   */
+  public const FUEL_BURN_CORRECTION_STRATEGY_ORIGIN_DESTINATION_YEAR = 'ORIGIN_DESTINATION_YEAR';
+  /**
+   * The fuel burn correction factor is based on the country pair and year.
+   */
+  public const FUEL_BURN_CORRECTION_STRATEGY_COUNTRY_PAIR_YEAR = 'COUNTRY_PAIR_YEAR';
+  /**
+   * The fuel burn correction factor is based on the year.
+   */
+  public const FUEL_BURN_CORRECTION_STRATEGY_GLOBAL_YEAR = 'GLOBAL_YEAR';
+  /**
+   * Applies a default correction factor of `1.0` with a `17` nautical mile
+   * deduction to the flight distance when the flight distance is under 50
+   * nautical miles and no airport pair and year correction factor is found.
+   */
+  public const FUEL_BURN_CORRECTION_STRATEGY_ULTRA_SHORT_HAUL_DEFAULT = 'ULTRA_SHORT_HAUL_DEFAULT';
+  /**
+   * Strategy unspecified.
+   */
   public const FUEL_BURN_EEA_STRATEGY_STRATEGY_UNSPECIFIED = 'STRATEGY_UNSPECIFIED';
   /**
    * A static correction factor was applied.
@@ -102,6 +125,10 @@ class EmissionsProvenanceEntry extends \Google\Model
    * Historical data matching carrier, year, and month.
    */
   public const LOAD_FACTORS_CH_AVIATION_STRATEGY_ACTUAL_CARRIER_YEAR_MONTH = 'ACTUAL_CARRIER_YEAR_MONTH';
+  /**
+   * Data by carrier and quarter (Q1, Q2, Q3, Q4) of travel.
+   */
+  public const LOAD_FACTORS_CH_AVIATION_STRATEGY_CARRIER_QUARTER = 'CARRIER_QUARTER';
   /**
    * Strategy unspecified.
    */
@@ -147,6 +174,30 @@ class EmissionsProvenanceEntry extends \Google\Model
    */
   public const PROVENANCE_ENTRY_TYPE_DISTANCE_ADJUSTMENT = 'DISTANCE_ADJUSTMENT';
   /**
+   * Fuel burn correction entry type.
+   */
+  public const PROVENANCE_ENTRY_TYPE_FUEL_BURN_CORRECTION = 'FUEL_BURN_CORRECTION';
+  /**
+   * Short-lived climate pollutant (SLCP) NOx entry type.
+   */
+  public const PROVENANCE_ENTRY_TYPE_SHORT_LIVED_CLIMATE_POLLUTANT_NOX = 'SHORT_LIVED_CLIMATE_POLLUTANT_NOX';
+  /**
+   * Short-lived climate pollutant (SLCP) SOx entry type.
+   */
+  public const PROVENANCE_ENTRY_TYPE_SHORT_LIVED_CLIMATE_POLLUTANT_SOX = 'SHORT_LIVED_CLIMATE_POLLUTANT_SOX';
+  /**
+   * Short-lived climate pollutant (SLCP) H2O entry type.
+   */
+  public const PROVENANCE_ENTRY_TYPE_SHORT_LIVED_CLIMATE_POLLUTANT_H2O = 'SHORT_LIVED_CLIMATE_POLLUTANT_H2O';
+  /**
+   * Short-lived climate pollutant (SLCP) nvPM entry type.
+   */
+  public const PROVENANCE_ENTRY_TYPE_SHORT_LIVED_CLIMATE_POLLUTANT_NVPM = 'SHORT_LIVED_CLIMATE_POLLUTANT_NVPM';
+  /**
+   * SAF mandate entry type.
+   */
+  public const PROVENANCE_ENTRY_TYPE_SUSTAINABLE_AVIATION_FUEL = 'SUSTAINABLE_AVIATION_FUEL';
+  /**
    * Strategy unspecified.
    */
   public const SEAT_AREA_RATIO_IATA_STRATEGY_STRATEGY_UNSPECIFIED = 'STRATEGY_UNSPECIFIED';
@@ -158,6 +209,22 @@ class EmissionsProvenanceEntry extends \Google\Model
    * Seat area ratios for wide body aircraft were used.
    */
   public const SEAT_AREA_RATIO_IATA_STRATEGY_WIDE_AIRCRAFT_BODY = 'WIDE_AIRCRAFT_BODY';
+  /**
+   * Strategy unspecified.
+   */
+  public const SHORT_LIVED_CLIMATE_POLLUTANT_STRATEGY_STRATEGY_UNSPECIFIED = 'STRATEGY_UNSPECIFIED';
+  /**
+   * A static correction factor was applied.
+   */
+  public const SHORT_LIVED_CLIMATE_POLLUTANT_STRATEGY_AIRCRAFT_MAPPING_FALLBACK_WITH_CORRECTION_FACTOR = 'AIRCRAFT_MAPPING_FALLBACK_WITH_CORRECTION_FACTOR';
+  /**
+   * Exact aircraft mapping was used.
+   */
+  public const SHORT_LIVED_CLIMATE_POLLUTANT_STRATEGY_AIRCRAFT_MAPPING_EXACT = 'AIRCRAFT_MAPPING_EXACT';
+  /**
+   * Fallback aircraft mapping was used.
+   */
+  public const SHORT_LIVED_CLIMATE_POLLUTANT_STRATEGY_AIRCRAFT_MAPPING_FALLBACK = 'AIRCRAFT_MAPPING_FALLBACK';
   /**
    * Data source unspecified.
    */
@@ -200,6 +267,30 @@ class EmissionsProvenanceEntry extends \Google\Model
    */
   public const SOURCE_ICL = 'ICL';
   /**
+   * Data provided by the International Council on Clean Transportation.
+   */
+  public const SOURCE_ICCT = 'ICCT';
+  /**
+   * Data provided by the European Union Aviation Safety Agency (EASA).
+   */
+  public const SOURCE_EASA = 'EASA';
+  /**
+   * Data provided by the UK Department for Transport.
+   */
+  public const SOURCE_UK_DEPARTMENT_FOR_TRANSPORT = 'UK_DEPARTMENT_FOR_TRANSPORT';
+  /**
+   * Strategy unspecified.
+   */
+  public const SUSTAINABLE_AVIATION_FUEL_STRATEGY_STRATEGY_UNSPECIFIED = 'STRATEGY_UNSPECIFIED';
+  /**
+   * ReFuelEU Aviation SAF mandate.
+   */
+  public const SUSTAINABLE_AVIATION_FUEL_STRATEGY_EU_SAF_MANDATE = 'EU_SAF_MANDATE';
+  /**
+   * United Kingdom SAF mandate.
+   */
+  public const SUSTAINABLE_AVIATION_FUEL_STRATEGY_UK_SAF_MANDATE = 'UK_SAF_MANDATE';
+  /**
    * Output only. The cargo mass fraction value. If not set, the cargo mass
    * fraction value is not available.
    *
@@ -232,6 +323,19 @@ class EmissionsProvenanceEntry extends \Google\Model
    * @var int
    */
   public $estimatedFlightDistanceKm;
+  /**
+   * Output only. The fuel burn correction factor data. If not set, the fuel
+   * burn correction factor value is not available.
+   *
+   * @var 
+   */
+  public $fuelBurnCorrectionFactorData;
+  /**
+   * Output only. Strategy for fuel burn correction.
+   *
+   * @var string
+   */
+  public $fuelBurnCorrectionStrategy;
   /**
    * Output only. Strategy for EEA fuel burn.
    *
@@ -272,6 +376,12 @@ class EmissionsProvenanceEntry extends \Google\Model
    */
   public $seatAreaRatioIataStrategy;
   /**
+   * Output only. Strategy for short-lived climate pollutants.
+   *
+   * @var string
+   */
+  public $shortLivedClimatePollutantStrategy;
+  /**
    * Output only. The source of the data.
    *
    * @var string
@@ -283,6 +393,12 @@ class EmissionsProvenanceEntry extends \Google\Model
    * @var string
    */
   public $sourceVersion;
+  /**
+   * Output only. Strategy for SAF mandates.
+   *
+   * @var string
+   */
+  public $sustainableAviationFuelStrategy;
 
   public function setCargoMassFractionData($cargoMassFractionData)
   {
@@ -367,6 +483,33 @@ class EmissionsProvenanceEntry extends \Google\Model
   {
     return $this->estimatedFlightDistanceKm;
   }
+  public function setFuelBurnCorrectionFactorData($fuelBurnCorrectionFactorData)
+  {
+    $this->fuelBurnCorrectionFactorData = $fuelBurnCorrectionFactorData;
+  }
+  public function getFuelBurnCorrectionFactorData()
+  {
+    return $this->fuelBurnCorrectionFactorData;
+  }
+  /**
+   * Output only. Strategy for fuel burn correction.
+   *
+   * Accepted values: STRATEGY_UNSPECIFIED, ORIGIN_DESTINATION_YEAR,
+   * COUNTRY_PAIR_YEAR, GLOBAL_YEAR, ULTRA_SHORT_HAUL_DEFAULT
+   *
+   * @param self::FUEL_BURN_CORRECTION_STRATEGY_* $fuelBurnCorrectionStrategy
+   */
+  public function setFuelBurnCorrectionStrategy($fuelBurnCorrectionStrategy)
+  {
+    $this->fuelBurnCorrectionStrategy = $fuelBurnCorrectionStrategy;
+  }
+  /**
+   * @return self::FUEL_BURN_CORRECTION_STRATEGY_*
+   */
+  public function getFuelBurnCorrectionStrategy()
+  {
+    return $this->fuelBurnCorrectionStrategy;
+  }
   /**
    * Output only. Strategy for EEA fuel burn.
    *
@@ -391,7 +534,7 @@ class EmissionsProvenanceEntry extends \Google\Model
    * Output only. Strategy for CH Aviation load factors.
    *
    * Accepted values: STRATEGY_UNSPECIFIED, CARRIER_MONTH,
-   * ACTUAL_CARRIER_YEAR_MONTH
+   * ACTUAL_CARRIER_YEAR_MONTH, CARRIER_QUARTER
    *
    * @param self::LOAD_FACTORS_CH_AVIATION_STRATEGY_* $loadFactorsChAviationStrategy
    */
@@ -440,7 +583,10 @@ class EmissionsProvenanceEntry extends \Google\Model
    *
    * Accepted values: EMISSIONS_PROVENANCE_ENTRY_TYPE_UNSPECIFIED, FUEL_BURN,
    * LOAD_FACTORS, CARGO_MASS_FRACTION, SEATING_CONFIG, SEAT_AREA_RATIOS,
-   * DISTANCE_ADJUSTMENT
+   * DISTANCE_ADJUSTMENT, FUEL_BURN_CORRECTION,
+   * SHORT_LIVED_CLIMATE_POLLUTANT_NOX, SHORT_LIVED_CLIMATE_POLLUTANT_SOX,
+   * SHORT_LIVED_CLIMATE_POLLUTANT_H2O, SHORT_LIVED_CLIMATE_POLLUTANT_NVPM,
+   * SUSTAINABLE_AVIATION_FUEL
    *
    * @param self::PROVENANCE_ENTRY_TYPE_* $provenanceEntryType
    */
@@ -475,10 +621,31 @@ class EmissionsProvenanceEntry extends \Google\Model
     return $this->seatAreaRatioIataStrategy;
   }
   /**
+   * Output only. Strategy for short-lived climate pollutants.
+   *
+   * Accepted values: STRATEGY_UNSPECIFIED,
+   * AIRCRAFT_MAPPING_FALLBACK_WITH_CORRECTION_FACTOR, AIRCRAFT_MAPPING_EXACT,
+   * AIRCRAFT_MAPPING_FALLBACK
+   *
+   * @param self::SHORT_LIVED_CLIMATE_POLLUTANT_STRATEGY_* $shortLivedClimatePollutantStrategy
+   */
+  public function setShortLivedClimatePollutantStrategy($shortLivedClimatePollutantStrategy)
+  {
+    $this->shortLivedClimatePollutantStrategy = $shortLivedClimatePollutantStrategy;
+  }
+  /**
+   * @return self::SHORT_LIVED_CLIMATE_POLLUTANT_STRATEGY_*
+   */
+  public function getShortLivedClimatePollutantStrategy()
+  {
+    return $this->shortLivedClimatePollutantStrategy;
+  }
+  /**
    * Output only. The source of the data.
    *
    * Accepted values: DATA_SOURCE_UNSPECIFIED, EEA, T100, CH_AVIATION, OAG,
-   * OPERATING_CARRIER, AIRCRAFT_MODEL_TYPICAL, GLOBAL_DEFAULT, IATA, ICL
+   * OPERATING_CARRIER, AIRCRAFT_MODEL_TYPICAL, GLOBAL_DEFAULT, IATA, ICL, ICCT,
+   * EASA, UK_DEPARTMENT_FOR_TRANSPORT
    *
    * @param self::SOURCE_* $source
    */
@@ -508,6 +675,24 @@ class EmissionsProvenanceEntry extends \Google\Model
   public function getSourceVersion()
   {
     return $this->sourceVersion;
+  }
+  /**
+   * Output only. Strategy for SAF mandates.
+   *
+   * Accepted values: STRATEGY_UNSPECIFIED, EU_SAF_MANDATE, UK_SAF_MANDATE
+   *
+   * @param self::SUSTAINABLE_AVIATION_FUEL_STRATEGY_* $sustainableAviationFuelStrategy
+   */
+  public function setSustainableAviationFuelStrategy($sustainableAviationFuelStrategy)
+  {
+    $this->sustainableAviationFuelStrategy = $sustainableAviationFuelStrategy;
+  }
+  /**
+   * @return self::SUSTAINABLE_AVIATION_FUEL_STRATEGY_*
+   */
+  public function getSustainableAviationFuelStrategy()
+  {
+    return $this->sustainableAviationFuelStrategy;
   }
 }
 

@@ -27,7 +27,8 @@ class EmissionsBreakdown extends \Google\Model
   /**
    * Per-passenger tank-to-wake emission estimate numbers. Will not be present
    * if emissions could not be computed. For the list of reasons why emissions
-   * could not be computed, see ComputeFlightEmissions.
+   * could not be computed, see ComputeFlightEmissions. This value includes SLCP
+   * emissions and the SAF adjustment when a SAF mandate applies to the flight.
    *
    * @param EmissionsGramsPerPax $ttwEmissionsGramsPerPax
    */
@@ -45,7 +46,8 @@ class EmissionsBreakdown extends \Google\Model
   /**
    * Per-passenger well-to-tank emission estimate numbers. Will not be present
    * if emissions could not be computed. For the list of reasons why emissions
-   * could not be computed, see ComputeFlightEmissions.
+   * could not be computed, see ComputeFlightEmissions. This value includes the
+   * SAF adjustment when a SAF mandate applies to the flight.
    *
    * @param EmissionsGramsPerPax $wttEmissionsGramsPerPax
    */

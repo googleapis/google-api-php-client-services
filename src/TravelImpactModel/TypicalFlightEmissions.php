@@ -33,7 +33,10 @@ class TypicalFlightEmissions extends \Google\Collection
    * of reasons why typical flight emissions could not be computed, see
    * [GitHub](https://github.com/google/travel-impact-
    * model/blob/main/projects/typical_flight_emissions.md#step-7-validate-
-   * dataset).
+   * dataset). This value represents the sum of well-to-tank and tank-to-wake
+   * emissions. Both include the SAF adjustment when a SAF mandate applies to
+   * the flight, and tank-to-wake also includes SLCP emissions. The breakdown is
+   * not available for typical flight emissions.
    *
    * @param EmissionsGramsPerPax $emissionsGramsPerPax
    */

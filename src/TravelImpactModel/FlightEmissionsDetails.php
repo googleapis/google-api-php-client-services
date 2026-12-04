@@ -56,6 +56,8 @@ class FlightEmissionsDetails extends \Google\Model
   public $contrailsImpactBucket;
   protected $emissionsBreakdownType = EmissionsBreakdown::class;
   protected $emissionsBreakdownDataType = '';
+  protected $emissionsBreakdownDetailsType = EmissionsBreakdownDetails::class;
+  protected $emissionsBreakdownDetailsDataType = '';
   protected $emissionsGramsPerPaxType = EmissionsGramsPerPax::class;
   protected $emissionsGramsPerPaxDataType = '';
   /**
@@ -104,9 +106,30 @@ class FlightEmissionsDetails extends \Google\Model
     return $this->emissionsBreakdown;
   }
   /**
+   * Output only. Detailed breakdown of the well-to-tank and tank-to-wake
+   * emissions into their individual components. Not set when the emissions data
+   * source is EASA.
+   *
+   * @param EmissionsBreakdownDetails $emissionsBreakdownDetails
+   */
+  public function setEmissionsBreakdownDetails(EmissionsBreakdownDetails $emissionsBreakdownDetails)
+  {
+    $this->emissionsBreakdownDetails = $emissionsBreakdownDetails;
+  }
+  /**
+   * @return EmissionsBreakdownDetails
+   */
+  public function getEmissionsBreakdownDetails()
+  {
+    return $this->emissionsBreakdownDetails;
+  }
+  /**
    * Output only. Per-passenger emission estimate numbers. Will not be present
    * if emissions could not be computed. For the list of reasons why emissions
-   * could not be computed, see ComputeDetailedFlightEmissions
+   * could not be computed, see ComputeDetailedFlightEmissions This value
+   * represents the sum of well-to-tank and tank-to-wake emissions. Both include
+   * the SAF adjustment when a SAF mandate applies to the flight, and tank-to-
+   * wake also includes SLCP emissions.
    *
    * @param EmissionsGramsPerPax $emissionsGramsPerPax
    */
