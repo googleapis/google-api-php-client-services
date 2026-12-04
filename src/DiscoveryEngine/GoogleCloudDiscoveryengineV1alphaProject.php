@@ -62,6 +62,29 @@ class GoogleCloudDiscoveryengineV1alphaProject extends \Google\Model
    */
   public $name;
   /**
+   * Output only. Obfuscated Cloud Identity customer ID of the organization that
+   * owns this project, for example `C01abc23d`. This is the
+   * `directoryCustomerId` form used by organization policies (distinct from a
+   * decimal Google Workspace customer ID). Populated on `GetProject` responses;
+   * empty if not populated, if the organization has none, or if it cannot be
+   * resolved.
+   *
+   * @var string
+   */
+  public $ownerDirectoryCustomerId;
+  /**
+   * Output only. Numeric ID of the Google Cloud organization that owns this
+   * project, for example `123456789012`. Administrators of another organization
+   * need it to permit this project's principals under the Domain Restricted
+   * Sharing constraint, as
+   * `is:principalSet://iam.googleapis.com/organizations/{id}`. Populated on
+   * `GetProject` responses; empty if not populated or if the organization
+   * cannot be resolved.
+   *
+   * @var string
+   */
+  public $ownerOrganizationId;
+  /**
    * Output only. The timestamp when this project is successfully provisioned.
    * Empty value means this project is still provisioning and is not ready for
    * use.
@@ -157,6 +180,49 @@ class GoogleCloudDiscoveryengineV1alphaProject extends \Google\Model
   public function getName()
   {
     return $this->name;
+  }
+  /**
+   * Output only. Obfuscated Cloud Identity customer ID of the organization that
+   * owns this project, for example `C01abc23d`. This is the
+   * `directoryCustomerId` form used by organization policies (distinct from a
+   * decimal Google Workspace customer ID). Populated on `GetProject` responses;
+   * empty if not populated, if the organization has none, or if it cannot be
+   * resolved.
+   *
+   * @param string $ownerDirectoryCustomerId
+   */
+  public function setOwnerDirectoryCustomerId($ownerDirectoryCustomerId)
+  {
+    $this->ownerDirectoryCustomerId = $ownerDirectoryCustomerId;
+  }
+  /**
+   * @return string
+   */
+  public function getOwnerDirectoryCustomerId()
+  {
+    return $this->ownerDirectoryCustomerId;
+  }
+  /**
+   * Output only. Numeric ID of the Google Cloud organization that owns this
+   * project, for example `123456789012`. Administrators of another organization
+   * need it to permit this project's principals under the Domain Restricted
+   * Sharing constraint, as
+   * `is:principalSet://iam.googleapis.com/organizations/{id}`. Populated on
+   * `GetProject` responses; empty if not populated or if the organization
+   * cannot be resolved.
+   *
+   * @param string $ownerOrganizationId
+   */
+  public function setOwnerOrganizationId($ownerOrganizationId)
+  {
+    $this->ownerOrganizationId = $ownerOrganizationId;
+  }
+  /**
+   * @return string
+   */
+  public function getOwnerOrganizationId()
+  {
+    return $this->ownerOrganizationId;
   }
   /**
    * Output only. The timestamp when this project is successfully provisioned.

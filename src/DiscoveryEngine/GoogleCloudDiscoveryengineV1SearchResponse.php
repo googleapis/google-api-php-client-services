@@ -69,6 +69,14 @@ class GoogleCloudDiscoveryengineV1SearchResponse extends \Google\Collection
   protected $queryExpansionInfoType = GoogleCloudDiscoveryengineV1SearchResponseQueryExpansionInfo::class;
   protected $queryExpansionInfoDataType = '';
   /**
+   * Output only. Whether the query was enhanced with Google's knowledge graph
+   * before retrieval (see SearchRequest.query_knowledge_enhancement). True only
+   * if enhancement was actually applied to this request.
+   *
+   * @var bool
+   */
+  public $queryKnowledgeEnhanced;
+  /**
    * The URI of a customer-defined redirect page. If redirect action is
    * triggered, no search is performed, and only redirect_uri and
    * attribution_token are set in the response.
@@ -217,6 +225,24 @@ class GoogleCloudDiscoveryengineV1SearchResponse extends \Google\Collection
   public function getQueryExpansionInfo()
   {
     return $this->queryExpansionInfo;
+  }
+  /**
+   * Output only. Whether the query was enhanced with Google's knowledge graph
+   * before retrieval (see SearchRequest.query_knowledge_enhancement). True only
+   * if enhancement was actually applied to this request.
+   *
+   * @param bool $queryKnowledgeEnhanced
+   */
+  public function setQueryKnowledgeEnhanced($queryKnowledgeEnhanced)
+  {
+    $this->queryKnowledgeEnhanced = $queryKnowledgeEnhanced;
+  }
+  /**
+   * @return bool
+   */
+  public function getQueryKnowledgeEnhanced()
+  {
+    return $this->queryKnowledgeEnhanced;
   }
   /**
    * The URI of a customer-defined redirect page. If redirect action is

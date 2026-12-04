@@ -20,7 +20,8 @@ namespace Google\Service\DiscoveryEngine;
 class GoogleCloudDiscoveryengineV1betaEngineFeaturePolicy extends \Google\Collection
 {
   /**
-   * Treated as `ALLOW`.
+   * Treated as `DENY` when `allowed_members` is non-empty, and as `ALLOW`
+   * otherwise. The server stores and returns the resolved value.
    */
   public const DEFAULT_ACCESS_DEFAULT_ACCESS_UNSPECIFIED = 'DEFAULT_ACCESS_UNSPECIFIED';
   /**
@@ -35,7 +36,9 @@ class GoogleCloudDiscoveryengineV1betaEngineFeaturePolicy extends \Google\Collec
   protected $allowedMembersType = GoogleCloudDiscoveryengineV1betaEngineFeaturePolicyMember::class;
   protected $allowedMembersDataType = 'array';
   /**
-   * Optional. Access for users who match neither list.
+   * Optional. Access for users who match neither list. If unset, a policy with
+   * `allowed_members` denies everyone else, and a policy with only
+   * `denied_members` allows everyone else.
    *
    * @var string
    */
@@ -60,7 +63,9 @@ class GoogleCloudDiscoveryengineV1betaEngineFeaturePolicy extends \Google\Collec
     return $this->allowedMembers;
   }
   /**
-   * Optional. Access for users who match neither list.
+   * Optional. Access for users who match neither list. If unset, a policy with
+   * `allowed_members` denies everyone else, and a policy with only
+   * `denied_members` allows everyone else.
    *
    * Accepted values: DEFAULT_ACCESS_UNSPECIFIED, ALLOW, DENY
    *

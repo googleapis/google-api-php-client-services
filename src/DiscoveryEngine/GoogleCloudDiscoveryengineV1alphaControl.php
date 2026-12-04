@@ -74,6 +74,8 @@ class GoogleCloudDiscoveryengineV1alphaControl extends \Google\Collection
    * @var string
    */
   public $name;
+  protected $onewaySynonymsActionType = GoogleCloudDiscoveryengineV1alphaControlOnewaySynonymsAction::class;
+  protected $onewaySynonymsActionDataType = '';
   protected $promoteActionType = GoogleCloudDiscoveryengineV1alphaControlPromoteAction::class;
   protected $promoteActionDataType = '';
   protected $redirectActionType = GoogleCloudDiscoveryengineV1alphaControlRedirectAction::class;
@@ -199,6 +201,23 @@ class GoogleCloudDiscoveryengineV1alphaControl extends \Google\Collection
   public function getName()
   {
     return $this->name;
+  }
+  /**
+   * Treats specific term as a synonym with a group of terms. Group of terms
+   * will not be treated as synonyms with the specific term.
+   *
+   * @param GoogleCloudDiscoveryengineV1alphaControlOnewaySynonymsAction $onewaySynonymsAction
+   */
+  public function setOnewaySynonymsAction(GoogleCloudDiscoveryengineV1alphaControlOnewaySynonymsAction $onewaySynonymsAction)
+  {
+    $this->onewaySynonymsAction = $onewaySynonymsAction;
+  }
+  /**
+   * @return GoogleCloudDiscoveryengineV1alphaControlOnewaySynonymsAction
+   */
+  public function getOnewaySynonymsAction()
+  {
+    return $this->onewaySynonymsAction;
   }
   /**
    * Promote certain links based on predefined trigger queries.

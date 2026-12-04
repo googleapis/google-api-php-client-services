@@ -32,6 +32,14 @@ class GoogleCloudDiscoveryengineV1ProvisionProjectRequest extends \Google\Model
    */
   public const PROVISION_INTENT_PROVISION_INTENT_LEGACY = 'PROVISION_INTENT_LEGACY';
   /**
+   * The caller is pre-provisioning only the shared project-level agent
+   * infrastructure (including `CapabilityConfig`, service agents, agent
+   * identity pools, agent default identity, and project-scoped extension
+   * bindings) without creating or modifying a Gemini Enterprise app or customer
+   * experience state. Only supported when `pre_provision_mode` is `true`.
+   */
+  public const PROVISION_INTENT_PROVISION_INTENT_AGENT_INFRA = 'PROVISION_INTENT_AGENT_INFRA';
+  /**
    * Required. Set to `true` to specify that caller has read and would like to
    * give consent to the [Terms for data
    * use](https://cloud.google.com/retail/data-use-terms).
@@ -51,13 +59,16 @@ class GoogleCloudDiscoveryengineV1ProvisionProjectRequest extends \Google\Model
   protected $idpConfigType = GoogleCloudDiscoveryengineV1IdpConfig::class;
   protected $idpConfigDataType = '';
   /**
-   * Optional. Runs only the common project-level pre-provisioning steps
-   * (service agents, agent identity pools, project-scoped extension bindings,
-   * App Hub registry, Sobi agent default identity, and Sobi default Model Armor
-   * template) without reading or writing the Customer, Collection, or UserStore
-   * tables, CapabilityConfig, tenant project, default engine, or trial licenses
-   * when `true`. Assumes no customer exists yet. Customer-level or non-SOBI
-   * fields (`accept_data_use_terms`, `data_use_terms_version`, `saas_params`,
+   * Optional. Runs only the common project-level pre-provisioning steps (agent
+   * identity pools, project-scoped extension bindings, App Hub registry, and
+   * Sobi agent default identity) without reading or writing the Customer,
+   * Collection, or UserStore tables, CapabilityConfig, tenant project, default
+   * engine, or trial licenses when `true`. Assumes no customer exists yet
+   * unless `provision_intent` is `PROVISION_INTENT_AGENT_INFRA`, which also
+   * runs when a Customer row already exists and ensures the project's
+   * `AGENT_MANAGEMENT` `CapabilityConfig`, service agents, and Sobi default
+   * Model Armor template. Customer-level or non-SOBI fields
+   * (`accept_data_use_terms`, `data_use_terms_version`, `saas_params`,
    * `idp_config`, and `PROVISION_INTENT_LEGACY`) are rejected with
    * `INVALID_ARGUMENT`, and the returned completed `Operation` has an empty
    * response.
@@ -130,13 +141,16 @@ class GoogleCloudDiscoveryengineV1ProvisionProjectRequest extends \Google\Model
     return $this->idpConfig;
   }
   /**
-   * Optional. Runs only the common project-level pre-provisioning steps
-   * (service agents, agent identity pools, project-scoped extension bindings,
-   * App Hub registry, Sobi agent default identity, and Sobi default Model Armor
-   * template) without reading or writing the Customer, Collection, or UserStore
-   * tables, CapabilityConfig, tenant project, default engine, or trial licenses
-   * when `true`. Assumes no customer exists yet. Customer-level or non-SOBI
-   * fields (`accept_data_use_terms`, `data_use_terms_version`, `saas_params`,
+   * Optional. Runs only the common project-level pre-provisioning steps (agent
+   * identity pools, project-scoped extension bindings, App Hub registry, and
+   * Sobi agent default identity) without reading or writing the Customer,
+   * Collection, or UserStore tables, CapabilityConfig, tenant project, default
+   * engine, or trial licenses when `true`. Assumes no customer exists yet
+   * unless `provision_intent` is `PROVISION_INTENT_AGENT_INFRA`, which also
+   * runs when a Customer row already exists and ensures the project's
+   * `AGENT_MANAGEMENT` `CapabilityConfig`, service agents, and Sobi default
+   * Model Armor template. Customer-level or non-SOBI fields
+   * (`accept_data_use_terms`, `data_use_terms_version`, `saas_params`,
    * `idp_config`, and `PROVISION_INTENT_LEGACY`) are rejected with
    * `INVALID_ARGUMENT`, and the returned completed `Operation` has an empty
    * response.
@@ -159,7 +173,7 @@ class GoogleCloudDiscoveryengineV1ProvisionProjectRequest extends \Google\Model
    * classic Gemini Enterprise experience.
    *
    * Accepted values: PROVISION_INTENT_UNSPECIFIED, PROVISION_INTENT_SOBI,
-   * PROVISION_INTENT_LEGACY
+   * PROVISION_INTENT_LEGACY, PROVISION_INTENT_AGENT_INFRA
    *
    * @param self::PROVISION_INTENT_* $provisionIntent
    */
