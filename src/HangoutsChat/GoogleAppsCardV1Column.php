@@ -44,14 +44,18 @@ class GoogleAppsCardV1Column extends \Google\Collection
    */
   public const HORIZONTAL_SIZE_STYLE_HORIZONTAL_SIZE_STYLE_UNSPECIFIED = 'HORIZONTAL_SIZE_STYLE_UNSPECIFIED';
   /**
-   * Default value. Column fills the available space, up to 70% of the card's
-   * width. If both columns are set to `FILL_AVAILABLE_SPACE`, each column fills
-   * 50% of the space.
+   * Default value. Column fills the space that the other columns don't use. If
+   * both columns are set to `FILL_AVAILABLE_SPACE`, each column fills 50% of
+   * the space.
    */
   public const HORIZONTAL_SIZE_STYLE_FILL_AVAILABLE_SPACE = 'FILL_AVAILABLE_SPACE';
   /**
-   * Column fills the least amount of space possible and no more than 30% of the
-   * card's width.
+   * Column fills a smaller, fixed share of the card's width, about a third. The
+   * exact share varies by client, and the column doesn't shrink to fit narrow
+   * content, so a column with small content, such as an icon, can leave empty
+   * space. [Developer
+   * Preview](https://developers.google.com/workspace/preview): To size a column
+   * to its content, use `FILL_CONTENT`.
    */
   public const HORIZONTAL_SIZE_STYLE_FILL_MINIMUM_SPACE = 'FILL_MINIMUM_SPACE';
   /**

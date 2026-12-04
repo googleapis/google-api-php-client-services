@@ -33,7 +33,9 @@ class GoogleAppsCardV1GridItem extends \Google\Model
   public const LAYOUT_TEXT_ABOVE = 'TEXT_ABOVE';
   /**
    * A user-specified identifier for this grid item. This identifier is returned
-   * in the parent grid's `onClick` callback parameters.
+   * in the parent grid's `onClick` callback parameters under the key
+   * `"grid_item_identifier"`
+   * (`CommonEventObject.parameters["grid_item_identifier"]`).
    *
    * @var string
    */
@@ -61,7 +63,9 @@ class GoogleAppsCardV1GridItem extends \Google\Model
 
   /**
    * A user-specified identifier for this grid item. This identifier is returned
-   * in the parent grid's `onClick` callback parameters.
+   * in the parent grid's `onClick` callback parameters under the key
+   * `"grid_item_identifier"`
+   * (`CommonEventObject.parameters["grid_item_identifier"]`).
    *
    * @param string $id
    */
