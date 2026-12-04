@@ -23,6 +23,8 @@ class EmissionsMetadata extends \Google\Model
   protected $easaLabelMetadataDataType = '';
   protected $emissionsProvenanceType = EmissionsProvenance::class;
   protected $emissionsProvenanceDataType = '';
+  protected $sustainableAviationFuelMetadataType = SustainableAviationFuelMetadata::class;
+  protected $sustainableAviationFuelMetadataDataType = '';
   /**
    * Output only. Link to the `travelimpactmodel.org` Emissions Calculator
    * website. Example:
@@ -66,6 +68,24 @@ class EmissionsMetadata extends \Google\Model
   public function getEmissionsProvenance()
   {
     return $this->emissionsProvenance;
+  }
+  /**
+   * Output only. Metadata about the SAF mandate applied to the flight. Only set
+   * when a SAF mandate applies to the flight and the emissions data source is
+   * not EASA.
+   *
+   * @param SustainableAviationFuelMetadata $sustainableAviationFuelMetadata
+   */
+  public function setSustainableAviationFuelMetadata(SustainableAviationFuelMetadata $sustainableAviationFuelMetadata)
+  {
+    $this->sustainableAviationFuelMetadata = $sustainableAviationFuelMetadata;
+  }
+  /**
+   * @return SustainableAviationFuelMetadata
+   */
+  public function getSustainableAviationFuelMetadata()
+  {
+    return $this->sustainableAviationFuelMetadata;
   }
   /**
    * Output only. Link to the `travelimpactmodel.org` Emissions Calculator
