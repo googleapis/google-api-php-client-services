@@ -157,7 +157,9 @@ class GoogleAppsCardV1SelectionInput extends \Google\Collection
     return $this->dataSourceConfigs;
   }
   /**
-   * An external data source, such as a relational database.
+   * An external data source, such as a relational database. When users type in
+   * the widget, the query string is passed to this action in
+   * `CommonEventObject.parameters["autocomplete_widget_query"]`.
    *
    * @param GoogleAppsCardV1Action $externalDataSource
    */
