@@ -28,7 +28,7 @@ class DriveResourceInfo extends \Google\Model
   /**
    * Output only. Resource key required to access files shared via a shared
    * link. Not required for all files. See also
-   * developers.google.com/drive/api/guides/resource-keys.
+   * https://developers.google.com/drive/api/guides/resource-keys.
    *
    * @var string
    */
@@ -53,7 +53,7 @@ class DriveResourceInfo extends \Google\Model
   /**
    * Output only. Resource key required to access files shared via a shared
    * link. Not required for all files. See also
-   * developers.google.com/drive/api/guides/resource-keys.
+   * https://developers.google.com/drive/api/guides/resource-keys.
    *
    * @param string $resourceKey
    */
