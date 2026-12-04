@@ -92,9 +92,7 @@ class DataPoint extends \Google\Model
    * calling GetIdentity (see Identity.health_user_id). The `{data_type}` ID
    * corresponds to the kebab-case version of the field names in the DataPoint
    * data union field, e.g. `heart-rate` for the `heart_rate` field. The
-   * `{data_point}` ID can be client-provided or system-generated. If client-
-   * provided, it must be a string of 4-63 characters, containing only lowercase
-   * letters, numbers, and hyphens.
+   * `{data_point}` ID is system-generated.
    *
    * @var string
    */
@@ -638,9 +636,7 @@ class DataPoint extends \Google\Model
    * calling GetIdentity (see Identity.health_user_id). The `{data_type}` ID
    * corresponds to the kebab-case version of the field names in the DataPoint
    * data union field, e.g. `heart-rate` for the `heart_rate` field. The
-   * `{data_point}` ID can be client-provided or system-generated. If client-
-   * provided, it must be a string of 4-63 characters, containing only lowercase
-   * letters, numbers, and hyphens.
+   * `{data_point}` ID is system-generated.
    *
    * @param string $name
    */

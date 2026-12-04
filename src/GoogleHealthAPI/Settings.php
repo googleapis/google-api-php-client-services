@@ -20,7 +20,7 @@ namespace Google\Service\GoogleHealthAPI;
 class Settings extends \Google\Model
 {
   /**
-   * Distance unit is not specified.
+   * Distance unit is not specified. Not supported when updating settings.
    */
   public const DISTANCE_UNIT_DISTANCE_UNIT_UNSPECIFIED = 'DISTANCE_UNIT_UNSPECIFIED';
   /**
@@ -32,7 +32,7 @@ class Settings extends \Google\Model
    */
   public const DISTANCE_UNIT_DISTANCE_UNIT_KILOMETERS = 'DISTANCE_UNIT_KILOMETERS';
   /**
-   * Glucose unit is not specified.
+   * Glucose unit is not specified. Not supported when updating settings.
    */
   public const GLUCOSE_UNIT_GLUCOSE_UNIT_UNSPECIFIED = 'GLUCOSE_UNIT_UNSPECIFIED';
   /**
@@ -44,7 +44,7 @@ class Settings extends \Google\Model
    */
   public const GLUCOSE_UNIT_GLUCOSE_UNIT_MMOL_L = 'GLUCOSE_UNIT_MMOL_L';
   /**
-   * Height unit is not specified.
+   * Height unit is not specified. Not supported when updating settings.
    */
   public const HEIGHT_UNIT_HEIGHT_UNIT_UNSPECIFIED = 'HEIGHT_UNIT_UNSPECIFIED';
   /**
@@ -88,7 +88,7 @@ class Settings extends \Google\Model
    */
   public const STRIDE_LENGTH_WALKING_TYPE_STRIDE_LENGTH_TYPE_AUTO = 'STRIDE_LENGTH_TYPE_AUTO';
   /**
-   * Swim unit is not specified.
+   * Swim unit is not specified. Not supported when updating settings.
    */
   public const SWIM_UNIT_SWIM_UNIT_UNSPECIFIED = 'SWIM_UNIT_UNSPECIFIED';
   /**
@@ -100,7 +100,7 @@ class Settings extends \Google\Model
    */
   public const SWIM_UNIT_SWIM_UNIT_YARDS = 'SWIM_UNIT_YARDS';
   /**
-   * Temperature unit is not specified.
+   * Temperature unit is not specified. Not supported when updating settings.
    */
   public const TEMPERATURE_UNIT_TEMPERATURE_UNIT_UNSPECIFIED = 'TEMPERATURE_UNIT_UNSPECIFIED';
   /**
@@ -112,7 +112,7 @@ class Settings extends \Google\Model
    */
   public const TEMPERATURE_UNIT_TEMPERATURE_UNIT_FAHRENHEIT = 'TEMPERATURE_UNIT_FAHRENHEIT';
   /**
-   * Water unit is not specified.
+   * Water unit is not specified. Not supported when updating settings.
    */
   public const WATER_UNIT_WATER_UNIT_UNSPECIFIED = 'WATER_UNIT_UNSPECIFIED';
   /**
@@ -128,7 +128,7 @@ class Settings extends \Google\Model
    */
   public const WATER_UNIT_WATER_UNIT_CUP = 'WATER_UNIT_CUP';
   /**
-   * Weight unit is not specified.
+   * Weight unit is not specified. Not supported when updating settings.
    */
   public const WEIGHT_UNIT_WEIGHT_UNIT_UNSPECIFIED = 'WEIGHT_UNIT_UNSPECIFIED';
   /**
