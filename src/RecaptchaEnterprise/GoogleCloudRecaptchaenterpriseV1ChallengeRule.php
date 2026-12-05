@@ -37,7 +37,7 @@ class GoogleCloudRecaptchaenterpriseV1ChallengeRule extends \Google\Model
   protected $noChallengeDataType = '';
 
   /**
-   * Present a challenge to the user.
+   * Indicates that a challenge should be presented to the user.
    *
    * @param GoogleCloudRecaptchaenterpriseV1ChallengeRuleChallengeOutcome $challenge
    */
@@ -75,7 +75,7 @@ class GoogleCloudRecaptchaenterpriseV1ChallengeRule extends \Google\Model
     return $this->condition;
   }
   /**
-   * Do not present a challenge to the user.
+   * Indicates that no challenge should be presented to the user.
    *
    * @param GoogleCloudRecaptchaenterpriseV1ChallengeRuleNoChallengeOutcome $noChallenge
    */

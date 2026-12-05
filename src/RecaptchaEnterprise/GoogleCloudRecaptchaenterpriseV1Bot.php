@@ -61,6 +61,8 @@ class GoogleCloudRecaptchaenterpriseV1Bot extends \Google\Model
    * @var string
    */
   public $name;
+  protected $verificationInfoType = GoogleCloudRecaptchaenterpriseV1BotVerificationInfo::class;
+  protected $verificationInfoDataType = '';
 
   /**
    * Optional. Enumerated field representing the type of bot.
@@ -108,6 +110,23 @@ class GoogleCloudRecaptchaenterpriseV1Bot extends \Google\Model
   public function getName()
   {
     return $this->name;
+  }
+  /**
+   * Optional. Verification details and confidence tier for the bot's claimed or
+   * detected identity.
+   *
+   * @param GoogleCloudRecaptchaenterpriseV1BotVerificationInfo $verificationInfo
+   */
+  public function setVerificationInfo(GoogleCloudRecaptchaenterpriseV1BotVerificationInfo $verificationInfo)
+  {
+    $this->verificationInfo = $verificationInfo;
+  }
+  /**
+   * @return GoogleCloudRecaptchaenterpriseV1BotVerificationInfo
+   */
+  public function getVerificationInfo()
+  {
+    return $this->verificationInfo;
   }
 }
 

@@ -61,6 +61,8 @@ class GoogleCloudRecaptchaenterpriseV1RiskAnalysis extends \Google\Collection
    * @var string
    */
   public $challenge;
+  protected $detectedBotsType = GoogleCloudRecaptchaenterpriseV1Bot::class;
+  protected $detectedBotsDataType = 'array';
   /**
    * Output only. Additional reasons contributing to the risk analysis verdict.
    * These reasons are available to Enterprise tier projects only. Contact sales
@@ -111,6 +113,25 @@ class GoogleCloudRecaptchaenterpriseV1RiskAnalysis extends \Google\Collection
   public function getChallenge()
   {
     return $this->challenge;
+  }
+  /**
+   * Output only. Bots detected in the event, ordered from highest to lowest
+   * trust and confidence in the bot's identity (`VERIFIED`, `SELF_IDENTIFIED`,
+   * `UNDECLARED`, `SUSPECTED`). Empty when no bots are detected, and typically
+   * contains at most one entry unless multiple bot signatures match the event.
+   *
+   * @param GoogleCloudRecaptchaenterpriseV1Bot[] $detectedBots
+   */
+  public function setDetectedBots($detectedBots)
+  {
+    $this->detectedBots = $detectedBots;
+  }
+  /**
+   * @return GoogleCloudRecaptchaenterpriseV1Bot[]
+   */
+  public function getDetectedBots()
+  {
+    return $this->detectedBots;
   }
   /**
    * Output only. Additional reasons contributing to the risk analysis verdict.
