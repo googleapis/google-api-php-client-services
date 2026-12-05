@@ -20,8 +20,6 @@ namespace Google\Service\Compute;
 class InterconnectsGetMacsecConfigResponse extends \Google\Model
 {
   /**
-   * end_interface: MixerGetResponseWithEtagBuilder
-   *
    * @var string
    */
   public $etag;
@@ -29,8 +27,6 @@ class InterconnectsGetMacsecConfigResponse extends \Google\Model
   protected $resultDataType = '';
 
   /**
-   * end_interface: MixerGetResponseWithEtagBuilder
-   *
    * @param string $etag
    */
   public function setEtag($etag)

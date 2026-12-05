@@ -57,8 +57,7 @@ class RegionInstanceGroupManagerResizeRequestsListResponse extends \Google\Colle
    */
   public $selfLink;
   /**
-   * Output only. Unreachable resources. end_interface:
-   * MixerListResponseWithEtagBuilder
+   * Output only. Unreachable resources.
    *
    * @var string[]
    */
@@ -167,8 +166,7 @@ class RegionInstanceGroupManagerResizeRequestsListResponse extends \Google\Colle
     return $this->selfLink;
   }
   /**
-   * Output only. Unreachable resources. end_interface:
-   * MixerListResponseWithEtagBuilder
+   * Output only. Unreachable resources.
    *
    * @param string[] $unreachables
    */

@@ -93,6 +93,9 @@ class SslPolicies extends \Google\Service\Resource
    * you would use `name ne .*instance`.
    *
    * You cannot combine constraints on multiple fields using regular expressions.
+   *
+   * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+   * combined in the same request.
    * @opt_param bool includeAllScopes Indicates whether every visible scope for
    * each scope type (zone, region, global) should be included in the response.
    * For new resource types added after this field, the flag has no effect as new
@@ -114,7 +117,14 @@ class SslPolicies extends \Google\Service\Resource
    * first). Use this to sort resources like operations so that the newest
    * operation is returned first.
    *
-   * Currently, only sorting by `name` or `creationTimestamp desc` is supported.
+   * Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+   * desc` is supported. Sorting by `name desc` or `creationTimestamp` (which
+   * defaults to ascending order) is not supported.
+   *
+   * For `aggregatedList` requests, `orderBy` sorts resources within each
+   * individual location (`zones`, `regions`, or `global`) rather than across all
+   * locations. For non-aggregated `list` requests, `orderBy` cannot be combined
+   * with `filter` in the same request.
    * @opt_param string pageToken Specifies a page token to use. Set `pageToken` to
    * the `nextPageToken` returned by a previous list request to get the next page
    * of results.
@@ -275,6 +285,9 @@ class SslPolicies extends \Google\Service\Resource
    * you would use `name ne .*instance`.
    *
    * You cannot combine constraints on multiple fields using regular expressions.
+   *
+   * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+   * combined in the same request.
    * @opt_param string maxResults The maximum number of results per page that
    * should be returned. If the number of available results is larger than
    * `maxResults`, Compute Engine returns a `nextPageToken` that can be used to
@@ -289,7 +302,14 @@ class SslPolicies extends \Google\Service\Resource
    * first). Use this to sort resources like operations so that the newest
    * operation is returned first.
    *
-   * Currently, only sorting by `name` or `creationTimestamp desc` is supported.
+   * Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+   * desc` is supported. Sorting by `name desc` or `creationTimestamp` (which
+   * defaults to ascending order) is not supported.
+   *
+   * For `aggregatedList` requests, `orderBy` sorts resources within each
+   * individual location (`zones`, `regions`, or `global`) rather than across all
+   * locations. For non-aggregated `list` requests, `orderBy` cannot be combined
+   * with `filter` in the same request.
    * @opt_param string pageToken Specifies a page token to use. Set `pageToken` to
    * the `nextPageToken` returned by a previous list request to get the next page
    * of results.
@@ -353,6 +373,9 @@ class SslPolicies extends \Google\Service\Resource
    * you would use `name ne .*instance`.
    *
    * You cannot combine constraints on multiple fields using regular expressions.
+   *
+   * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+   * combined in the same request.
    * @opt_param string maxResults The maximum number of results per page that
    * should be returned. If the number of available results is larger than
    * `maxResults`, Compute Engine returns a `nextPageToken` that can be used to
@@ -367,7 +390,14 @@ class SslPolicies extends \Google\Service\Resource
    * first). Use this to sort resources like operations so that the newest
    * operation is returned first.
    *
-   * Currently, only sorting by `name` or `creationTimestamp desc` is supported.
+   * Currently, only sorting by `name` (or `name asc`) and `creationTimestamp
+   * desc` is supported. Sorting by `name desc` or `creationTimestamp` (which
+   * defaults to ascending order) is not supported.
+   *
+   * For `aggregatedList` requests, `orderBy` sorts resources within each
+   * individual location (`zones`, `regions`, or `global`) rather than across all
+   * locations. For non-aggregated `list` requests, `orderBy` cannot be combined
+   * with `filter` in the same request.
    * @opt_param string pageToken Specifies a page token to use. Set `pageToken` to
    * the `nextPageToken` returned by a previous list request to get the next page
    * of results.

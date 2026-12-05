@@ -248,8 +248,8 @@ class Address extends \Google\Collection
   public $network;
   /**
    * Optional. The URL of the network attachment that this address comes from in
-   * the following format: projects/{project}/regions/{region_name}/networkAttac
-   * hments/{network_attachment_name}.
+   * the following format: `projects/{project}/regions/{region_name}/networkAtta
+   * chments/{network_attachment_name}`.
    *
    * @var string
    */
@@ -316,9 +316,9 @@ class Address extends \Google\Collection
   public $selfLink;
   /**
    * Optional. Producer Service's Service class ID for the region of this
-   * address. Can only be used with network_attachment. It is not possible to
-   * use on its own; however, network_attachment can be used without
-   * service_class_id.
+   * address. Can only be used with `network_attachment`. It is not possible to
+   * use on its own; however, `network_attachment` can be used without
+   * `service_class_id`.
    *
    * @var string
    */
@@ -607,8 +607,8 @@ class Address extends \Google\Collection
   }
   /**
    * Optional. The URL of the network attachment that this address comes from in
-   * the following format: projects/{project}/regions/{region_name}/networkAttac
-   * hments/{network_attachment_name}.
+   * the following format: `projects/{project}/regions/{region_name}/networkAtta
+   * chments/{network_attachment_name}`.
    *
    * @param string $networkAttachment
    */
@@ -743,9 +743,9 @@ class Address extends \Google\Collection
   }
   /**
    * Optional. Producer Service's Service class ID for the region of this
-   * address. Can only be used with network_attachment. It is not possible to
-   * use on its own; however, network_attachment can be used without
-   * service_class_id.
+   * address. Can only be used with `network_attachment`. It is not possible to
+   * use on its own; however, `network_attachment` can be used without
+   * `service_class_id`.
    *
    * @param string $serviceClassId
    */

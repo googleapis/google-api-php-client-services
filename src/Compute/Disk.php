@@ -385,10 +385,10 @@ class Disk extends \Google\Collection
   /**
    * The machine image to create the disk from. You can provide this as a
    * partial or full URL to the resource. For example, the following are valid
-   * values:              - https://www.googleapis.com/compute/v1/projects/proje
-   * ct/global/machineImages/machineImage     -
-   * projects/project/global/machineImages/machineImage      -
-   * global/machineImages/machineImage
+   * values:              - `https://www.googleapis.com/compute/v1/projects/{pro
+   * ject}/global/machineImages/{machineImage}`      -
+   * `projects/{project}/global/machineImages/{machineImage}`      -
+   * `global/machineImages/{machineImage}`
    *
    * @var string
    */
@@ -1274,10 +1274,10 @@ class Disk extends \Google\Collection
   /**
    * The machine image to create the disk from. You can provide this as a
    * partial or full URL to the resource. For example, the following are valid
-   * values:              - https://www.googleapis.com/compute/v1/projects/proje
-   * ct/global/machineImages/machineImage     -
-   * projects/project/global/machineImages/machineImage      -
-   * global/machineImages/machineImage
+   * values:              - `https://www.googleapis.com/compute/v1/projects/{pro
+   * ject}/global/machineImages/{machineImage}`      -
+   * `projects/{project}/global/machineImages/{machineImage}`      -
+   * `global/machineImages/{machineImage}`
    *
    * @param string $sourceMachineImage
    */

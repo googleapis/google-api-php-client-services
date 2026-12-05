@@ -64,11 +64,11 @@ class AccessConfig extends \Google\Model
    * allocations.
    *
    * Use one of the following formats to specify a PDP when allocating an
-   * external IPv4 address using BYOIP.        -     Full resource URL, as inhtt
-   * ps://www.googleapis.com/compute/v1/projects/projectId/regions/region/public
-   * DelegatedPrefixes/pdp-name    -     Partial URL, as in
-   * - projects/projectId/regions/region/publicDelegatedPrefixes/pdp-name
-   * - regions/region/publicDelegatedPrefixes/pdp-name
+   * external IPv4 address using BYOIP.        - Full resource URL, as in    `ht
+   * tps://www.googleapis.com/compute/v1/projects/{projectId}/regions/{region}/p
+   * ublicDelegatedPrefixes/{pdp-name}`    - Partial URL, as in
+   * - `projects/{projectId}/regions/{region}/publicDelegatedPrefixes/{pdp-
+   * name}`           - `regions/{region}/publicDelegatedPrefixes/{pdp-name}`
    *
    * @var string
    */
@@ -193,11 +193,11 @@ class AccessConfig extends \Google\Model
    * allocations.
    *
    * Use one of the following formats to specify a PDP when allocating an
-   * external IPv4 address using BYOIP.        -     Full resource URL, as inhtt
-   * ps://www.googleapis.com/compute/v1/projects/projectId/regions/region/public
-   * DelegatedPrefixes/pdp-name    -     Partial URL, as in
-   * - projects/projectId/regions/region/publicDelegatedPrefixes/pdp-name
-   * - regions/region/publicDelegatedPrefixes/pdp-name
+   * external IPv4 address using BYOIP.        - Full resource URL, as in    `ht
+   * tps://www.googleapis.com/compute/v1/projects/{projectId}/regions/{region}/p
+   * ublicDelegatedPrefixes/{pdp-name}`    - Partial URL, as in
+   * - `projects/{projectId}/regions/{region}/publicDelegatedPrefixes/{pdp-
+   * name}`           - `regions/{region}/publicDelegatedPrefixes/{pdp-name}`
    *
    * @param string $ipCollection
    */
