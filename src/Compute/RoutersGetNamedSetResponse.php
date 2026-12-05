@@ -20,8 +20,6 @@ namespace Google\Service\Compute;
 class RoutersGetNamedSetResponse extends \Google\Model
 {
   /**
-   * end_interface: MixerGetResponseWithEtagBuilder
-   *
    * @var string
    */
   public $etag;
@@ -29,8 +27,6 @@ class RoutersGetNamedSetResponse extends \Google\Model
   protected $resourceDataType = '';
 
   /**
-   * end_interface: MixerGetResponseWithEtagBuilder
-   *
    * @param string $etag
    */
   public function setEtag($etag)

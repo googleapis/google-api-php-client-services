@@ -232,10 +232,10 @@ class TargetHttpsProxy extends \Google\Collection
    * Currently, you may specify up to 15 Classic SSL Certificates or up to 100
    * Certificate Manager Certificates.
    *
-   * Certificate Manager Certificates accepted formats are:        - //certifica
-   * temanager.googleapis.com/projects/{project}/locations/{location}/certificat
-   * es/{resourceName}.    - https://certificatemanager.{universeDomain}/v1alpha
-   * 1/projects/{project}/locations/{location}/certificates/{resourceName}.
+   * Certificate Manager Certificates accepted formats are:        - `//certific
+   * atemanager.googleapis.com/projects/{project}/locations/{location}/certifica
+   * tes/{resourceName}`.    - `https://certificatemanager.{universeDomain}/v1al
+   * pha1/projects/{project}/locations/{location}/certificates/{resourceName}`.
    *
    * @var string[]
    */
@@ -599,10 +599,10 @@ class TargetHttpsProxy extends \Google\Collection
    * Currently, you may specify up to 15 Classic SSL Certificates or up to 100
    * Certificate Manager Certificates.
    *
-   * Certificate Manager Certificates accepted formats are:        - //certifica
-   * temanager.googleapis.com/projects/{project}/locations/{location}/certificat
-   * es/{resourceName}.    - https://certificatemanager.{universeDomain}/v1alpha
-   * 1/projects/{project}/locations/{location}/certificates/{resourceName}.
+   * Certificate Manager Certificates accepted formats are:        - `//certific
+   * atemanager.googleapis.com/projects/{project}/locations/{location}/certifica
+   * tes/{resourceName}`.    - `https://certificatemanager.{universeDomain}/v1al
+   * pha1/projects/{project}/locations/{location}/certificates/{resourceName}`.
    *
    * @param string[] $sslCertificates
    */
