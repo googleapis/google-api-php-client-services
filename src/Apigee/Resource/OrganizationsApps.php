@@ -58,24 +58,31 @@ class OrganizationsApps extends \Google\Service\Resource
    * @opt_param string apptype Optional. 'apptype' is no longer available. Use a
    * 'filter' instead.
    * @opt_param bool expand Optional. Flag that specifies whether to return an
-   * expanded list of apps for the organization. Defaults to `false`.
+   * expanded list of apps for the organization. Defaults to `false`. **Note**: If
+   * set to `true`, the `apigee.apps.get` permission is required.
    * @opt_param string filter Optional. The filter expression to be used to get
    * the list of apps, where filtering can be done on developerEmail, apiProduct,
    * consumerKey, status, appId, appName, appType and appGroup. Examples:
    * "developerEmail=foo@bar.com", "appType=AppGroup", or "appType=Developer"
-   * "filter" is supported from ver 1.10.0 and above.
+   * "filter" is supported from ver 1.10.0 and above. **Note**: If set, the
+   * response contains expanded apps and the `apigee.apps.get` permission is
+   * required.
    * @opt_param string ids Optional. Comma-separated list of app IDs on which to
    * filter.
    * @opt_param bool includeCred Optional. Flag that specifies whether to include
-   * credentials in the response.
+   * credentials in the response. **Note**: If set to `true`, the
+   * `apigee.apps.get` permission is required.
    * @opt_param string keyStatus Optional. Key status of the app. Valid values
    * include `approved` or `revoked`. Defaults to `approved`.
    * @opt_param int pageSize Optional. Count of apps a single page can have in the
    * response. If unspecified, at most 1000 apps will be returned. The maximum
    * value is 1000; values above 1000 will be coerced to 1000. "page_size" is
-   * supported from ver 1.10.0 and above.
+   * supported from ver 1.10.0 and above. **Note**: If set, the response contains
+   * expanded apps and the `apigee.apps.get` permission is required.
    * @opt_param string pageToken Optional. The starting index record for listing
    * the developers. "page_token" is supported from ver 1.10.0 and above.
+   * **Note**: If set, the response contains expanded apps and the
+   * `apigee.apps.get` permission is required.
    * @opt_param string rows Optional. Maximum number of app IDs to return.
    * Defaults to 1000, which is also the upper limit. To get more than 1000, use
    * pagination with 'pageSize' and 'pageToken' parameters.
