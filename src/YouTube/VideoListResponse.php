@@ -37,14 +37,14 @@ class VideoListResponse extends \Google\Collection
   protected $itemsDataType = 'array';
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#videoListResponse".
+   * `"youtube#videoListResponse"`.
    *
    * @var string
    */
   public $kind;
   /**
-   * The token that can be used as the value of the pageToken parameter to
-   * retrieve the next page in the result set.
+   * The token that can be used as the value of `pageToken` to retrieve the next
+   * page in the result set.
    *
    * @var string
    */
@@ -52,8 +52,8 @@ class VideoListResponse extends \Google\Collection
   protected $pageInfoType = PageInfo::class;
   protected $pageInfoDataType = '';
   /**
-   * The token that can be used as the value of the pageToken parameter to
-   * retrieve the previous page in the result set.
+   * The token that can be used as the value of `pageToken` to retrieve the
+   * previous page in the result set.
    *
    * @var string
    */
@@ -103,6 +103,8 @@ class VideoListResponse extends \Google\Collection
     return $this->eventId;
   }
   /**
+   * A list of videos that match the request criteria.
+   *
    * @param Video[] $items
    */
   public function setItems($items)
@@ -118,7 +120,7 @@ class VideoListResponse extends \Google\Collection
   }
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#videoListResponse".
+   * `"youtube#videoListResponse"`.
    *
    * @param string $kind
    */
@@ -134,8 +136,8 @@ class VideoListResponse extends \Google\Collection
     return $this->kind;
   }
   /**
-   * The token that can be used as the value of the pageToken parameter to
-   * retrieve the next page in the result set.
+   * The token that can be used as the value of `pageToken` to retrieve the next
+   * page in the result set.
    *
    * @param string $nextPageToken
    */
@@ -167,8 +169,8 @@ class VideoListResponse extends \Google\Collection
     return $this->pageInfo;
   }
   /**
-   * The token that can be used as the value of the pageToken parameter to
-   * retrieve the previous page in the result set.
+   * The token that can be used as the value of `pageToken` to retrieve the
+   * previous page in the result set.
    *
    * @param string $prevPageToken
    */

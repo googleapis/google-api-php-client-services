@@ -26,28 +26,34 @@ class VideoAbuseReport extends \Google\Model
    */
   public $comments;
   /**
-   * The language that the content was viewed in.
+   * Identifies a language spoken by the reporter (for example, `en-US`) or the
+   * language in which the content was viewed.
    *
    * @var string
    */
   public $language;
   /**
-   * The high-level, or primary, reason that the content is abusive. The value
-   * is an abuse report reason ID.
+   * Required. The high-level, or primary, reason that the content is abusive.
+   * The value is an abuse report reason ID from the `id` property of a resource
+   * returned by [`videoAbuseReportReasons.list`](https://developers.google.com/
+   * youtube/data/reference/rest/v3/videoAbuseReportReasons/list).
    *
    * @var string
    */
   public $reasonId;
   /**
    * The specific, or secondary, reason that this content is abusive (if
-   * available). The value is an abuse report reason ID that is a valid
+   * available). The value is a `snippet.secondaryReasons[].id` value returned
+   * by [`videoAbuseReportReasons.list`](https://developers.google.com/youtube/d
+   * ata/reference/rest/v3/videoAbuseReportReasons/list) that is a valid
    * secondary reason for the primary reason.
    *
    * @var string
    */
   public $secondaryReasonId;
   /**
-   * The ID that YouTube uses to uniquely identify the video.
+   * Required. The ID that YouTube uses to uniquely identify the video being
+   * reported for containing abusive content.
    *
    * @var string
    */
@@ -70,7 +76,8 @@ class VideoAbuseReport extends \Google\Model
     return $this->comments;
   }
   /**
-   * The language that the content was viewed in.
+   * Identifies a language spoken by the reporter (for example, `en-US`) or the
+   * language in which the content was viewed.
    *
    * @param string $language
    */
@@ -86,8 +93,10 @@ class VideoAbuseReport extends \Google\Model
     return $this->language;
   }
   /**
-   * The high-level, or primary, reason that the content is abusive. The value
-   * is an abuse report reason ID.
+   * Required. The high-level, or primary, reason that the content is abusive.
+   * The value is an abuse report reason ID from the `id` property of a resource
+   * returned by [`videoAbuseReportReasons.list`](https://developers.google.com/
+   * youtube/data/reference/rest/v3/videoAbuseReportReasons/list).
    *
    * @param string $reasonId
    */
@@ -104,7 +113,9 @@ class VideoAbuseReport extends \Google\Model
   }
   /**
    * The specific, or secondary, reason that this content is abusive (if
-   * available). The value is an abuse report reason ID that is a valid
+   * available). The value is a `snippet.secondaryReasons[].id` value returned
+   * by [`videoAbuseReportReasons.list`](https://developers.google.com/youtube/d
+   * ata/reference/rest/v3/videoAbuseReportReasons/list) that is a valid
    * secondary reason for the primary reason.
    *
    * @param string $secondaryReasonId
@@ -121,7 +132,8 @@ class VideoAbuseReport extends \Google\Model
     return $this->secondaryReasonId;
   }
   /**
-   * The ID that YouTube uses to uniquely identify the video.
+   * Required. The ID that YouTube uses to uniquely identify the video being
+   * reported for containing abusive content.
    *
    * @param string $videoId
    */

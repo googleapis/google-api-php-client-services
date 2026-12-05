@@ -29,9 +29,9 @@ class VideoSuggestions extends \Google\Collection
   public $editorSuggestions;
   /**
    * A list of errors that will prevent YouTube from successfully processing the
-   * uploaded video video. These errors indicate that, regardless of the video's
-   * current processing status, eventually, that status will almost certainly be
-   * failed.
+   * uploaded video. These errors indicate that, regardless of the video's
+   * `processingDetails.processingStatus` value, that status will almost
+   * certainly become `failed`.
    *
    * @var string[]
    */
@@ -44,11 +44,11 @@ class VideoSuggestions extends \Google\Collection
    */
   public $processingHints;
   /**
-   * A list of reasons why YouTube may have difficulty transcoding the uploaded
-   * video or that might result in an erroneous transcoding. These warnings are
-   * generated before YouTube actually processes the uploaded video file. In
-   * addition, they identify issues that are unlikely to cause the video
-   * processing to fail but that might cause problems such as sync issues, video
+   * A list of reasons why YouTube might have difficulty transcoding the
+   * uploaded video or that might result in an erroneous transcoding. These
+   * warnings are generated before YouTube processes the uploaded video file,
+   * and identify issues that don't necessarily indicate that video processing
+   * will fail, though they might cause problems such as sync issues, video
    * artifacts, or a missing audio track.
    *
    * @var string[]
@@ -76,9 +76,9 @@ class VideoSuggestions extends \Google\Collection
   }
   /**
    * A list of errors that will prevent YouTube from successfully processing the
-   * uploaded video video. These errors indicate that, regardless of the video's
-   * current processing status, eventually, that status will almost certainly be
-   * failed.
+   * uploaded video. These errors indicate that, regardless of the video's
+   * `processingDetails.processingStatus` value, that status will almost
+   * certainly become `failed`.
    *
    * @param string[] $processingErrors
    */
@@ -111,11 +111,11 @@ class VideoSuggestions extends \Google\Collection
     return $this->processingHints;
   }
   /**
-   * A list of reasons why YouTube may have difficulty transcoding the uploaded
-   * video or that might result in an erroneous transcoding. These warnings are
-   * generated before YouTube actually processes the uploaded video file. In
-   * addition, they identify issues that are unlikely to cause the video
-   * processing to fail but that might cause problems such as sync issues, video
+   * A list of reasons why YouTube might have difficulty transcoding the
+   * uploaded video or that might result in an erroneous transcoding. These
+   * warnings are generated before YouTube processes the uploaded video file,
+   * and identify issues that don't necessarily indicate that video processing
+   * will fail, though they might cause problems such as sync issues, video
    * artifacts, or a missing audio track.
    *
    * @param string[] $processingWarnings

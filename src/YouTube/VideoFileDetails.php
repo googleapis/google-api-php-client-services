@@ -20,27 +20,27 @@ namespace Google\Service\YouTube;
 class VideoFileDetails extends \Google\Collection
 {
   /**
-   * Known video file (e.g., an MP4 file).
+   * Known video file (such as an MP4 file).
    */
   public const FILE_TYPE_video = 'video';
   /**
-   * Audio only file (e.g., an MP3 file).
+   * Audio-only file (such as an MP3 file).
    */
   public const FILE_TYPE_audio = 'audio';
   /**
-   * Image file (e.g., a JPEG image).
+   * Image file (such as a JPEG image).
    */
   public const FILE_TYPE_image = 'image';
   /**
-   * Archive file (e.g., a ZIP archive).
+   * Archive file (such as a ZIP archive).
    */
   public const FILE_TYPE_archive = 'archive';
   /**
-   * Document or text file (e.g., MS Word document).
+   * Document or text file (such as an MS Word document).
    */
   public const FILE_TYPE_document = 'document';
   /**
-   * Movie project file (e.g., Microsoft Windows Movie Maker project).
+   * Movie project file (such as a Microsoft Windows Movie Maker project).
    */
   public const FILE_TYPE_project = 'project';
   /**
@@ -65,9 +65,10 @@ class VideoFileDetails extends \Google\Collection
   public $container;
   /**
    * The date and time when the uploaded video file was created. The value is
-   * specified in ISO 8601 format. Currently, the following ISO 8601 formats are
-   * supported: - Date only: YYYY-MM-DD - Naive time: YYYY-MM-DDTHH:MM:SS - Time
-   * with timezone: YYYY-MM-DDTHH:MM:SS+HH:MM
+   * specified in [ISO 8601](https://www.w3.org/TR/NOTE-datetime) format. The
+   * following ISO 8601 formats are supported: * Date only: `YYYY-MM-DD` * Naive
+   * time: `YYYY-MM-DDTHH:MM:SS` * Time with timezone: `YYYY-MM-
+   * DDTHH:MM:SS+HH:MM`
    *
    * @var string
    */
@@ -94,8 +95,8 @@ class VideoFileDetails extends \Google\Collection
   public $fileSize;
   /**
    * The uploaded file's type as detected by YouTube's video processing engine.
-   * Currently, YouTube only processes video files, but this field is present
-   * whether a video file or another type of file was uploaded.
+   * YouTube only processes video files, though this field is present whether a
+   * video file or another type of file was uploaded.
    *
    * @var string
    */
@@ -155,9 +156,10 @@ class VideoFileDetails extends \Google\Collection
   }
   /**
    * The date and time when the uploaded video file was created. The value is
-   * specified in ISO 8601 format. Currently, the following ISO 8601 formats are
-   * supported: - Date only: YYYY-MM-DD - Naive time: YYYY-MM-DDTHH:MM:SS - Time
-   * with timezone: YYYY-MM-DDTHH:MM:SS+HH:MM
+   * specified in [ISO 8601](https://www.w3.org/TR/NOTE-datetime) format. The
+   * following ISO 8601 formats are supported: * Date only: `YYYY-MM-DD` * Naive
+   * time: `YYYY-MM-DDTHH:MM:SS` * Time with timezone: `YYYY-MM-
+   * DDTHH:MM:SS+HH:MM`
    *
    * @param string $creationTime
    */
@@ -224,8 +226,8 @@ class VideoFileDetails extends \Google\Collection
   }
   /**
    * The uploaded file's type as detected by YouTube's video processing engine.
-   * Currently, YouTube only processes video files, but this field is present
-   * whether a video file or another type of file was uploaded.
+   * YouTube only processes video files, though this field is present whether a
+   * video file or another type of file was uploaded.
    *
    * Accepted values: video, audio, image, archive, document, project, other
    *

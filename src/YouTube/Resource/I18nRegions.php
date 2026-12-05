@@ -30,15 +30,21 @@ use Google\Service\YouTube\I18nRegionListResponse;
 class I18nRegions extends \Google\Service\Resource
 {
   /**
-   * Retrieves a list of resources, possibly filtered.
+   * Returns a list of content regions that the YouTube website supports. This
+   * method doesn't require OAuth 2.0 authorization and doesn't define method-
+   * specific errors. For general API errors, see [General errors](https://develop
+   * ers.google.com/youtube/data/reference/rest/v3/errors#general). For code
+   * examples, see [i18nRegions.list code snippets](https://developers.google.com/
+   * youtube/data/code_samples/code_snippets?method=i18nRegions.list).
    * (i18nRegions.listI18nRegions)
    *
-   * @param string|array $part The *part* parameter specifies the i18nRegion
-   * resource properties that the API response will include. Set the parameter
-   * value to snippet.
+   * @param string|array $part Required. Specifies the `i18nRegion` resource
+   * properties that the API response includes. Set the parameter value to
+   * `snippet` (or `id` to return only region IDs).
    * @param array $optParams Optional parameters.
    *
-   * @opt_param string hl
+   * @opt_param string hl Specifies the language used for text values in the API
+   * response. The default value is `en_US`.
    * @return I18nRegionListResponse
    * @throws \Google\Service\Exception
    */

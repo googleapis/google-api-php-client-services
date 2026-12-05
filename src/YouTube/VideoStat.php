@@ -35,7 +35,7 @@ class VideoStat extends \Google\Model
   public $id;
   /**
    * Output only. Identifies what kind of resource this is. Value: the fixed
-   * string "youtube#videoStats".
+   * string `"youtube#videoStats"`.
    *
    * @var string
    */
@@ -46,8 +46,8 @@ class VideoStat extends \Google\Model
   protected $statisticsDataType = '';
 
   /**
-   * Output only. The VideoStatsContentDetails object contains information about
-   * the video content, including the length of the video.
+   * Output only. The `VideoStatsContentDetails` object contains information
+   * about the video content, including the length of the video.
    *
    * @param VideoStatsContentDetails $contentDetails
    */
@@ -96,7 +96,7 @@ class VideoStat extends \Google\Model
   }
   /**
    * Output only. Identifies what kind of resource this is. Value: the fixed
-   * string "youtube#videoStats".
+   * string `"youtube#videoStats"`.
    *
    * @param string $kind
    */
@@ -112,8 +112,8 @@ class VideoStat extends \Google\Model
     return $this->kind;
   }
   /**
-   * Output only. The VideoStatsSnippet object contains basic details about the
-   * video, such publish time.
+   * Output only. The `VideoStatsSnippet` object contains basic details about
+   * the video, such as publish time.
    *
    * @param VideoStatsSnippet $snippet
    */
@@ -129,8 +129,8 @@ class VideoStat extends \Google\Model
     return $this->snippet;
   }
   /**
-   * Output only. The VideoStatsStatistics object contains statistics about the
-   * video.
+   * Output only. The `VideoStatsStatistics` object contains statistics about
+   * the video.
    *
    * @param VideoStatsStatistics $statistics
    */

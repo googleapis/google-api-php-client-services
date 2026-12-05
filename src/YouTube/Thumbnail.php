@@ -20,7 +20,7 @@ namespace Google\Service\YouTube;
 class Thumbnail extends \Google\Model
 {
   /**
-   * (Optional) Height of the thumbnail image.
+   * The thumbnail image's height in pixels.
    *
    * @var string
    */
@@ -32,14 +32,14 @@ class Thumbnail extends \Google\Model
    */
   public $url;
   /**
-   * (Optional) Width of the thumbnail image.
+   * The thumbnail image's width in pixels.
    *
    * @var string
    */
   public $width;
 
   /**
-   * (Optional) Height of the thumbnail image.
+   * The thumbnail image's height in pixels.
    *
    * @param string $height
    */
@@ -71,7 +71,7 @@ class Thumbnail extends \Google\Model
     return $this->url;
   }
   /**
-   * (Optional) Width of the thumbnail image.
+   * The thumbnail image's width in pixels.
    *
    * @param string $width
    */

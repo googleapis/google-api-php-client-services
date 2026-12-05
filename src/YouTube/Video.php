@@ -41,7 +41,7 @@ class Video extends \Google\Model
   public $id;
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#video".
+   * `"youtube#video"`.
    *
    * @var string
    */
@@ -91,6 +91,11 @@ class Video extends \Google\Model
     return $this->ageGating;
   }
   /**
+   * The `brandPartner` object contains details about the brand partner linked
+   * to the video for Creator Initiated Brand Partner Access (CI BPA). Linking a
+   * brand partner automatically sets
+   * `paidProductPlacementDetails.hasPaidProductPlacement` to `true`.
+   *
    * @param BrandPartner $brandPartner
    */
   public function setBrandPartner(BrandPartner $brandPartner)
@@ -105,8 +110,9 @@ class Video extends \Google\Model
     return $this->brandPartner;
   }
   /**
-   * The contentDetails object contains information about the video content,
-   * including the length of the video and its aspect ratio.
+   * The `contentDetails` object contains information about the video content,
+   * including the length of the video and an indication of whether captions are
+   * available for the video.
    *
    * @param VideoContentDetails $contentDetails
    */
@@ -138,10 +144,12 @@ class Video extends \Google\Model
     return $this->etag;
   }
   /**
-   * The fileDetails object encapsulates information about the video file that
+   * The `fileDetails` object encapsulates information about the video file that
    * was uploaded to YouTube, including the file's resolution, duration, audio
    * and video codecs, stream bitrates, and more. This data can only be
-   * retrieved by the video owner.
+   * retrieved by the video owner. Full file details are returned only when
+   * `processingDetails.fileDetailsAvailability` is `available` (basic fields
+   * such as `fileName` and `fileSize` can still appear from upload metadata).
    *
    * @param VideoFileDetails $fileDetails
    */
@@ -174,7 +182,7 @@ class Video extends \Google\Model
   }
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#video".
+   * `"youtube#video"`.
    *
    * @param string $kind
    */
@@ -190,9 +198,9 @@ class Video extends \Google\Model
     return $this->kind;
   }
   /**
-   * The liveStreamingDetails object contains metadata about a live video
-   * broadcast. The object will only be present in a video resource if the video
-   * is an upcoming, live, or completed live broadcast.
+   * The `liveStreamingDetails` object contains metadata about a live video
+   * broadcast. The object is only present in a `video` resource if the video is
+   * an upcoming, live, or completed live broadcast.
    *
    * @param VideoLiveStreamingDetails $liveStreamingDetails
    */
@@ -208,8 +216,13 @@ class Video extends \Google\Model
     return $this->liveStreamingDetails;
   }
   /**
-   * The localizations object contains localized versions of the basic details
-   * about the video, such as its title and description.
+   * The `localizations` object contains localized versions of the basic details
+   * about the video, such as its title and description. Each key is a
+   * [BCP-47](https://tools.ietf.org/html/bcp47) language code, and its value
+   * contains localized `title` and `description` properties. Setting non-empty
+   * `localizations` requires `snippet.defaultLanguage` (or an existing default
+   * language on update). On update, a non-empty `localizations` map replaces
+   * existing non-default localizations.
    *
    * @param VideoLocalization[] $localizations
    */
@@ -225,7 +238,7 @@ class Video extends \Google\Model
     return $this->localizations;
   }
   /**
-   * The monetizationDetails object encapsulates information about the
+   * The `monetizationDetails` object encapsulates information about the
    * monetization status of the video.
    *
    * @param VideoMonetizationDetails $monetizationDetails
@@ -242,6 +255,9 @@ class Video extends \Google\Model
     return $this->monetizationDetails;
   }
   /**
+   * The `paidProductPlacementDetails` object contains information about paid
+   * product placement in the video.
+   *
    * @param VideoPaidProductPlacementDetails $paidProductPlacementDetails
    */
   public function setPaidProductPlacementDetails(VideoPaidProductPlacementDetails $paidProductPlacementDetails)
@@ -256,8 +272,8 @@ class Video extends \Google\Model
     return $this->paidProductPlacementDetails;
   }
   /**
-   * The player object contains information that you would use to play the video
-   * in an embedded player.
+   * The `player` object contains information that you would use to play the
+   * video in an embedded player.
    *
    * @param VideoPlayer $player
    */
@@ -273,13 +289,13 @@ class Video extends \Google\Model
     return $this->player;
   }
   /**
-   * The processingDetails object encapsulates information about YouTube's
+   * The `processingDetails` object encapsulates information about YouTube's
    * progress in processing the uploaded video file. The properties in the
-   * object identify the current processing status and an estimate of the time
-   * remaining until YouTube finishes processing the video. This part also
-   * indicates whether different types of data or content, such as file details
-   * or thumbnail images, are available for the video. The processingProgress
-   * object is designed to be polled so that the video uploaded can track the
+   * object identify the processing status and an estimate of the time remaining
+   * until YouTube finishes processing the video. This part also indicates
+   * whether different types of data or content, such as file details or
+   * thumbnail images, are available for the video. The `processingProgress`
+   * object is designed to be polled so that the video uploader can track the
    * progress that YouTube has made in processing the uploaded video file. This
    * data can only be retrieved by the video owner.
    *
@@ -297,6 +313,9 @@ class Video extends \Google\Model
     return $this->processingDetails;
   }
   /**
+   * Deprecated: This part is never populated. The `projectDetails` object
+   * contains information about the project specific video metadata.
+   *
    * @deprecated
    * @param VideoProjectDetails $projectDetails
    */
@@ -313,8 +332,8 @@ class Video extends \Google\Model
     return $this->projectDetails;
   }
   /**
-   * The recordingDetails object encapsulates information about the location,
-   * date and address where the video was recorded.
+   * The `recordingDetails` object encapsulates information about the location,
+   * date, and address where the video was recorded.
    *
    * @param VideoRecordingDetails $recordingDetails
    */
@@ -330,7 +349,7 @@ class Video extends \Google\Model
     return $this->recordingDetails;
   }
   /**
-   * The snippet object contains basic details about the video, such as its
+   * The `snippet` object contains basic details about the video, such as its
    * title, description, and category.
    *
    * @param VideoSnippet $snippet
@@ -347,7 +366,7 @@ class Video extends \Google\Model
     return $this->snippet;
   }
   /**
-   * The statistics object contains statistics about the video.
+   * The `statistics` object contains statistics about the video.
    *
    * @param VideoStatistics $statistics
    */
@@ -363,7 +382,7 @@ class Video extends \Google\Model
     return $this->statistics;
   }
   /**
-   * The status object contains information about the video's uploading,
+   * The `status` object contains information about the video's uploading,
    * processing, and privacy statuses.
    *
    * @param VideoStatus $status
@@ -380,9 +399,14 @@ class Video extends \Google\Model
     return $this->status;
   }
   /**
-   * The suggestions object encapsulates suggestions that identify opportunities
-   * to improve the video quality or the metadata for the uploaded video. This
-   * data can only be retrieved by the video owner.
+   * The `suggestions` object encapsulates suggestions that identify
+   * opportunities to improve the video quality or the metadata for the uploaded
+   * video. This data can only be retrieved by the video owner. The
+   * `suggestions` object is returned when processing issues, tag suggestions,
+   * or editor suggestions are available
+   * (`processingDetails.processingIssuesAvailability`,
+   * `processingDetails.tagSuggestionsAvailability`, or
+   * `processingDetails.editorSuggestionsAvailability` is `available`).
    *
    * @param VideoSuggestions $suggestions
    */
@@ -398,8 +422,8 @@ class Video extends \Google\Model
     return $this->suggestions;
   }
   /**
-   * The topicDetails object encapsulates information about
-   * [Freebase](http://www.freebase.com) topics associated with the video.
+   * The `topicDetails` object encapsulates information about topics associated
+   * with the video.
    *
    * @param VideoTopicDetails $topicDetails
    */

@@ -37,7 +37,7 @@ class VideoGetRatingResponse extends \Google\Collection
   protected $itemsDataType = 'array';
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#videoGetRatingResponse".
+   * `"youtube#videoGetRatingResponse"`.
    *
    * @var string
    */
@@ -102,7 +102,7 @@ class VideoGetRatingResponse extends \Google\Collection
   }
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#videoGetRatingResponse".
+   * `"youtube#videoGetRatingResponse"`.
    *
    * @param string $kind
    */

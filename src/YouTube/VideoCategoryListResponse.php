@@ -37,7 +37,7 @@ class VideoCategoryListResponse extends \Google\Collection
   protected $itemsDataType = 'array';
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#videoCategoryListResponse".
+   * `"youtube#videoCategoryListResponse"`.
    *
    * @var string
    */
@@ -103,9 +103,7 @@ class VideoCategoryListResponse extends \Google\Collection
     return $this->eventId;
   }
   /**
-   * A list of video categories that can be associated with YouTube videos. In
-   * this map, the video category ID is the map key, and its value is the
-   * corresponding videoCategory resource.
+   * A list of video categories that can be associated with YouTube videos.
    *
    * @param VideoCategory[] $items
    */
@@ -122,7 +120,7 @@ class VideoCategoryListResponse extends \Google\Collection
   }
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#videoCategoryListResponse".
+   * `"youtube#videoCategoryListResponse"`.
    *
    * @param string $kind
    */

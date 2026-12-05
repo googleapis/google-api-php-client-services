@@ -20,30 +20,46 @@ namespace Google\Service\YouTube;
 class SubscriptionContentDetails extends \Google\Model
 {
   public const ACTIVITY_TYPE_subscriptionActivityTypeUnspecified = 'subscriptionActivityTypeUnspecified';
+  /**
+   * All public activity.
+   */
   public const ACTIVITY_TYPE_all = 'all';
+  /**
+   * Uploads only.
+   */
   public const ACTIVITY_TYPE_uploads = 'uploads';
   /**
-   * The type of activity this subscription is for (only uploads, everything).
+   * The type of activity this subscription is for: `all` for all public
+   * activity or `uploads` for uploads only. `subscriptions.insert` always
+   * creates subscriptions with all public activity enabled; passing `uploads`
+   * only changes the immediate response.
    *
    * @var string
    */
   public $activityType;
   /**
-   * The number of new items in the subscription since its content was last
-   * read.
+   * Output only. The number of new items in the subscription since its content
+   * was last read. `subscriptions.list` returns `0` or `1` to indicate whether
+   * new content is available when listing the authenticated user's own
+   * subscriptions (`mine=true`, or `channelId` matching the caller), and `0`
+   * for `subscriptions.insert` and other `subscriptions.list` filters.
    *
    * @var string
    */
   public $newItemCount;
   /**
-   * The approximate number of items that the subscription points to.
+   * Output only. The approximate number of items that the subscription points
+   * to.
    *
    * @var string
    */
   public $totalItemCount;
 
   /**
-   * The type of activity this subscription is for (only uploads, everything).
+   * The type of activity this subscription is for: `all` for all public
+   * activity or `uploads` for uploads only. `subscriptions.insert` always
+   * creates subscriptions with all public activity enabled; passing `uploads`
+   * only changes the immediate response.
    *
    * Accepted values: subscriptionActivityTypeUnspecified, all, uploads
    *
@@ -61,8 +77,11 @@ class SubscriptionContentDetails extends \Google\Model
     return $this->activityType;
   }
   /**
-   * The number of new items in the subscription since its content was last
-   * read.
+   * Output only. The number of new items in the subscription since its content
+   * was last read. `subscriptions.list` returns `0` or `1` to indicate whether
+   * new content is available when listing the authenticated user's own
+   * subscriptions (`mine=true`, or `channelId` matching the caller), and `0`
+   * for `subscriptions.insert` and other `subscriptions.list` filters.
    *
    * @param string $newItemCount
    */
@@ -78,7 +97,8 @@ class SubscriptionContentDetails extends \Google\Model
     return $this->newItemCount;
   }
   /**
-   * The approximate number of items that the subscription points to.
+   * Output only. The approximate number of items that the subscription points
+   * to.
    *
    * @param string $totalItemCount
    */

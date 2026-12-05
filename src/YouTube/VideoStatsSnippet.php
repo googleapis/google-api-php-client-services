@@ -20,20 +20,16 @@ namespace Google\Service\YouTube;
 class VideoStatsSnippet extends \Google\Model
 {
   /**
-   * Output only. The date and time that the video was uploaded. The property
-   * value is a
-   * [`google.protobuf.Timestamp`](https://developers.google.com/protocol-
-   * buffers/docs/reference/google.protobuf#timestamp) object.
+   * Output only. The date and time that the video was published (or uploaded,
+   * if never published).
    *
    * @var string
    */
   public $publishTime;
 
   /**
-   * Output only. The date and time that the video was uploaded. The property
-   * value is a
-   * [`google.protobuf.Timestamp`](https://developers.google.com/protocol-
-   * buffers/docs/reference/google.protobuf#timestamp) object.
+   * Output only. The date and time that the video was published (or uploaded,
+   * if never published).
    *
    * @param string $publishTime
    */

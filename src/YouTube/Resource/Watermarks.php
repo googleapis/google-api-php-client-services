@@ -30,23 +30,35 @@ use Google\Service\YouTube\InvideoBranding;
 class Watermarks extends \Google\Service\Resource
 {
   /**
-   * Allows upload of watermark image and setting it for a channel.
-   * (watermarks.set)
+   * Uploads a watermark image to YouTube and sets it for a channel. Every request
+   * must include both an uploaded image and an `InvideoBranding` JSON request
+   * body (`timing` is required), sent to the upload URI
+   * (`/upload/youtube/v3/watermarks/set`). Requests sent to the metadata-only URI
+   * without image media fail. Uploaded images must meet the following
+   * requirements: * **Aspect ratio:** Square (1:1) * **Dimensions:** 150x150
+   * pixels to 1920x1920 pixels * **Maximum file size:** 1 MiB (uploads between 1
+   * MiB and 10 MiB are rejected with HTTP 400 `badRequest`; uploads over 10 MiB
+   * fail with HTTP 413 `uploadTooLarge`) * **Accepted media MIME types:**
+   * `image/jpeg`, `image/png`, `application/octet-stream` If successful, this
+   * method returns an HTTP `204 No Content` response with an empty body. For
+   * method-specific error responses, see [watermarks.set errors](https://develope
+   * rs.google.com/youtube/data/reference/rest/v3/errors#watermarks_youtube.waterm
+   * arks.set). (watermarks.set)
    *
-   * @param string $channelId
+   * @param string $channelId Required. Specifies the YouTube channel ID for which
+   * the watermark is being provided. The authenticated user must have write
+   * permission on the specified channel.
    * @param InvideoBranding $postBody
    * @param array $optParams Optional parameters.
    *
-   * @opt_param string onBehalfOfContentOwner *Note:* This parameter is intended
-   * exclusively for YouTube content partners. The *onBehalfOfContentOwner*
-   * parameter indicates that the request's authorization credentials identify a
-   * YouTube CMS user who is acting on behalf of the content owner specified in
-   * the parameter value. This parameter is intended for YouTube content partners
-   * that own and manage many different YouTube channels. It allows content owners
-   * to authenticate once and get access to all their video and channel data,
-   * without having to provide authentication credentials for each individual
-   * channel. The CMS account that the user authenticates with must be linked to
-   * the specified YouTube content owner.
+   * @opt_param string onBehalfOfContentOwner Intended exclusively for YouTube
+   * content partners and valid only in an [authorized
+   * request](https://developers.google.com/youtube/data/guides/authentication).
+   * Indicates that the request's authorization credentials identify a YouTube CMS
+   * user acting on behalf of the specified content owner, allowing partners that
+   * manage multiple channels to authenticate once and manage linked channels
+   * without authenticating separately for each channel. The authenticating CMS
+   * account must be linked to the specified YouTube content owner.
    * @throws \Google\Service\Exception
    */
   public function set($channelId, InvideoBranding $postBody, $optParams = [])
@@ -56,21 +68,28 @@ class Watermarks extends \Google\Service\Resource
     return $this->call('set', [$params]);
   }
   /**
-   * Allows removal of channel watermark. (watermarks.unsetWatermarks)
+   * Deletes a channel's API-configured watermark image. This method only removes
+   * a watermark configured through the YouTube Data API; it does not remove a
+   * watermark set in YouTube Studio. If successful, this method returns an HTTP
+   * `204 No Content` response with an empty body. Calling this method for a
+   * channel without an API-configured watermark returns HTTP 404 `notFound`. For
+   * method-specific error responses, see [watermarks.unset errors](https://develo
+   * pers.google.com/youtube/data/reference/rest/v3/errors#watermarks_youtube.wate
+   * rmarks.unset). (watermarks.unsetWatermarks)
    *
-   * @param string $channelId
+   * @param string $channelId Required. Specifies the YouTube channel ID for which
+   * the watermark is being removed. The authenticated user must have write
+   * permission on the specified channel.
    * @param array $optParams Optional parameters.
    *
-   * @opt_param string onBehalfOfContentOwner *Note:* This parameter is intended
-   * exclusively for YouTube content partners. The *onBehalfOfContentOwner*
-   * parameter indicates that the request's authorization credentials identify a
-   * YouTube CMS user who is acting on behalf of the content owner specified in
-   * the parameter value. This parameter is intended for YouTube content partners
-   * that own and manage many different YouTube channels. It allows content owners
-   * to authenticate once and get access to all their video and channel data,
-   * without having to provide authentication credentials for each individual
-   * channel. The CMS account that the user authenticates with must be linked to
-   * the specified YouTube content owner.
+   * @opt_param string onBehalfOfContentOwner Intended exclusively for YouTube
+   * content partners and valid only in an [authorized
+   * request](https://developers.google.com/youtube/data/guides/authentication).
+   * Indicates that the request's authorization credentials identify a YouTube CMS
+   * user acting on behalf of the specified content owner, allowing partners that
+   * manage multiple channels to authenticate once and manage linked channels
+   * without authenticating separately for each channel. The authenticating CMS
+   * account must be linked to the specified YouTube content owner.
    * @throws \Google\Service\Exception
    */
   public function unsetWatermarks($channelId, $optParams = [])

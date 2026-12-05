@@ -30,21 +30,42 @@ use Google\Service\YouTube\SuperChatEventListResponse;
 class SuperChatEvents extends \Google\Service\Resource
 {
   /**
-   * Retrieves a list of resources, possibly filtered.
+   * Lists Super Chat and Super Sticker events for a channel's live streams.
+   * Initial requests without a `pageToken` return up to `maxResults` (default
+   * `5`, maximum `50`) recent events from the previous 30 days, ordered from
+   * newest to oldest, and set `nextPageToken` to poll for newer events.
+   * Continuation requests with a `pageToken` select the oldest unreturned events
+   * newer than the token timestamp from the 50 most recent events so pages
+   * advance chronologically, while items within each page are ordered from newest
+   * to oldest. If more than 50 events newer than the token exist, older
+   * unreturned events are skipped. Removed events and events from blocked users
+   * are omitted. For method-specific error responses, see [superChatEvents.list e
+   * rrors](https://developers.google.com/youtube/data/reference/rest/v3/errors#su
+   * perChatEvents_youtube.superChatEvents.list). For code examples, see
+   * [superChatEvents.list code snippets](https://developers.google.com/youtube/da
+   * ta/code_samples/code_snippets?method=superChatEvents.list).
    * (superChatEvents.listSuperChatEvents)
    *
-   * @param string|array $part The *part* parameter specifies the superChatEvent
-   * resource parts that the API response will include. This parameter is
-   * currently not supported.
+   * @param string|array $part Required. Specifies the `superChatEvent` resource
+   * parts that the API response includes. Supported values are `id` and
+   * `snippet`. Both `id` and `snippet` are always returned in the response
+   * regardless of which supported value is requested. Other values return an
+   * `unknownPart` error.
    * @param array $optParams Optional parameters.
    *
-   * @opt_param string hl Return rendered funding amounts in specified language.
-   * @opt_param string maxResults The *maxResults* parameter specifies the maximum
-   * number of items that should be returned in the result set.
-   * @opt_param string pageToken The *pageToken* parameter identifies a specific
-   * page in the result set that should be returned. In an API response, the
-   * nextPageToken and prevPageToken properties identify other pages that could be
-   * retrieved.
+   * @opt_param string hl Specifies the language used to format
+   * `snippet.displayString` and localize `snippet.superStickerMetadata.altText`.
+   * The value must be a language code included in the list returned by the [`i18n
+   * Languages.list`](https://developers.google.com/youtube/data/reference/rest/v3
+   * /i18nLanguages/list) method. The default value is `en-US`, which formats
+   * display strings using English conventions (for example, `$1.00` rather than
+   * `1,00 $`).
+   * @opt_param string maxResults Specifies the maximum number of items returned
+   * in the result set. Acceptable values are `1` to `50`, inclusive. The default
+   * value is `5`.
+   * @opt_param string pageToken Identifies a specific page in the result set to
+   * return. In an API response, the `nextPageToken` property identifies the next
+   * page of newer events that can be retrieved.
    * @return SuperChatEventListResponse
    * @throws \Google\Service\Exception
    */

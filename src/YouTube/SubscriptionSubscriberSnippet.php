@@ -20,13 +20,14 @@ namespace Google\Service\YouTube;
 class SubscriptionSubscriberSnippet extends \Google\Model
 {
   /**
-   * The channel ID of the subscriber.
+   * Output only. The ID that YouTube assigns to uniquely identify the
+   * subscriber's channel.
    *
    * @var string
    */
   public $channelId;
   /**
-   * The description of the subscriber.
+   * Output only. The description of the subscriber's channel.
    *
    * @var string
    */
@@ -34,14 +35,15 @@ class SubscriptionSubscriberSnippet extends \Google\Model
   protected $thumbnailsType = ThumbnailDetails::class;
   protected $thumbnailsDataType = '';
   /**
-   * The title of the subscriber.
+   * Output only. The title of the subscriber's channel.
    *
    * @var string
    */
   public $title;
 
   /**
-   * The channel ID of the subscriber.
+   * Output only. The ID that YouTube assigns to uniquely identify the
+   * subscriber's channel.
    *
    * @param string $channelId
    */
@@ -57,7 +59,7 @@ class SubscriptionSubscriberSnippet extends \Google\Model
     return $this->channelId;
   }
   /**
-   * The description of the subscriber.
+   * Output only. The description of the subscriber's channel.
    *
    * @param string $description
    */
@@ -73,7 +75,9 @@ class SubscriptionSubscriberSnippet extends \Google\Model
     return $this->description;
   }
   /**
-   * Thumbnails for this subscriber.
+   * Output only. Thumbnail images for the subscriber's channel. Subscriptions
+   * populate only the `default` (88x88 px), `medium` (240x240 px), and `high`
+   * (800x800 px) `url` fields without `width` or `height` values.
    *
    * @param ThumbnailDetails $thumbnails
    */
@@ -89,7 +93,7 @@ class SubscriptionSubscriberSnippet extends \Google\Model
     return $this->thumbnails;
   }
   /**
-   * The title of the subscriber.
+   * Output only. The title of the subscriber's channel.
    *
    * @param string $title
    */

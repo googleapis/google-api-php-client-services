@@ -19,10 +19,25 @@ namespace Google\Service\YouTube;
 
 class VideoFileDetailsVideoStream extends \Google\Model
 {
+  /**
+   * No rotation is required.
+   */
   public const ROTATION_none = 'none';
+  /**
+   * Rotate 90 degrees clockwise.
+   */
   public const ROTATION_clockwise = 'clockwise';
+  /**
+   * Rotate 180 degrees.
+   */
   public const ROTATION_upsideDown = 'upsideDown';
+  /**
+   * Rotate 90 degrees counterclockwise.
+   */
   public const ROTATION_counterClockwise = 'counterClockwise';
+  /**
+   * Rotate by a custom angle.
+   */
   public const ROTATION_other = 'other';
   /**
    * The video content's display aspect ratio, which specifies the aspect ratio
@@ -71,7 +86,7 @@ class VideoFileDetailsVideoStream extends \Google\Model
   public $vendor;
   /**
    * The encoded video content's width in pixels. You can calculate the video's
-   * encoding aspect ratio as width_pixels / height_pixels.
+   * encoding aspect ratio as `widthPixels` / `heightPixels`.
    *
    * @var string
    */
@@ -179,7 +194,7 @@ class VideoFileDetailsVideoStream extends \Google\Model
   }
   /**
    * The encoded video content's width in pixels. You can calculate the video's
-   * encoding aspect ratio as width_pixels / height_pixels.
+   * encoding aspect ratio as `widthPixels` / `heightPixels`.
    *
    * @param string $widthPixels
    */

@@ -30,9 +30,21 @@ use Google\Service\YouTube\LiveChatBan;
 class LiveChatBans extends \Google\Service\Resource
 {
   /**
-   * Deletes a chat ban. (liveChatBans.delete)
+   * Removes a permanent ban that prevents a specific user from contributing to a
+   * live chat, enabling the user to rejoin the chat. The API request must be
+   * authorized by the channel owner or a moderator of the live chat associated
+   * with the ban. Temporary bans can't be removed with this method. If the
+   * specified user isn't banned, the method succeeds with an HTTP `204 No
+   * Content` status code. For method-specific error responses, see
+   * [liveChatBans.delete errors](https://developers.google.com/youtube/data/refer
+   * ence/rest/v3/errors#liveChatBans_youtube.liveChatBans.delete). For code
+   * examples, see [liveChatBans.delete code snippets](https://developers.google.c
+   * om/youtube/data/code_samples/code_snippets?method=liveChatBans.delete).
+   * (liveChatBans.delete)
    *
-   * @param string $id
+   * @param string $id Required. Identifies the permanent chat ban to remove. The
+   * value uniquely identifies both the ban and the chat (use the `id` returned by
+   * `liveChatBans.insert` for a permanent ban).
    * @param array $optParams Optional parameters.
    * @throws \Google\Service\Exception
    */
@@ -43,12 +55,25 @@ class LiveChatBans extends \Google\Service\Resource
     return $this->call('delete', [$params]);
   }
   /**
-   * Inserts a new resource into this collection. (liveChatBans.insert)
+   * Bans a specific user from participating in a live chat. The API request must
+   * be authorized by the channel owner or a moderator of the live chat associated
+   * with the ban. Standard moderators can't ban the channel owner, themselves, or
+   * any other moderator. Managing moderators can issue `temporary` (but not
+   * `permanent`) bans against standard moderators, and can't ban the channel
+   * owner, themselves, or another managing moderator. In the `liveChatBan`
+   * request body, specify values for `snippet.liveChatId`, `snippet.type`
+   * (`permanent` or `temporary`), and `snippet.bannedUserDetails.channelId`. You
+   * can optionally set `snippet.banDurationSeconds` for `temporary` bans
+   * (defaults to `300`, maximum `86400`). For method-specific error responses,
+   * see [liveChatBans.insert errors](https://developers.google.com/youtube/data/r
+   * eference/rest/v3/errors#liveChatBans_youtube.liveChatBans.insert). For code
+   * examples, see [liveChatBans.insert code snippets](https://developers.google.c
+   * om/youtube/data/code_samples/code_snippets?method=liveChatBans.insert).
+   * (liveChatBans.insert)
    *
-   * @param string|array $part The *part* parameter serves two purposes in this
-   * operation. It identifies the properties that the write operation will set as
-   * well as the properties that the API response returns. Set the parameter value
-   * to snippet.
+   * @param string|array $part Required. Serves two purposes in this operation:
+   * identifies the properties that the write operation sets and the properties
+   * that the API response returns. Set the parameter value to `snippet`.
    * @param LiveChatBan $postBody
    * @param array $optParams Optional parameters.
    * @return LiveChatBan

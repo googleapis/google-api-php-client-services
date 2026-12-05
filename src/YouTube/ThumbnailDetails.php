@@ -39,7 +39,9 @@ class ThumbnailDetails extends \Google\Model
   protected $uhdDataType = '';
 
   /**
-   * The default image for this resource.
+   * The default thumbnail image. For a video (or a resource that refers to a
+   * video, such as a playlist item or search result), this image is 120px wide
+   * and 90px tall. For a channel, this image is 88px wide and 88px tall.
    *
    * @param Thumbnail $default
    */
@@ -55,7 +57,10 @@ class ThumbnailDetails extends \Google\Model
     return $this->default;
   }
   /**
-   * The full high definition (1080p) quality image for this resource.
+   * The full high definition (1080p) version of the thumbnail image. This image
+   * size is available for some non-Shorts videos; YouTube generates at most one
+   * of `fhd`, `qhd`, or `uhd` based on the highest resolution the source image
+   * supports. This image is 1920px wide and 1080px tall.
    *
    * @param Thumbnail $fhd
    */
@@ -71,7 +76,9 @@ class ThumbnailDetails extends \Google\Model
     return $this->fhd;
   }
   /**
-   * The high quality image for this resource.
+   * A high resolution version of the thumbnail image. For a video (or a
+   * resource that refers to a video), this image is 480px wide and 360px tall.
+   * For a channel, this image is 800px wide and 800px tall.
    *
    * @param Thumbnail $high
    */
@@ -87,7 +94,9 @@ class ThumbnailDetails extends \Google\Model
     return $this->high;
   }
   /**
-   * The maximum resolution quality image for this resource.
+   * A high resolution (720p) version of the thumbnail image. This image size is
+   * available for some videos and other resources that refer to videos, such as
+   * playlist items or search results. This image is 1280px wide and 720px tall.
    *
    * @param Thumbnail $maxres
    */
@@ -103,7 +112,9 @@ class ThumbnailDetails extends \Google\Model
     return $this->maxres;
   }
   /**
-   * The medium quality image for this resource.
+   * A higher resolution version of the thumbnail image. For a video (or a
+   * resource that refers to a video), this image is 320px wide and 180px tall.
+   * For a channel, this image is 240px wide and 240px tall.
    *
    * @param Thumbnail $medium
    */
@@ -119,7 +130,10 @@ class ThumbnailDetails extends \Google\Model
     return $this->medium;
   }
   /**
-   * The quad high definition (1440p / 2K) quality image for this resource.
+   * The quad high definition (1440p / 2K) version of the thumbnail image. This
+   * image size is available for some non-Shorts videos; YouTube generates at
+   * most one of `fhd`, `qhd`, or `uhd` based on the highest resolution the
+   * source image supports. This image is 2560px wide and 1440px tall.
    *
    * @param Thumbnail $qhd
    */
@@ -135,7 +149,9 @@ class ThumbnailDetails extends \Google\Model
     return $this->qhd;
   }
   /**
-   * The Shorts aspect ratio (9:16) image for this resource.
+   * The Shorts aspect ratio (9:16) version of the thumbnail image. This image
+   * size is available for YouTube Shorts that have a custom thumbnail set. Its
+   * dimensions depend on the uploaded image, up to 2160px wide and 3840px tall.
    *
    * @param Thumbnail $shortsAspectRatio
    */
@@ -151,7 +167,10 @@ class ThumbnailDetails extends \Google\Model
     return $this->shortsAspectRatio;
   }
   /**
-   * The standard quality image for this resource.
+   * A higher resolution version of the thumbnail image than the `high`
+   * resolution image. This image size is available for some videos and other
+   * resources that refer to videos, such as playlist items or search results.
+   * This image is 640px wide and 480px tall.
    *
    * @param Thumbnail $standard
    */
@@ -167,7 +186,10 @@ class ThumbnailDetails extends \Google\Model
     return $this->standard;
   }
   /**
-   * The ultra-high resolution (4K) quality image for this resource.
+   * The ultra-high resolution (4K) version of the thumbnail image. This image
+   * size is available for some non-Shorts videos; YouTube generates at most one
+   * of `fhd`, `qhd`, or `uhd` based on the highest resolution the source image
+   * supports. This image is 3840px wide and 2160px tall.
    *
    * @param Thumbnail $uhd
    */

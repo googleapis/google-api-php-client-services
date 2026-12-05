@@ -31,22 +31,25 @@ use Google\Service\YouTube\PlaylistImageListResponse;
 class PlaylistImages extends \Google\Service\Resource
 {
   /**
-   * Deletes a resource. (playlistImages.delete)
+   * Deletes a playlist thumbnail image. Deleting images from podcast playlists
+   * isn't supported (`403 forbidden`); undesignate the playlist as a podcast
+   * before deleting its image. For method-specific error responses, see
+   * [playlistImages.delete errors](https://developers.google.com/youtube/data/ref
+   * erence/rest/v3/errors#playlistImages_youtube.playlistImages.delete).
+   * (playlistImages.delete)
    *
    * @param array $optParams Optional parameters.
    *
-   * @opt_param string id Id to identify this image. This is returned from by the
-   * List method.
-   * @opt_param string onBehalfOfContentOwner *Note:* This parameter is intended
-   * exclusively for YouTube content partners. The *onBehalfOfContentOwner*
-   * parameter indicates that the request's authorization credentials identify a
-   * YouTube CMS user who is acting on behalf of the content owner specified in
-   * the parameter value. This parameter is intended for YouTube content partners
-   * that own and manage many different YouTube channels. It allows content owners
-   * to authenticate once and get access to all their video and channel data,
-   * without having to provide authentication credentials for each individual
-   * channel. The CMS account that the user authenticates with must be linked to
-   * the specified YouTube content owner.
+   * @opt_param string id Required. Identifies the playlist image to delete, using
+   * the `id` property returned by `playlistImages.list` or
+   * `playlistImages.insert`.
+   * @opt_param string onBehalfOfContentOwner Intended exclusively for YouTube
+   * content partners and valid only in an [authorized
+   * request](https://developers.google.com/youtube/data/guides/authentication).
+   * Indicates that the request's authorization credentials identify a YouTube CMS
+   * user acting on behalf of the specified content owner, allowing partners that
+   * manage multiple channels to authenticate once and access data for linked
+   * channels.
    * @throws \Google\Service\Exception
    */
   public function delete($optParams = [])
@@ -56,40 +59,45 @@ class PlaylistImages extends \Google\Service\Resource
     return $this->call('delete', [$params]);
   }
   /**
-   * Inserts a new resource into this collection. (playlistImages.insert)
+   * Uploads a custom thumbnail image and adds it to a playlist. This method
+   * requires a media upload to the upload URI
+   * (`/upload/youtube/v3/playlistImages`); metadata-only requests fail. Uploaded
+   * images must conform to these constraints: * **Maximum file size:** 50 MiB *
+   * **Accepted aspect ratio:** 1:1 (square), within 5% tolerance * **Accepted
+   * media MIME types:** `image/jpeg`, `image/png`, `application/octet-stream`
+   * (decoded image must be JPEG or PNG) In the `PlaylistImage` request body,
+   * specify `snippet.playlistId` and `snippet.type` (must be `hero`). Do not
+   * specify `id`, `snippet.width`, or `snippet.height`, which fail with `400
+   * invalidFieldSpecified`. If an image of that type already exists on the
+   * playlist, the request fails with `409 imageTypeAlreadyExists`; call
+   * `playlistImages.update` instead. The playlist's channel must be eligible for
+   * custom thumbnails, or the request fails with `403 forbidden`. For method-
+   * specific error responses, see [playlistImages.insert errors](https://develope
+   * rs.google.com/youtube/data/reference/rest/v3/errors#playlistImages_youtube.pl
+   * aylistImages.insert). (playlistImages.insert)
    *
    * @param PlaylistImage $postBody
    * @param array $optParams Optional parameters.
    *
-   * @opt_param string onBehalfOfContentOwner *Note:* This parameter is intended
-   * exclusively for YouTube content partners. The *onBehalfOfContentOwner*
-   * parameter indicates that the request's authorization credentials identify a
-   * YouTube CMS user who is acting on behalf of the content owner specified in
-   * the parameter value. This parameter is intended for YouTube content partners
-   * that own and manage many different YouTube channels. It allows content owners
-   * to authenticate once and get access to all their video and channel data,
-   * without having to provide authentication credentials for each individual
-   * channel. The CMS account that the user authenticates with must be linked to
-   * the specified YouTube content owner.
-   * @opt_param string onBehalfOfContentOwnerChannel This parameter can only be
-   * used in a properly [authorized
+   * @opt_param string onBehalfOfContentOwner Intended exclusively for YouTube
+   * content partners and valid only in an [authorized
    * request](https://developers.google.com/youtube/data/guides/authentication).
-   * *Note:* This parameter is intended exclusively for YouTube content partners.
-   * The *onBehalfOfContentOwnerChannel* parameter specifies the YouTube channel
-   * ID of the channel to which a video is being added. This parameter is required
-   * when a request specifies a value for the onBehalfOfContentOwner parameter,
-   * and it can only be used in conjunction with that parameter. In addition, the
-   * request must be authorized using a CMS account that is linked to the content
-   * owner that the onBehalfOfContentOwner parameter specifies. Finally, the
-   * channel that the onBehalfOfContentOwnerChannel parameter value specifies must
-   * be linked to the content owner that the onBehalfOfContentOwner parameter
-   * specifies. This parameter is intended for YouTube content partners that own
-   * and manage many different YouTube channels. It allows content owners to
-   * authenticate once and perform actions on behalf of the channel specified in
-   * the parameter value, without having to provide authentication credentials for
-   * each separate channel.
-   * @opt_param string part The *part* parameter specifies the properties that the
-   * API response will include.
+   * Indicates that the request's authorization credentials identify a YouTube CMS
+   * user acting on behalf of the specified content owner, allowing partners that
+   * manage multiple channels to authenticate once and access data for linked
+   * channels.
+   * @opt_param string onBehalfOfContentOwnerChannel Intended exclusively for
+   * YouTube content partners and valid only in an [authorized
+   * request](https://developers.google.com/youtube/data/guides/authentication).
+   * Specifies the YouTube channel ID of a channel managed by the content owner in
+   * `onBehalfOfContentOwner`. This parameter is optional when
+   * `onBehalfOfContentOwner` is set, and can only be used together with
+   * `onBehalfOfContentOwner`. The authenticating CMS account and the specified
+   * channel must both be linked to that content owner.
+   * @opt_param string part Required. Specifies a comma-separated list of one or
+   * more `playlistImage` resource properties that the API response includes. The
+   * only supported value is `snippet`, which returns `snippet` and its child
+   * properties.
    * @return PlaylistImage
    * @throws \Google\Service\Exception
    */
@@ -100,49 +108,47 @@ class PlaylistImages extends \Google\Service\Resource
     return $this->call('insert', [$params], PlaylistImage::class);
   }
   /**
-   * Retrieves a list of resources, possibly filtered.
-   * (playlistImages.listPlaylistImages)
+   * Returns a collection of playlist images that match the API request
+   * parameters. Only standard playlists (`PL` prefix) are supported; other
+   * playlist types fail with `400 playlistTypeUnsupported`. Unauthenticated
+   * requests (using an API key) can list images for public playlists. Retrieving
+   * images for private playlists requires OAuth 2.0 authorization; unauthorized
+   * requests for private playlists return `404 notFound`. For method-specific
+   * error responses, see [playlistImages.list errors](https://developers.google.c
+   * om/youtube/data/reference/rest/v3/errors#playlistImages_youtube.playlistImage
+   * s.list). (playlistImages.listPlaylistImages)
    *
    * @param array $optParams Optional parameters.
    *
-   * @opt_param string maxResults The *maxResults* parameter specifies the maximum
-   * number of items that should be returned in the result set.
-   * @opt_param string onBehalfOfContentOwner *Note:* This parameter is intended
-   * exclusively for YouTube content partners. The *onBehalfOfContentOwner*
-   * parameter indicates that the request's authorization credentials identify a
-   * YouTube CMS user who is acting on behalf of the content owner specified in
-   * the parameter value. This parameter is intended for YouTube content partners
-   * that own and manage many different YouTube channels. It allows content owners
-   * to authenticate once and get access to all their video and channel data,
-   * without having to provide authentication credentials for each individual
-   * channel. The CMS account that the user authenticates with must be linked to
-   * the specified YouTube content owner.
-   * @opt_param string onBehalfOfContentOwnerChannel This parameter can only be
-   * used in a properly [authorized
+   * @opt_param string maxResults Specifies the maximum number of items returned
+   * in the result set. Acceptable values are `0` to `50`, inclusive. The default
+   * value is `5`.
+   * @opt_param string onBehalfOfContentOwner Intended exclusively for YouTube
+   * content partners and valid only in an [authorized
    * request](https://developers.google.com/youtube/data/guides/authentication).
-   * *Note:* This parameter is intended exclusively for YouTube content partners.
-   * The *onBehalfOfContentOwnerChannel* parameter specifies the YouTube channel
-   * ID of the channel to which a video is being added. This parameter is required
-   * when a request specifies a value for the onBehalfOfContentOwner parameter,
-   * and it can only be used in conjunction with that parameter. In addition, the
-   * request must be authorized using a CMS account that is linked to the content
-   * owner that the onBehalfOfContentOwner parameter specifies. Finally, the
-   * channel that the onBehalfOfContentOwnerChannel parameter value specifies must
-   * be linked to the content owner that the onBehalfOfContentOwner parameter
-   * specifies. This parameter is intended for YouTube content partners that own
-   * and manage many different YouTube channels. It allows content owners to
-   * authenticate once and perform actions on behalf of the channel specified in
-   * the parameter value, without having to provide authentication credentials for
-   * each separate channel.
-   * @opt_param string pageToken The *pageToken* parameter identifies a specific
+   * Indicates that the request's authorization credentials identify a YouTube CMS
+   * user acting on behalf of the specified content owner, allowing partners that
+   * manage multiple channels to authenticate once and access data for linked
+   * channels.
+   * @opt_param string onBehalfOfContentOwnerChannel Intended exclusively for
+   * YouTube content partners and valid only in an [authorized
+   * request](https://developers.google.com/youtube/data/guides/authentication).
+   * Specifies the YouTube channel ID of a channel managed by the content owner in
+   * `onBehalfOfContentOwner`. This parameter is optional when
+   * `onBehalfOfContentOwner` is set, and can only be used together with
+   * `onBehalfOfContentOwner`. The authenticating CMS account and the specified
+   * channel must both be linked to that content owner.
+   * @opt_param string pageToken The `pageToken` parameter identifies a specific
    * page in the result set that should be returned. In an API response, the
-   * nextPageToken and prevPageToken properties identify other pages that could be
-   * retrieved.
-   * @opt_param string parent Return PlaylistImages for this playlist id.
-   * @opt_param string part The *part* parameter specifies a comma-separated list
-   * of one or more playlistImage resource properties that the API response will
-   * include. If the parameter identifies a property that contains child
-   * properties, the child properties will be included in the response.
+   * `nextPageToken` and `prevPageToken` properties identify other pages that
+   * could be retrieved.
+   * @opt_param string parent Required. Specifies the unique ID of the playlist
+   * whose images to retrieve. Only standard playlists (`PL` prefix) are
+   * supported.
+   * @opt_param string part Required. Specifies a comma-separated list of one or
+   * more `playlistImage` resource properties that the API response includes. The
+   * only supported value is `snippet`, which returns `snippet` and its child
+   * properties.
    * @return PlaylistImageListResponse
    * @throws \Google\Service\Exception
    */
@@ -153,23 +159,35 @@ class PlaylistImages extends \Google\Service\Resource
     return $this->call('list', [$params], PlaylistImageListResponse::class);
   }
   /**
-   * Updates an existing resource. (playlistImages.update)
+   * Updates the thumbnail image for an existing playlist. This method requires a
+   * media upload to the upload URI (`/upload/youtube/v3/playlistImages`);
+   * metadata-only requests fail. Uploaded images must conform to these
+   * constraints: * **Maximum file size:** 50 MiB * **Accepted aspect ratio:** 1:1
+   * (square), within 5% tolerance * **Accepted media MIME types:** `image/jpeg`,
+   * `image/png`, `application/octet-stream` (decoded image must be JPEG or PNG)
+   * In the `PlaylistImage` request body, specify `id` (the playlist image ID
+   * returned by `playlistImages.list` or `playlistImages.insert`). Do not specify
+   * `snippet` (fails with `400 snippetNotAllowed`) and do not pass a `part` query
+   * parameter (fails with `400 unexpectedPart`). The image must already exist on
+   * the playlist, or the request fails with `404 playlistImageNotFound`; call
+   * `playlistImages.insert` to add a new image. The playlist's channel must be
+   * eligible for custom thumbnails, or the request fails with `403 forbidden`.
+   * For method-specific error responses, see [playlistImages.update errors](https
+   * ://developers.google.com/youtube/data/reference/rest/v3/errors#playlistImages
+   * _youtube.playlistImages.update). (playlistImages.update)
    *
    * @param PlaylistImage $postBody
    * @param array $optParams Optional parameters.
    *
-   * @opt_param string onBehalfOfContentOwner *Note:* This parameter is intended
-   * exclusively for YouTube content partners. The *onBehalfOfContentOwner*
-   * parameter indicates that the request's authorization credentials identify a
-   * YouTube CMS user who is acting on behalf of the content owner specified in
-   * the parameter value. This parameter is intended for YouTube content partners
-   * that own and manage many different YouTube channels. It allows content owners
-   * to authenticate once and get access to all their video and channel data,
-   * without having to provide authentication credentials for each individual
-   * channel. The CMS account that the user authenticates with must be linked to
-   * the specified YouTube content owner.
-   * @opt_param string part The *part* parameter specifies the properties that the
-   * API response will include.
+   * @opt_param string onBehalfOfContentOwner Intended exclusively for YouTube
+   * content partners and valid only in an [authorized
+   * request](https://developers.google.com/youtube/data/guides/authentication).
+   * Indicates that the request's authorization credentials identify a YouTube CMS
+   * user acting on behalf of the specified content owner, allowing partners that
+   * manage multiple channels to authenticate once and access data for linked
+   * channels.
+   * @opt_param string part Unsupported on `playlistImages.update`. Passing `part`
+   * fails with `400 unexpectedPart`.
    * @return PlaylistImage
    * @throws \Google\Service\Exception
    */

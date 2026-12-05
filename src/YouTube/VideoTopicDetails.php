@@ -21,10 +21,11 @@ class VideoTopicDetails extends \Google\Collection
 {
   protected $collection_key = 'topicIds';
   /**
-   * Similar to topic_id, except that these topics are merely relevant to the
-   * video. These are topics that may be mentioned in, or appear in the video.
-   * You can retrieve information about each topic using Freebase Topic API.
+   * Deprecated: Announced November 10, 2016, and supported until November 10,
+   * 2017. The API no longer returns values for this property; use
+   * `topicDetails.topicCategories` instead.
    *
+   * @deprecated
    * @var string[]
    */
   public $relevantTopicIds;
@@ -36,21 +37,21 @@ class VideoTopicDetails extends \Google\Collection
    */
   public $topicCategories;
   /**
-   * A list of Freebase topic IDs that are centrally associated with the video.
-   * These are topics that are centrally featured in the video, and it can be
-   * said that the video is mainly about each of these. You can retrieve
-   * information about each topic using the < a
-   * href="http://wiki.freebase.com/wiki/Topic_API">Freebase Topic API.
+   * Deprecated: Announced November 10, 2016; the API stopped returning values
+   * for this property after February 10, 2017. Use
+   * `topicDetails.topicCategories` instead.
    *
+   * @deprecated
    * @var string[]
    */
   public $topicIds;
 
   /**
-   * Similar to topic_id, except that these topics are merely relevant to the
-   * video. These are topics that may be mentioned in, or appear in the video.
-   * You can retrieve information about each topic using Freebase Topic API.
+   * Deprecated: Announced November 10, 2016, and supported until November 10,
+   * 2017. The API no longer returns values for this property; use
+   * `topicDetails.topicCategories` instead.
    *
+   * @deprecated
    * @param string[] $relevantTopicIds
    */
   public function setRelevantTopicIds($relevantTopicIds)
@@ -58,6 +59,7 @@ class VideoTopicDetails extends \Google\Collection
     $this->relevantTopicIds = $relevantTopicIds;
   }
   /**
+   * @deprecated
    * @return string[]
    */
   public function getRelevantTopicIds()
@@ -82,12 +84,11 @@ class VideoTopicDetails extends \Google\Collection
     return $this->topicCategories;
   }
   /**
-   * A list of Freebase topic IDs that are centrally associated with the video.
-   * These are topics that are centrally featured in the video, and it can be
-   * said that the video is mainly about each of these. You can retrieve
-   * information about each topic using the < a
-   * href="http://wiki.freebase.com/wiki/Topic_API">Freebase Topic API.
+   * Deprecated: Announced November 10, 2016; the API stopped returning values
+   * for this property after February 10, 2017. Use
+   * `topicDetails.topicCategories` instead.
    *
+   * @deprecated
    * @param string[] $topicIds
    */
   public function setTopicIds($topicIds)
@@ -95,6 +96,7 @@ class VideoTopicDetails extends \Google\Collection
     $this->topicIds = $topicIds;
   }
   /**
+   * @deprecated
    * @return string[]
    */
   public function getTopicIds()

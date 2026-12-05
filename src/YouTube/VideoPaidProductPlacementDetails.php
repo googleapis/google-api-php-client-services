@@ -20,16 +20,26 @@ namespace Google\Service\YouTube;
 class VideoPaidProductPlacementDetails extends \Google\Model
 {
   /**
-   * This boolean represents whether the video contains Paid Product Placement,
-   * Studio equivalent: https://screenshot.googleplex.com/4Me79DE6AfT2ktp.png
+   * Set to `true` if the content uses paid product placement. Set to `false` if
+   * the content doesn't use paid product placement. Omitting the
+   * `paidProductPlacementDetails` object leaves the declaration unset on
+   * `videos.insert` and unchanged on `videos.update`; sending
+   * `paidProductPlacementDetails` without this property sets the declaration to
+   * `false`. Linking a `brandPartner` on insert or update automatically sets
+   * this property to `true`.
    *
    * @var bool
    */
   public $hasPaidProductPlacement;
 
   /**
-   * This boolean represents whether the video contains Paid Product Placement,
-   * Studio equivalent: https://screenshot.googleplex.com/4Me79DE6AfT2ktp.png
+   * Set to `true` if the content uses paid product placement. Set to `false` if
+   * the content doesn't use paid product placement. Omitting the
+   * `paidProductPlacementDetails` object leaves the declaration unset on
+   * `videos.insert` and unchanged on `videos.update`; sending
+   * `paidProductPlacementDetails` without this property sets the declaration to
+   * `false`. Linking a `brandPartner` on insert or update automatically sets
+   * this property to `true`.
    *
    * @param bool $hasPaidProductPlacement
    */

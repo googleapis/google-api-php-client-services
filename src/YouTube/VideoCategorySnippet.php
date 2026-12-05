@@ -20,11 +20,14 @@ namespace Google\Service\YouTube;
 class VideoCategorySnippet extends \Google\Model
 {
   /**
+   * Indicates whether videos can be associated with the category.
+   *
    * @var bool
    */
   public $assignable;
   /**
-   * The YouTube channel that created the video category.
+   * The YouTube channel that created the video category. Value: the fixed
+   * string `"UCBR8-60-B28hp2BmDPdntcQ"`.
    *
    * @var string
    */
@@ -37,6 +40,8 @@ class VideoCategorySnippet extends \Google\Model
   public $title;
 
   /**
+   * Indicates whether videos can be associated with the category.
+   *
    * @param bool $assignable
    */
   public function setAssignable($assignable)
@@ -51,7 +56,8 @@ class VideoCategorySnippet extends \Google\Model
     return $this->assignable;
   }
   /**
-   * The YouTube channel that created the video category.
+   * The YouTube channel that created the video category. Value: the fixed
+   * string `"UCBR8-60-B28hp2BmDPdntcQ"`.
    *
    * @param string $channelId
    */

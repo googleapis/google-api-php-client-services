@@ -83,7 +83,7 @@ class VideoStatus extends \Google\Model
    */
   public const REJECTION_REASON_claim = 'claim';
   /**
-   * Uploader closed his/her account.
+   * Uploader closed their account.
    */
   public const REJECTION_REASON_uploaderAccountClosed = 'uploaderAccountClosed';
   /**
@@ -115,37 +115,59 @@ class VideoStatus extends \Google\Model
    */
   public const UPLOAD_STATUS_deleted = 'deleted';
   /**
-   * Indicates if the video contains altered or synthetic media.
+   * In a [`videos.insert`](https://developers.google.com/youtube/data/reference
+   * /rest/v3/videos/insert) or [`videos.update`](https://developers.google.com/
+   * youtube/data/reference/rest/v3/videos/update) request, allows the channel
+   * owner to disclose that a video contains realistic **Altered or Synthetic**
+   * (A/S) content (echoed in write responses, not returned by [`videos.list`](h
+   * ttps://developers.google.com/youtube/data/reference/rest/v3/videos/list)).
+   * Learn more about [YouTube policies related to A/S
+   * content](https://blog.youtube/inside-youtube/our-approach-to-responsible-
+   * ai-innovation/). Examples of A/S content include videos that: * Make a real
+   * person appear to say or do something they didn't actually say or do * Alter
+   * footage of a real event or place * Generate a realistic-looking scene that
+   * did not actually occur
    *
    * @var bool
    */
   public $containsSyntheticMedia;
   /**
-   * This value indicates if the video can be embedded on another website.
-   * @mutable youtube.videos.insert youtube.videos.update
+   * Indicates if the video can be embedded on another website. Defaults to
+   * `true` on upload; if omitted in a `videos.update` request with `part`
+   * including `status`, resets to `false`. Even if uploader settings allow
+   * embedding, videos can still be blocked from playback in embedded players
+   * due to platform policies or third-party claims (such as Content ID).
    *
    * @var bool
    */
   public $embeddable;
   /**
-   * This value explains why a video failed to upload. This property is only
-   * present if the `uploadStatus` property indicates that the upload failed.
+   * Output only. This value explains why a video failed to upload. This
+   * property is only present if the `uploadStatus` property indicates that the
+   * upload failed.
    *
    * @var string
    */
   public $failureReason;
   /**
-   * The video's license. @mutable youtube.videos.insert youtube.videos.update
+   * The video's license.
    *
    * @var string
    */
   public $license;
   /**
+   * Output only. Indicates whether the video is designated as child-directed
+   * ("made for kids"). For example, this status can reflect
+   * `selfDeclaredMadeForKids`. See the [YouTube Help
+   * Center](https://support.google.com/youtube/answer/9527654) for details on
+   * setting audience designations.
+   *
    * @var bool
    */
   public $madeForKids;
   /**
-   * The video's privacy status. In a `videos.insert` request, if you don't
+   * The video's privacy status. In a [`videos.insert`](https://developers.googl
+   * e.com/youtube/data/reference/rest/v3/videos/insert) request, if you don't
    * specify a value for this property, the uploaded video's privacy status
    * defaults to `public`. Videos uploaded from unverified API projects are not
    * restricted to private viewing mode.
@@ -154,10 +176,11 @@ class VideoStatus extends \Google\Model
    */
   public $privacyStatus;
   /**
-   * This value indicates if the extended video statistics on the watch page can
-   * be viewed by everyone. Note that the view count, likes, etc will still be
-   * visible if this is disabled. @mutable youtube.videos.insert
-   * youtube.videos.update
+   * Indicates if the extended video statistics on the watch page can be viewed
+   * by everyone. Defaults to `true` on upload; if omitted in a `videos.update`
+   * request with `part` including `status`, resets to `false`. Statistics such
+   * as view counts and ratings remain publicly visible even if this property is
+   * set to `false`.
    *
    * @var bool
    */
@@ -170,26 +193,45 @@ class VideoStatus extends \Google\Model
    */
   public $publishAt;
   /**
-   * This value explains why YouTube rejected an uploaded video. This property
-   * is only present if the `uploadStatus` property indicates that the upload
-   * was rejected.
+   * Output only. This value explains why YouTube rejected an uploaded video.
+   * This property is only present if the `uploadStatus` property indicates that
+   * the upload was rejected.
    *
    * @var string
    */
   public $rejectionReason;
   /**
+   * In a [`videos.insert`](https://developers.google.com/youtube/data/reference
+   * /rest/v3/videos/insert) or [`videos.update`](https://developers.google.com/
+   * youtube/data/reference/rest/v3/videos/update) request, allows the channel
+   * owner to designate the video as child-directed. In a [`videos.list`](https:
+   * //developers.google.com/youtube/data/reference/rest/v3/videos/list)
+   * request, this property is returned only if the channel owner authorized the
+   * request.
+   *
    * @var bool
    */
   public $selfDeclaredMadeForKids;
   /**
-   * The status of the uploaded video.
+   * Output only. The status of the uploaded video.
    *
    * @var string
    */
   public $uploadStatus;
 
   /**
-   * Indicates if the video contains altered or synthetic media.
+   * In a [`videos.insert`](https://developers.google.com/youtube/data/reference
+   * /rest/v3/videos/insert) or [`videos.update`](https://developers.google.com/
+   * youtube/data/reference/rest/v3/videos/update) request, allows the channel
+   * owner to disclose that a video contains realistic **Altered or Synthetic**
+   * (A/S) content (echoed in write responses, not returned by [`videos.list`](h
+   * ttps://developers.google.com/youtube/data/reference/rest/v3/videos/list)).
+   * Learn more about [YouTube policies related to A/S
+   * content](https://blog.youtube/inside-youtube/our-approach-to-responsible-
+   * ai-innovation/). Examples of A/S content include videos that: * Make a real
+   * person appear to say or do something they didn't actually say or do * Alter
+   * footage of a real event or place * Generate a realistic-looking scene that
+   * did not actually occur
    *
    * @param bool $containsSyntheticMedia
    */
@@ -205,8 +247,11 @@ class VideoStatus extends \Google\Model
     return $this->containsSyntheticMedia;
   }
   /**
-   * This value indicates if the video can be embedded on another website.
-   * @mutable youtube.videos.insert youtube.videos.update
+   * Indicates if the video can be embedded on another website. Defaults to
+   * `true` on upload; if omitted in a `videos.update` request with `part`
+   * including `status`, resets to `false`. Even if uploader settings allow
+   * embedding, videos can still be blocked from playback in embedded players
+   * due to platform policies or third-party claims (such as Content ID).
    *
    * @param bool $embeddable
    */
@@ -222,8 +267,9 @@ class VideoStatus extends \Google\Model
     return $this->embeddable;
   }
   /**
-   * This value explains why a video failed to upload. This property is only
-   * present if the `uploadStatus` property indicates that the upload failed.
+   * Output only. This value explains why a video failed to upload. This
+   * property is only present if the `uploadStatus` property indicates that the
+   * upload failed.
    *
    * Accepted values: conversion, invalidFile, emptyFile, tooSmall, codec,
    * uploadAborted
@@ -242,7 +288,7 @@ class VideoStatus extends \Google\Model
     return $this->failureReason;
   }
   /**
-   * The video's license. @mutable youtube.videos.insert youtube.videos.update
+   * The video's license.
    *
    * Accepted values: youtube, creativeCommon
    *
@@ -260,6 +306,12 @@ class VideoStatus extends \Google\Model
     return $this->license;
   }
   /**
+   * Output only. Indicates whether the video is designated as child-directed
+   * ("made for kids"). For example, this status can reflect
+   * `selfDeclaredMadeForKids`. See the [YouTube Help
+   * Center](https://support.google.com/youtube/answer/9527654) for details on
+   * setting audience designations.
+   *
    * @param bool $madeForKids
    */
   public function setMadeForKids($madeForKids)
@@ -274,7 +326,8 @@ class VideoStatus extends \Google\Model
     return $this->madeForKids;
   }
   /**
-   * The video's privacy status. In a `videos.insert` request, if you don't
+   * The video's privacy status. In a [`videos.insert`](https://developers.googl
+   * e.com/youtube/data/reference/rest/v3/videos/insert) request, if you don't
    * specify a value for this property, the uploaded video's privacy status
    * defaults to `public`. Videos uploaded from unverified API projects are not
    * restricted to private viewing mode.
@@ -295,10 +348,11 @@ class VideoStatus extends \Google\Model
     return $this->privacyStatus;
   }
   /**
-   * This value indicates if the extended video statistics on the watch page can
-   * be viewed by everyone. Note that the view count, likes, etc will still be
-   * visible if this is disabled. @mutable youtube.videos.insert
-   * youtube.videos.update
+   * Indicates if the extended video statistics on the watch page can be viewed
+   * by everyone. Defaults to `true` on upload; if omitted in a `videos.update`
+   * request with `part` including `status`, resets to `false`. Statistics such
+   * as view counts and ratings remain publicly visible even if this property is
+   * set to `false`.
    *
    * @param bool $publicStatsViewable
    */
@@ -331,9 +385,9 @@ class VideoStatus extends \Google\Model
     return $this->publishAt;
   }
   /**
-   * This value explains why YouTube rejected an uploaded video. This property
-   * is only present if the `uploadStatus` property indicates that the upload
-   * was rejected.
+   * Output only. This value explains why YouTube rejected an uploaded video.
+   * This property is only present if the `uploadStatus` property indicates that
+   * the upload was rejected.
    *
    * Accepted values: copyright, inappropriate, duplicate, termsOfUse,
    * uploaderAccountSuspended, length, claim, uploaderAccountClosed, trademark,
@@ -353,6 +407,14 @@ class VideoStatus extends \Google\Model
     return $this->rejectionReason;
   }
   /**
+   * In a [`videos.insert`](https://developers.google.com/youtube/data/reference
+   * /rest/v3/videos/insert) or [`videos.update`](https://developers.google.com/
+   * youtube/data/reference/rest/v3/videos/update) request, allows the channel
+   * owner to designate the video as child-directed. In a [`videos.list`](https:
+   * //developers.google.com/youtube/data/reference/rest/v3/videos/list)
+   * request, this property is returned only if the channel owner authorized the
+   * request.
+   *
    * @param bool $selfDeclaredMadeForKids
    */
   public function setSelfDeclaredMadeForKids($selfDeclaredMadeForKids)
@@ -367,7 +429,7 @@ class VideoStatus extends \Google\Model
     return $this->selfDeclaredMadeForKids;
   }
   /**
-   * The status of the uploaded video.
+   * Output only. The status of the uploaded video.
    *
    * Accepted values: uploaded, processed, failed, rejected, deleted
    *
