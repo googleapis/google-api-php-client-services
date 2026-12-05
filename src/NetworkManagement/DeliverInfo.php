@@ -115,7 +115,7 @@ class DeliverInfo extends \Google\Model
    */
   public const TARGET_APP_ENGINE_VERSION = 'APP_ENGINE_VERSION';
   /**
-   * Target is a Cloud Run revision. Used only for return traces.
+   * Target is a Cloud Run revision.
    */
   public const TARGET_CLOUD_RUN_REVISION = 'CLOUD_RUN_REVISION';
   /**

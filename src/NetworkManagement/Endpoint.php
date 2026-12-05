@@ -324,8 +324,9 @@ class Endpoint extends \Google\Model
   }
   /**
    * A [Cloud Run](https://cloud.google.com/run) [revision](https://cloud.google
-   * .com/run/docs/reference/rest/v1/namespaces.revisions/get) Applicable only
-   * to source endpoint.
+   * .com/run/docs/reference/rest/v1/namespaces.revisions/get). Applicable to
+   * source endpoints for Cloud Run service and worker pool revisions, and to
+   * destination endpoints for Cloud Run worker pool revisions.
    *
    * @param CloudRunRevisionEndpoint $cloudRunRevision
    */
