@@ -180,10 +180,19 @@ class Step extends \Google\Model
    */
   public const STATE_ARRIVE_AT_GKE_POD = 'ARRIVE_AT_GKE_POD';
   /**
+   * Forwarding state: arriving at a serverless endpoint.
+   */
+  public const STATE_ARRIVE_AT_SERVERLESS_ENDPOINT = 'ARRIVE_AT_SERVERLESS_ENDPOINT';
+  /**
    * Forwarding state: for packets originating from a serverless endpoint
    * forwarded through Direct VPC egress.
    */
   public const STATE_DIRECT_VPC_EGRESS_CONNECTION = 'DIRECT_VPC_EGRESS_CONNECTION';
+  /**
+   * Forwarding state: resolving the destination IP address for a Cloud Run
+   * endpoint using Direct VPC ingress.
+   */
+  public const STATE_RESOLVE_DIRECT_VPC_INGRESS_DESTINATION_IP_ADDRESS = 'RESOLVE_DIRECT_VPC_INGRESS_DESTINATION_IP_ADDRESS';
   /**
    * Forwarding state: for packets originating from a serverless endpoint
    * forwarded through public (external) connectivity.
@@ -279,6 +288,8 @@ class Step extends \Google\Model
   public $description;
   protected $directVpcEgressConnectionType = DirectVpcEgressConnectionInfo::class;
   protected $directVpcEgressConnectionDataType = '';
+  protected $directVpcIngressConnectionType = DirectVpcIngressConnectionInfo::class;
+  protected $directVpcIngressConnectionDataType = '';
   protected $dmsPrivateConnectionType = PrivateConnectionInfo::class;
   protected $dmsPrivateConnectionDataType = '';
   protected $dropType = DropInfo::class;
@@ -333,6 +344,8 @@ class Step extends \Google\Model
   protected $redisInstanceDataType = '';
   protected $routeType = RouteInfo::class;
   protected $routeDataType = '';
+  protected $serverlessEndpointType = ServerlessEndpointInfo::class;
+  protected $serverlessEndpointDataType = '';
   protected $serverlessExternalConnectionType = ServerlessExternalConnectionInfo::class;
   protected $serverlessExternalConnectionDataType = '';
   protected $serverlessNegType = ServerlessNegInfo::class;
@@ -529,6 +542,22 @@ class Step extends \Google\Model
   public function getDirectVpcEgressConnection()
   {
     return $this->directVpcEgressConnection;
+  }
+  /**
+   * Display information of a serverless direct VPC ingress connection.
+   *
+   * @param DirectVpcIngressConnectionInfo $directVpcIngressConnection
+   */
+  public function setDirectVpcIngressConnection(DirectVpcIngressConnectionInfo $directVpcIngressConnection)
+  {
+    $this->directVpcIngressConnection = $directVpcIngressConnection;
+  }
+  /**
+   * @return DirectVpcIngressConnectionInfo
+   */
+  public function getDirectVpcIngressConnection()
+  {
+    return $this->directVpcIngressConnection;
   }
   /**
    * Display information of a DMS Private Connection.
@@ -937,6 +966,22 @@ class Step extends \Google\Model
     return $this->route;
   }
   /**
+   * Display information of a Serverless endpoint.
+   *
+   * @param ServerlessEndpointInfo $serverlessEndpoint
+   */
+  public function setServerlessEndpoint(ServerlessEndpointInfo $serverlessEndpoint)
+  {
+    $this->serverlessEndpoint = $serverlessEndpoint;
+  }
+  /**
+   * @return ServerlessEndpointInfo
+   */
+  public function getServerlessEndpoint()
+  {
+    return $this->serverlessEndpoint;
+  }
+  /**
    * Display information of a serverless public (external) connection.
    *
    * @param ServerlessExternalConnectionInfo $serverlessExternalConnection
@@ -986,7 +1031,9 @@ class Step extends \Google\Model
    * ARRIVE_AT_INTERNAL_LOAD_BALANCER, ARRIVE_AT_EXTERNAL_LOAD_BALANCER,
    * ARRIVE_AT_HYBRID_SUBNET, ARRIVE_AT_VPN_GATEWAY, ARRIVE_AT_VPN_TUNNEL,
    * ARRIVE_AT_INTERCONNECT_ATTACHMENT, ARRIVE_AT_VPC_CONNECTOR,
-   * ARRIVE_AT_GKE_POD, DIRECT_VPC_EGRESS_CONNECTION,
+   * ARRIVE_AT_GKE_POD, ARRIVE_AT_SERVERLESS_ENDPOINT,
+   * DIRECT_VPC_EGRESS_CONNECTION,
+   * RESOLVE_DIRECT_VPC_INGRESS_DESTINATION_IP_ADDRESS,
    * SERVERLESS_EXTERNAL_CONNECTION, NGFW_PACKET_INSPECTION, NAT,
    * SKIP_GKE_POD_IP_MASQUERADING, SKIP_GKE_INGRESS_NETWORK_POLICY,
    * SKIP_GKE_EGRESS_NETWORK_POLICY, APPLY_INGRESS_GKE_NETWORK_POLICY,

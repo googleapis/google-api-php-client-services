@@ -20,8 +20,14 @@ namespace Google\Service\NetworkManagement;
 class DirectVpcIngressConnectionInfo extends \Google\Model
 {
   /**
+   * URI of the endpoint to which the destination IP address is resolved.
+   *
+   * @var string
+   */
+  public $endpointUri;
+  /**
    * URI of the VPC network for direct ingress. Format:
-   * `projects/{project_id}/global/networks/{network_id}`
+   * `projects/{project}/global/networks/{network}`
    *
    * @var string
    */
@@ -46,15 +52,31 @@ class DirectVpcIngressConnectionInfo extends \Google\Model
   public $selectedIpRange;
   /**
    * URI of the subnetwork for direct ingress. Format:
-   * `projects/{project_id}/regions/{region}/subnetworks/{subnetwork_id}`
+   * `projects/{project}/regions/{region}/subnetworks/{subnetwork}`
    *
    * @var string
    */
   public $subnetworkUri;
 
   /**
+   * URI of the endpoint to which the destination IP address is resolved.
+   *
+   * @param string $endpointUri
+   */
+  public function setEndpointUri($endpointUri)
+  {
+    $this->endpointUri = $endpointUri;
+  }
+  /**
+   * @return string
+   */
+  public function getEndpointUri()
+  {
+    return $this->endpointUri;
+  }
+  /**
    * URI of the VPC network for direct ingress. Format:
-   * `projects/{project_id}/global/networks/{network_id}`
+   * `projects/{project}/global/networks/{network}`
    *
    * @param string $networkUri
    */
@@ -119,7 +141,7 @@ class DirectVpcIngressConnectionInfo extends \Google\Model
   }
   /**
    * URI of the subnetwork for direct ingress. Format:
-   * `projects/{project_id}/regions/{region}/subnetworks/{subnetwork_id}`
+   * `projects/{project}/regions/{region}/subnetworks/{subnetwork}`
    *
    * @param string $subnetworkUri
    */
