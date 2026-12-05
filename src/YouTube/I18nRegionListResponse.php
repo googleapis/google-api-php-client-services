@@ -27,8 +27,6 @@ class I18nRegionListResponse extends \Google\Collection
    */
   public $etag;
   /**
-   * Serialized EventId of the request which produced this response.
-   *
    * @deprecated
    * @var string
    */
@@ -37,13 +35,13 @@ class I18nRegionListResponse extends \Google\Collection
   protected $itemsDataType = 'array';
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#i18nRegionListResponse".
+   * `"youtube#i18nRegionListResponse"`.
    *
    * @var string
    */
   public $kind;
   /**
-   * The visitorId identifies the visitor.
+   * Identifies the visitor.
    *
    * @deprecated
    * @var string
@@ -67,8 +65,6 @@ class I18nRegionListResponse extends \Google\Collection
     return $this->etag;
   }
   /**
-   * Serialized EventId of the request which produced this response.
-   *
    * @deprecated
    * @param string $eventId
    */
@@ -85,8 +81,7 @@ class I18nRegionListResponse extends \Google\Collection
     return $this->eventId;
   }
   /**
-   * A list of regions where YouTube is available. In this map, the i18n region
-   * ID is the map key, and its value is the corresponding i18nRegion resource.
+   * A list of regions where YouTube is available.
    *
    * @param I18nRegion[] $items
    */
@@ -103,7 +98,7 @@ class I18nRegionListResponse extends \Google\Collection
   }
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#i18nRegionListResponse".
+   * `"youtube#i18nRegionListResponse"`.
    *
    * @param string $kind
    */
@@ -119,7 +114,7 @@ class I18nRegionListResponse extends \Google\Collection
     return $this->kind;
   }
   /**
-   * The visitorId identifies the visitor.
+   * Identifies the visitor.
    *
    * @deprecated
    * @param string $visitorId

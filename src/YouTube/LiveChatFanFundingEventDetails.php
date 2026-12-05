@@ -20,19 +20,21 @@ namespace Google\Service\YouTube;
 class LiveChatFanFundingEventDetails extends \Google\Model
 {
   /**
-   * A rendered string that displays the fund amount and currency to the user.
+   * A rendered string that displays the contribution amount and currency to the
+   * user.
    *
    * @var string
    */
   public $amountDisplayString;
   /**
-   * The amount of the fund.
+   * The amount of the fan funding contribution, in micros of the contribution
+   * currency.
    *
    * @var string
    */
   public $amountMicros;
   /**
-   * The currency in which the fund was made.
+   * The currency in which the fan funding contribution was made.
    *
    * @var string
    */
@@ -45,7 +47,8 @@ class LiveChatFanFundingEventDetails extends \Google\Model
   public $userComment;
 
   /**
-   * A rendered string that displays the fund amount and currency to the user.
+   * A rendered string that displays the contribution amount and currency to the
+   * user.
    *
    * @param string $amountDisplayString
    */
@@ -61,7 +64,8 @@ class LiveChatFanFundingEventDetails extends \Google\Model
     return $this->amountDisplayString;
   }
   /**
-   * The amount of the fund.
+   * The amount of the fan funding contribution, in micros of the contribution
+   * currency.
    *
    * @param string $amountMicros
    */
@@ -77,7 +81,7 @@ class LiveChatFanFundingEventDetails extends \Google\Model
     return $this->amountMicros;
   }
   /**
-   * The currency in which the fund was made.
+   * The currency in which the fan funding contribution was made.
    *
    * @param string $currency
    */

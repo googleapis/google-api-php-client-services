@@ -85,7 +85,9 @@ class VideoAbuseReportReasonListResponse extends \Google\Collection
     return $this->eventId;
   }
   /**
-   * A list of valid abuse reasons that are used with `video.ReportAbuse`.
+   * A list of `videoAbuseReportReason` resources that identify valid reasons
+   * for reporting abusive videos with the [`videos.reportAbuse`](https://develo
+   * pers.google.com/youtube/data/reference/rest/v3/videos/reportAbuse) method.
    *
    * @param VideoAbuseReportReason[] $items
    */

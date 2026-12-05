@@ -21,26 +21,31 @@ class PlaylistSnippet extends \Google\Collection
 {
   protected $collection_key = 'tags';
   /**
-   * The ID that YouTube uses to uniquely identify the channel that published
-   * the playlist.
+   * Output only. The ID that YouTube uses to uniquely identify the channel that
+   * published the playlist.
    *
    * @var string
    */
   public $channelId;
   /**
-   * The channel title of the channel that the video belongs to.
+   * Output only. The channel title of the channel that the playlist belongs to.
    *
    * @var string
    */
   public $channelTitle;
   /**
-   * The language of the playlist's default title and description.
+   * The language of the text in the `playlist` resource's `snippet.title` and
+   * `snippet.description` properties, specified as a [BCP-47](https://www.rfc-
+   * editor.org/info/bcp47/) language code. Required whenever `localizations` is
+   * included in the `part` parameter on `playlists.insert` and
+   * `playlists.update` requests.
    *
    * @var string
    */
   public $defaultLanguage;
   /**
-   * The playlist's description.
+   * The playlist's description. The description can be up to 5,000 characters
+   * long and can't contain HTML tags.
    *
    * @var string
    */
@@ -54,7 +59,8 @@ class PlaylistSnippet extends \Google\Collection
    */
   public $publishedAt;
   /**
-   * Keyword tags associated with the playlist.
+   * Deprecated: Keyword tags associated with the playlist. YouTube no longer
+   * supports playlist keyword tags.
    *
    * @deprecated
    * @var string[]
@@ -76,15 +82,16 @@ class PlaylistSnippet extends \Google\Collection
   protected $thumbnailsType = ThumbnailDetails::class;
   protected $thumbnailsDataType = '';
   /**
-   * The playlist's title.
+   * The playlist's title. The title must be 1 to 150 characters long and can't
+   * contain HTML tags.
    *
    * @var string
    */
   public $title;
 
   /**
-   * The ID that YouTube uses to uniquely identify the channel that published
-   * the playlist.
+   * Output only. The ID that YouTube uses to uniquely identify the channel that
+   * published the playlist.
    *
    * @param string $channelId
    */
@@ -100,7 +107,7 @@ class PlaylistSnippet extends \Google\Collection
     return $this->channelId;
   }
   /**
-   * The channel title of the channel that the video belongs to.
+   * Output only. The channel title of the channel that the playlist belongs to.
    *
    * @param string $channelTitle
    */
@@ -116,7 +123,11 @@ class PlaylistSnippet extends \Google\Collection
     return $this->channelTitle;
   }
   /**
-   * The language of the playlist's default title and description.
+   * The language of the text in the `playlist` resource's `snippet.title` and
+   * `snippet.description` properties, specified as a [BCP-47](https://www.rfc-
+   * editor.org/info/bcp47/) language code. Required whenever `localizations` is
+   * included in the `part` parameter on `playlists.insert` and
+   * `playlists.update` requests.
    *
    * @param string $defaultLanguage
    */
@@ -132,7 +143,8 @@ class PlaylistSnippet extends \Google\Collection
     return $this->defaultLanguage;
   }
   /**
-   * The playlist's description.
+   * The playlist's description. The description can be up to 5,000 characters
+   * long and can't contain HTML tags.
    *
    * @param string $description
    */
@@ -148,7 +160,13 @@ class PlaylistSnippet extends \Google\Collection
     return $this->description;
   }
   /**
-   * Localized title and description, read-only.
+   * Output only. Contains either a localized title and description for the
+   * playlist or the title and description in the playlist's default language.
+   * Localized text is returned when a [`playlists.list`](https://developers.goo
+   * gle.com/youtube/data/reference/rest/v3/playlists/list) request specifies
+   * the `hl` parameter and localized text is available in that language.
+   * Otherwise, metadata for the default language is returned. Use the
+   * `localizations` object to add, update, or delete localized metadata.
    *
    * @param PlaylistLocalization $localized
    */
@@ -180,7 +198,8 @@ class PlaylistSnippet extends \Google\Collection
     return $this->publishedAt;
   }
   /**
-   * Keyword tags associated with the playlist.
+   * Deprecated: Keyword tags associated with the playlist. YouTube no longer
+   * supports playlist keyword tags.
    *
    * @deprecated
    * @param string[] $tags
@@ -221,9 +240,9 @@ class PlaylistSnippet extends \Google\Collection
     return $this->thumbnailVideoId;
   }
   /**
-   * A map of thumbnail images associated with the playlist. For each object in
-   * the map, the key is the name of the thumbnail image, and the value is an
-   * object that contains other information about the thumbnail.
+   * Output only. A map of thumbnail images associated with the playlist. For
+   * each object in the map, the key is the name of the thumbnail image, and the
+   * value is an object that contains other information about the thumbnail.
    *
    * @param ThumbnailDetails $thumbnails
    */
@@ -239,7 +258,8 @@ class PlaylistSnippet extends \Google\Collection
     return $this->thumbnails;
   }
   /**
-   * The playlist's title.
+   * The playlist's title. The title must be 1 to 150 characters long and can't
+   * contain HTML tags.
    *
    * @param string $title
    */

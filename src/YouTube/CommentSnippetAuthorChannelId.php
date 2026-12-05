@@ -20,14 +20,14 @@ namespace Google\Service\YouTube;
 class CommentSnippetAuthorChannelId extends \Google\Model
 {
   /**
-   * The id of the author's YouTube channel.
+   * The ID of the comment author's YouTube channel, if available.
    *
    * @var string
    */
   public $value;
 
   /**
-   * The id of the author's YouTube channel.
+   * The ID of the comment author's YouTube channel, if available.
    *
    * @param string $value
    */

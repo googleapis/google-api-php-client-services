@@ -46,8 +46,7 @@ class Activity extends \Google\Model
   /**
    * The `contentDetails` object contains information about the content
    * associated with the activity. For example, if the `snippet.type` value is
-   * `videoRated`, then the `contentDetails` object's content identifies the
-   * rated video.
+   * `upload`, then the `contentDetails` object identifies the uploaded video.
    *
    * @param ActivityContentDetails $contentDetails
    */
@@ -113,7 +112,7 @@ class Activity extends \Google\Model
   }
   /**
    * The `snippet` object contains basic details about the activity, including
-   * the activity's type and group ID.
+   * the activity's type, title, description, and thumbnails.
    *
    * @param ActivitySnippet $snippet
    */

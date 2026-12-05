@@ -20,24 +20,26 @@ namespace Google\Service\YouTube;
 class LiveChatNewSponsorDetails extends \Google\Model
 {
   /**
-   * If the viewer just had upgraded from a lower level. For viewers that were
-   * not members at the time of purchase, this field is false.
+   * Whether the viewer upgraded from a lower membership level. Set to `true` on
+   * upgrades; omitted or `false` when the viewer wasn't a member at the time of
+   * purchase.
    *
    * @var bool
    */
   public $isUpgrade;
   /**
-   * The name of the Level that the viewer just had joined. The Level names are
-   * defined by the YouTube channel offering the Membership. In some situations
-   * this field isn't filled.
+   * The name of the level that the viewer joined. Level names are defined by
+   * the YouTube channel offering the membership. In some situations this field
+   * isn't filled.
    *
    * @var string
    */
   public $memberLevelName;
 
   /**
-   * If the viewer just had upgraded from a lower level. For viewers that were
-   * not members at the time of purchase, this field is false.
+   * Whether the viewer upgraded from a lower membership level. Set to `true` on
+   * upgrades; omitted or `false` when the viewer wasn't a member at the time of
+   * purchase.
    *
    * @param bool $isUpgrade
    */
@@ -53,9 +55,9 @@ class LiveChatNewSponsorDetails extends \Google\Model
     return $this->isUpgrade;
   }
   /**
-   * The name of the Level that the viewer just had joined. The Level names are
-   * defined by the YouTube channel offering the Membership. In some situations
-   * this field isn't filled.
+   * The name of the level that the viewer joined. Level names are defined by
+   * the YouTube channel offering the membership. In some situations this field
+   * isn't filled.
    *
    * @param string $memberLevelName
    */

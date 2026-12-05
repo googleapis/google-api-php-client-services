@@ -20,18 +20,14 @@ namespace Google\Service\YouTube;
 class VideoStatsContentDetails extends \Google\Model
 {
   /**
-   * Output only. The length of the video. The property value is a
-   * [`google.protobuf.Duration`](https://developers.google.com/protocol-
-   * buffers/docs/reference/google.protobuf#duration) object.
+   * Output only. The length of the video.
    *
    * @var string
    */
   public $duration;
 
   /**
-   * Output only. The length of the video. The property value is a
-   * [`google.protobuf.Duration`](https://developers.google.com/protocol-
-   * buffers/docs/reference/google.protobuf#duration) object.
+   * Output only. The length of the video.
    *
    * @param string $duration
    */

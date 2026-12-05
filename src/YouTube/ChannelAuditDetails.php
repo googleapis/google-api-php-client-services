@@ -20,26 +20,30 @@ namespace Google\Service\YouTube;
 class ChannelAuditDetails extends \Google\Model
 {
   /**
-   * Whether or not the channel respects the community guidelines.
+   * Whether the channel respects the community guidelines (`true` indicates
+   * good standing).
    *
    * @var bool
    */
   public $communityGuidelinesGoodStanding;
   /**
-   * Whether or not the channel has any unresolved claims.
+   * Whether the channel has any unresolved Content ID claims (`true` indicates
+   * no unresolved claims). This property always returns `true`.
    *
    * @var bool
    */
   public $contentIdClaimsGoodStanding;
   /**
-   * Whether or not the channel has any copyright strikes.
+   * Whether the channel has any copyright strikes (`true` indicates no
+   * copyright strikes).
    *
    * @var bool
    */
   public $copyrightStrikesGoodStanding;
 
   /**
-   * Whether or not the channel respects the community guidelines.
+   * Whether the channel respects the community guidelines (`true` indicates
+   * good standing).
    *
    * @param bool $communityGuidelinesGoodStanding
    */
@@ -55,7 +59,8 @@ class ChannelAuditDetails extends \Google\Model
     return $this->communityGuidelinesGoodStanding;
   }
   /**
-   * Whether or not the channel has any unresolved claims.
+   * Whether the channel has any unresolved Content ID claims (`true` indicates
+   * no unresolved claims). This property always returns `true`.
    *
    * @param bool $contentIdClaimsGoodStanding
    */
@@ -71,7 +76,8 @@ class ChannelAuditDetails extends \Google\Model
     return $this->contentIdClaimsGoodStanding;
   }
   /**
-   * Whether or not the channel has any copyright strikes.
+   * Whether the channel has any copyright strikes (`true` indicates no
+   * copyright strikes).
    *
    * @param bool $copyrightStrikesGoodStanding
    */

@@ -21,12 +21,16 @@ class ChannelSettings extends \Google\Collection
 {
   protected $collection_key = 'featuredChannelsUrls';
   /**
-   * The country of the channel.
+   * The country with which the channel is associated.
    *
    * @var string
    */
   public $country;
   /**
+   * The default language of the channel's title and description. When updating
+   * `brandingSettings`, omitting this property sets the default language to
+   * `"en"`.
+   *
    * @var string
    */
   public $defaultLanguage;
@@ -38,7 +42,8 @@ class ChannelSettings extends \Google\Collection
    */
   public $defaultTab;
   /**
-   * Specifies the channel description.
+   * Specifies the channel description. The property value has a maximum length
+   * of 1,000 characters.
    *
    * @var string
    */
@@ -58,7 +63,9 @@ class ChannelSettings extends \Google\Collection
    */
   public $featuredChannelsUrls;
   /**
-   * Lists keywords associated with the channel, comma-separated.
+   * Lists keywords associated with the channel, separated by spaces. Use
+   * quotation marks around multi-word keywords. The property value has a
+   * maximum length of 500 characters.
    *
    * @var string
    */
@@ -93,27 +100,30 @@ class ChannelSettings extends \Google\Collection
    */
   public $showRelatedChannels;
   /**
-   * Specifies the channel title.
+   * The channel's title. When updating `brandingSettings`, the API ignores this
+   * field; update the title in YouTube Studio instead.
    *
    * @var string
    */
   public $title;
   /**
-   * The ID for a Google Analytics account to track and measure traffic to the
-   * channels.
+   * The ID for a [Google
+   * Analytics](https://marketingplatform.google.com/about/analytics/) account
+   * to track and measure traffic to the channel.
    *
    * @var string
    */
   public $trackingAnalyticsAccountId;
   /**
-   * The trailer of the channel, for users that are not subscribers.
+   * The video ID of the trailer that plays on the channel page for users who
+   * aren't subscribed to the channel.
    *
    * @var string
    */
   public $unsubscribedTrailer;
 
   /**
-   * The country of the channel.
+   * The country with which the channel is associated.
    *
    * @param string $country
    */
@@ -129,6 +139,10 @@ class ChannelSettings extends \Google\Collection
     return $this->country;
   }
   /**
+   * The default language of the channel's title and description. When updating
+   * `brandingSettings`, omitting this property sets the default language to
+   * `"en"`.
+   *
    * @param string $defaultLanguage
    */
   public function setDefaultLanguage($defaultLanguage)
@@ -161,7 +175,8 @@ class ChannelSettings extends \Google\Collection
     return $this->defaultTab;
   }
   /**
-   * Specifies the channel description.
+   * Specifies the channel description. The property value has a maximum length
+   * of 1,000 characters.
    *
    * @param string $description
    */
@@ -213,7 +228,9 @@ class ChannelSettings extends \Google\Collection
     return $this->featuredChannelsUrls;
   }
   /**
-   * Lists keywords associated with the channel, comma-separated.
+   * Lists keywords associated with the channel, separated by spaces. Use
+   * quotation marks around multi-word keywords. The property value has a
+   * maximum length of 500 characters.
    *
    * @param string $keywords
    */
@@ -302,7 +319,8 @@ class ChannelSettings extends \Google\Collection
     return $this->showRelatedChannels;
   }
   /**
-   * Specifies the channel title.
+   * The channel's title. When updating `brandingSettings`, the API ignores this
+   * field; update the title in YouTube Studio instead.
    *
    * @param string $title
    */
@@ -318,8 +336,9 @@ class ChannelSettings extends \Google\Collection
     return $this->title;
   }
   /**
-   * The ID for a Google Analytics account to track and measure traffic to the
-   * channels.
+   * The ID for a [Google
+   * Analytics](https://marketingplatform.google.com/about/analytics/) account
+   * to track and measure traffic to the channel.
    *
    * @param string $trackingAnalyticsAccountId
    */
@@ -335,7 +354,8 @@ class ChannelSettings extends \Google\Collection
     return $this->trackingAnalyticsAccountId;
   }
   /**
-   * The trailer of the channel, for users that are not subscribers.
+   * The video ID of the trailer that plays on the channel page for users who
+   * aren't subscribed to the channel.
    *
    * @param string $unsubscribedTrailer
    */

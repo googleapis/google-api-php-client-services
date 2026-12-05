@@ -32,7 +32,7 @@ class VideoContentDetails extends \Google\Model
   public const PROJECTION_rectangular = 'rectangular';
   public const PROJECTION_value_360 = '360';
   /**
-   * The value of captions indicates whether the video has captions or not.
+   * Indicates whether captions are available for the video.
    *
    * @var string
    */
@@ -42,27 +42,31 @@ class VideoContentDetails extends \Google\Model
   protected $countryRestrictionType = AccessPolicy::class;
   protected $countryRestrictionDataType = '';
   /**
-   * The value of definition indicates whether the video is available in high
-   * definition or only in standard definition.
+   * Indicates whether the video is available in high definition (`hd`) or only
+   * in standard definition (`sd`).
    *
    * @var string
    */
   public $definition;
   /**
-   * The value of dimension indicates whether the video is available in 3D or in
-   * 2D.
+   * Indicates whether the video is available in 3D or in 2D. Valid values are
+   * `2d` and `3d`.
    *
    * @var string
    */
   public $dimension;
   /**
-   * The length of the video. The tag value is an ISO 8601 duration in the
-   * format PT#M#S, in which the letters PT indicate that the value specifies a
-   * period of time, and the letters M and S refer to length in minutes and
-   * seconds, respectively. The # characters preceding the M and S letters are
-   * both integers that specify the number of minutes (or seconds) of the video.
-   * For example, a value of PT15M51S indicates that the video is 15 minutes and
-   * 51 seconds long.
+   * The length of the video. The value is an [ISO
+   * 8601](https://en.wikipedia.org/wiki/ISO_8601#Durations) duration. For a
+   * video at least one minute long and less than one hour long, the duration is
+   * formatted as `PT#M#S` (`PT` indicates a period of time, and `M` and `S`
+   * specify minutes and seconds; for example, `PT15M51S`). For videos at least
+   * one hour long, the format is `PT#H#M#S`. For videos at least one day long,
+   * the format is `P#DT#H#M#S` (or `P#D` for exact whole days). Live broadcasts
+   * with zero duration return `P0D`, and upcoming or active live premieres omit
+   * this property. The returned duration might differ slightly (for example, by
+   * 1 second) from the actual playback duration due to transcoding and encoding
+   * differences.
    *
    * @var string
    */
@@ -75,8 +79,9 @@ class VideoContentDetails extends \Google\Model
    */
   public $hasCustomThumbnail;
   /**
-   * The value of is_license_content indicates whether the video is licensed
-   * content.
+   * Indicates whether the video represents licensed content, meaning that the
+   * content was uploaded to a channel linked to a YouTube content partner and
+   * then claimed by that partner.
    *
    * @var bool
    */
@@ -91,7 +96,7 @@ class VideoContentDetails extends \Google\Model
   protected $regionRestrictionDataType = '';
 
   /**
-   * The value of captions indicates whether the video has captions or not.
+   * Indicates whether captions are available for the video.
    *
    * Accepted values: true, false
    *
@@ -125,7 +130,7 @@ class VideoContentDetails extends \Google\Model
     return $this->contentRating;
   }
   /**
-   * The countryRestriction object contains information about the countries
+   * The `countryRestriction` object contains information about the countries
    * where a video is (or is not) viewable.
    *
    * @param AccessPolicy $countryRestriction
@@ -142,8 +147,8 @@ class VideoContentDetails extends \Google\Model
     return $this->countryRestriction;
   }
   /**
-   * The value of definition indicates whether the video is available in high
-   * definition or only in standard definition.
+   * Indicates whether the video is available in high definition (`hd`) or only
+   * in standard definition (`sd`).
    *
    * Accepted values: sd, hd
    *
@@ -161,8 +166,8 @@ class VideoContentDetails extends \Google\Model
     return $this->definition;
   }
   /**
-   * The value of dimension indicates whether the video is available in 3D or in
-   * 2D.
+   * Indicates whether the video is available in 3D or in 2D. Valid values are
+   * `2d` and `3d`.
    *
    * @param string $dimension
    */
@@ -178,13 +183,17 @@ class VideoContentDetails extends \Google\Model
     return $this->dimension;
   }
   /**
-   * The length of the video. The tag value is an ISO 8601 duration in the
-   * format PT#M#S, in which the letters PT indicate that the value specifies a
-   * period of time, and the letters M and S refer to length in minutes and
-   * seconds, respectively. The # characters preceding the M and S letters are
-   * both integers that specify the number of minutes (or seconds) of the video.
-   * For example, a value of PT15M51S indicates that the video is 15 minutes and
-   * 51 seconds long.
+   * The length of the video. The value is an [ISO
+   * 8601](https://en.wikipedia.org/wiki/ISO_8601#Durations) duration. For a
+   * video at least one minute long and less than one hour long, the duration is
+   * formatted as `PT#M#S` (`PT` indicates a period of time, and `M` and `S`
+   * specify minutes and seconds; for example, `PT15M51S`). For videos at least
+   * one hour long, the format is `PT#H#M#S`. For videos at least one day long,
+   * the format is `P#DT#H#M#S` (or `P#D` for exact whole days). Live broadcasts
+   * with zero duration return `P0D`, and upcoming or active live premieres omit
+   * this property. The returned duration might differ slightly (for example, by
+   * 1 second) from the actual playback duration due to transcoding and encoding
+   * differences.
    *
    * @param string $duration
    */
@@ -217,8 +226,9 @@ class VideoContentDetails extends \Google\Model
     return $this->hasCustomThumbnail;
   }
   /**
-   * The value of is_license_content indicates whether the video is licensed
-   * content.
+   * Indicates whether the video represents licensed content, meaning that the
+   * content was uploaded to a channel linked to a YouTube content partner and
+   * then claimed by that partner.
    *
    * @param bool $licensedContent
    */
@@ -252,12 +262,11 @@ class VideoContentDetails extends \Google\Model
     return $this->projection;
   }
   /**
-   * The regionRestriction object contains information about the countries where
-   * a video is (or is not) viewable. The object will contain either the
-   * contentDetails.regionRestriction.allowed property or the
-   * contentDetails.regionRestriction.blocked property.
+   * The `regionRestriction` object contains information about the countries
+   * where a video is (or is not) viewable. The object contains either
+   * `contentDetails.regionRestriction.allowed` or
+   * `contentDetails.regionRestriction.blocked`.
    *
-   * @deprecated
    * @param VideoContentDetailsRegionRestriction $regionRestriction
    */
   public function setRegionRestriction(VideoContentDetailsRegionRestriction $regionRestriction)
@@ -265,7 +274,6 @@ class VideoContentDetails extends \Google\Model
     $this->regionRestriction = $regionRestriction;
   }
   /**
-   * @deprecated
    * @return VideoContentDetailsRegionRestriction
    */
   public function getRegionRestriction()

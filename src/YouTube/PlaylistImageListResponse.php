@@ -24,13 +24,13 @@ class PlaylistImageListResponse extends \Google\Collection
   protected $itemsDataType = 'array';
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#playlistImageListResponse".
+   * `"youtube#playlistImageListResponse"`.
    *
    * @var string
    */
   public $kind;
   /**
-   * The token that can be used as the value of the pageToken parameter to
+   * The token that can be used as the value of the `pageToken` parameter to
    * retrieve the next page in the result set.
    *
    * @var string
@@ -39,7 +39,7 @@ class PlaylistImageListResponse extends \Google\Collection
   protected $pageInfoType = PageInfo::class;
   protected $pageInfoDataType = '';
   /**
-   * The token that can be used as the value of the pageToken parameter to
+   * The token that can be used as the value of the `pageToken` parameter to
    * retrieve the previous page in the result set.
    *
    * @var string
@@ -47,6 +47,8 @@ class PlaylistImageListResponse extends \Google\Collection
   public $prevPageToken;
 
   /**
+   * A list of playlist images that match the request criteria.
+   *
    * @param PlaylistImage[] $items
    */
   public function setItems($items)
@@ -62,7 +64,7 @@ class PlaylistImageListResponse extends \Google\Collection
   }
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#playlistImageListResponse".
+   * `"youtube#playlistImageListResponse"`.
    *
    * @param string $kind
    */
@@ -78,7 +80,7 @@ class PlaylistImageListResponse extends \Google\Collection
     return $this->kind;
   }
   /**
-   * The token that can be used as the value of the pageToken parameter to
+   * The token that can be used as the value of the `pageToken` parameter to
    * retrieve the next page in the result set.
    *
    * @param string $nextPageToken
@@ -111,7 +113,7 @@ class PlaylistImageListResponse extends \Google\Collection
     return $this->pageInfo;
   }
   /**
-   * The token that can be used as the value of the pageToken parameter to
+   * The token that can be used as the value of the `pageToken` parameter to
    * retrieve the previous page in the result set.
    *
    * @param string $prevPageToken

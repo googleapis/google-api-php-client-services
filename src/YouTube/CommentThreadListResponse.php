@@ -37,13 +37,13 @@ class CommentThreadListResponse extends \Google\Collection
   protected $itemsDataType = 'array';
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#commentThreadListResponse".
+   * `"youtube#commentThreadListResponse"`.
    *
    * @var string
    */
   public $kind;
   /**
-   * The token that can be used as the value of the pageToken parameter to
+   * The token that can be used as the value of the `pageToken` parameter to
    * retrieve the next page in the result set.
    *
    * @var string
@@ -113,7 +113,7 @@ class CommentThreadListResponse extends \Google\Collection
   }
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#commentThreadListResponse".
+   * `"youtube#commentThreadListResponse"`.
    *
    * @param string $kind
    */
@@ -129,7 +129,7 @@ class CommentThreadListResponse extends \Google\Collection
     return $this->kind;
   }
   /**
-   * The token that can be used as the value of the pageToken parameter to
+   * The token that can be used as the value of the `pageToken` parameter to
    * retrieve the next page in the result set.
    *
    * @param string $nextPageToken
@@ -146,7 +146,11 @@ class CommentThreadListResponse extends \Google\Collection
     return $this->nextPageToken;
   }
   /**
-   * General pagination information.
+   * Encapsulates paging information for the result set. In
+   * `commentThreads.list` responses, `pageInfo.totalResults` is the number of
+   * items in the current response, not the total number of matching comment
+   * threads, and `pageInfo.resultsPerPage` is the `maxResults` value clamped to
+   * the range 1 to 100.
    *
    * @param PageInfo $pageInfo
    */

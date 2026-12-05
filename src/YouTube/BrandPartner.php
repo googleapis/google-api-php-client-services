@@ -20,20 +20,28 @@ namespace Google\Service\YouTube;
 class BrandPartner extends \Google\Model
 {
   /**
-   * Required. Channel handle, must begin with "@"
+   * Optional. Input only. Channel handle (must begin with `"@"`). Set either
+   * `channelId` or `channelHandle` when linking a brand partner. This field is
+   * accepted on write requests only; responses return `channelId`.
    *
    * @var string
    */
   public $channelHandle;
   /**
-   * Required. External Channel ID, must begin with "UC"
+   * Optional. External channel ID (must begin with `"UC"`). Set either
+   * `channelId` or `channelHandle` when linking a brand partner (only
+   * `channelId` is returned in responses). Omitting both (or omitting the
+   * `brandPartner` object from the request body) when updating the
+   * `brandPartner` part removes an existing link.
    *
    * @var string
    */
   public $channelId;
 
   /**
-   * Required. Channel handle, must begin with "@"
+   * Optional. Input only. Channel handle (must begin with `"@"`). Set either
+   * `channelId` or `channelHandle` when linking a brand partner. This field is
+   * accepted on write requests only; responses return `channelId`.
    *
    * @param string $channelHandle
    */
@@ -49,7 +57,11 @@ class BrandPartner extends \Google\Model
     return $this->channelHandle;
   }
   /**
-   * Required. External Channel ID, must begin with "UC"
+   * Optional. External channel ID (must begin with `"UC"`). Set either
+   * `channelId` or `channelHandle` when linking a brand partner (only
+   * `channelId` is returned in responses). Omitting both (or omitting the
+   * `brandPartner` object from the request body) when updating the
+   * `brandPartner` part removes an existing link.
    *
    * @param string $channelId
    */

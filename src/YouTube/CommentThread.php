@@ -33,7 +33,7 @@ class CommentThread extends \Google\Model
   public $id;
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#commentThread".
+   * `"youtube#commentThread"`.
    *
    * @var string
    */
@@ -77,7 +77,7 @@ class CommentThread extends \Google\Model
   }
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#commentThread".
+   * `"youtube#commentThread"`.
    *
    * @param string $kind
    */
@@ -93,8 +93,8 @@ class CommentThread extends \Google\Model
     return $this->kind;
   }
   /**
-   * The replies object contains a limited number of replies (if any) to the top
-   * level comment found in the snippet.
+   * The `replies` object contains a limited number of replies, if any exist, to
+   * the top-level comment in the `snippet` object.
    *
    * @param CommentThreadReplies $replies
    */
@@ -110,8 +110,9 @@ class CommentThread extends \Google\Model
     return $this->replies;
   }
   /**
-   * The snippet object contains basic details about the comment thread and also
-   * the top level comment.
+   * The `snippet` object contains basic details about the comment thread. It
+   * also contains the thread's top-level comment, which is a [`comment`](https:
+   * //developers.google.com/youtube/data/reference/rest/v3/comments) resource.
    *
    * @param CommentThreadSnippet $snippet
    */

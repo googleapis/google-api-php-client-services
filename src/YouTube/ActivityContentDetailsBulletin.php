@@ -24,7 +24,7 @@ class ActivityContentDetailsBulletin extends \Google\Model
 
   /**
    * The `resourceId` object contains information that identifies the resource
-   * associated with a bulletin post. @mutable youtube.activities.insert
+   * associated with a bulletin post.
    *
    * @param ResourceId $resourceId
    */

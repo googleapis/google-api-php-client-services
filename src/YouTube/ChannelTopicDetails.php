@@ -27,8 +27,10 @@ class ChannelTopicDetails extends \Google\Collection
    */
   public $topicCategories;
   /**
-   * A list of Freebase topic IDs associated with the channel. You can retrieve
-   * information about each topic using the Freebase Topic API.
+   * Deprecated: A list of Freebase topic IDs associated with the channel.
+   * Freebase topic IDs were deprecated on November 10, 2016, as announced in
+   * the [API revision history](https://developers.google.com/youtube/data/revis
+   * ion_history#release_notes_11_10_2016); use `topicCategories` instead.
    *
    * @deprecated
    * @var string[]
@@ -52,8 +54,10 @@ class ChannelTopicDetails extends \Google\Collection
     return $this->topicCategories;
   }
   /**
-   * A list of Freebase topic IDs associated with the channel. You can retrieve
-   * information about each topic using the Freebase Topic API.
+   * Deprecated: A list of Freebase topic IDs associated with the channel.
+   * Freebase topic IDs were deprecated on November 10, 2016, as announced in
+   * the [API revision history](https://developers.google.com/youtube/data/revis
+   * ion_history#release_notes_11_10_2016); use `topicCategories` instead.
    *
    * @deprecated
    * @param string[] $topicIds

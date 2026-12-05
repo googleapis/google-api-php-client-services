@@ -30,15 +30,29 @@ use Google\Service\YouTube\VideoAbuseReportReasonListResponse;
 class VideoAbuseReportReasons extends \Google\Service\Resource
 {
   /**
-   * Retrieves a list of resources, possibly filtered.
+   * Retrieves a list of reasons that can be used to report abusive videos. For
+   * error responses, see [videoAbuseReportReasons.list errors](https://developers
+   * .google.com/youtube/data/reference/rest/v3/errors#videoAbuseReportReasons_you
+   * tube.videoAbuseReportReasons.list). For code examples, see
+   * [videoAbuseReportReasons.list code snippets](https://developers.google.com/yo
+   * utube/data/code_samples/code_snippets?method=videoAbuseReportReasons.list).
    * (videoAbuseReportReasons.listVideoAbuseReportReasons)
    *
-   * @param string|array $part The *part* parameter specifies the videoCategory
-   * resource parts that the API response will include. Supported values are id
-   * and snippet.
+   * @param string|array $part Required. Specifies the `videoAbuseReportReason`
+   * resource parts that the API response includes. Supported values are `id` and
+   * `snippet`. Setting `part=snippet` also includes the `id` property in each
+   * returned resource. To request multiple parts, pass repeated `part` query
+   * parameters (for example, `part=id&part=snippet`) rather than a comma-
+   * separated list.
    * @param array $optParams Optional parameters.
    *
-   * @opt_param string hl
+   * @opt_param string hl Specifies the language used for text values in the API
+   * response. The default value is `en-US`. Specify a hyphenated language code
+   * supported by YouTube, such as `en-US`, `es`, or `fr` (available from the [`i1
+   * 8nLanguages.list`](https://developers.google.com/youtube/data/reference/rest/
+   * v3/i18nLanguages/list) method). Unsupported language codes return an HTTP 400
+   * error; underscore locale identifiers such as `fr_FR` fall back to English
+   * (`en-US`).
    * @return VideoAbuseReportReasonListResponse
    * @throws \Google\Service\Exception
    */

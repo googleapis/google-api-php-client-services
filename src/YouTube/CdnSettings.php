@@ -35,14 +35,21 @@ class CdnSettings extends \Google\Model
   public const RESOLUTION_value_2160p = '2160p';
   public const RESOLUTION_variable = 'variable';
   /**
-   * The format of the video stream that you are sending to Youtube.
+   * Deprecated: No longer supported; any supplied value is ignored. Use
+   * `cdn.frameRate` and `cdn.resolution` instead to specify the frame rate and
+   * resolution separately.
    *
    * @deprecated
    * @var string
    */
   public $format;
   /**
-   * The frame rate of the inbound video data.
+   * The frame rate of the inbound video data. Set this property to `variable`
+   * to have YouTube automatically detect your streamed video's frame rate; when
+   * using `variable`, you must also set `cdn.resolution` to `variable`. The
+   * `60fps` value is only valid when `cdn.resolution` is `720p`, `1080p`,
+   * `1440p`, or `2160p`. See the YouTube Help Center for [recommended encoder
+   * settings](https://support.google.com/youtube/answer/2853702).
    *
    * @var string
    */
@@ -50,20 +57,28 @@ class CdnSettings extends \Google\Model
   protected $ingestionInfoType = IngestionInfo::class;
   protected $ingestionInfoDataType = '';
   /**
-   * The method or protocol used to transmit the video stream.
+   * The method or protocol used to transmit the video stream. The `rtmp` value
+   * includes RTMPS.
    *
    * @var string
    */
   public $ingestionType;
   /**
-   * The resolution of the inbound video data.
+   * The resolution of the inbound video data. Set this property to `variable`
+   * to have YouTube automatically detect your streamed video's resolution; when
+   * using `variable`, you must also set `cdn.frameRate` to `variable`. Setting
+   * `cdn.frameRate` to `60fps` requires a resolution of `720p`, `1080p`,
+   * `1440p`, or `2160p`. See the YouTube Help Center for [recommended encoder
+   * settings](https://support.google.com/youtube/answer/2853702).
    *
    * @var string
    */
   public $resolution;
 
   /**
-   * The format of the video stream that you are sending to Youtube.
+   * Deprecated: No longer supported; any supplied value is ignored. Use
+   * `cdn.frameRate` and `cdn.resolution` instead to specify the frame rate and
+   * resolution separately.
    *
    * @deprecated
    * @param string $format
@@ -81,7 +96,12 @@ class CdnSettings extends \Google\Model
     return $this->format;
   }
   /**
-   * The frame rate of the inbound video data.
+   * The frame rate of the inbound video data. Set this property to `variable`
+   * to have YouTube automatically detect your streamed video's frame rate; when
+   * using `variable`, you must also set `cdn.resolution` to `variable`. The
+   * `60fps` value is only valid when `cdn.resolution` is `720p`, `1080p`,
+   * `1440p`, or `2160p`. See the YouTube Help Center for [recommended encoder
+   * settings](https://support.google.com/youtube/answer/2853702).
    *
    * Accepted values: 30fps, 60fps, variable
    *
@@ -99,8 +119,8 @@ class CdnSettings extends \Google\Model
     return $this->frameRate;
   }
   /**
-   * The ingestionInfo object contains information that YouTube provides that
-   * you need to transmit your RTMP or HTTP stream to YouTube.
+   * Output only. The `ingestionInfo` object contains information that YouTube
+   * provides that you need to transmit your stream to YouTube.
    *
    * @param IngestionInfo $ingestionInfo
    */
@@ -116,7 +136,8 @@ class CdnSettings extends \Google\Model
     return $this->ingestionInfo;
   }
   /**
-   * The method or protocol used to transmit the video stream.
+   * The method or protocol used to transmit the video stream. The `rtmp` value
+   * includes RTMPS.
    *
    * Accepted values: rtmp, dash, webrtc, hls
    *
@@ -134,7 +155,12 @@ class CdnSettings extends \Google\Model
     return $this->ingestionType;
   }
   /**
-   * The resolution of the inbound video data.
+   * The resolution of the inbound video data. Set this property to `variable`
+   * to have YouTube automatically detect your streamed video's resolution; when
+   * using `variable`, you must also set `cdn.frameRate` to `variable`. Setting
+   * `cdn.frameRate` to `60fps` requires a resolution of `720p`, `1080p`,
+   * `1440p`, or `2160p`. See the YouTube Help Center for [recommended encoder
+   * settings](https://support.google.com/youtube/answer/2853702).
    *
    * Accepted values: 240p, 360p, 480p, 720p, 1080p, 1440p, 2160p, variable
    *

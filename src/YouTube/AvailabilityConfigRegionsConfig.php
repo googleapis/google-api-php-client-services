@@ -24,8 +24,9 @@ class AvailabilityConfigRegionsConfig extends \Google\Collection
   protected $regionIntervalsDataType = 'array';
 
   /**
-   * Required. List of regions and time windows where video is available. If a
-   * region is specified multiple times, the union of all intervals is used.
+   * Required. A list of regions and time windows where the video is available.
+   * If a region is specified multiple times, the union of all intervals is
+   * used.
    *
    * @param AvailabilityConfigRegionsConfigRegionInterval[] $regionIntervals
    */

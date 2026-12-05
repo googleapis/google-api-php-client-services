@@ -20,19 +20,19 @@ namespace Google\Service\YouTube;
 class LiveChatMessageAuthorDetails extends \Google\Model
 {
   /**
-   * The YouTube channel ID.
+   * The author's YouTube channel ID.
    *
    * @var string
    */
   public $channelId;
   /**
-   * The channel's URL.
+   * The URL of the author's YouTube channel.
    *
    * @var string
    */
   public $channelUrl;
   /**
-   * The channel's display name.
+   * The display name of the author's YouTube channel.
    *
    * @var string
    */
@@ -62,14 +62,14 @@ class LiveChatMessageAuthorDetails extends \Google\Model
    */
   public $isVerified;
   /**
-   * The channels's avatar URL.
+   * The avatar URL of the author's YouTube channel.
    *
    * @var string
    */
   public $profileImageUrl;
 
   /**
-   * The YouTube channel ID.
+   * The author's YouTube channel ID.
    *
    * @param string $channelId
    */
@@ -85,7 +85,7 @@ class LiveChatMessageAuthorDetails extends \Google\Model
     return $this->channelId;
   }
   /**
-   * The channel's URL.
+   * The URL of the author's YouTube channel.
    *
    * @param string $channelUrl
    */
@@ -101,7 +101,7 @@ class LiveChatMessageAuthorDetails extends \Google\Model
     return $this->channelUrl;
   }
   /**
-   * The channel's display name.
+   * The display name of the author's YouTube channel.
    *
    * @param string $displayName
    */
@@ -181,7 +181,7 @@ class LiveChatMessageAuthorDetails extends \Google\Model
     return $this->isVerified;
   }
   /**
-   * The channels's avatar URL.
+   * The avatar URL of the author's YouTube channel.
    *
    * @param string $profileImageUrl
    */

@@ -24,9 +24,12 @@ class CommentThreadReplies extends \Google\Collection
   protected $commentsDataType = 'array';
 
   /**
-   * A limited number of replies. Unless the number of replies returned equals
-   * total_reply_count in the snippet the returned replies are only a subset of
-   * the total number of replies.
+   * A list of one or more replies to the top-level comment. The list contains a
+   * limited number of replies (at most 5). Unless the number of returned items
+   * equals `snippet.totalReplyCount`, the list is only a subset of the total
+   * replies. To retrieve all replies for the top-level comment, call [`comments
+   * .list`](https://developers.google.com/youtube/data/reference/rest/v3/commen
+   * ts/list) and set the `parentId` parameter to the top-level comment's ID.
    *
    * @param Comment[] $comments
    */

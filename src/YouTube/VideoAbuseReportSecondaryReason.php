@@ -20,7 +20,10 @@ namespace Google\Service\YouTube;
 class VideoAbuseReportSecondaryReason extends \Google\Model
 {
   /**
-   * The ID of this abuse report secondary reason.
+   * The ID that YouTube uses to identify the secondary reason. When calling the
+   * [`videos.reportAbuse`](https://developers.google.com/youtube/data/reference
+   * /rest/v3/videos/reportAbuse) method, use this value to set the
+   * `secondaryReasonId` property.
    *
    * @var string
    */
@@ -33,7 +36,10 @@ class VideoAbuseReportSecondaryReason extends \Google\Model
   public $label;
 
   /**
-   * The ID of this abuse report secondary reason.
+   * The ID that YouTube uses to identify the secondary reason. When calling the
+   * [`videos.reportAbuse`](https://developers.google.com/youtube/data/reference
+   * /rest/v3/videos/reportAbuse) method, use this value to set the
+   * `secondaryReasonId` property.
    *
    * @param string $id
    */

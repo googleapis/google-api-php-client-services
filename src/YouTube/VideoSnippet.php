@@ -38,47 +38,61 @@ class VideoSnippet extends \Google\Collection
   protected $collection_key = 'tags';
   /**
    * The YouTube [video category](https://developers.google.com/youtube/data/ref
-   * erence/rest/v3/videoCategories/list) associated with the video.
+   * erence/rest/v3/videoCategories/list) associated with the video. You must
+   * set a value for this property if you call [`videos.update`](https://develop
+   * ers.google.com/youtube/data/reference/rest/v3/videos/update) and are
+   * updating the `snippet` part of a `video` resource.
    *
    * @var string
    */
   public $categoryId;
   /**
-   * The ID that YouTube uses to uniquely identify the channel that the video
-   * was uploaded to.
+   * Output only. The ID that YouTube uses to uniquely identify the channel that
+   * the video was uploaded to. This value can change over time, such as when a
+   * video is reassigned to a different channel (for example, a topic channel or
+   * artist channel).
    *
    * @var string
    */
   public $channelId;
   /**
-   * Channel title for the channel that the video belongs to.
+   * Output only. Channel title for the channel that the video belongs to.
    *
    * @var string
    */
   public $channelTitle;
   /**
-   * The default_audio_language property specifies the language spoken in the
-   * video's default audio track.
+   * The language spoken in the video's default audio track.
    *
    * @var string
    */
   public $defaultAudioLanguage;
   /**
-   * The language of the videos's default snippet.
+   * The language of the text in the `video` resource's `snippet.title` and
+   * `snippet.description` properties. This property is required when setting
+   * `localizations` on insert, or on update if the video doesn't already have a
+   * default language.
    *
    * @var string
    */
   public $defaultLanguage;
   /**
-   * The video's description. @mutable youtube.videos.insert
-   * youtube.videos.update
+   * The video's description. The value has a maximum length of 5,000 characters
+   * and can contain any valid UTF-8 characters except `<` and `>`. For URLs in
+   * the description to render as clickable links in YouTube UIs, the channel
+   * must meet platform-level requirements, such as channel verification or
+   * having Advanced Features enabled. You can create video chapters by
+   * including formatted timestamps (starting at `00:00`) in the description
+   * text.
    *
    * @var string
    */
   public $description;
   /**
-   * Indicates if the video is an upcoming/active live broadcast. Or it's "none"
-   * if the video is not an upcoming/active live broadcast.
+   * Output only. Indicates if the video is an upcoming or active live
+   * broadcast, or `none` if the video is not an upcoming or active live
+   * broadcast. For `video` resources, valid returned values are `live`, `none`,
+   * and `upcoming` (`completed` is not returned).
    *
    * @var string
    */
@@ -92,7 +106,13 @@ class VideoSnippet extends \Google\Collection
    */
   public $publishedAt;
   /**
-   * A list of keyword tags associated with the video. Tags may contain spaces.
+   * A list of keyword tags associated with the video. Tags can contain spaces.
+   * The value has a maximum total length of 500 characters, checked before
+   * filtering (each single-space separator between tags counts toward the
+   * limit, and tags containing spaces count as wrapped in quotation marks,
+   * adding 2 characters). Within the 500-character total limit, tags longer
+   * than 100 characters, single-character ASCII or Latin-1 tags, and duplicates
+   * are silently dropped without returning an error.
    *
    * @var string[]
    */
@@ -100,7 +120,11 @@ class VideoSnippet extends \Google\Collection
   protected $thumbnailsType = ThumbnailDetails::class;
   protected $thumbnailsDataType = '';
   /**
-   * The video's title. @mutable youtube.videos.insert youtube.videos.update
+   * The video's title. The value has a maximum length of 100 characters and can
+   * contain any valid UTF-8 characters except `<` and `>`. You must set a value
+   * for this property if you call [`videos.update`](https://developers.google.c
+   * om/youtube/data/reference/rest/v3/videos/update) and are updating the
+   * `snippet` part of a `video` resource.
    *
    * @var string
    */
@@ -108,7 +132,10 @@ class VideoSnippet extends \Google\Collection
 
   /**
    * The YouTube [video category](https://developers.google.com/youtube/data/ref
-   * erence/rest/v3/videoCategories/list) associated with the video.
+   * erence/rest/v3/videoCategories/list) associated with the video. You must
+   * set a value for this property if you call [`videos.update`](https://develop
+   * ers.google.com/youtube/data/reference/rest/v3/videos/update) and are
+   * updating the `snippet` part of a `video` resource.
    *
    * @param string $categoryId
    */
@@ -124,8 +151,10 @@ class VideoSnippet extends \Google\Collection
     return $this->categoryId;
   }
   /**
-   * The ID that YouTube uses to uniquely identify the channel that the video
-   * was uploaded to.
+   * Output only. The ID that YouTube uses to uniquely identify the channel that
+   * the video was uploaded to. This value can change over time, such as when a
+   * video is reassigned to a different channel (for example, a topic channel or
+   * artist channel).
    *
    * @param string $channelId
    */
@@ -141,7 +170,7 @@ class VideoSnippet extends \Google\Collection
     return $this->channelId;
   }
   /**
-   * Channel title for the channel that the video belongs to.
+   * Output only. Channel title for the channel that the video belongs to.
    *
    * @param string $channelTitle
    */
@@ -157,8 +186,7 @@ class VideoSnippet extends \Google\Collection
     return $this->channelTitle;
   }
   /**
-   * The default_audio_language property specifies the language spoken in the
-   * video's default audio track.
+   * The language spoken in the video's default audio track.
    *
    * @param string $defaultAudioLanguage
    */
@@ -174,7 +202,10 @@ class VideoSnippet extends \Google\Collection
     return $this->defaultAudioLanguage;
   }
   /**
-   * The language of the videos's default snippet.
+   * The language of the text in the `video` resource's `snippet.title` and
+   * `snippet.description` properties. This property is required when setting
+   * `localizations` on insert, or on update if the video doesn't already have a
+   * default language.
    *
    * @param string $defaultLanguage
    */
@@ -190,8 +221,13 @@ class VideoSnippet extends \Google\Collection
     return $this->defaultLanguage;
   }
   /**
-   * The video's description. @mutable youtube.videos.insert
-   * youtube.videos.update
+   * The video's description. The value has a maximum length of 5,000 characters
+   * and can contain any valid UTF-8 characters except `<` and `>`. For URLs in
+   * the description to render as clickable links in YouTube UIs, the channel
+   * must meet platform-level requirements, such as channel verification or
+   * having Advanced Features enabled. You can create video chapters by
+   * including formatted timestamps (starting at `00:00`) in the description
+   * text.
    *
    * @param string $description
    */
@@ -207,8 +243,10 @@ class VideoSnippet extends \Google\Collection
     return $this->description;
   }
   /**
-   * Indicates if the video is an upcoming/active live broadcast. Or it's "none"
-   * if the video is not an upcoming/active live broadcast.
+   * Output only. Indicates if the video is an upcoming or active live
+   * broadcast, or `none` if the video is not an upcoming or active live
+   * broadcast. For `video` resources, valid returned values are `live`, `none`,
+   * and `upcoming` (`completed` is not returned).
    *
    * Accepted values: none, upcoming, live, completed
    *
@@ -226,8 +264,12 @@ class VideoSnippet extends \Google\Collection
     return $this->liveBroadcastContent;
   }
   /**
-   * Localized snippet selected with the hl parameter. If no such localization
-   * exists, this field is populated with the default snippet. (Read-only)
+   * Output only. Localized snippet selected with the `hl` parameter, containing
+   * either a localized title and description or the default-language metadata.
+   * Localized text is returned if the `videos.list` request specifies a
+   * supported `hl` value and localization is available in that language.
+   * Otherwise, default-language metadata is returned. Use the `localizations`
+   * object to add, update, or delete localized metadata.
    *
    * @param VideoLocalization $localized
    */
@@ -259,7 +301,13 @@ class VideoSnippet extends \Google\Collection
     return $this->publishedAt;
   }
   /**
-   * A list of keyword tags associated with the video. Tags may contain spaces.
+   * A list of keyword tags associated with the video. Tags can contain spaces.
+   * The value has a maximum total length of 500 characters, checked before
+   * filtering (each single-space separator between tags counts toward the
+   * limit, and tags containing spaces count as wrapped in quotation marks,
+   * adding 2 characters). Within the 500-character total limit, tags longer
+   * than 100 characters, single-character ASCII or Latin-1 tags, and duplicates
+   * are silently dropped without returning an error.
    *
    * @param string[] $tags
    */
@@ -275,9 +323,9 @@ class VideoSnippet extends \Google\Collection
     return $this->tags;
   }
   /**
-   * A map of thumbnail images associated with the video. For each object in the
-   * map, the key is the name of the thumbnail image, and the value is an object
-   * that contains other information about the thumbnail.
+   * Output only. A map of thumbnail images associated with the video. For each
+   * object in the map, the key is the name of the thumbnail image, and the
+   * value is an object that contains other information about the thumbnail.
    *
    * @param ThumbnailDetails $thumbnails
    */
@@ -293,7 +341,11 @@ class VideoSnippet extends \Google\Collection
     return $this->thumbnails;
   }
   /**
-   * The video's title. @mutable youtube.videos.insert youtube.videos.update
+   * The video's title. The value has a maximum length of 100 characters and can
+   * contain any valid UTF-8 characters except `<` and `>`. You must set a value
+   * for this property if you call [`videos.update`](https://developers.google.c
+   * om/youtube/data/reference/rest/v3/videos/update) and are updating the
+   * `snippet` part of a `video` resource.
    *
    * @param string $title
    */

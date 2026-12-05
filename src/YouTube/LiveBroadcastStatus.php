@@ -24,19 +24,19 @@ class LiveBroadcastStatus extends \Google\Model
    */
   public const LIFE_CYCLE_STATUS_lifeCycleStatusUnspecified = 'lifeCycleStatusUnspecified';
   /**
-   * Incomplete settings, but otherwise valid
+   * Incomplete settings, but otherwise valid.
    */
   public const LIFE_CYCLE_STATUS_created = 'created';
   /**
-   * Complete settings
+   * Complete settings, ready to broadcast.
    */
   public const LIFE_CYCLE_STATUS_ready = 'ready';
   /**
-   * Visible only to partner, may need special UI treatment
+   * The broadcast is visible only to the partner.
    */
   public const LIFE_CYCLE_STATUS_testing = 'testing';
   /**
-   * Viper is recording; this means the "clock" is running
+   * The broadcast is visible to its audience.
    */
   public const LIFE_CYCLE_STATUS_live = 'live';
   /**
@@ -44,15 +44,15 @@ class LiveBroadcastStatus extends \Google\Model
    */
   public const LIFE_CYCLE_STATUS_complete = 'complete';
   /**
-   * This broadcast was removed by admin action
+   * This broadcast was removed by admin action.
    */
   public const LIFE_CYCLE_STATUS_revoked = 'revoked';
   /**
-   * Transition into TESTING has been requested
+   * A state change to testing has been requested.
    */
   public const LIFE_CYCLE_STATUS_testStarting = 'testStarting';
   /**
-   * Transition into LIVE has been requested
+   * A state change to live has been requested.
    */
   public const LIFE_CYCLE_STATUS_liveStarting = 'liveStarting';
   public const LIVE_BROADCAST_PRIORITY_liveBroadcastPriorityUnspecified = 'liveBroadcastPriorityUnspecified';
@@ -77,21 +77,26 @@ class LiveBroadcastStatus extends \Google\Model
    */
   public const RECORDING_STATUS_liveBroadcastRecordingStatusUnspecified = 'liveBroadcastRecordingStatusUnspecified';
   /**
-   * The recording has not yet been started.
+   * The recording has not yet started.
    */
   public const RECORDING_STATUS_notRecording = 'notRecording';
   /**
-   * The recording is currently on.
+   * The recording is active.
    */
   public const RECORDING_STATUS_recording = 'recording';
   /**
-   * The recording is completed, and cannot be started again.
+   * The recording is complete and can't restart.
    */
   public const RECORDING_STATUS_recorded = 'recorded';
   /**
-   * The broadcast's status. The status can be updated using the API's [`liveBro
-   * adcasts.transition`](https://developers.google.com/youtube/data/live/refere
-   * nce/rest/v3/liveBroadcasts/transition) method.
+   * Output only. The broadcast's status, updated using the [`liveBroadcasts.tra
+   * nsition`](https://developers.google.com/youtube/data/reference/rest/v3/live
+   * Broadcasts/transition) method. Valid values are `complete` (the broadcast
+   * is finished), `created` (incomplete settings, but otherwise valid), `live`
+   * (the broadcast is visible to its audience), `liveStarting` (moving into the
+   * `live` state), `ready` (complete settings, ready to start), `revoked`
+   * (removed by admin action), `testStarting` (moving into the `testing`
+   * state), and `testing` (visible only to the partner).
    *
    * @var string
    */
@@ -103,41 +108,52 @@ class LiveBroadcastStatus extends \Google\Model
    */
   public $liveBroadcastPriority;
   /**
-   * Whether the broadcast is made for kids or not, decided by YouTube instead
-   * of the creator. This field is read only.
+   * Whether YouTube designates the broadcast as made for kids. This field is
+   * read-only; setting it in `liveBroadcasts.insert` or changing it in
+   * `liveBroadcasts.update` returns an error.
    *
    * @var bool
    */
   public $madeForKids;
   /**
-   * The broadcast's privacy status. Note that the broadcast represents exactly
-   * one YouTube video, so the privacy settings are identical to those supported
-   * for videos. In addition, you can set this field by modifying the broadcast
-   * resource or by setting the [`privacyStatus`](https://developers.google.com/
-   * youtube/data/reference/rest/v3/videos#status.privacyStatus) field of the
-   * corresponding video resource.
+   * The broadcast's privacy status. Each broadcast represents one YouTube
+   * video, so privacy settings match those supported for videos. You can set
+   * this field by modifying the broadcast resource or by setting the [`privacyS
+   * tatus`](https://developers.google.com/youtube/data/reference/rest/v3/videos
+   * #Video.FIELDS.status) field of the corresponding video resource. Valid
+   * values are `private`, `public`, and `unlisted`.
    *
    * @var string
    */
   public $privacyStatus;
   /**
-   * The broadcast's recording status.
+   * Output only. The broadcast's recording status. Valid values are
+   * `notRecording` (the recording has not started), `recorded` (the recording
+   * is complete and can't restart), and `recording` (the recording is active).
    *
    * @var string
    */
   public $recordingStatus;
   /**
-   * This field will be set to True if the creator declares the broadcast to be
-   * kids only: go/live-cw-work.
+   * Whether the creator declares the broadcast to be made for kids. You can set
+   * this value only when creating a broadcast with `liveBroadcasts.insert`; it
+   * can't be modified in `liveBroadcasts.update`. In `liveBroadcasts.list`
+   * responses, this property is returned only when the request is authorized by
+   * the channel owner.
    *
    * @var bool
    */
   public $selfDeclaredMadeForKids;
 
   /**
-   * The broadcast's status. The status can be updated using the API's [`liveBro
-   * adcasts.transition`](https://developers.google.com/youtube/data/live/refere
-   * nce/rest/v3/liveBroadcasts/transition) method.
+   * Output only. The broadcast's status, updated using the [`liveBroadcasts.tra
+   * nsition`](https://developers.google.com/youtube/data/reference/rest/v3/live
+   * Broadcasts/transition) method. Valid values are `complete` (the broadcast
+   * is finished), `created` (incomplete settings, but otherwise valid), `live`
+   * (the broadcast is visible to its audience), `liveStarting` (moving into the
+   * `live` state), `ready` (complete settings, ready to start), `revoked`
+   * (removed by admin action), `testStarting` (moving into the `testing`
+   * state), and `testing` (visible only to the partner).
    *
    * Accepted values: lifeCycleStatusUnspecified, created, ready, testing, live,
    * complete, revoked, testStarting, liveStarting
@@ -174,8 +190,9 @@ class LiveBroadcastStatus extends \Google\Model
     return $this->liveBroadcastPriority;
   }
   /**
-   * Whether the broadcast is made for kids or not, decided by YouTube instead
-   * of the creator. This field is read only.
+   * Whether YouTube designates the broadcast as made for kids. This field is
+   * read-only; setting it in `liveBroadcasts.insert` or changing it in
+   * `liveBroadcasts.update` returns an error.
    *
    * @param bool $madeForKids
    */
@@ -191,12 +208,12 @@ class LiveBroadcastStatus extends \Google\Model
     return $this->madeForKids;
   }
   /**
-   * The broadcast's privacy status. Note that the broadcast represents exactly
-   * one YouTube video, so the privacy settings are identical to those supported
-   * for videos. In addition, you can set this field by modifying the broadcast
-   * resource or by setting the [`privacyStatus`](https://developers.google.com/
-   * youtube/data/reference/rest/v3/videos#status.privacyStatus) field of the
-   * corresponding video resource.
+   * The broadcast's privacy status. Each broadcast represents one YouTube
+   * video, so privacy settings match those supported for videos. You can set
+   * this field by modifying the broadcast resource or by setting the [`privacyS
+   * tatus`](https://developers.google.com/youtube/data/reference/rest/v3/videos
+   * #Video.FIELDS.status) field of the corresponding video resource. Valid
+   * values are `private`, `public`, and `unlisted`.
    *
    * Accepted values: public, unlisted, private
    *
@@ -214,7 +231,9 @@ class LiveBroadcastStatus extends \Google\Model
     return $this->privacyStatus;
   }
   /**
-   * The broadcast's recording status.
+   * Output only. The broadcast's recording status. Valid values are
+   * `notRecording` (the recording has not started), `recorded` (the recording
+   * is complete and can't restart), and `recording` (the recording is active).
    *
    * Accepted values: liveBroadcastRecordingStatusUnspecified, notRecording,
    * recording, recorded
@@ -233,8 +252,11 @@ class LiveBroadcastStatus extends \Google\Model
     return $this->recordingStatus;
   }
   /**
-   * This field will be set to True if the creator declares the broadcast to be
-   * kids only: go/live-cw-work.
+   * Whether the creator declares the broadcast to be made for kids. You can set
+   * this value only when creating a broadcast with `liveBroadcasts.insert`; it
+   * can't be modified in `liveBroadcasts.update`. In `liveBroadcasts.list`
+   * responses, this property is returned only when the request is authorized by
+   * the channel owner.
    *
    * @param bool $selfDeclaredMadeForKids
    */

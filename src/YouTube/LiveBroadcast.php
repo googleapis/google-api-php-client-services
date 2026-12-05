@@ -34,8 +34,8 @@ class LiveBroadcast extends \Google\Model
    */
   public $id;
   /**
-   * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#liveBroadcast".
+   * Output only. Identifies what kind of resource this is. Value: the fixed
+   * string `"youtube#liveBroadcast"`.
    *
    * @var string
    */
@@ -50,10 +50,9 @@ class LiveBroadcast extends \Google\Model
   protected $statusDataType = '';
 
   /**
-   * The contentDetails object contains information about the event's video
-   * content, such as whether the content can be shown in an embedded video
-   * player or if it will be archived and therefore available for viewing after
-   * the event has concluded.
+   * The `contentDetails` object contains information about the event's video
+   * content, such as whether the content can play in an embedded player or is
+   * recorded so viewers can watch it after the event ends.
    *
    * @param LiveBroadcastContentDetails $contentDetails
    */
@@ -101,8 +100,8 @@ class LiveBroadcast extends \Google\Model
     return $this->id;
   }
   /**
-   * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#liveBroadcast".
+   * Output only. Identifies what kind of resource this is. Value: the fixed
+   * string `"youtube#liveBroadcast"`.
    *
    * @param string $kind
    */
@@ -118,8 +117,9 @@ class LiveBroadcast extends \Google\Model
     return $this->kind;
   }
   /**
-   * The monetizationDetails object contains information about the event's
-   * monetization details.
+   * The `monetizationDetails` object contains monetization details for the
+   * broadcast. This object is available only to channels eligible for
+   * monetization through the YouTube Partner Program (YPP).
    *
    * @param LiveBroadcastMonetizationDetails $monetizationDetails
    */
@@ -135,7 +135,7 @@ class LiveBroadcast extends \Google\Model
     return $this->monetizationDetails;
   }
   /**
-   * The snippet object contains basic details about the event, including its
+   * The `snippet` object contains basic details about the event, including its
    * title, description, start time, and end time.
    *
    * @param LiveBroadcastSnippet $snippet
@@ -152,10 +152,9 @@ class LiveBroadcast extends \Google\Model
     return $this->snippet;
   }
   /**
-   * The statistics object contains info about the event's current stats. These
-   * include concurrent viewers and total chat count. Statistics can change (in
-   * either direction) during the lifetime of an event. Statistics are only
-   * returned while the event is live.
+   * Output only. The `statistics` object contains snapshot statistics for the
+   * broadcast, such as the number of concurrent viewers. Statistics can
+   * increase or decrease over the lifetime of an event.
    *
    * @param LiveBroadcastStatistics $statistics
    */
@@ -171,7 +170,7 @@ class LiveBroadcast extends \Google\Model
     return $this->statistics;
   }
   /**
-   * The status object contains information about the event's status.
+   * The `status` object contains information about the event's status.
    *
    * @param LiveBroadcastStatus $status
    */

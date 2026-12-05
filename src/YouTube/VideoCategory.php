@@ -33,7 +33,7 @@ class VideoCategory extends \Google\Model
   public $id;
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#videoCategory".
+   * `"youtube#videoCategory"`.
    *
    * @var string
    */
@@ -75,7 +75,7 @@ class VideoCategory extends \Google\Model
   }
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#videoCategory".
+   * `"youtube#videoCategory"`.
    *
    * @param string $kind
    */
@@ -91,7 +91,7 @@ class VideoCategory extends \Google\Model
     return $this->kind;
   }
   /**
-   * The snippet object contains basic details about the video category,
+   * The `snippet` object contains basic details about the video category,
    * including its title.
    *
    * @param VideoCategorySnippet $snippet

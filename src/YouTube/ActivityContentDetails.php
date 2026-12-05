@@ -163,7 +163,7 @@ class ActivityContentDetails extends \Google\Model
   /**
    * The `subscription` object contains information about a channel that a user
    * subscribed to. This property is only present if the `snippet.type` is
-   * `subscription`.
+   * `subscription` and the channel's subscriptions are public.
    *
    * @param ActivityContentDetailsSubscription $subscription
    */

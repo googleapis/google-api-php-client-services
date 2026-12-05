@@ -20,20 +20,20 @@ namespace Google\Service\YouTube;
 class ChannelLocalization extends \Google\Model
 {
   /**
-   * The localized strings for channel's description.
+   * The localized channel description.
    *
    * @var string
    */
   public $description;
   /**
-   * The localized strings for channel's title.
+   * The localized channel title.
    *
    * @var string
    */
   public $title;
 
   /**
-   * The localized strings for channel's description.
+   * The localized channel description.
    *
    * @param string $description
    */
@@ -49,7 +49,7 @@ class ChannelLocalization extends \Google\Model
     return $this->description;
   }
   /**
-   * The localized strings for channel's title.
+   * The localized channel title.
    *
    * @param string $title
    */

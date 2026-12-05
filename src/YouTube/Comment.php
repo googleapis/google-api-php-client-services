@@ -33,7 +33,7 @@ class Comment extends \Google\Model
   public $id;
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#comment".
+   * `"youtube#comment"`.
    *
    * @var string
    */
@@ -75,7 +75,7 @@ class Comment extends \Google\Model
   }
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#comment".
+   * `"youtube#comment"`.
    *
    * @param string $kind
    */
@@ -91,7 +91,7 @@ class Comment extends \Google\Model
     return $this->kind;
   }
   /**
-   * The snippet object contains basic details about the comment.
+   * The `snippet` object contains basic details about the comment.
    *
    * @param CommentSnippet $snippet
    */

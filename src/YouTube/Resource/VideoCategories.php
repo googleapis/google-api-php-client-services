@@ -30,18 +30,32 @@ use Google\Service\YouTube\VideoCategoryListResponse;
 class VideoCategories extends \Google\Service\Resource
 {
   /**
-   * Retrieves a list of resources, possibly filtered.
-   * (videoCategories.listVideoCategories)
+   * Returns a list of categories that can be associated with YouTube videos.
+   * Requests don't require OAuth 2.0 authorization; an API key is sufficient. For
+   * error responses, see [videoCategories.list errors](https://developers.google.
+   * com/youtube/data/reference/rest/v3/errors#videoCategories_youtube.videoCatego
+   * ries.list). For code examples, see [videoCategories.list code snippets](https
+   * ://developers.google.com/youtube/data/code_samples/code_snippets?method=video
+   * Categories.list). (videoCategories.listVideoCategories)
    *
-   * @param string|array $part The *part* parameter specifies the videoCategory
-   * resource properties that the API response will include. Set the parameter
-   * value to snippet.
+   * @param string|array $part Required. Specifies the `videoCategory` resource
+   * properties that the API response includes. Valid values are `id` and
+   * `snippet` (the response includes `snippet` even when only `id` is specified).
    * @param array $optParams Optional parameters.
    *
-   * @opt_param string hl
-   * @opt_param string id Returns the video categories with the given IDs for
-   * Stubby or Apiary.
-   * @opt_param string regionCode
+   * @opt_param string hl Specifies the language used for text values in the API
+   * response, such as `snippet.title`. Supported values are the language codes
+   * returned by [`i18nLanguages.list`](https://developers.google.com/youtube/data
+   * /reference/rest/v3/i18nLanguages/list). The default value is `en-US`.
+   * @opt_param string id Specifies a comma-separated list of video category IDs
+   * for the resources to retrieve (without spaces around commas), or specify `id`
+   * multiple times (up to 50 IDs by default). Specify exactly one filter
+   * parameter (`id` or `regionCode`). Unrecognized category IDs are omitted from
+   * the response.
+   * @opt_param string regionCode Instructs the API to return the list of video
+   * categories available in the specified country. The parameter value is an [ISO
+   * 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) country
+   * code. Specify exactly one filter parameter (`id` or `regionCode`).
    * @return VideoCategoryListResponse
    * @throws \Google\Service\Exception
    */

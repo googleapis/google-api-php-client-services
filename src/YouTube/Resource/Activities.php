@@ -30,29 +30,49 @@ use Google\Service\YouTube\ActivityListResponse;
 class Activities extends \Google\Service\Resource
 {
   /**
-   * Retrieves a list of resources, possibly filtered. (activities.listActivities)
+   * Returns a list of channel activity events that match the request criteria.
+   * For example, you can retrieve events associated with a particular channel or
+   * with the authenticated user's channel. Requests that use the `channelId`
+   * filter don't require OAuth 2.0 authorization. Requests that use `mine=true`
+   * or `home=true` require authorization. For method-specific error responses,
+   * see [activities.list errors](https://developers.google.com/youtube/data/refer
+   * ence/rest/v3/errors#activities_youtube.activities.list). For code examples,
+   * see [activities.list code snippets](https://developers.google.com/youtube/dat
+   * a/code_samples/code_snippets?method=activities.list).
+   * (activities.listActivities)
    *
-   * @param string|array $part The *part* parameter specifies a comma-separated
-   * list of one or more activity resource properties that the API response will
-   * include. If the parameter identifies a property that contains child
-   * properties, the child properties will be included in the response. For
-   * example, in an activity resource, the snippet property contains other
-   * properties that identify the type of activity, a display title for the
-   * activity, and so forth. If you set *part=snippet*, the API response will also
-   * contain all of those nested properties.
+   * @param string|array $part Required. Specifies a comma-separated list of one
+   * or more `activity` resource properties that the API response includes. If the
+   * parameter identifies a property that contains child properties, the child
+   * properties are included in the response. For example, in an `activity`
+   * resource, the `snippet` property contains properties that identify the
+   * activity type, display title, and description. Setting `part=snippet` returns
+   * all of those nested properties. Valid values are `contentDetails`, `id`, and
+   * `snippet`.
    * @param array $optParams Optional parameters.
    *
-   * @opt_param string channelId
-   * @opt_param bool home
-   * @opt_param string maxResults The *maxResults* parameter specifies the maximum
-   * number of items that should be returned in the result set.
-   * @opt_param bool mine
-   * @opt_param string pageToken The *pageToken* parameter identifies a specific
+   * @opt_param string channelId Specifies a unique YouTube channel ID to retrieve
+   * that channel's activities. Specify exactly one filter parameter (`channelId`
+   * or `mine`). Requests that specify `channelId` don't require OAuth 2.0
+   * authorization.
+   * @opt_param bool home Deprecated: Home activity feeds are no longer supported;
+   * use `channelId` or `mine` to retrieve a channel's activities instead.
+   * Requires OAuth 2.0 authorization and returns an empty response when set to
+   * `true`.
+   * @opt_param string maxResults Specifies the maximum number of items returned
+   * in the result set. Acceptable values are `0` to `50`, inclusive. The default
+   * value is `5`.
+   * @opt_param bool mine Set this parameter's value to `true` to retrieve a feed
+   * of the authenticated user's activities. Requires OAuth 2.0 authorization.
+   * Specify exactly one filter parameter (`channelId` or `mine`).
+   * @opt_param string pageToken The `pageToken` parameter identifies a specific
    * page in the result set that should be returned. In an API response, the
-   * nextPageToken and prevPageToken properties identify other pages that could be
-   * retrieved.
-   * @opt_param string publishedAfter
-   * @opt_param string publishedBefore
+   * `nextPageToken` and `prevPageToken` properties identify other pages that
+   * could be retrieved.
+   * @opt_param string publishedAfter Specifies the earliest date and time that an
+   * activity must occur to be included in the response.
+   * @opt_param string publishedBefore Specifies the latest date and time before
+   * which an activity must occur to be included in the response.
    * @opt_param string regionCode
    * @return ActivityListResponse
    * @throws \Google\Service\Exception

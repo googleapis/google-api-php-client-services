@@ -27,14 +27,17 @@ class VideoStatistics extends \Google\Model
   public $commentCount;
   /**
    * The number of users who have indicated that they disliked the video by
-   * giving it a negative rating.
+   * giving it a negative rating. The `statistics.dislikeCount` property was
+   * made private as of December 13, 2021. This property is included in an API
+   * response only if the API request is authenticated by the video owner. See
+   * the [revision history](https://developers.google.com/youtube/data/revision_
+   * history#release_notes_12_15_2021) for details.
    *
    * @var string
    */
   public $dislikeCount;
   /**
-   * The number of users who currently have the video marked as a favorite
-   * video.
+   * Deprecated: Effective August 28, 2015, the property value is always `0`.
    *
    * @deprecated
    * @var string
@@ -76,7 +79,11 @@ class VideoStatistics extends \Google\Model
   }
   /**
    * The number of users who have indicated that they disliked the video by
-   * giving it a negative rating.
+   * giving it a negative rating. The `statistics.dislikeCount` property was
+   * made private as of December 13, 2021. This property is included in an API
+   * response only if the API request is authenticated by the video owner. See
+   * the [revision history](https://developers.google.com/youtube/data/revision_
+   * history#release_notes_12_15_2021) for details.
    *
    * @param string $dislikeCount
    */
@@ -92,8 +99,7 @@ class VideoStatistics extends \Google\Model
     return $this->dislikeCount;
   }
   /**
-   * The number of users who currently have the video marked as a favorite
-   * video.
+   * Deprecated: Effective August 28, 2015, the property value is always `0`.
    *
    * @deprecated
    * @param string $favoriteCount

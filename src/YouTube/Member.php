@@ -27,7 +27,7 @@ class Member extends \Google\Model
   public $etag;
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#member".
+   * `"youtube#member"`.
    *
    * @var string
    */
@@ -53,7 +53,7 @@ class Member extends \Google\Model
   }
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#member".
+   * `"youtube#member"`.
    *
    * @param string $kind
    */
@@ -69,7 +69,7 @@ class Member extends \Google\Model
     return $this->kind;
   }
   /**
-   * The snippet object contains basic details about the member.
+   * The `snippet` object contains basic details about the member.
    *
    * @param MemberSnippet $snippet
    */

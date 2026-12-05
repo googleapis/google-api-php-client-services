@@ -34,8 +34,8 @@ class Playlist extends \Google\Model
    */
   public $id;
   /**
-   * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#playlist".
+   * Output only. Identifies what kind of resource this is. Value: the fixed
+   * string `"youtube#playlist"`.
    *
    * @var string
    */
@@ -50,7 +50,8 @@ class Playlist extends \Google\Model
   protected $statusDataType = '';
 
   /**
-   * The contentDetails object contains information like video count.
+   * Output only. The `contentDetails` object contains information about the
+   * playlist content, including the number of videos in the playlist.
    *
    * @param PlaylistContentDetails $contentDetails
    */
@@ -98,8 +99,8 @@ class Playlist extends \Google\Model
     return $this->id;
   }
   /**
-   * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#playlist".
+   * Output only. Identifies what kind of resource this is. Value: the fixed
+   * string `"youtube#playlist"`.
    *
    * @param string $kind
    */
@@ -115,7 +116,11 @@ class Playlist extends \Google\Model
     return $this->kind;
   }
   /**
-   * Localizations for different languages
+   * The `localizations` object encapsulates translations of the playlist's
+   * metadata. Each map key is a [BCP-47](https://www.rfc-
+   * editor.org/info/bcp47/) language code identifying the language of the
+   * localized title and description. Read responses include this object only
+   * when the playlist has a `defaultLanguage` or translations set.
    *
    * @param PlaylistLocalization[] $localizations
    */
@@ -131,8 +136,8 @@ class Playlist extends \Google\Model
     return $this->localizations;
   }
   /**
-   * The player object contains information that you would use to play the
-   * playlist in an embedded player.
+   * Output only. The `player` object contains information that you use to play
+   * the playlist in an embedded player.
    *
    * @param PlaylistPlayer $player
    */
@@ -148,7 +153,7 @@ class Playlist extends \Google\Model
     return $this->player;
   }
   /**
-   * The snippet object contains basic details about the playlist, such as its
+   * The `snippet` object contains basic details about the playlist, such as its
    * title and description.
    *
    * @param PlaylistSnippet $snippet
@@ -165,7 +170,7 @@ class Playlist extends \Google\Model
     return $this->snippet;
   }
   /**
-   * The status object contains status information for the playlist.
+   * The `status` object contains status information for the playlist.
    *
    * @param PlaylistStatus $status
    */

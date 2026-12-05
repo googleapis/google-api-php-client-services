@@ -19,36 +19,53 @@ namespace Google\Service\YouTube;
 
 class InvideoTiming extends \Google\Model
 {
+  /**
+   * The `offsetMs` value specifies a time offset from the start of the video.
+   */
   public const TYPE_offsetFromStart = 'offsetFromStart';
+  /**
+   * The `offsetMs` value specifies a time offset from the end of the video.
+   */
   public const TYPE_offsetFromEnd = 'offsetFromEnd';
   /**
-   * Defines the duration in milliseconds for which the promotion should be
-   * displayed. If missing, the client should use the default.
+   * The length of time, in milliseconds, that the watermark image displays. If
+   * specified, the value must be at least `1000` milliseconds, and when `type`
+   * is `offsetFromEnd`, `durationMs` must not exceed `offsetMs`. If omitted,
+   * the watermark remains visible until the end of the video. If the video has
+   * end screens, the watermark is hidden before they appear, even when
+   * `durationMs` is set.
    *
    * @var string
    */
   public $durationMs;
   /**
-   * Defines the time at which the promotion will appear. Depending on the value
-   * of type the value of the offsetMs field will represent a time offset from
-   * the start or from the end of the video, expressed in milliseconds.
+   * Required. The time offset, in milliseconds, that determines when the
+   * watermark image appears during video playback. Depending on `type`, this
+   * value represents an offset from the start (`offsetFromStart`) or end
+   * (`offsetFromEnd`) of the video. When `type` is `offsetFromEnd`, `offsetMs`
+   * must be at least `1000` milliseconds.
    *
    * @var string
    */
   public $offsetMs;
   /**
-   * Describes a timing type. If the value is offsetFromStart, then the offsetMs
-   * field represents an offset from the start of the video. If the value is
-   * offsetFromEnd, then the offsetMs field represents an offset from the end of
-   * the video.
+   * Required. The timing method that determines when the watermark image
+   * appears during video playback. If the value is `offsetFromStart`,
+   * `offsetMs` represents an offset from the start of the video. If the value
+   * is `offsetFromEnd`, `offsetMs` represents an offset from the end of the
+   * video.
    *
    * @var string
    */
   public $type;
 
   /**
-   * Defines the duration in milliseconds for which the promotion should be
-   * displayed. If missing, the client should use the default.
+   * The length of time, in milliseconds, that the watermark image displays. If
+   * specified, the value must be at least `1000` milliseconds, and when `type`
+   * is `offsetFromEnd`, `durationMs` must not exceed `offsetMs`. If omitted,
+   * the watermark remains visible until the end of the video. If the video has
+   * end screens, the watermark is hidden before they appear, even when
+   * `durationMs` is set.
    *
    * @param string $durationMs
    */
@@ -64,9 +81,11 @@ class InvideoTiming extends \Google\Model
     return $this->durationMs;
   }
   /**
-   * Defines the time at which the promotion will appear. Depending on the value
-   * of type the value of the offsetMs field will represent a time offset from
-   * the start or from the end of the video, expressed in milliseconds.
+   * Required. The time offset, in milliseconds, that determines when the
+   * watermark image appears during video playback. Depending on `type`, this
+   * value represents an offset from the start (`offsetFromStart`) or end
+   * (`offsetFromEnd`) of the video. When `type` is `offsetFromEnd`, `offsetMs`
+   * must be at least `1000` milliseconds.
    *
    * @param string $offsetMs
    */
@@ -82,10 +101,11 @@ class InvideoTiming extends \Google\Model
     return $this->offsetMs;
   }
   /**
-   * Describes a timing type. If the value is offsetFromStart, then the offsetMs
-   * field represents an offset from the start of the video. If the value is
-   * offsetFromEnd, then the offsetMs field represents an offset from the end of
-   * the video.
+   * Required. The timing method that determines when the watermark image
+   * appears during video playback. If the value is `offsetFromStart`,
+   * `offsetMs` represents an offset from the start of the video. If the value
+   * is `offsetFromEnd`, `offsetMs` represents an offset from the end of the
+   * video.
    *
    * Accepted values: offsetFromStart, offsetFromEnd
    *

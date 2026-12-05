@@ -20,32 +20,32 @@ namespace Google\Service\YouTube;
 class LiveChatMemberMilestoneChatDetails extends \Google\Model
 {
   /**
-   * The name of the Level at which the viever is a member. The Level names are
-   * defined by the YouTube channel offering the Membership. In some situations
+   * The name of the level at which the viewer is a member. Level names are
+   * defined by the YouTube channel offering the membership. In some situations
    * this field isn't filled.
    *
    * @var string
    */
   public $memberLevelName;
   /**
-   * The total amount of months (rounded up) the viewer has been a member that
+   * The total number of months (rounded up) the viewer has been a member that
    * granted them this Member Milestone Chat. This is the same number of months
-   * as is being displayed to YouTube users.
+   * displayed to YouTube users.
    *
    * @var string
    */
   public $memberMonth;
   /**
-   * The comment added by the member to this Member Milestone Chat. This field
-   * is empty for messages without a comment from the member.
+   * The comment added by the member to this Member Milestone Chat. Empty for
+   * messages without a comment from the member.
    *
    * @var string
    */
   public $userComment;
 
   /**
-   * The name of the Level at which the viever is a member. The Level names are
-   * defined by the YouTube channel offering the Membership. In some situations
+   * The name of the level at which the viewer is a member. Level names are
+   * defined by the YouTube channel offering the membership. In some situations
    * this field isn't filled.
    *
    * @param string $memberLevelName
@@ -62,9 +62,9 @@ class LiveChatMemberMilestoneChatDetails extends \Google\Model
     return $this->memberLevelName;
   }
   /**
-   * The total amount of months (rounded up) the viewer has been a member that
+   * The total number of months (rounded up) the viewer has been a member that
    * granted them this Member Milestone Chat. This is the same number of months
-   * as is being displayed to YouTube users.
+   * displayed to YouTube users.
    *
    * @param string $memberMonth
    */
@@ -80,8 +80,8 @@ class LiveChatMemberMilestoneChatDetails extends \Google\Model
     return $this->memberMonth;
   }
   /**
-   * The comment added by the member to this Member Milestone Chat. This field
-   * is empty for messages without a comment from the member.
+   * The comment added by the member to this Member Milestone Chat. Empty for
+   * messages without a comment from the member.
    *
    * @param string $userComment
    */

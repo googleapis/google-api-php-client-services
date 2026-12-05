@@ -26,7 +26,9 @@ class VideoAbuseReportReason extends \Google\Model
    */
   public $etag;
   /**
-   * The ID of this abuse report reason.
+   * The ID that YouTube uses to identify the reason. When calling the [`videos.
+   * reportAbuse`](https://developers.google.com/youtube/data/reference/rest/v3/
+   * videos/reportAbuse) method, use this value to set the `reasonId` property.
    *
    * @var string
    */
@@ -58,7 +60,9 @@ class VideoAbuseReportReason extends \Google\Model
     return $this->etag;
   }
   /**
-   * The ID of this abuse report reason.
+   * The ID that YouTube uses to identify the reason. When calling the [`videos.
+   * reportAbuse`](https://developers.google.com/youtube/data/reference/rest/v3/
+   * videos/reportAbuse) method, use this value to set the `reasonId` property.
    *
    * @param string $id
    */

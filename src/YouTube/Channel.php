@@ -60,8 +60,11 @@ class Channel extends \Google\Model
   protected $topicDetailsDataType = '';
 
   /**
-   * The auditionDetails object encapsulates channel data that is relevant for
-   * YouTube Partners during the audition process.
+   * Encapsulates channel data that is relevant for YouTube Partners during the
+   * audit process. Accessing this object requires authorization from the
+   * channel owner with the `youtubepartner-channel-audit` OAuth scope, which is
+   * revoked when an audit decision is made or two weeks after authorization.
+   * Requests for unowned channels return an empty `auditDetails` object.
    *
    * @param ChannelAuditDetails $auditDetails
    */
@@ -111,8 +114,10 @@ class Channel extends \Google\Model
     return $this->contentDetails;
   }
   /**
-   * The contentOwnerDetails object encapsulates channel data that is relevant
-   * for YouTube Partners linked with the channel.
+   * Encapsulates channel data that is relevant for YouTube Partners linked with
+   * the channel. This object's fields are populated only when the request sets
+   * the `onBehalfOfContentOwner` parameter and is authorized by the linked
+   * content owner; other requests return an empty `contentOwnerDetails` object.
    *
    * @param ChannelContentOwnerDetails $contentOwnerDetails
    */
@@ -196,7 +201,10 @@ class Channel extends \Google\Model
     return $this->kind;
   }
   /**
-   * Localizations for different languages
+   * Encapsulates translations of the channel's metadata. The property value is
+   * a map of string keys to objects. Each key is a [BCP-47 language
+   * tag](https://www.rfc-editor.org/info/bcp47) that identifies a language to
+   * which the channel's metadata has been translated.
    *
    * @param ChannelLocalization[] $localizations
    */
@@ -262,8 +270,11 @@ class Channel extends \Google\Model
     return $this->status;
   }
   /**
-   * The topicDetails object encapsulates information about Freebase topics
-   * associated with the channel.
+   * Encapsulates information about topics associated with the channel. Freebase
+   * topic IDs (`topicDetails.topicIds`) were deprecated on November 10, 2016,
+   * as announced in the [API revision history](https://developers.google.com/yo
+   * utube/data/revision_history#release_notes_11_10_2016); use
+   * `topicDetails.topicCategories` instead.
    *
    * @param ChannelTopicDetails $topicDetails
    */

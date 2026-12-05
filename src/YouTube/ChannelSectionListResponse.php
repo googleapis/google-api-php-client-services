@@ -37,7 +37,7 @@ class ChannelSectionListResponse extends \Google\Collection
   protected $itemsDataType = 'array';
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#channelSectionListResponse".
+   * `"youtube#channelSectionListResponse"`.
    *
    * @var string
    */
@@ -85,7 +85,7 @@ class ChannelSectionListResponse extends \Google\Collection
     return $this->eventId;
   }
   /**
-   * A list of ChannelSections that match the request criteria.
+   * A list of channel sections that match the request criteria.
    *
    * @param ChannelSection[] $items
    */
@@ -102,7 +102,7 @@ class ChannelSectionListResponse extends \Google\Collection
   }
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#channelSectionListResponse".
+   * `"youtube#channelSectionListResponse"`.
    *
    * @param string $kind
    */

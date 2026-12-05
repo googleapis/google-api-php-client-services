@@ -38,7 +38,7 @@ class ChannelProfileDetails extends \Google\Model
    */
   public $displayName;
   /**
-   * The channels's avatar URL.
+   * The channel's avatar URL.
    *
    * @var string
    */
@@ -93,7 +93,7 @@ class ChannelProfileDetails extends \Google\Model
     return $this->displayName;
   }
   /**
-   * The channels's avatar URL.
+   * The channel's avatar URL.
    *
    * @param string $profileImageUrl
    */

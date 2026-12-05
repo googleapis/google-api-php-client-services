@@ -38,7 +38,7 @@ class VideoFileDetailsAudioStream extends \Google\Model
    */
   public $codec;
   /**
-   * A value that uniquely identifies a video vendor. Typically, the value is a
+   * A value that uniquely identifies an audio vendor. Typically, the value is a
    * four-letter vendor code.
    *
    * @var string
@@ -94,7 +94,7 @@ class VideoFileDetailsAudioStream extends \Google\Model
     return $this->codec;
   }
   /**
-   * A value that uniquely identifies a video vendor. Typically, the value is a
+   * A value that uniquely identifies an audio vendor. Typically, the value is a
    * four-letter vendor code.
    *
    * @param string $vendor

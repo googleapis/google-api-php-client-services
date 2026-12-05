@@ -20,39 +20,42 @@ namespace Google\Service\YouTube;
 class MonitorStreamInfo extends \Google\Model
 {
   /**
-   * If you have set the [`enableMonitorStream`](https://developers.google.com/y
-   * outube/data/live/reference/rest/v3/liveBroadcasts#contentDetails.monitorStr
-   * eam.enableMonitorStream) property to true, then this property determines
-   * the length of the live broadcast delay.
+   * Length of the live broadcast delay in milliseconds when
+   * `enableMonitorStream` is `true`. The default value is `0`. Nonzero delays
+   * aren't supported with `low` or `ultraLow` latency. This property is
+   * required in `liveBroadcasts.update` when `part` includes `contentDetails`
+   * and `enableMonitorStream` is `true`.
    *
    * @var string
    */
   public $broadcastStreamDelayMs;
   /**
-   * HTML code that embeds a player that plays the monitor stream.
+   * Output only. HTML code that embeds a player for the monitor stream,
+   * populated when `enableMonitorStream` is `true`.
    *
    * @var string
    */
   public $embedHtml;
   /**
-   * This value determines whether the monitor stream is enabled for the
-   * broadcast. If the monitor stream is enabled, then YouTube will broadcast
-   * the event content on a special stream intended only for the broadcaster's
-   * consumption. The broadcaster can use the stream to review the event content
-   * and also to identify the optimal times to insert cuepoints. You need to set
-   * this value to true if you intend to have a broadcast delay for your event.
-   * *Note:* This property cannot be updated once the broadcast is in the
-   * testing or live state.
+   * Whether the monitor stream is enabled for the broadcast. When `true` (the
+   * default), YouTube streams event content to a special stream visible only to
+   * the broadcaster so you can review the video before going live, and you must
+   * change the broadcast status to `testing` before moving to `live`. Set this
+   * to `true` to use `broadcastStreamDelayMs`. When `false`, you can move
+   * directly to `live`. This property is required in `liveBroadcasts.update`
+   * when `part` includes `contentDetails`, and can't be modified once `testing`
+   * or `live` starts.
    *
    * @var bool
    */
   public $enableMonitorStream;
 
   /**
-   * If you have set the [`enableMonitorStream`](https://developers.google.com/y
-   * outube/data/live/reference/rest/v3/liveBroadcasts#contentDetails.monitorStr
-   * eam.enableMonitorStream) property to true, then this property determines
-   * the length of the live broadcast delay.
+   * Length of the live broadcast delay in milliseconds when
+   * `enableMonitorStream` is `true`. The default value is `0`. Nonzero delays
+   * aren't supported with `low` or `ultraLow` latency. This property is
+   * required in `liveBroadcasts.update` when `part` includes `contentDetails`
+   * and `enableMonitorStream` is `true`.
    *
    * @param string $broadcastStreamDelayMs
    */
@@ -68,7 +71,8 @@ class MonitorStreamInfo extends \Google\Model
     return $this->broadcastStreamDelayMs;
   }
   /**
-   * HTML code that embeds a player that plays the monitor stream.
+   * Output only. HTML code that embeds a player for the monitor stream,
+   * populated when `enableMonitorStream` is `true`.
    *
    * @param string $embedHtml
    */
@@ -84,14 +88,14 @@ class MonitorStreamInfo extends \Google\Model
     return $this->embedHtml;
   }
   /**
-   * This value determines whether the monitor stream is enabled for the
-   * broadcast. If the monitor stream is enabled, then YouTube will broadcast
-   * the event content on a special stream intended only for the broadcaster's
-   * consumption. The broadcaster can use the stream to review the event content
-   * and also to identify the optimal times to insert cuepoints. You need to set
-   * this value to true if you intend to have a broadcast delay for your event.
-   * *Note:* This property cannot be updated once the broadcast is in the
-   * testing or live state.
+   * Whether the monitor stream is enabled for the broadcast. When `true` (the
+   * default), YouTube streams event content to a special stream visible only to
+   * the broadcaster so you can review the video before going live, and you must
+   * change the broadcast status to `testing` before moving to `live`. Set this
+   * to `true` to use `broadcastStreamDelayMs`. When `false`, you can move
+   * directly to `live`. This property is required in `liveBroadcasts.update`
+   * when `part` includes `contentDetails`, and can't be modified once `testing`
+   * or `live` starts.
    *
    * @param bool $enableMonitorStream
    */

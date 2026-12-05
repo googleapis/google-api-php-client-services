@@ -37,13 +37,13 @@ class PlaylistListResponse extends \Google\Collection
   protected $itemsDataType = 'array';
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#playlistListResponse".
+   * `"youtube#playlistListResponse"`.
    *
    * @var string
    */
   public $kind;
   /**
-   * The token that can be used as the value of the pageToken parameter to
+   * The token that can be used as the value of the `pageToken` parameter to
    * retrieve the next page in the result set.
    *
    * @var string
@@ -52,7 +52,7 @@ class PlaylistListResponse extends \Google\Collection
   protected $pageInfoType = PageInfo::class;
   protected $pageInfoDataType = '';
   /**
-   * The token that can be used as the value of the pageToken parameter to
+   * The token that can be used as the value of the `pageToken` parameter to
    * retrieve the previous page in the result set.
    *
    * @var string
@@ -61,7 +61,7 @@ class PlaylistListResponse extends \Google\Collection
   protected $tokenPaginationType = TokenPagination::class;
   protected $tokenPaginationDataType = '';
   /**
-   * The visitorId identifies the visitor.
+   * Identifies the visitor.
    *
    * @deprecated
    * @var string
@@ -103,7 +103,7 @@ class PlaylistListResponse extends \Google\Collection
     return $this->eventId;
   }
   /**
-   * A list of playlists that match the request criteria
+   * A list of playlists that match the request criteria.
    *
    * @param Playlist[] $items
    */
@@ -120,7 +120,7 @@ class PlaylistListResponse extends \Google\Collection
   }
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#playlistListResponse".
+   * `"youtube#playlistListResponse"`.
    *
    * @param string $kind
    */
@@ -136,7 +136,7 @@ class PlaylistListResponse extends \Google\Collection
     return $this->kind;
   }
   /**
-   * The token that can be used as the value of the pageToken parameter to
+   * The token that can be used as the value of the `pageToken` parameter to
    * retrieve the next page in the result set.
    *
    * @param string $nextPageToken
@@ -153,7 +153,7 @@ class PlaylistListResponse extends \Google\Collection
     return $this->nextPageToken;
   }
   /**
-   * General pagination information.
+   * Encapsulates paging information for the result set.
    *
    * @param PageInfo $pageInfo
    */
@@ -169,7 +169,7 @@ class PlaylistListResponse extends \Google\Collection
     return $this->pageInfo;
   }
   /**
-   * The token that can be used as the value of the pageToken parameter to
+   * The token that can be used as the value of the `pageToken` parameter to
    * retrieve the previous page in the result set.
    *
    * @param string $prevPageToken
@@ -202,7 +202,7 @@ class PlaylistListResponse extends \Google\Collection
     return $this->tokenPagination;
   }
   /**
-   * The visitorId identifies the visitor.
+   * Identifies the visitor.
    *
    * @deprecated
    * @param string $visitorId

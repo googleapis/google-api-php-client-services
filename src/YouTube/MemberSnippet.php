@@ -20,7 +20,7 @@ namespace Google\Service\YouTube;
 class MemberSnippet extends \Google\Model
 {
   /**
-   * The id of the channel that's offering memberships.
+   * The YouTube channel ID of the creator that offers memberships.
    *
    * @var string
    */
@@ -31,7 +31,7 @@ class MemberSnippet extends \Google\Model
   protected $membershipsDetailsDataType = '';
 
   /**
-   * The id of the channel that's offering memberships.
+   * The YouTube channel ID of the creator that offers memberships.
    *
    * @param string $creatorChannelId
    */
@@ -47,7 +47,14 @@ class MemberSnippet extends \Google\Model
     return $this->creatorChannelId;
   }
   /**
-   * Details about the member.
+   * Profile data about the YouTube channel paying for the membership. A channel
+   * can have members whose profile data is unavailable (for example, members
+   * who deleted their channels while still paying for memberships). API
+   * responses include `member` resources for those members to keep counts
+   * accurate, omitting `memberDetails` (so `channelId` isn't available as a
+   * unique identifier) while still populating `membershipsDetails`. When
+   * populated, `memberDetails.displayName` returns the member channel's
+   * `@handle`, and `memberDetails.channelId` uniquely identifies the member.
    *
    * @param ChannelProfileDetails $memberDetails
    */
@@ -63,7 +70,7 @@ class MemberSnippet extends \Google\Model
     return $this->memberDetails;
   }
   /**
-   * Details about the user's membership.
+   * Membership details for the member channel.
    *
    * @param MembershipsDetails $membershipsDetails
    */

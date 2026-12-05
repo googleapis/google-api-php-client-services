@@ -20,13 +20,15 @@ namespace Google\Service\YouTube;
 class InvideoBranding extends \Google\Model
 {
   /**
-   * The bytes the uploaded image. Only used in api to youtube communication.
+   * Ignored in API requests. To set a watermark image, upload the image as
+   * media content with `watermarks.set`.
    *
    * @var string
    */
   public $imageBytes;
   /**
-   * The url of the uploaded image. Only used in apiary to api communication.
+   * The URL of the uploaded watermark image. Ignored in `watermarks.set`
+   * requests; upload the image as media content instead.
    *
    * @var string
    */
@@ -34,8 +36,10 @@ class InvideoBranding extends \Google\Model
   protected $positionType = InvideoPosition::class;
   protected $positionDataType = '';
   /**
-   * The channel to which this branding links. If not present it defaults to the
-   * current channel.
+   * The YouTube channel ID of the channel that the watermark image links to. If
+   * omitted, the watermark links to the channel specified by the `channelId`
+   * query parameter. If set to a different channel ID, the authenticated user
+   * must also have write permission on that target channel.
    *
    * @var string
    */
@@ -44,7 +48,8 @@ class InvideoBranding extends \Google\Model
   protected $timingDataType = '';
 
   /**
-   * The bytes the uploaded image. Only used in api to youtube communication.
+   * Ignored in API requests. To set a watermark image, upload the image as
+   * media content with `watermarks.set`.
    *
    * @param string $imageBytes
    */
@@ -60,7 +65,8 @@ class InvideoBranding extends \Google\Model
     return $this->imageBytes;
   }
   /**
-   * The url of the uploaded image. Only used in apiary to api communication.
+   * The URL of the uploaded watermark image. Ignored in `watermarks.set`
+   * requests; upload the image as media content instead.
    *
    * @param string $imageUrl
    */
@@ -95,8 +101,10 @@ class InvideoBranding extends \Google\Model
     return $this->position;
   }
   /**
-   * The channel to which this branding links. If not present it defaults to the
-   * current channel.
+   * The YouTube channel ID of the channel that the watermark image links to. If
+   * omitted, the watermark links to the channel specified by the `channelId`
+   * query parameter. If set to a different channel ID, the authenticated user
+   * must also have write permission on that target channel.
    *
    * @param string $targetChannelId
    */
@@ -112,7 +120,8 @@ class InvideoBranding extends \Google\Model
     return $this->targetChannelId;
   }
   /**
-   * The temporal position within the video where watermark will be displayed.
+   * Required. The temporal position within a video where the watermark image
+   * displays.
    *
    * @param InvideoTiming $timing
    */

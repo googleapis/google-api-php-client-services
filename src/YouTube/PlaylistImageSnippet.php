@@ -20,36 +20,43 @@ namespace Google\Service\YouTube;
 class PlaylistImageSnippet extends \Google\Model
 {
   /**
-   * The main image that will be used for this playlist.
+   * The main custom thumbnail image for the playlist.
    */
   public const TYPE_hero = 'hero';
   /**
-   * The image height.
+   * Read-only. The image height, in pixels. The server computes this value from
+   * the uploaded image and rejects requests that specify it on insert or
+   * update.
    *
    * @var int
    */
   public $height;
   /**
-   * The Playlist ID of the playlist this image is associated with.
+   * The ID of the playlist that this image is associated with.
    *
    * @var string
    */
   public $playlistId;
   /**
-   * The image type.
+   * The image type. `hero` identifies the main custom thumbnail image for the
+   * playlist.
    *
    * @var string
    */
   public $type;
   /**
-   * The image width.
+   * Read-only. The image width, in pixels. The server computes this value from
+   * the uploaded image and rejects requests that specify it on insert or
+   * update.
    *
    * @var int
    */
   public $width;
 
   /**
-   * The image height.
+   * Read-only. The image height, in pixels. The server computes this value from
+   * the uploaded image and rejects requests that specify it on insert or
+   * update.
    *
    * @param int $height
    */
@@ -65,7 +72,7 @@ class PlaylistImageSnippet extends \Google\Model
     return $this->height;
   }
   /**
-   * The Playlist ID of the playlist this image is associated with.
+   * The ID of the playlist that this image is associated with.
    *
    * @param string $playlistId
    */
@@ -81,7 +88,8 @@ class PlaylistImageSnippet extends \Google\Model
     return $this->playlistId;
   }
   /**
-   * The image type.
+   * The image type. `hero` identifies the main custom thumbnail image for the
+   * playlist.
    *
    * Accepted values: hero
    *
@@ -99,7 +107,9 @@ class PlaylistImageSnippet extends \Google\Model
     return $this->type;
   }
   /**
-   * The image width.
+   * Read-only. The image width, in pixels. The server computes this value from
+   * the uploaded image and rejects requests that specify it on insert or
+   * update.
    *
    * @param int $width
    */

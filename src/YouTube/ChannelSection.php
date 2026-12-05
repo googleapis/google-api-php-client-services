@@ -35,7 +35,7 @@ class ChannelSection extends \Google\Model
   public $id;
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#channelSection".
+   * `"youtube#channelSection"`.
    *
    * @var string
    */
@@ -48,7 +48,7 @@ class ChannelSection extends \Google\Model
   protected $targetingDataType = '';
 
   /**
-   * The contentDetails object contains details about the channel section
+   * The `contentDetails` object contains details about the channel section's
    * content, such as a list of playlists or channels featured in the section.
    *
    * @param ChannelSectionContentDetails $contentDetails
@@ -98,7 +98,7 @@ class ChannelSection extends \Google\Model
   }
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#channelSection".
+   * `"youtube#channelSection"`.
    *
    * @param string $kind
    */
@@ -132,8 +132,8 @@ class ChannelSection extends \Google\Model
     return $this->localizations;
   }
   /**
-   * The snippet object contains basic details about the channel section, such
-   * as its type, style and title.
+   * The `snippet` object contains basic details about the channel section, such
+   * as its type, title, and position.
    *
    * @param ChannelSectionSnippet $snippet
    */

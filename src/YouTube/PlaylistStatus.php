@@ -25,20 +25,33 @@ class PlaylistStatus extends \Google\Model
   public const PRIVACY_STATUS_unlisted = 'unlisted';
   public const PRIVACY_STATUS_private = 'private';
   /**
-   * The playlist's podcast status.
+   * The playlist's podcast status. When set to `enabled`, the playlist is
+   * marked as a podcast show. This property is writable only in [`playlists.upd
+   * ate`](https://developers.google.com/youtube/data/reference/rest/v3/playlist
+   * s/update) requests. Before setting `podcastStatus` to `enabled`, the
+   * playlist must have a square [playlist image](https://developers.google.com/
+   * youtube/data/reference/rest/v3/playlistImages/insert) (aspect ratio within
+   * 5% of 1:1), or the API returns `400 failedPrecondition`.
    *
    * @var string
    */
   public $podcastStatus;
   /**
-   * The playlist's privacy status.
+   * The playlist's privacy status. Defaults to `private` when omitted in a
+   * `playlists.insert` request.
    *
    * @var string
    */
   public $privacyStatus;
 
   /**
-   * The playlist's podcast status.
+   * The playlist's podcast status. When set to `enabled`, the playlist is
+   * marked as a podcast show. This property is writable only in [`playlists.upd
+   * ate`](https://developers.google.com/youtube/data/reference/rest/v3/playlist
+   * s/update) requests. Before setting `podcastStatus` to `enabled`, the
+   * playlist must have a square [playlist image](https://developers.google.com/
+   * youtube/data/reference/rest/v3/playlistImages/insert) (aspect ratio within
+   * 5% of 1:1), or the API returns `400 failedPrecondition`.
    *
    * Accepted values: enabled, disabled
    *
@@ -56,7 +69,8 @@ class PlaylistStatus extends \Google\Model
     return $this->podcastStatus;
   }
   /**
-   * The playlist's privacy status.
+   * The playlist's privacy status. Defaults to `private` when omitted in a
+   * `playlists.insert` request.
    *
    * Accepted values: public, unlisted, private
    *

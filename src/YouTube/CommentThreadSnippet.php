@@ -20,23 +20,23 @@ namespace Google\Service\YouTube;
 class CommentThreadSnippet extends \Google\Model
 {
   /**
-   * Whether the current viewer of the thread can reply to it. This is viewer
-   * specific - other viewers may see a different value for this field.
+   * Indicates whether the viewer can reply to the thread. This value is viewer-
+   * specific; other viewers might see a different value.
    *
    * @var bool
    */
   public $canReply;
   /**
-   * The YouTube channel the comments in the thread refer to or the channel with
-   * the video the comments refer to. If neither video_id nor post_id is set the
-   * comments refer to the channel itself.
+   * The YouTube channel associated with the comments in the thread. The
+   * `snippet.videoId` or `snippet.postId` property identifies the video or
+   * post.
    *
    * @var string
    */
   public $channelId;
   /**
-   * Whether the thread (and therefore all its comments) is visible to all
-   * YouTube users.
+   * Indicates whether the thread, including all of its comments and replies, is
+   * visible to all YouTube users. Always `true`.
    *
    * @var bool
    */
@@ -44,7 +44,8 @@ class CommentThreadSnippet extends \Google\Model
   protected $topLevelCommentType = Comment::class;
   protected $topLevelCommentDataType = '';
   /**
-   * The total number of replies (not including the top level comment).
+   * The total number of replies submitted in response to the top-level comment
+   * (excluding the top-level comment itself).
    *
    * @var string
    */
@@ -57,8 +58,8 @@ class CommentThreadSnippet extends \Google\Model
   public $videoId;
 
   /**
-   * Whether the current viewer of the thread can reply to it. This is viewer
-   * specific - other viewers may see a different value for this field.
+   * Indicates whether the viewer can reply to the thread. This value is viewer-
+   * specific; other viewers might see a different value.
    *
    * @param bool $canReply
    */
@@ -74,9 +75,9 @@ class CommentThreadSnippet extends \Google\Model
     return $this->canReply;
   }
   /**
-   * The YouTube channel the comments in the thread refer to or the channel with
-   * the video the comments refer to. If neither video_id nor post_id is set the
-   * comments refer to the channel itself.
+   * The YouTube channel associated with the comments in the thread. The
+   * `snippet.videoId` or `snippet.postId` property identifies the video or
+   * post.
    *
    * @param string $channelId
    */
@@ -92,8 +93,8 @@ class CommentThreadSnippet extends \Google\Model
     return $this->channelId;
   }
   /**
-   * Whether the thread (and therefore all its comments) is visible to all
-   * YouTube users.
+   * Indicates whether the thread, including all of its comments and replies, is
+   * visible to all YouTube users. Always `true`.
    *
    * @param bool $isPublic
    */
@@ -109,7 +110,7 @@ class CommentThreadSnippet extends \Google\Model
     return $this->isPublic;
   }
   /**
-   * The top level comment of this thread.
+   * The thread's top-level comment.
    *
    * @param Comment $topLevelComment
    */
@@ -125,7 +126,8 @@ class CommentThreadSnippet extends \Google\Model
     return $this->topLevelComment;
   }
   /**
-   * The total number of replies (not including the top level comment).
+   * The total number of replies submitted in response to the top-level comment
+   * (excluding the top-level comment itself).
    *
    * @param string $totalReplyCount
    */

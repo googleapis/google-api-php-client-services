@@ -37,7 +37,7 @@ class ThumbnailSetResponse extends \Google\Collection
   protected $itemsDataType = 'array';
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#thumbnailSetResponse".
+   * `"youtube#thumbnailSetResponse"`.
    *
    * @var string
    */
@@ -102,7 +102,7 @@ class ThumbnailSetResponse extends \Google\Collection
   }
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#thumbnailSetResponse".
+   * `"youtube#thumbnailSetResponse"`.
    *
    * @param string $kind
    */
