@@ -10,7 +10,7 @@ on:
 name: codegen
 jobs:
   discovery:
-    uses: googleapis/discovery-artifact-manager/.github/workflows/list-services.yml@40a6c833f32972556b52c9d2af3be1b8612b229e # master
+    uses: googleapis/discovery-artifact-manager/.github/workflows/list-services.yml@b547f0f92e8f82165cad1f159e9360ad18327f00 # master
   batch:
     runs-on: ubuntu-26.04
     needs: discovery
