@@ -53,8 +53,7 @@ class InterconnectGroupsListResponse extends \Google\Collection
    */
   public $selfLink;
   /**
-   * Output only. [Output Only] Unreachable resources. end_interface:
-   * MixerListResponseWithEtagBuilder
+   * Output only. [Output Only] Unreachable resources.
    *
    * @var string[]
    */
@@ -159,8 +158,7 @@ class InterconnectGroupsListResponse extends \Google\Collection
     return $this->selfLink;
   }
   /**
-   * Output only. [Output Only] Unreachable resources. end_interface:
-   * MixerListResponseWithEtagBuilder
+   * Output only. [Output Only] Unreachable resources.
    *
    * @param string[] $unreachables
    */

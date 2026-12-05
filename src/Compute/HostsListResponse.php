@@ -55,7 +55,7 @@ class HostsListResponse extends \Google\Collection
    */
   public $selfLink;
   /**
-   * Unreachable resources. end_interface: MixerListResponseWithEtagBuilder
+   * Unreachable resources.
    *
    * @var string[]
    */
@@ -162,7 +162,7 @@ class HostsListResponse extends \Google\Collection
     return $this->selfLink;
   }
   /**
-   * Unreachable resources. end_interface: MixerListResponseWithEtagBuilder
+   * Unreachable resources.
    *
    * @param string[] $unreachables
    */
