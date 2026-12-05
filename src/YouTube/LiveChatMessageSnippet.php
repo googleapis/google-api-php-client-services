@@ -20,15 +20,47 @@ namespace Google\Service\YouTube;
 class LiveChatMessageSnippet extends \Google\Model
 {
   public const TYPE_invalidType = 'invalidType';
+  /**
+   * A user sent a text message.
+   */
   public const TYPE_textMessageEvent = 'textMessageEvent';
+  /**
+   * Signifies that a message was deleted after creation.
+   */
   public const TYPE_tombstone = 'tombstone';
+  /**
+   * Deprecated: Fan Funding events are no longer returned.
+   *
+   * @deprecated
+   */
   public const TYPE_fanFundingEvent = 'fanFundingEvent';
+  /**
+   * Legacy event type no longer emitted by the API.
+   */
   public const TYPE_chatEndedEvent = 'chatEndedEvent';
+  /**
+   * The chat entered members-only mode.
+   */
   public const TYPE_sponsorOnlyModeStartedEvent = 'sponsorOnlyModeStartedEvent';
+  /**
+   * The chat exited members-only mode.
+   */
   public const TYPE_sponsorOnlyModeEndedEvent = 'sponsorOnlyModeEndedEvent';
+  /**
+   * A viewer joined or upgraded a channel membership.
+   */
   public const TYPE_newSponsorEvent = 'newSponsorEvent';
+  /**
+   * A channel member sent a Member Milestone Chat.
+   */
   public const TYPE_memberMilestoneChatEvent = 'memberMilestoneChatEvent';
+  /**
+   * A user purchased gift memberships for other viewers.
+   */
   public const TYPE_membershipGiftingEvent = 'membershipGiftingEvent';
+  /**
+   * A viewer received a gift membership.
+   */
   public const TYPE_giftMembershipReceivedEvent = 'giftMembershipReceivedEvent';
   /**
    * @deprecated
@@ -38,34 +70,49 @@ class LiveChatMessageSnippet extends \Google\Model
    * @deprecated
    */
   public const TYPE_messageRetractedEvent = 'messageRetractedEvent';
+  /**
+   * A moderator banned or timed out a user.
+   */
   public const TYPE_userBannedEvent = 'userBannedEvent';
+  /**
+   * A user purchased a Super Chat.
+   */
   public const TYPE_superChatEvent = 'superChatEvent';
+  /**
+   * A user purchased a Super Sticker.
+   */
   public const TYPE_superStickerEvent = 'superStickerEvent';
+  /**
+   * A live poll was created or closed.
+   */
   public const TYPE_pollEvent = 'pollEvent';
   /**
    * A virtual gift sent by a viewer to support a creator.
    */
   public const TYPE_giftEvent = 'giftEvent';
   /**
-   * The ID of the user that authored this message, this field is not always
-   * filled. textMessageEvent - the user that wrote the message fanFundingEvent
-   * - the user that funded the broadcast newSponsorEvent - the user that just
-   * became a sponsor memberMilestoneChatEvent - the member that sent the
-   * message membershipGiftingEvent - the user that made the purchase
-   * giftMembershipReceivedEvent - the user that received the gift membership
-   * messageDeletedEvent - the moderator that took the action. Unused.
-   * messageRetractedEvent - the author that retracted their message. Unused.
-   * userBannedEvent - the moderator that took the action superChatEvent - the
-   * user that made the purchase superStickerEvent - the user that made the
-   * purchase pollEvent - the user that created the poll
+   * Output only. The ID of the user associated with authoring this message.
+   * This field is populated based on `snippet.type`: * `textMessageEvent`: The
+   * user who wrote the message. * `tombstone`: The original author of the
+   * deleted message. * `sponsorOnlyModeStartedEvent` and
+   * `sponsorOnlyModeEndedEvent`: The channel owner. * `superChatEvent`: The
+   * user who purchased the Super Chat. * `superStickerEvent`: The user who
+   * purchased the Super Sticker. * `newSponsorEvent`: The user who joined or
+   * upgraded a membership. * `memberMilestoneChatEvent`: The member who sent
+   * the milestone message. * `membershipGiftingEvent`: The user who purchased
+   * the gift memberships. * `giftMembershipReceivedEvent`: The user who
+   * received the gift membership. * `userBannedEvent`: The moderator who took
+   * the ban or timeout action. * `pollEvent`: The user who created the poll. *
+   * `giftEvent`: The user who sent the gift. * `fanFundingEvent` (deprecated):
+   * The user who funded the broadcast.
    *
    * @var string
    */
   public $authorChannelId;
   /**
-   * Contains a string that can be displayed to the user. If this field is not
-   * present the message is silent, at the moment only messages of type
-   * TOMBSTONE and CHAT_ENDED_EVENT are silent.
+   * Output only. Contains a string that can be displayed to users. Omitted for
+   * silent events that have no display message, such as `tombstone`,
+   * `userBannedEvent`, and `pollEvent`.
    *
    * @var string
    */
@@ -77,12 +124,21 @@ class LiveChatMessageSnippet extends \Google\Model
   protected $giftMembershipReceivedDetailsType = LiveChatGiftMembershipReceivedDetails::class;
   protected $giftMembershipReceivedDetailsDataType = '';
   /**
-   * Whether the message has display content that should be displayed to users.
+   * Output only. Whether the message has display content that should be
+   * displayed to users.
    *
    * @var bool
    */
   public $hasDisplayContent;
   /**
+   * The ID that uniquely identifies the live chat associated with this message.
+   * The live chat ID for a broadcast appears in the [liveBroadcast](https://dev
+   * elopers.google.com/youtube/data/reference/rest/v3/liveBroadcasts#LiveBroadc
+   * ast) resource's `snippet.liveChatId` property or the [video](https://develo
+   * pers.google.com/youtube/data/reference/rest/v3/videos#Video.FIELDS.live_str
+   * eaming_details) resource's `liveStreamingDetails.activeLiveChatId`
+   * property.
+   *
    * @var string
    */
   public $liveChatId;
@@ -111,8 +167,36 @@ class LiveChatMessageSnippet extends \Google\Model
   protected $textMessageDetailsType = LiveChatTextMessageDetails::class;
   protected $textMessageDetailsDataType = '';
   /**
-   * The type of message, this will always be present, it determines the
-   * contents of the message as well as which fields will be present.
+   * The type of message. This property is always present and determines the
+   * contents of the message and which fields appear in the resource. *
+   * `textMessageEvent`: A user sent a text message. * `tombstone`: Signifies
+   * that a message used to exist with this ID and publish time, but has since
+   * been deleted. Only `snippet.liveChatId`, `snippet.type`,
+   * `snippet.authorChannelId`, and `snippet.publishedAt` are populated. Removed
+   * `superChatEvent`, `superStickerEvent`, `newSponsorEvent`,
+   * `membershipGiftingEvent`, `giftMembershipReceivedEvent`, and `giftEvent`
+   * messages are omitted instead of returning tombstones; removed
+   * `memberMilestoneChatEvent` messages return tombstones. * `fanFundingEvent`:
+   * Deprecated. As of February 28, 2017, `liveChatMessage` resources no longer
+   * return Fan Funding events. * `chatEndedEvent`: Legacy event type no longer
+   * emitted by the API. Once a live chat ends, requests return HTTP 403
+   * `liveChatEnded`. * `sponsorOnlyModeStartedEvent`: The chat entered members-
+   * only mode, restricting new messages to channel members. Includes localized
+   * text in `snippet.displayMessage`. * `sponsorOnlyModeEndedEvent`: The chat
+   * exited members-only mode, allowing non-members to send messages. Includes
+   * localized text in `snippet.displayMessage`. * `newSponsorEvent`: A viewer
+   * joined or upgraded a channel membership. `snippet.authorChannelId` and
+   * `authorDetails` identify the member. * `memberMilestoneChatEvent`: A
+   * channel member sent a [Member Milestone
+   * Chat](https://support.google.com/youtube/answer/9072033#zippy=%2Cother-
+   * updates%2Cmonetization). * `membershipGiftingEvent`: A user purchased gift
+   * memberships for other viewers. * `giftMembershipReceivedEvent`: A viewer
+   * received a gift membership. * `userBannedEvent`: A moderator banned or
+   * timed out a user. `snippet.authorChannelId` and `authorDetails` identify
+   * the moderator. * `superChatEvent`: A user purchased a Super Chat. *
+   * `superStickerEvent`: A user purchased a Super Sticker. * `pollEvent`: A
+   * live poll was created or closed. * `giftEvent`: A user redeemed Jewels for
+   * a virtual gift.
    *
    * @var string
    */
@@ -121,17 +205,20 @@ class LiveChatMessageSnippet extends \Google\Model
   protected $userBannedDetailsDataType = '';
 
   /**
-   * The ID of the user that authored this message, this field is not always
-   * filled. textMessageEvent - the user that wrote the message fanFundingEvent
-   * - the user that funded the broadcast newSponsorEvent - the user that just
-   * became a sponsor memberMilestoneChatEvent - the member that sent the
-   * message membershipGiftingEvent - the user that made the purchase
-   * giftMembershipReceivedEvent - the user that received the gift membership
-   * messageDeletedEvent - the moderator that took the action. Unused.
-   * messageRetractedEvent - the author that retracted their message. Unused.
-   * userBannedEvent - the moderator that took the action superChatEvent - the
-   * user that made the purchase superStickerEvent - the user that made the
-   * purchase pollEvent - the user that created the poll
+   * Output only. The ID of the user associated with authoring this message.
+   * This field is populated based on `snippet.type`: * `textMessageEvent`: The
+   * user who wrote the message. * `tombstone`: The original author of the
+   * deleted message. * `sponsorOnlyModeStartedEvent` and
+   * `sponsorOnlyModeEndedEvent`: The channel owner. * `superChatEvent`: The
+   * user who purchased the Super Chat. * `superStickerEvent`: The user who
+   * purchased the Super Sticker. * `newSponsorEvent`: The user who joined or
+   * upgraded a membership. * `memberMilestoneChatEvent`: The member who sent
+   * the milestone message. * `membershipGiftingEvent`: The user who purchased
+   * the gift memberships. * `giftMembershipReceivedEvent`: The user who
+   * received the gift membership. * `userBannedEvent`: The moderator who took
+   * the ban or timeout action. * `pollEvent`: The user who created the poll. *
+   * `giftEvent`: The user who sent the gift. * `fanFundingEvent` (deprecated):
+   * The user who funded the broadcast.
    *
    * @param string $authorChannelId
    */
@@ -147,9 +234,9 @@ class LiveChatMessageSnippet extends \Google\Model
     return $this->authorChannelId;
   }
   /**
-   * Contains a string that can be displayed to the user. If this field is not
-   * present the message is silent, at the moment only messages of type
-   * TOMBSTONE and CHAT_ENDED_EVENT are silent.
+   * Output only. Contains a string that can be displayed to users. Omitted for
+   * silent events that have no display message, such as `tombstone`,
+   * `userBannedEvent`, and `pollEvent`.
    *
    * @param string $displayMessage
    */
@@ -165,8 +252,9 @@ class LiveChatMessageSnippet extends \Google\Model
     return $this->displayMessage;
   }
   /**
-   * Details about the funding event, this is only set if the type is
-   * `fanFundingEvent`.
+   * Output only. Deprecated: As of February 28, 2017, `liveChatMessage`
+   * resources no longer return details for Fan Funding events. Only set if
+   * `snippet.type` is `fanFundingEvent`.
    *
    * @deprecated
    * @param LiveChatFanFundingEventDetails $fanFundingEventDetails
@@ -184,7 +272,8 @@ class LiveChatMessageSnippet extends \Google\Model
     return $this->fanFundingEventDetails;
   }
   /**
-   * Details about the gift event, this is only set if the type is `giftEvent`.
+   * Output only. Details about the gift event. Only set if `snippet.type` is
+   * `giftEvent`.
    *
    * @param LiveChatGiftDetails $giftDetails
    */
@@ -200,8 +289,8 @@ class LiveChatMessageSnippet extends \Google\Model
     return $this->giftDetails;
   }
   /**
-   * Details about the Gift Membership Received event, this is only set if the
-   * type is `giftMembershipReceivedEvent`.
+   * Output only. Details about the Gift Membership Received event. Only set if
+   * `snippet.type` is `giftMembershipReceivedEvent`.
    *
    * @param LiveChatGiftMembershipReceivedDetails $giftMembershipReceivedDetails
    */
@@ -217,7 +306,8 @@ class LiveChatMessageSnippet extends \Google\Model
     return $this->giftMembershipReceivedDetails;
   }
   /**
-   * Whether the message has display content that should be displayed to users.
+   * Output only. Whether the message has display content that should be
+   * displayed to users.
    *
    * @param bool $hasDisplayContent
    */
@@ -233,6 +323,14 @@ class LiveChatMessageSnippet extends \Google\Model
     return $this->hasDisplayContent;
   }
   /**
+   * The ID that uniquely identifies the live chat associated with this message.
+   * The live chat ID for a broadcast appears in the [liveBroadcast](https://dev
+   * elopers.google.com/youtube/data/reference/rest/v3/liveBroadcasts#LiveBroadc
+   * ast) resource's `snippet.liveChatId` property or the [video](https://develo
+   * pers.google.com/youtube/data/reference/rest/v3/videos#Video.FIELDS.live_str
+   * eaming_details) resource's `liveStreamingDetails.activeLiveChatId`
+   * property.
+   *
    * @param string $liveChatId
    */
   public function setLiveChatId($liveChatId)
@@ -247,8 +345,10 @@ class LiveChatMessageSnippet extends \Google\Model
     return $this->liveChatId;
   }
   /**
-   * Details about the Member Milestone Chat event, this is only set if the type
-   * is `memberMilestoneChatEvent`.
+   * Output only. Details about the [Member Milestone
+   * Chat](https://support.google.com/youtube/answer/9072033#zippy=%2Cother-
+   * updates%2Cmonetization) event. Only set if `snippet.type` is
+   * `memberMilestoneChatEvent`.
    *
    * @param LiveChatMemberMilestoneChatDetails $memberMilestoneChatDetails
    */
@@ -264,8 +364,8 @@ class LiveChatMessageSnippet extends \Google\Model
     return $this->memberMilestoneChatDetails;
   }
   /**
-   * Details about the Membership Gifting event, this is only set if the type is
-   * `membershipGiftingEvent`.
+   * Output only. Details about the Membership Gifting event. Only set if
+   * `snippet.type` is `membershipGiftingEvent`.
    *
    * @param LiveChatMembershipGiftingDetails $membershipGiftingDetails
    */
@@ -313,8 +413,8 @@ class LiveChatMessageSnippet extends \Google\Model
     return $this->messageRetractedDetails;
   }
   /**
-   * Details about the New Member Announcement event, this is only set if the
-   * type is `newSponsorEvent`. The term "member" replaces "sponsor".
+   * Output only. Details about the New Member Announcement event. Only set if
+   * `snippet.type` is `newSponsorEvent`. The term "member" replaces "sponsor".
    *
    * @param LiveChatNewSponsorDetails $newSponsorDetails
    */
@@ -330,7 +430,7 @@ class LiveChatMessageSnippet extends \Google\Model
     return $this->newSponsorDetails;
   }
   /**
-   * Details about the poll event, this is only set if the type is `pollEvent`.
+   * Details about the poll event. Only set if `snippet.type` is `pollEvent`.
    *
    * @param LiveChatPollDetails $pollDetails
    */
@@ -362,8 +462,8 @@ class LiveChatMessageSnippet extends \Google\Model
     return $this->publishedAt;
   }
   /**
-   * Details about the Super Chat event, this is only set if the type is
-   * `superChatEvent`.
+   * Output only. Details about the Super Chat event. Only set if `snippet.type`
+   * is `superChatEvent`.
    *
    * @param LiveChatSuperChatDetails $superChatDetails
    */
@@ -379,8 +479,8 @@ class LiveChatMessageSnippet extends \Google\Model
     return $this->superChatDetails;
   }
   /**
-   * Details about the Super Sticker event, this is only set if the type is
-   * `superStickerEvent`.
+   * Output only. Details about the Super Sticker event. Only set if
+   * `snippet.type` is `superStickerEvent`.
    *
    * @param LiveChatSuperStickerDetails $superStickerDetails
    */
@@ -396,7 +496,7 @@ class LiveChatMessageSnippet extends \Google\Model
     return $this->superStickerDetails;
   }
   /**
-   * Details about the text message, this is only set if the type is
+   * Details about the text message. Only set if `snippet.type` is
    * `textMessageEvent`.
    *
    * @param LiveChatTextMessageDetails $textMessageDetails
@@ -413,8 +513,36 @@ class LiveChatMessageSnippet extends \Google\Model
     return $this->textMessageDetails;
   }
   /**
-   * The type of message, this will always be present, it determines the
-   * contents of the message as well as which fields will be present.
+   * The type of message. This property is always present and determines the
+   * contents of the message and which fields appear in the resource. *
+   * `textMessageEvent`: A user sent a text message. * `tombstone`: Signifies
+   * that a message used to exist with this ID and publish time, but has since
+   * been deleted. Only `snippet.liveChatId`, `snippet.type`,
+   * `snippet.authorChannelId`, and `snippet.publishedAt` are populated. Removed
+   * `superChatEvent`, `superStickerEvent`, `newSponsorEvent`,
+   * `membershipGiftingEvent`, `giftMembershipReceivedEvent`, and `giftEvent`
+   * messages are omitted instead of returning tombstones; removed
+   * `memberMilestoneChatEvent` messages return tombstones. * `fanFundingEvent`:
+   * Deprecated. As of February 28, 2017, `liveChatMessage` resources no longer
+   * return Fan Funding events. * `chatEndedEvent`: Legacy event type no longer
+   * emitted by the API. Once a live chat ends, requests return HTTP 403
+   * `liveChatEnded`. * `sponsorOnlyModeStartedEvent`: The chat entered members-
+   * only mode, restricting new messages to channel members. Includes localized
+   * text in `snippet.displayMessage`. * `sponsorOnlyModeEndedEvent`: The chat
+   * exited members-only mode, allowing non-members to send messages. Includes
+   * localized text in `snippet.displayMessage`. * `newSponsorEvent`: A viewer
+   * joined or upgraded a channel membership. `snippet.authorChannelId` and
+   * `authorDetails` identify the member. * `memberMilestoneChatEvent`: A
+   * channel member sent a [Member Milestone
+   * Chat](https://support.google.com/youtube/answer/9072033#zippy=%2Cother-
+   * updates%2Cmonetization). * `membershipGiftingEvent`: A user purchased gift
+   * memberships for other viewers. * `giftMembershipReceivedEvent`: A viewer
+   * received a gift membership. * `userBannedEvent`: A moderator banned or
+   * timed out a user. `snippet.authorChannelId` and `authorDetails` identify
+   * the moderator. * `superChatEvent`: A user purchased a Super Chat. *
+   * `superStickerEvent`: A user purchased a Super Sticker. * `pollEvent`: A
+   * live poll was created or closed. * `giftEvent`: A user redeemed Jewels for
+   * a virtual gift.
    *
    * Accepted values: invalidType, textMessageEvent, tombstone, fanFundingEvent,
    * chatEndedEvent, sponsorOnlyModeStartedEvent, sponsorOnlyModeEndedEvent,
@@ -436,6 +564,9 @@ class LiveChatMessageSnippet extends \Google\Model
     return $this->type;
   }
   /**
+   * Output only. Details about a user banned or timed out from the live chat
+   * and details about the ban. Only set if `snippet.type` is `userBannedEvent`.
+   *
    * @param LiveChatUserBannedMessageDetails $userBannedDetails
    */
   public function setUserBannedDetails(LiveChatUserBannedMessageDetails $userBannedDetails)

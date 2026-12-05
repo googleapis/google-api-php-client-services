@@ -22,41 +22,59 @@ class Cuepoint extends \Google\Model
   public const CUE_TYPE_cueTypeUnspecified = 'cueTypeUnspecified';
   public const CUE_TYPE_cueTypeAd = 'cueTypeAd';
   /**
+   * Required. The cuepoint type. Valid value is `cueTypeAd` (inserts an ad
+   * break).
+   *
    * @var string
    */
   public $cueType;
   /**
-   * The duration of this cuepoint.
+   * Duration of the cuepoint in seconds. Defaults to `30` for broadcasts with
+   * fixed-duration ad breaks and `60` otherwise.
    *
    * @var string
    */
   public $durationSecs;
   /**
+   * Etag of this resource.
+   *
    * @var string
    */
   public $etag;
   /**
-   * The identifier for cuepoint resource.
+   * Output only. Unique identifier assigned by YouTube for the inserted
+   * cuepoint resource.
    *
    * @var string
    */
   public $id;
   /**
-   * The time when the cuepoint should be inserted by offset to the broadcast
-   * actual start time.
+   * Non-negative offset in milliseconds from the beginning of the broadcast's
+   * monitor stream (including the `testing` phase, if applicable) at which to
+   * insert the cuepoint; see [Setting time
+   * offsets](https://developers.google.com/youtube/data/live/getting-
+   * started#Setting_Time_Offsets). Setting this field (including `0`) requires
+   * `enableMonitorStream` to be `true`. Omit both `insertionOffsetTimeMs` and
+   * `walltimeMs` to insert the cuepoint immediately without requiring a monitor
+   * stream. Mutually exclusive with `walltimeMs`.
    *
    * @var string
    */
   public $insertionOffsetTimeMs;
   /**
-   * The wall clock time at which the cuepoint should be inserted. Only one of
-   * insertion_offset_time_ms and walltime_ms may be set at a time.
+   * Unix epoch time in milliseconds (`> 0`) at which to insert the cuepoint.
+   * Mutually exclusive with `insertionOffsetTimeMs`.
    *
    * @var string
    */
   public $walltimeMs;
 
   /**
+   * Required. The cuepoint type. Valid value is `cueTypeAd` (inserts an ad
+   * break).
+   *
+   * Accepted values: cueTypeUnspecified, cueTypeAd
+   *
    * @param self::CUE_TYPE_* $cueType
    */
   public function setCueType($cueType)
@@ -71,7 +89,8 @@ class Cuepoint extends \Google\Model
     return $this->cueType;
   }
   /**
-   * The duration of this cuepoint.
+   * Duration of the cuepoint in seconds. Defaults to `30` for broadcasts with
+   * fixed-duration ad breaks and `60` otherwise.
    *
    * @param string $durationSecs
    */
@@ -87,6 +106,8 @@ class Cuepoint extends \Google\Model
     return $this->durationSecs;
   }
   /**
+   * Etag of this resource.
+   *
    * @param string $etag
    */
   public function setEtag($etag)
@@ -101,7 +122,8 @@ class Cuepoint extends \Google\Model
     return $this->etag;
   }
   /**
-   * The identifier for cuepoint resource.
+   * Output only. Unique identifier assigned by YouTube for the inserted
+   * cuepoint resource.
    *
    * @param string $id
    */
@@ -117,8 +139,14 @@ class Cuepoint extends \Google\Model
     return $this->id;
   }
   /**
-   * The time when the cuepoint should be inserted by offset to the broadcast
-   * actual start time.
+   * Non-negative offset in milliseconds from the beginning of the broadcast's
+   * monitor stream (including the `testing` phase, if applicable) at which to
+   * insert the cuepoint; see [Setting time
+   * offsets](https://developers.google.com/youtube/data/live/getting-
+   * started#Setting_Time_Offsets). Setting this field (including `0`) requires
+   * `enableMonitorStream` to be `true`. Omit both `insertionOffsetTimeMs` and
+   * `walltimeMs` to insert the cuepoint immediately without requiring a monitor
+   * stream. Mutually exclusive with `walltimeMs`.
    *
    * @param string $insertionOffsetTimeMs
    */
@@ -134,8 +162,8 @@ class Cuepoint extends \Google\Model
     return $this->insertionOffsetTimeMs;
   }
   /**
-   * The wall clock time at which the cuepoint should be inserted. Only one of
-   * insertion_offset_time_ms and walltime_ms may be set at a time.
+   * Unix epoch time in milliseconds (`> 0`) at which to insert the cuepoint.
+   * Mutually exclusive with `insertionOffsetTimeMs`.
    *
    * @param string $walltimeMs
    */

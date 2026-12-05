@@ -31,52 +31,83 @@ use Google\Service\YouTube\ChannelListResponse;
 class Channels extends \Google\Service\Resource
 {
   /**
-   * Retrieves a list of resources, possibly filtered. (channels.listChannels)
+   * Returns a collection of zero or more `channel` resources that match the
+   * request criteria. **Filters:** Every request must specify exactly one of the
+   * following filter parameters: `forHandle`, `forUsername`, `id`, `managedByMe`,
+   * or `mine`. Omitting a filter or combining multiple filters returns an HTTP
+   * 400 error. **Authorization:** Public channel data retrieved with the `id`,
+   * `forHandle`, or `forUsername` filter doesn't require authorization unless you
+   * request `part=auditDetails`. Requests that use `mine`, `managedByMe`, or
+   * `onBehalfOfContentOwner` require OAuth 2.0 authorization. Requesting
+   * `part=auditDetails` requires an OAuth 2.0 token with the
+   * `https://www.googleapis.com/auth/youtubepartner-channel-audit` scope. If the
+   * request specifies parts other than `id` and `auditDetails`, the token must
+   * also include either the `https://www.googleapis.com/auth/youtube.readonly` or
+   * `https://www.googleapis.com/auth/youtubepartner` scope. The channel owner
+   * grants access during the audit process, and that access is revoked either
+   * when an audit decision is made or two weeks after authorization. See the
+   * [channels.list errors](https://developers.google.com/youtube/data/reference/r
+   * est/v3/errors#channels_youtube.channels.list) reference for error messages
+   * this method returns. For code examples, see [channels.list code snippets](htt
+   * ps://developers.google.com/youtube/data/code_samples/code_snippets?method=cha
+   * nnels.list). (channels.listChannels)
    *
-   * @param string|array $part The *part* parameter specifies a comma-separated
-   * list of one or more channel resource properties that the API response will
-   * include. If the parameter identifies a property that contains child
-   * properties, the child properties will be included in the response. For
-   * example, in a channel resource, the contentDetails property contains other
-   * properties, such as the uploads properties. As such, if you set
-   * *part=contentDetails*, the API response will also contain all of those nested
-   * properties.
+   * @param string|array $part Required. Specifies a comma-separated list of one
+   * or more `channel` resource properties that the API response includes. If the
+   * parameter identifies a property that contains child properties, the child
+   * properties are included in the response. For example, in a `channel`
+   * resource, the `contentDetails` property contains other properties, such as
+   * `uploads`. As such, if you set `part=contentDetails`, the API response also
+   * contains all of those nested properties. Valid part values are
+   * `auditDetails`, `brandingSettings`, `contentDetails`, `contentOwnerDetails`,
+   * `id`, `localizations`, `snippet`, `statistics`, `status`, and `topicDetails`.
    * @param array $optParams Optional parameters.
    *
-   * @opt_param string categoryId Return the channels within the specified guide
-   * category ID.
-   * @opt_param string forHandle Return the channel associated with a YouTube
-   * handle.
-   * @opt_param string forUsername Return the channel associated with a YouTube
-   * username.
-   * @opt_param string hl Stands for "host language". Specifies the localization
-   * language of the metadata to be filled into snippet.localized. The field is
-   * filled with the default metadata if there is no localization in the specified
-   * language. The parameter value must be a language code included in the list
-   * returned by the i18nLanguages.list method (e.g. en_US, es_MX).
-   * @opt_param string id Return the channels with the specified IDs.
-   * @opt_param bool managedByMe Return the channels managed by the authenticated
-   * user.
-   * @opt_param string maxResults The *maxResults* parameter specifies the maximum
-   * number of items that should be returned in the result set.
-   * @opt_param bool mine Return the ids of channels owned by the authenticated
-   * user.
+   * @opt_param string categoryId Deprecated: This parameter isn't supported.
+   * @opt_param string forHandle Specifies a YouTube handle, thereby requesting
+   * the channel associated with that handle. The string can optionally begin with
+   * the `@` symbol. For example, specify `GoogleDevelopers` or
+   * `@GoogleDevelopers` for the Google for Developers channel.
+   * @opt_param string forUsername Specifies a YouTube username, thereby
+   * requesting the channel associated with that username.
+   * @opt_param string hl Instructs the API to return localized resource metadata
+   * for a specific application language that the YouTube website supports. The
+   * API returns the localized metadata in `snippet.localized`. If no localization
+   * exists for the specified language, the API falls back to
+   * `snippet.defaultLanguage`. The parameter value must be a language code
+   * included in the list returned by the [`i18nLanguages.list`](https://developer
+   * s.google.com/youtube/data/reference/rest/v3/i18nLanguages/list) method of the
+   * [`i18nLanguages`](https://developers.google.com/youtube/data/reference/rest/v
+   * 3/i18nLanguages) resource (for example, `en_US` or `es_MX`).
+   * @opt_param string id Specifies a comma-separated list of the YouTube channel
+   * ID(s) for the resource(s) that are being retrieved. A single request can
+   * specify up to 50 channel IDs.
+   * @opt_param bool managedByMe Indicates whether to return only channels managed
+   * by the authenticated YouTube content owner. This parameter is intended only
+   * for YouTube content partners, and you must also set the
+   * `onBehalfOfContentOwner` parameter.
+   * @opt_param string maxResults Specifies the maximum number of items that
+   * should be returned in the result set. Acceptable values are `0` to `50`,
+   * inclusive. The default value is `5`.
+   * @opt_param bool mine Indicates whether to return only channels owned by the
+   * authenticated user. Set this parameter to `true` to instruct the API to only
+   * return channels owned by the authenticated user.
    * @opt_param bool mySubscribers Return the channels subscribed to the
    * authenticated user
-   * @opt_param string onBehalfOfContentOwner *Note:* This parameter is intended
-   * exclusively for YouTube content partners. The *onBehalfOfContentOwner*
-   * parameter indicates that the request's authorization credentials identify a
-   * YouTube CMS user who is acting on behalf of the content owner specified in
-   * the parameter value. This parameter is intended for YouTube content partners
-   * that own and manage many different YouTube channels. It allows content owners
-   * to authenticate once and get access to all their video and channel data,
-   * without having to provide authentication credentials for each individual
-   * channel. The CMS account that the user authenticates with must be linked to
-   * the specified YouTube content owner.
-   * @opt_param string pageToken The *pageToken* parameter identifies a specific
-   * page in the result set that should be returned. In an API response, the
-   * nextPageToken and prevPageToken properties identify other pages that could be
-   * retrieved.
+   * @opt_param string onBehalfOfContentOwner Indicates that the request's
+   * authorization credentials identify a YouTube CMS user who is acting on behalf
+   * of the content owner specified in the parameter value. This parameter is
+   * intended exclusively for YouTube content partners that own and manage many
+   * different YouTube channels. It allows content owners to authenticate once and
+   * access all their video and channel data, without having to provide
+   * authentication credentials for each individual channel. You must use OAuth
+   * 2.0 authorization when setting this parameter, and the CMS account that the
+   * user authenticates with must be linked to the specified YouTube content
+   * owner. This parameter can't be combined with the `mine` filter, and is
+   * intended for use with the `id` and `managedByMe` filters.
+   * @opt_param string pageToken Identifies a specific page in the result set that
+   * should be returned. In an API response, the `nextPageToken` property
+   * identifies the next page that can be retrieved.
    * @return ChannelListResponse
    * @throws \Google\Service\Exception
    */
@@ -87,31 +118,58 @@ class Channels extends \Google\Service\Resource
     return $this->call('list', [$params], ChannelListResponse::class);
   }
   /**
-   * Updates an existing resource. (channels.update)
+   * Modifies a channel's metadata, including `brandingSettings`, `localizations`,
+   * and `status`. Requires OAuth 2.0 authorization. **Request body properties:**
+   * Include `id` in the request body to identify the channel being updated, along
+   * with any writable properties for the parts listed in the `part` parameter: *
+   * `id` (required) * `brandingSettings.channel.country` *
+   * `brandingSettings.channel.defaultLanguage` *
+   * `brandingSettings.channel.description` * `brandingSettings.channel.keywords`
+   * * `brandingSettings.channel.trackingAnalyticsAccountId` *
+   * `brandingSettings.channel.unsubscribedTrailer` * `localizations.(key).title`
+   * * `localizations.(key).description` * `status.selfDeclaredMadeForKids` When
+   * `part` includes `brandingSettings`, the API overwrites all existing values
+   * for writable `brandingSettings.channel` properties. Omitting a writable
+   * property clears its existing value, except omitting
+   * `brandingSettings.channel.defaultLanguage` sets the default language to
+   * `"en"`. The API ignores values supplied for `brandingSettings.channel.title`.
+   * It ignores `brandingSettings.image` only when accompanied by
+   * `brandingSettings.channel` properties; a `part=brandingSettings` request with
+   * only `brandingSettings.image` returns an HTTP 400 error. Use [`channelBanners
+   * .insert`](https://developers.google.com/youtube/data/reference/rest/v3/channe
+   * lBanners/insert) to update the channel banner directly. See the
+   * [channels.update errors](https://developers.google.com/youtube/data/reference
+   * /rest/v3/errors#channels_youtube.channels.update) reference for error
+   * messages this method returns. For code examples, see [channels.update code sn
+   * ippets](https://developers.google.com/youtube/data/code_samples/code_snippets
+   * ?method=channels.update). (channels.update)
    *
-   * @param string|array $part The *part* parameter serves two purposes in this
-   * operation. It identifies the properties that the write operation will set as
-   * well as the properties that the API response will include. The API currently
-   * only allows the parameter value to be set to either brandingSettings or
-   * invideoPromotion. (You cannot update both of those parts with a single
-   * request.) Note that this method overrides the existing values for all of the
-   * mutable properties that are contained in any parts that the parameter value
-   * specifies.
+   * @param string|array $part Required. Serves two purposes in this operation: it
+   * identifies the properties that the write operation sets as well as the
+   * properties that the API response includes. The API allows the parameter value
+   * to include `brandingSettings`, `localizations`, `status`, and `id`. You must
+   * update `brandingSettings` in a separate request; it can't be combined with
+   * other updatable parts in a single request. You can combine `localizations`
+   * and `status` in the same request. Each updatable part listed in this
+   * parameter must also be included in the request body, and every updatable part
+   * present in the request body must be listed in this parameter. This method
+   * overrides existing values for all mutable properties contained in the
+   * specified parts.
    * @param Channel $postBody
    * @param array $optParams Optional parameters.
    *
-   * @opt_param string onBehalfOfContentOwner The *onBehalfOfContentOwner*
-   * parameter indicates that the authenticated user is acting on behalf of the
-   * content owner specified in the parameter value. This parameter is intended
-   * for YouTube content partners that own and manage many different YouTube
-   * channels. It allows content owners to authenticate once and get access to all
-   * their video and channel data, without having to provide authentication
-   * credentials for each individual channel. The actual CMS account that the user
-   * authenticates with needs to be linked to the specified YouTube content owner.
-   * This parameter must be provided if the request is authenticated with
-   * credentials for a CMS content owner user acting on a managed channel. If
-   * omitted, the request executes under the authenticated user's direct context
-   * and returns an HTTP 403 Forbidden error.
+   * @opt_param string onBehalfOfContentOwner Indicates that the authenticated
+   * user is acting on behalf of the content owner specified in the parameter
+   * value. This parameter is intended exclusively for YouTube content partners
+   * that own and manage many different YouTube channels. It allows content owners
+   * to authenticate once and access all their video and channel data, without
+   * having to provide authentication credentials for each individual channel. You
+   * must use OAuth 2.0 authorization when setting this parameter, and the actual
+   * CMS account that the user authenticates with must be linked to the specified
+   * YouTube content owner. If this parameter is omitted, a request authenticated
+   * with credentials for a CMS content owner user acting on a managed channel
+   * executes under the authenticated user's direct context and returns an HTTP
+   * 403 Forbidden error.
    * @return Channel
    * @throws \Google\Service\Exception
    */

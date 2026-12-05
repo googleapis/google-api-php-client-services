@@ -20,14 +20,15 @@ namespace Google\Service\YouTube;
 class PlaylistImage extends \Google\Model
 {
   /**
-   * Identifies this resource (playlist id and image type).
+   * The ID that YouTube uses to uniquely identify the playlist image (combines
+   * the playlist ID and image type).
    *
    * @var string
    */
   public $id;
   /**
-   * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#playlistImages".
+   * Output only. Identifies what kind of resource this is. Value: the fixed
+   * string `"youtube#playlistImage"`.
    *
    * @var string
    */
@@ -36,7 +37,8 @@ class PlaylistImage extends \Google\Model
   protected $snippetDataType = '';
 
   /**
-   * Identifies this resource (playlist id and image type).
+   * The ID that YouTube uses to uniquely identify the playlist image (combines
+   * the playlist ID and image type).
    *
    * @param string $id
    */
@@ -52,8 +54,8 @@ class PlaylistImage extends \Google\Model
     return $this->id;
   }
   /**
-   * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#playlistImages".
+   * Output only. Identifies what kind of resource this is. Value: the fixed
+   * string `"youtube#playlistImage"`.
    *
    * @param string $kind
    */
@@ -69,6 +71,9 @@ class PlaylistImage extends \Google\Model
     return $this->kind;
   }
   /**
+   * The `snippet` object contains basic details about the playlist image, such
+   * as its associated playlist, type, and dimensions.
+   *
    * @param PlaylistImageSnippet $snippet
    */
   public function setSnippet(PlaylistImageSnippet $snippet)

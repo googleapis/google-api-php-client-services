@@ -52,8 +52,9 @@ class ChannelListResponse extends \Google\Collection
   protected $pageInfoType = PageInfo::class;
   protected $pageInfoDataType = '';
   /**
-   * The token that can be used as the value of the pageToken parameter to
-   * retrieve the previous page in the result set.
+   * The token that can be used as the value of the `pageToken` parameter to
+   * retrieve the previous page in the result set. The `channels.list` method
+   * doesn't populate this property.
    *
    * @var string
    */
@@ -61,7 +62,7 @@ class ChannelListResponse extends \Google\Collection
   protected $tokenPaginationType = TokenPagination::class;
   protected $tokenPaginationDataType = '';
   /**
-   * The visitorId identifies the visitor.
+   * Identifies the visitor.
    *
    * @deprecated
    * @var string
@@ -103,6 +104,8 @@ class ChannelListResponse extends \Google\Collection
     return $this->eventId;
   }
   /**
+   * A list of channels that match the request criteria.
+   *
    * @param Channel[] $items
    */
   public function setItems($items)
@@ -167,8 +170,9 @@ class ChannelListResponse extends \Google\Collection
     return $this->pageInfo;
   }
   /**
-   * The token that can be used as the value of the pageToken parameter to
-   * retrieve the previous page in the result set.
+   * The token that can be used as the value of the `pageToken` parameter to
+   * retrieve the previous page in the result set. The `channels.list` method
+   * doesn't populate this property.
    *
    * @param string $prevPageToken
    */
@@ -200,7 +204,7 @@ class ChannelListResponse extends \Google\Collection
     return $this->tokenPagination;
   }
   /**
-   * The visitorId identifies the visitor.
+   * Identifies the visitor.
    *
    * @deprecated
    * @param string $visitorId

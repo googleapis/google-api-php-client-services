@@ -22,17 +22,21 @@ class AvailabilityConfigRegionsConfigRegionInterval extends \Google\Model
   protected $intervalType = Interval::class;
   protected $intervalDataType = '';
   /**
-   * Required. Region where video is available
+   * Required. Region where the video is available, specified as an uppercase
+   * two-letter ISO 3166-1 alpha-2 country code.
    *
    * @var string
    */
   public $regionCode;
 
   /**
-   * Time window where video is available for the region. Not supported for
-   * upcoming / active live broadcasts. If start time is unspecified, video is
-   * already available If end time is unspecified, video is available forever
-   * Specified start and end times cannot be more than five years in the future.
+   * Time window when the video is available for the region. Required for VODs
+   * and completed live broadcasts (pass an empty `{}` object for immediate,
+   * indefinite availability); not supported for upcoming or active live
+   * broadcasts. If the start time is unspecified, the video is available
+   * immediately. If the end time is unspecified, the video is available
+   * indefinitely. Start and end times can't be more than five years in the
+   * future.
    *
    * @param Interval $interval
    */
@@ -48,7 +52,8 @@ class AvailabilityConfigRegionsConfigRegionInterval extends \Google\Model
     return $this->interval;
   }
   /**
-   * Required. Region where video is available
+   * Required. Region where the video is available, specified as an uppercase
+   * two-letter ISO 3166-1 alpha-2 country code.
    *
    * @param string $regionCode
    */

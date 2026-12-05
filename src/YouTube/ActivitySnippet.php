@@ -44,7 +44,6 @@ class ActivitySnippet extends \Google\Model
   public $channelTitle;
   /**
    * The description of the resource primarily associated with the activity.
-   * @mutable youtube.activities.insert
    *
    * @var string
    */
@@ -116,7 +115,6 @@ class ActivitySnippet extends \Google\Model
   }
   /**
    * The description of the resource primarily associated with the activity.
-   * @mutable youtube.activities.insert
    *
    * @param string $description
    */

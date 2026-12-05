@@ -21,22 +21,27 @@ class MembershipsDetails extends \Google\Collection
 {
   protected $collection_key = 'membershipsDurationAtLevels';
   /**
-   * Ids of all levels that the user has access to. This includes the currently
-   * active level and all other levels that are included because of a higher
-   * purchase.
+   * IDs of all membership levels that the member can access, including the
+   * active level and all lower levels included through that membership.
    *
    * @var string[]
    */
   public $accessibleLevels;
   /**
-   * Id of the highest level that the user has access to at the moment.
+   * The ID of the highest membership level that the member channel can access.
+   * Corresponds to the [`id`](https://developers.google.com/youtube/data/refere
+   * nce/rest/v3/membershipsLevels#id) property of a `membershipsLevel`
+   * resource.
    *
    * @var string
    */
   public $highestAccessibleLevel;
   /**
-   * Display name for the highest level that the user has access to at the
-   * moment.
+   * The display name of the highest membership level that the member channel
+   * can access. Corresponds to the `snippet.levelDetails.displayName` property
+   * of a [`membershipsLevel`](https://developers.google.com/youtube/data/refere
+   * nce/rest/v3/membershipsLevels) resource. Omitted if the level isn't
+   * publicly available (for example, if it was rejected or removed).
    *
    * @var string
    */
@@ -47,9 +52,8 @@ class MembershipsDetails extends \Google\Collection
   protected $membershipsDurationAtLevelsDataType = 'array';
 
   /**
-   * Ids of all levels that the user has access to. This includes the currently
-   * active level and all other levels that are included because of a higher
-   * purchase.
+   * IDs of all membership levels that the member can access, including the
+   * active level and all lower levels included through that membership.
    *
    * @param string[] $accessibleLevels
    */
@@ -65,7 +69,10 @@ class MembershipsDetails extends \Google\Collection
     return $this->accessibleLevels;
   }
   /**
-   * Id of the highest level that the user has access to at the moment.
+   * The ID of the highest membership level that the member channel can access.
+   * Corresponds to the [`id`](https://developers.google.com/youtube/data/refere
+   * nce/rest/v3/membershipsLevels#id) property of a `membershipsLevel`
+   * resource.
    *
    * @param string $highestAccessibleLevel
    */
@@ -81,8 +88,11 @@ class MembershipsDetails extends \Google\Collection
     return $this->highestAccessibleLevel;
   }
   /**
-   * Display name for the highest level that the user has access to at the
-   * moment.
+   * The display name of the highest membership level that the member channel
+   * can access. Corresponds to the `snippet.levelDetails.displayName` property
+   * of a [`membershipsLevel`](https://developers.google.com/youtube/data/refere
+   * nce/rest/v3/membershipsLevels) resource. Omitted if the level isn't
+   * publicly available (for example, if it was rejected or removed).
    *
    * @param string $highestAccessibleLevelDisplayName
    */
@@ -98,8 +108,18 @@ class MembershipsDetails extends \Google\Collection
     return $this->highestAccessibleLevelDisplayName;
   }
   /**
-   * Data about memberships duration without taking into consideration pricing
-   * levels.
+   * Information about the overall duration of the member's membership without
+   * regard to pricing levels. The `membershipsDurationAtLevels` array contains
+   * duration details for each individual level the member can access. For
+   * example, suppose a member joins at level 1 in January through March, has no
+   * membership in April and May, restarts at level 1 in June, and upgrades to
+   * level 2 in August. An API call in October returns: ```json
+   * "membershipsDetails": { "membershipsDuration": { "memberSince":
+   * "2020-06-01T12:00:00.000000Z", "memberTotalDurationMonths": 7 },
+   * "membershipsDurationAtLevels": [ { "level": "level_1_ID", "memberSince":
+   * "2020-06-01T12:00:00.000000Z", "memberTotalDurationMonths": 7 }, { "level":
+   * "level_2_ID", "memberSince": "2020-08-01T12:00:00.000000Z",
+   * "memberTotalDurationMonths": 2 } ] } ```
    *
    * @param MembershipsDuration $membershipsDuration
    */
@@ -115,7 +135,9 @@ class MembershipsDetails extends \Google\Collection
     return $this->membershipsDuration;
   }
   /**
-   * Data about memberships duration on particular pricing levels.
+   * Duration details for each membership level that the member can access. Each
+   * item covers a level included in `accessibleLevels` for which a duration
+   * summary is available.
    *
    * @param MembershipsDurationAtLevel[] $membershipsDurationAtLevels
    */

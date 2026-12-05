@@ -21,7 +21,8 @@ class AvailabilityConfigGlobalConfig extends \Google\Collection
 {
   protected $collection_key = 'excludedRegionCodes';
   /**
-   * Optional. Regions where video is blocked
+   * Optional. Regions where the video is blocked, specified as uppercase two-
+   * letter ISO 3166-1 alpha-2 country codes.
    *
    * @var string[]
    */
@@ -30,7 +31,8 @@ class AvailabilityConfigGlobalConfig extends \Google\Collection
   protected $intervalDataType = '';
 
   /**
-   * Optional. Regions where video is blocked
+   * Optional. Regions where the video is blocked, specified as uppercase two-
+   * letter ISO 3166-1 alpha-2 country codes.
    *
    * @param string[] $excludedRegionCodes
    */
@@ -46,10 +48,12 @@ class AvailabilityConfigGlobalConfig extends \Google\Collection
     return $this->excludedRegionCodes;
   }
   /**
-   * Default time window where video is available for all non-blocked regions
-   * Not supported for upcoming / active live broadcasts. If start time is
-   * unspecified, video is already available If end time is unspecified, video
-   * is available forever Specified start and end times cannot be more than five
+   * Default time window when the video is available for all non-blocked
+   * regions. Required for VODs and completed live broadcasts (pass an empty
+   * `{}` object for immediate, indefinite availability); not supported for
+   * upcoming or active live broadcasts. If the start time is unspecified, the
+   * video is available immediately. If the end time is unspecified, the video
+   * is available indefinitely. Start and end times can't be more than five
    * years in the future.
    *
    * @param Interval $interval

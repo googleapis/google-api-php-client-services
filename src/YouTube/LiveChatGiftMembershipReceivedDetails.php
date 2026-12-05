@@ -21,7 +21,7 @@ class LiveChatGiftMembershipReceivedDetails extends \Google\Model
 {
   /**
    * The ID of the membership gifting message that is related to this gift
-   * membership. This ID will always refer to a message whose type is
+   * membership. This ID refers to a message whose `snippet.type` is
    * `membershipGiftingEvent`.
    *
    * @var string
@@ -35,10 +35,10 @@ class LiveChatGiftMembershipReceivedDetails extends \Google\Model
    */
   public $gifterChannelId;
   /**
-   * The name of the Level at which the viewer is a member. This matches the
+   * The name of the level at which the viewer is a member. This matches the
    * `snippet.membershipGiftingDetails.giftMembershipsLevelName` of the
-   * associated membership gifting message. The Level names are defined by the
-   * YouTube channel offering the Membership. In some situations this field
+   * associated membership gifting message. Level names are defined by the
+   * YouTube channel offering the membership. In some situations this field
    * isn't filled.
    *
    * @var string
@@ -47,7 +47,7 @@ class LiveChatGiftMembershipReceivedDetails extends \Google\Model
 
   /**
    * The ID of the membership gifting message that is related to this gift
-   * membership. This ID will always refer to a message whose type is
+   * membership. This ID refers to a message whose `snippet.type` is
    * `membershipGiftingEvent`.
    *
    * @param string $associatedMembershipGiftingMessageId
@@ -81,10 +81,10 @@ class LiveChatGiftMembershipReceivedDetails extends \Google\Model
     return $this->gifterChannelId;
   }
   /**
-   * The name of the Level at which the viewer is a member. This matches the
+   * The name of the level at which the viewer is a member. This matches the
    * `snippet.membershipGiftingDetails.giftMembershipsLevelName` of the
-   * associated membership gifting message. The Level names are defined by the
-   * YouTube channel offering the Membership. In some situations this field
+   * associated membership gifting message. Level names are defined by the
+   * YouTube channel offering the membership. In some situations this field
    * isn't filled.
    *
    * @param string $memberLevelName

@@ -27,8 +27,6 @@ class CommentListResponse extends \Google\Collection
    */
   public $etag;
   /**
-   * Serialized EventId of the request which produced this response.
-   *
    * @deprecated
    * @var string
    */
@@ -37,13 +35,13 @@ class CommentListResponse extends \Google\Collection
   protected $itemsDataType = 'array';
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#commentListResponse".
+   * `"youtube#commentListResponse"`.
    *
    * @var string
    */
   public $kind;
   /**
-   * The token that can be used as the value of the pageToken parameter to
+   * The token that can be used as the value of the `pageToken` parameter to
    * retrieve the next page in the result set.
    *
    * @var string
@@ -54,8 +52,6 @@ class CommentListResponse extends \Google\Collection
   protected $tokenPaginationType = TokenPagination::class;
   protected $tokenPaginationDataType = '';
   /**
-   * The visitorId identifies the visitor.
-   *
    * @deprecated
    * @var string
    */
@@ -78,8 +74,6 @@ class CommentListResponse extends \Google\Collection
     return $this->etag;
   }
   /**
-   * Serialized EventId of the request which produced this response.
-   *
    * @deprecated
    * @param string $eventId
    */
@@ -113,7 +107,7 @@ class CommentListResponse extends \Google\Collection
   }
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#commentListResponse".
+   * `"youtube#commentListResponse"`.
    *
    * @param string $kind
    */
@@ -129,7 +123,7 @@ class CommentListResponse extends \Google\Collection
     return $this->kind;
   }
   /**
-   * The token that can be used as the value of the pageToken parameter to
+   * The token that can be used as the value of the `pageToken` parameter to
    * retrieve the next page in the result set.
    *
    * @param string $nextPageToken
@@ -178,8 +172,6 @@ class CommentListResponse extends \Google\Collection
     return $this->tokenPagination;
   }
   /**
-   * The visitorId identifies the visitor.
-   *
    * @deprecated
    * @param string $visitorId
    */

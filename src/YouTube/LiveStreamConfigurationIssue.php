@@ -57,32 +57,48 @@ class LiveStreamConfigurationIssue extends \Google\Model
   public const TYPE_videoIngestionStarved = 'videoIngestionStarved';
   public const TYPE_videoIngestionFasterThanRealtime = 'videoIngestionFasterThanRealtime';
   /**
-   * The long-form description of the issue and how to resolve it.
+   * Output only. A detailed description of the issue and, when possible, how to
+   * resolve it. See [Configuration Issues for LiveStream Resources](https://dev
+   * elopers.google.com/youtube/data/reference/rest/v3/liveStreams/health_status
+   * _messages) for details.
    *
    * @var string
    */
   public $description;
   /**
-   * The short-form reason for this issue.
+   * Output only. A short description of the issue. See [Configuration Issues
+   * for LiveStream Resources](https://developers.google.com/youtube/data/refere
+   * nce/rest/v3/liveStreams/health_status_messages) for the reason associated
+   * with each issue type.
    *
    * @var string
    */
   public $reason;
   /**
-   * How severe this issue is to the stream.
+   * Output only. Indicates how severe the issue is to the stream. `info` means
+   * the video is broadcast to viewers with no adverse effect on performance;
+   * `warning` means the video is broadcast to viewers, but performance isn't
+   * optimal; `error` means the video can't be broadcast to viewers.
    *
    * @var string
    */
   public $severity;
   /**
-   * The kind of error happening.
+   * Output only. Identifies the type of configuration issue affecting the
+   * stream. See [Configuration Issues for LiveStream Resources](https://develop
+   * ers.google.com/youtube/data/reference/rest/v3/liveStreams/health_status_mes
+   * sages) for issue details. The `videoResolutionSuboptimal` enum value isn't
+   * emitted.
    *
    * @var string
    */
   public $type;
 
   /**
-   * The long-form description of the issue and how to resolve it.
+   * Output only. A detailed description of the issue and, when possible, how to
+   * resolve it. See [Configuration Issues for LiveStream Resources](https://dev
+   * elopers.google.com/youtube/data/reference/rest/v3/liveStreams/health_status
+   * _messages) for details.
    *
    * @param string $description
    */
@@ -98,7 +114,10 @@ class LiveStreamConfigurationIssue extends \Google\Model
     return $this->description;
   }
   /**
-   * The short-form reason for this issue.
+   * Output only. A short description of the issue. See [Configuration Issues
+   * for LiveStream Resources](https://developers.google.com/youtube/data/refere
+   * nce/rest/v3/liveStreams/health_status_messages) for the reason associated
+   * with each issue type.
    *
    * @param string $reason
    */
@@ -114,7 +133,10 @@ class LiveStreamConfigurationIssue extends \Google\Model
     return $this->reason;
   }
   /**
-   * How severe this issue is to the stream.
+   * Output only. Indicates how severe the issue is to the stream. `info` means
+   * the video is broadcast to viewers with no adverse effect on performance;
+   * `warning` means the video is broadcast to viewers, but performance isn't
+   * optimal; `error` means the video can't be broadcast to viewers.
    *
    * Accepted values: info, warning, error
    *
@@ -132,7 +154,11 @@ class LiveStreamConfigurationIssue extends \Google\Model
     return $this->severity;
   }
   /**
-   * The kind of error happening.
+   * Output only. Identifies the type of configuration issue affecting the
+   * stream. See [Configuration Issues for LiveStream Resources](https://develop
+   * ers.google.com/youtube/data/reference/rest/v3/liveStreams/health_status_mes
+   * sages) for issue details. The `videoResolutionSuboptimal` enum value isn't
+   * emitted.
    *
    * Accepted values: gopSizeOver, gopSizeLong, gopSizeShort, openGop,
    * badContainer, audioBitrateHigh, audioBitrateLow, audioSampleRate,

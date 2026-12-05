@@ -27,6 +27,10 @@ class CommentSnippet extends \Google\Model
    * The comment is awaiting review by a moderator.
    */
   public const MODERATION_STATUS_heldForReview = 'heldForReview';
+  /**
+   * The comment is classified as likely spam. This value can't be set using
+   * `comments.setModerationStatus`.
+   */
   public const MODERATION_STATUS_likelySpam = 'likelySpam';
   /**
    * The comment is unfit for display.
@@ -47,13 +51,13 @@ class CommentSnippet extends \Google\Model
   protected $authorChannelIdType = CommentSnippetAuthorChannelId::class;
   protected $authorChannelIdDataType = '';
   /**
-   * Link to the author's YouTube channel, if any.
+   * The URL of the comment author's YouTube channel, if available.
    *
    * @var string
    */
   public $authorChannelUrl;
   /**
-   * The name of the user who posted the comment.
+   * The display name of the user who posted the comment.
    *
    * @var string
    */
@@ -65,15 +69,14 @@ class CommentSnippet extends \Google\Model
    */
   public $authorProfileImageUrl;
   /**
-   * Whether the current viewer can rate this comment.
+   * Indicates whether the viewer can rate the comment.
    *
    * @var bool
    */
   public $canRate;
   /**
-   * The id of the corresponding YouTube channel. In case of a channel comment
-   * this is the channel the comment refers to. In case of a video or post
-   * comment it's the video/post's channel.
+   * The ID of the YouTube channel associated with the comment (the channel that
+   * owns the video or post the comment refers to).
    *
    * @var string
    */
@@ -88,20 +91,22 @@ class CommentSnippet extends \Google\Model
    */
   public $imageUrl;
   /**
-   * The total number of likes this comment has received.
+   * The total number of likes (positive ratings) the comment has received.
    *
    * @var string
    */
   public $likeCount;
   /**
-   * The comment's moderation status. Will not be set if the comments were
-   * requested through the id filter.
+   * The comment's moderation status. This property is populated whenever a
+   * returned comment is held for review (`heldForReview`) or flagged as spam
+   * (`likelySpam`), and is omitted for published comments.
    *
    * @var string
    */
   public $moderationStatus;
   /**
-   * The unique id of the top-level comment, only set for replies.
+   * The unique ID of the parent top-level comment. This property is only set if
+   * the comment was submitted as a reply to another comment.
    *
    * @var string
    */
@@ -113,18 +118,16 @@ class CommentSnippet extends \Google\Model
    */
   public $publishedAt;
   /**
-   * The comment's text. The format is either plain text or HTML dependent on
-   * what has been requested. Even the plain text representation may differ from
-   * the text originally posted in that it may replace video links with video
-   * titles etc.
+   * The comment's text, formatted as either HTML or plain text depending on the
+   * `textFormat` parameter in `comments.list` and `commentThreads.list`
+   * requests (or plain text in `comments.insert` and `comments.update`
+   * responses).
    *
    * @var string
    */
   public $textDisplay;
   /**
-   * The comment's original raw text as initially posted or last updated. The
-   * original text will only be returned if it is accessible to the viewer,
-   * which is only guaranteed if the viewer is the comment's author.
+   * The original, raw text of the comment as initially posted or last updated.
    *
    * @var string
    */
@@ -136,21 +139,24 @@ class CommentSnippet extends \Google\Model
    */
   public $updatedAt;
   /**
-   * The ID of the video the comment refers to, if any.
+   * The ID of the video the comment refers to, if any. The API returns this
+   * field only for comments in a `commentThread` resource, in
+   * `snippet.topLevelComment` and `replies.comments[]`.
    *
    * @var string
    */
   public $videoId;
   /**
-   * The rating the viewer has given to this comment. For the time being this
-   * will never return RATE_TYPE_DISLIKE and instead return RATE_TYPE_NONE. This
-   * may change in the future.
+   * The rating the viewer has given to this comment.
    *
    * @var string
    */
   public $viewerRating;
 
   /**
+   * Encapsulates information about the comment author's YouTube channel, if
+   * available.
+   *
    * @param CommentSnippetAuthorChannelId $authorChannelId
    */
   public function setAuthorChannelId(CommentSnippetAuthorChannelId $authorChannelId)
@@ -165,7 +171,7 @@ class CommentSnippet extends \Google\Model
     return $this->authorChannelId;
   }
   /**
-   * Link to the author's YouTube channel, if any.
+   * The URL of the comment author's YouTube channel, if available.
    *
    * @param string $authorChannelUrl
    */
@@ -181,7 +187,7 @@ class CommentSnippet extends \Google\Model
     return $this->authorChannelUrl;
   }
   /**
-   * The name of the user who posted the comment.
+   * The display name of the user who posted the comment.
    *
    * @param string $authorDisplayName
    */
@@ -213,7 +219,7 @@ class CommentSnippet extends \Google\Model
     return $this->authorProfileImageUrl;
   }
   /**
-   * Whether the current viewer can rate this comment.
+   * Indicates whether the viewer can rate the comment.
    *
    * @param bool $canRate
    */
@@ -229,9 +235,8 @@ class CommentSnippet extends \Google\Model
     return $this->canRate;
   }
   /**
-   * The id of the corresponding YouTube channel. In case of a channel comment
-   * this is the channel the comment refers to. In case of a video or post
-   * comment it's the video/post's channel.
+   * The ID of the YouTube channel associated with the comment (the channel that
+   * owns the video or post the comment refers to).
    *
    * @param string $channelId
    */
@@ -266,7 +271,7 @@ class CommentSnippet extends \Google\Model
     return $this->imageUrl;
   }
   /**
-   * The total number of likes this comment has received.
+   * The total number of likes (positive ratings) the comment has received.
    *
    * @param string $likeCount
    */
@@ -282,8 +287,9 @@ class CommentSnippet extends \Google\Model
     return $this->likeCount;
   }
   /**
-   * The comment's moderation status. Will not be set if the comments were
-   * requested through the id filter.
+   * The comment's moderation status. This property is populated whenever a
+   * returned comment is held for review (`heldForReview`) or flagged as spam
+   * (`likelySpam`), and is omitted for published comments.
    *
    * Accepted values: published, heldForReview, likelySpam, rejected
    *
@@ -301,7 +307,8 @@ class CommentSnippet extends \Google\Model
     return $this->moderationStatus;
   }
   /**
-   * The unique id of the top-level comment, only set for replies.
+   * The unique ID of the parent top-level comment. This property is only set if
+   * the comment was submitted as a reply to another comment.
    *
    * @param string $parentId
    */
@@ -333,10 +340,10 @@ class CommentSnippet extends \Google\Model
     return $this->publishedAt;
   }
   /**
-   * The comment's text. The format is either plain text or HTML dependent on
-   * what has been requested. Even the plain text representation may differ from
-   * the text originally posted in that it may replace video links with video
-   * titles etc.
+   * The comment's text, formatted as either HTML or plain text depending on the
+   * `textFormat` parameter in `comments.list` and `commentThreads.list`
+   * requests (or plain text in `comments.insert` and `comments.update`
+   * responses).
    *
    * @param string $textDisplay
    */
@@ -352,9 +359,7 @@ class CommentSnippet extends \Google\Model
     return $this->textDisplay;
   }
   /**
-   * The comment's original raw text as initially posted or last updated. The
-   * original text will only be returned if it is accessible to the viewer,
-   * which is only guaranteed if the viewer is the comment's author.
+   * The original, raw text of the comment as initially posted or last updated.
    *
    * @param string $textOriginal
    */
@@ -386,7 +391,9 @@ class CommentSnippet extends \Google\Model
     return $this->updatedAt;
   }
   /**
-   * The ID of the video the comment refers to, if any.
+   * The ID of the video the comment refers to, if any. The API returns this
+   * field only for comments in a `commentThread` resource, in
+   * `snippet.topLevelComment` and `replies.comments[]`.
    *
    * @param string $videoId
    */
@@ -402,9 +409,7 @@ class CommentSnippet extends \Google\Model
     return $this->videoId;
   }
   /**
-   * The rating the viewer has given to this comment. For the time being this
-   * will never return RATE_TYPE_DISLIKE and instead return RATE_TYPE_NONE. This
-   * may change in the future.
+   * The rating the viewer has given to this comment.
    *
    * Accepted values: none, like, dislike
    *

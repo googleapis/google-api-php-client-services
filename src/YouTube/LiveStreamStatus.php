@@ -27,12 +27,19 @@ class LiveStreamStatus extends \Google\Model
   protected $healthStatusType = LiveStreamHealthStatus::class;
   protected $healthStatusDataType = '';
   /**
+   * Output only. The stream's status. The API returns `ready` (the stream has
+   * valid CDN settings), `active` (YouTube is receiving data on the stream), or
+   * `inactive` (YouTube isn't receiving data on the stream). Legacy enum values
+   * `created` (stream created without valid CDN settings) and `error` (an error
+   * condition exists on the stream) aren't returned.
+   *
    * @var string
    */
   public $streamStatus;
 
   /**
-   * The health status of the stream.
+   * Output only. Contains information about the live stream's health status,
+   * which helps identify, diagnose, and resolve streaming problems.
    *
    * @param LiveStreamHealthStatus $healthStatus
    */
@@ -48,6 +55,14 @@ class LiveStreamStatus extends \Google\Model
     return $this->healthStatus;
   }
   /**
+   * Output only. The stream's status. The API returns `ready` (the stream has
+   * valid CDN settings), `active` (YouTube is receiving data on the stream), or
+   * `inactive` (YouTube isn't receiving data on the stream). Legacy enum values
+   * `created` (stream created without valid CDN settings) and `error` (an error
+   * condition exists on the stream) aren't returned.
+   *
+   * Accepted values: created, ready, active, inactive, error
+   *
    * @param self::STREAM_STATUS_* $streamStatus
    */
   public function setStreamStatus($streamStatus)

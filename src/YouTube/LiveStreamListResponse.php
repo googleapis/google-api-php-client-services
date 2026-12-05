@@ -153,6 +153,8 @@ class LiveStreamListResponse extends \Google\Collection
     return $this->nextPageToken;
   }
   /**
+   * Encapsulates paging information for the result set.
+   *
    * @param PageInfo $pageInfo
    */
   public function setPageInfo(PageInfo $pageInfo)

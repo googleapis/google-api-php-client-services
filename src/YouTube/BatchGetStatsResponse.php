@@ -30,7 +30,7 @@ class BatchGetStatsResponse extends \Google\Collection
   protected $itemsDataType = 'array';
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#batchGetStatsResponse".
+   * `"youtube#batchGetStatsResponse"`.
    *
    * @var string
    */
@@ -70,7 +70,7 @@ class BatchGetStatsResponse extends \Google\Collection
   }
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#batchGetStatsResponse".
+   * `"youtube#batchGetStatsResponse"`.
    *
    * @param string $kind
    */

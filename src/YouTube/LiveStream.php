@@ -24,7 +24,7 @@ class LiveStream extends \Google\Model
   protected $contentDetailsType = LiveStreamContentDetails::class;
   protected $contentDetailsDataType = '';
   /**
-   * Etag of this resource.
+   * Output only. Etag of this resource.
    *
    * @var string
    */
@@ -36,8 +36,8 @@ class LiveStream extends \Google\Model
    */
   public $id;
   /**
-   * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#liveStream".
+   * Output only. Identifies what kind of resource this is. Value: the fixed
+   * string `"youtube#liveStream"`.
    *
    * @var string
    */
@@ -48,7 +48,7 @@ class LiveStream extends \Google\Model
   protected $statusDataType = '';
 
   /**
-   * The cdn object defines the live stream's content delivery network (CDN)
+   * The `cdn` object defines the live stream's content delivery network (CDN)
    * settings. These settings provide details about the manner in which you
    * stream your content to YouTube.
    *
@@ -66,8 +66,8 @@ class LiveStream extends \Google\Model
     return $this->cdn;
   }
   /**
-   * The content_details object contains information about the stream, including
-   * the closed captions ingestion URL.
+   * The `contentDetails` object contains information about the stream,
+   * including the closed captions ingestion URL.
    *
    * @param LiveStreamContentDetails $contentDetails
    */
@@ -83,7 +83,7 @@ class LiveStream extends \Google\Model
     return $this->contentDetails;
   }
   /**
-   * Etag of this resource.
+   * Output only. Etag of this resource.
    *
    * @param string $etag
    */
@@ -115,8 +115,8 @@ class LiveStream extends \Google\Model
     return $this->id;
   }
   /**
-   * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#liveStream".
+   * Output only. Identifies what kind of resource this is. Value: the fixed
+   * string `"youtube#liveStream"`.
    *
    * @param string $kind
    */
@@ -132,7 +132,7 @@ class LiveStream extends \Google\Model
     return $this->kind;
   }
   /**
-   * The snippet object contains basic details about the stream, including its
+   * The `snippet` object contains basic details about the stream, including its
    * channel, title, and description.
    *
    * @param LiveStreamSnippet $snippet
@@ -149,7 +149,7 @@ class LiveStream extends \Google\Model
     return $this->snippet;
   }
   /**
-   * The status object contains information about live stream's status.
+   * The `status` object contains information about the live stream's status.
    *
    * @param LiveStreamStatus $status
    */

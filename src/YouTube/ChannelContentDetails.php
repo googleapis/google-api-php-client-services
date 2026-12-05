@@ -23,6 +23,13 @@ class ChannelContentDetails extends \Google\Model
   protected $relatedPlaylistsDataType = '';
 
   /**
+   * Encapsulates information about the playlists associated with the channel,
+   * such as its uploaded or liked videos. Retrieve playlist metadata with [`pla
+   * ylists.list`](https://developers.google.com/youtube/data/reference/rest/v3/
+   * playlists/list) or the videos in a playlist with [`playlistItems.list`](htt
+   * ps://developers.google.com/youtube/data/reference/rest/v3/playlistItems/lis
+   * t).
+   *
    * @param ChannelContentDetailsRelatedPlaylists $relatedPlaylists
    */
   public function setRelatedPlaylists(ChannelContentDetailsRelatedPlaylists $relatedPlaylists)

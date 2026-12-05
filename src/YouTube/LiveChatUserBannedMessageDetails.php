@@ -19,17 +19,23 @@ namespace Google\Service\YouTube;
 
 class LiveChatUserBannedMessageDetails extends \Google\Model
 {
+  /**
+   * The user is permanently banned from the live chat.
+   */
   public const BAN_TYPE_permanent = 'permanent';
+  /**
+   * The user is temporarily timed out from the live chat.
+   */
   public const BAN_TYPE_temporary = 'temporary';
   /**
-   * The duration of the ban. This property is only present if the `banType` is
-   * `temporary`.
+   * The duration of the ban, in seconds. This property is only present if
+   * `banType` is `temporary`.
    *
    * @var string
    */
   public $banDurationSeconds;
   /**
-   * The type of ban.
+   * The type of ban. Valid values are `permanent` and `temporary`.
    *
    * @var string
    */
@@ -38,8 +44,8 @@ class LiveChatUserBannedMessageDetails extends \Google\Model
   protected $bannedUserDetailsDataType = '';
 
   /**
-   * The duration of the ban. This property is only present if the `banType` is
-   * `temporary`.
+   * The duration of the ban, in seconds. This property is only present if
+   * `banType` is `temporary`.
    *
    * @param string $banDurationSeconds
    */
@@ -55,7 +61,7 @@ class LiveChatUserBannedMessageDetails extends \Google\Model
     return $this->banDurationSeconds;
   }
   /**
-   * The type of ban.
+   * The type of ban. Valid values are `permanent` and `temporary`.
    *
    * Accepted values: permanent, temporary
    *

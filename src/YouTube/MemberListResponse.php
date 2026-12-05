@@ -37,14 +37,17 @@ class MemberListResponse extends \Google\Collection
   protected $itemsDataType = 'array';
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#memberListResponse".
+   * `"youtube#memberListResponse"`.
    *
    * @var string
    */
   public $kind;
   /**
-   * The token that can be used as the value of the pageToken parameter to
-   * retrieve the next page in the result set.
+   * The token that can be used as the value of the `pageToken` parameter to
+   * retrieve the next page in the result set. Tokens expire after a limited
+   * time and return HTTP 400 `invalidPageToken` if reused after expiration. If
+   * a token expires, discard it and call the API without `pageToken` to start a
+   * new request.
    *
    * @var string
    */
@@ -113,7 +116,7 @@ class MemberListResponse extends \Google\Collection
   }
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#memberListResponse".
+   * `"youtube#memberListResponse"`.
    *
    * @param string $kind
    */
@@ -129,8 +132,11 @@ class MemberListResponse extends \Google\Collection
     return $this->kind;
   }
   /**
-   * The token that can be used as the value of the pageToken parameter to
-   * retrieve the next page in the result set.
+   * The token that can be used as the value of the `pageToken` parameter to
+   * retrieve the next page in the result set. Tokens expire after a limited
+   * time and return HTTP 400 `invalidPageToken` if reused after expiration. If
+   * a token expires, discard it and call the API without `pageToken` to start a
+   * new request.
    *
    * @param string $nextPageToken
    */
@@ -146,6 +152,8 @@ class MemberListResponse extends \Google\Collection
     return $this->nextPageToken;
   }
   /**
+   * The `pageInfo` object encapsulates paging information for the result set.
+   *
    * @param PageInfo $pageInfo
    */
   public function setPageInfo(PageInfo $pageInfo)

@@ -26,9 +26,9 @@ class LiveChatMembershipGiftingDetails extends \Google\Model
    */
   public $giftMembershipsCount;
   /**
-   * The name of the level of the gift memberships purchased by the user. The
-   * Level names are defined by the YouTube channel offering the Membership. In
-   * some situations this field isn't filled.
+   * The name of the level of the gift memberships purchased by the user. Level
+   * names are defined by the YouTube channel offering the membership. In some
+   * situations this field isn't filled.
    *
    * @var string
    */
@@ -51,9 +51,9 @@ class LiveChatMembershipGiftingDetails extends \Google\Model
     return $this->giftMembershipsCount;
   }
   /**
-   * The name of the level of the gift memberships purchased by the user. The
-   * Level names are defined by the YouTube channel offering the Membership. In
-   * some situations this field isn't filled.
+   * The name of the level of the gift memberships purchased by the user. Level
+   * names are defined by the YouTube channel offering the membership. In some
+   * situations this field isn't filled.
    *
    * @param string $giftMembershipsLevelName
    */

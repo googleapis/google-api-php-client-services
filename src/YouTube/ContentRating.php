@@ -1224,9 +1224,6 @@ class ContentRating extends \Google\Collection
    * R
    */
   public const MENA_MPAA_RATING_menaMpaaR = 'menaMpaaR';
-  /**
-   * To keep the same enum values as MPAA's items have, skip NC_17.
-   */
   public const MENA_MPAA_RATING_menaMpaaUnrated = 'menaMpaaUnrated';
   public const MIBAC_RATING_mibacUnspecified = 'mibacUnspecified';
   public const MIBAC_RATING_mibacT = 'mibacT';
@@ -1319,7 +1316,7 @@ class ContentRating extends \Google\Collection
    */
   public const MPAA_RATING_mpaaNc17 = 'mpaaNc17';
   /**
-   * ! X
+   * X
    */
   public const MPAA_RATING_mpaaX = 'mpaaX';
   public const MPAA_RATING_mpaaUnrated = 'mpaaUnrated';
@@ -1461,7 +1458,7 @@ class ContentRating extends \Google\Collection
    */
   public const NKCLV_RATING_nkclv12plus = 'nkclv12plus';
   /**
-   * ! 16+
+   * 16+
    */
   public const NKCLV_RATING_nkclv16plus = 'nkclv16plus';
   /**
@@ -1792,10 +1789,10 @@ class ContentRating extends \Google\Collection
    */
   public $bmukkRating;
   /**
-   * Rating system for Canadian TV - Canadian TV Classification System The
-   * video's rating from the Canadian Radio-Television and Telecommunications
-   * Commission (CRTC) for Canadian English-language broadcasts. For more
-   * information, see the Canadian Broadcast Standards Council website.
+   * The video's rating from the Canadian Radio-Television and
+   * Telecommunications Commission (CRTC) for Canadian English-language
+   * broadcasts. For more information, see the [Canadian Broadcast Standards
+   * Council](https://www.cbsc.ca/tools/ratings-classifications) website.
    *
    * @var string
    */
@@ -1803,8 +1800,8 @@ class ContentRating extends \Google\Collection
   /**
    * The video's rating from the Canadian Radio-Television and
    * Telecommunications Commission (CRTC) for Canadian French-language
-   * broadcasts. For more information, see the Canadian Broadcast Standards
-   * Council website.
+   * broadcasts. For more information, see the [Canadian Broadcast Standards
+   * Council](https://www.cbsc.ca/fr/les-outils/classifications) website.
    *
    * @var string
    */
@@ -1823,7 +1820,7 @@ class ContentRating extends \Google\Collection
   public $cccRating;
   /**
    * The video's rating from Portugal's Comissão de Classificação de
-   * Espect´culos.
+   * Espectáculos.
    *
    * @var string
    */
@@ -1854,13 +1851,13 @@ class ContentRating extends \Google\Collection
    */
   public $cnaRating;
   /**
-   * Rating system in France - Commission de classification cinematographique
+   * Rating system in France - Commission de classification cinématographique.
    *
    * @var string
    */
   public $cncRating;
   /**
-   * The video's rating from France's Conseil supérieur de l’audiovisuel, which
+   * The video's rating from France's Conseil supérieur de l'audiovisuel, which
    * rates broadcast content.
    *
    * @var string
@@ -1881,20 +1878,20 @@ class ContentRating extends \Google\Collection
   public $czfilmRating;
   /**
    * The video's Departamento de Justiça, Classificação, Qualificação e Títulos
-   * (DJCQT - Brazil) rating.
+   * (DJCTQ - Brazil) rating.
    *
    * @var string
    */
   public $djctqRating;
   /**
-   * Reasons that explain why the video received its DJCQT (Brazil) rating.
+   * Reasons that explain why the video received its DJCTQ (Brazil) rating.
    *
    * @var string[]
    */
   public $djctqRatingReasons;
   /**
    * Rating system in Turkey - Evaluation and Classification Board of the
-   * Ministry of Culture and Tourism
+   * Ministry of Culture and Tourism.
    *
    * @var string
    */
@@ -1931,8 +1928,10 @@ class ContentRating extends \Google\Collection
    */
   public $fcoRating;
   /**
-   * This property has been deprecated. Use the
-   * contentDetails.contentRating.cncRating instead.
+   * Deprecated: As of November 4, 2015, use
+   * `contentDetails.contentRating.cncRating` instead. The video's Centre
+   * national du cinéma et de l'image animée (French Ministry of Culture)
+   * rating.
    *
    * @deprecated
    * @var string
@@ -1972,7 +1971,7 @@ class ContentRating extends \Google\Collection
   public $icaaRating;
   /**
    * The video's Irish Film Classification Office (IFCO - Ireland) rating. See
-   * the IFCO website for more information.
+   * the [IFCO](https://www.ifco.ie/) website for more information.
    *
    * @var string
    */
@@ -2030,14 +2029,14 @@ class ContentRating extends \Google\Collection
    */
   public $mccypRating;
   /**
-   * The video's rating system for Vietnam - MCST
+   * The video's rating system for Vietnam - MCST.
    *
    * @var string
    */
   public $mcstRating;
   /**
    * The video's rating from Singapore's Media Development Authority (MDA) and,
-   * specifically, it's Board of Film Censors (BFC).
+   * specifically, its Board of Film Censors (BFC).
    *
    * @var string
    */
@@ -2056,9 +2055,7 @@ class ContentRating extends \Google\Collection
    */
   public $mekuRating;
   /**
-   * The rating system for MENA countries, a clone of MPAA. It is needed to
-   * prevent titles go live w/o additional QC check, since some of them can be
-   * inappropriate for the countries at all. See b/33408548 for more details.
+   * The rating system for MENA countries, a clone of MPAA.
    *
    * @var string
    */
@@ -2089,8 +2086,8 @@ class ContentRating extends \Google\Collection
    */
   public $mpaaRating;
   /**
-   * The rating system for trailer, DVD, and Ad in the US. See
-   * http://movielabs.com/md/ratings/v2.3/html/US_MPAAT_Ratings.html.
+   * The rating system for trailer, DVD, and Ad in the US. See [US MPAAT
+   * Ratings](https://movielabs.com/md/ratings/v2.3/html/US_MPAAT_Ratings.html).
    *
    * @var string
    */
@@ -2115,7 +2112,8 @@ class ContentRating extends \Google\Collection
    */
   public $nbcplRating;
   /**
-   * The video's rating from the Bulgarian National Film Center.
+   * The video's rating from the [Bulgarian National Film
+   * Center](https://www.nfc.bg/).
    *
    * @var string
    */
@@ -2127,7 +2125,7 @@ class ContentRating extends \Google\Collection
    */
   public $nfvcbRating;
   /**
-   * The video's rating from the Nacionãlais Kino centrs (National Film Centre
+   * The video's rating from the Nacionālais Kino centrs (National Film Centre
    * of Latvia).
    *
    * @var string
@@ -2336,10 +2334,10 @@ class ContentRating extends \Google\Collection
     return $this->bmukkRating;
   }
   /**
-   * Rating system for Canadian TV - Canadian TV Classification System The
-   * video's rating from the Canadian Radio-Television and Telecommunications
-   * Commission (CRTC) for Canadian English-language broadcasts. For more
-   * information, see the Canadian Broadcast Standards Council website.
+   * The video's rating from the Canadian Radio-Television and
+   * Telecommunications Commission (CRTC) for Canadian English-language
+   * broadcasts. For more information, see the [Canadian Broadcast Standards
+   * Council](https://www.cbsc.ca/tools/ratings-classifications) website.
    *
    * Accepted values: catvUnspecified, catvC, catvC8, catvG, catvPg, catv14plus,
    * catv18plus, catvUnrated, catvE
@@ -2360,8 +2358,8 @@ class ContentRating extends \Google\Collection
   /**
    * The video's rating from the Canadian Radio-Television and
    * Telecommunications Commission (CRTC) for Canadian French-language
-   * broadcasts. For more information, see the Canadian Broadcast Standards
-   * Council website.
+   * broadcasts. For more information, see the [Canadian Broadcast Standards
+   * Council](https://www.cbsc.ca/fr/les-outils/classifications) website.
    *
    * Accepted values: catvfrUnspecified, catvfrG, catvfr8plus, catvfr13plus,
    * catvfr16plus, catvfr18plus, catvfrUnrated, catvfrE
@@ -2419,7 +2417,7 @@ class ContentRating extends \Google\Collection
   }
   /**
    * The video's rating from Portugal's Comissão de Classificação de
-   * Espect´culos.
+   * Espectáculos.
    *
    * Accepted values: cceUnspecified, cceM4, cceM6, cceM12, cceM16, cceM18,
    * cceUnrated, cceM14
@@ -2514,7 +2512,7 @@ class ContentRating extends \Google\Collection
     return $this->cnaRating;
   }
   /**
-   * Rating system in France - Commission de classification cinematographique
+   * Rating system in France - Commission de classification cinématographique.
    *
    * Accepted values: cncUnspecified, cncT, cnc10, cnc12, cnc16, cnc18, cncE,
    * cncInterdiction, cncUnrated
@@ -2533,7 +2531,7 @@ class ContentRating extends \Google\Collection
     return $this->cncRating;
   }
   /**
-   * The video's rating from France's Conseil supérieur de l’audiovisuel, which
+   * The video's rating from France's Conseil supérieur de l'audiovisuel, which
    * rates broadcast content.
    *
    * Accepted values: csaUnspecified, csaT, csa10, csa12, csa16, csa18,
@@ -2593,7 +2591,7 @@ class ContentRating extends \Google\Collection
   }
   /**
    * The video's Departamento de Justiça, Classificação, Qualificação e Títulos
-   * (DJCQT - Brazil) rating.
+   * (DJCTQ - Brazil) rating.
    *
    * Accepted values: djctqUnspecified, djctqL, djctq10, djctq12, djctq14,
    * djctq16, djctq18, djctqEr, djctqL10, djctqL12, djctqL14, djctqL16,
@@ -2614,7 +2612,7 @@ class ContentRating extends \Google\Collection
     return $this->djctqRating;
   }
   /**
-   * Reasons that explain why the video received its DJCQT (Brazil) rating.
+   * Reasons that explain why the video received its DJCTQ (Brazil) rating.
    *
    * @param string[] $djctqRatingReasons
    */
@@ -2631,7 +2629,7 @@ class ContentRating extends \Google\Collection
   }
   /**
    * Rating system in Turkey - Evaluation and Classification Board of the
-   * Ministry of Culture and Tourism
+   * Ministry of Culture and Tourism.
    *
    * Accepted values: ecbmctUnspecified, ecbmctG, ecbmct7a, ecbmct7plus,
    * ecbmct13a, ecbmct13plus, ecbmct15a, ecbmct15plus, ecbmct18plus,
@@ -2747,8 +2745,10 @@ class ContentRating extends \Google\Collection
     return $this->fcoRating;
   }
   /**
-   * This property has been deprecated. Use the
-   * contentDetails.contentRating.cncRating instead.
+   * Deprecated: As of November 4, 2015, use
+   * `contentDetails.contentRating.cncRating` instead. The video's Centre
+   * national du cinéma et de l'image animée (French Ministry of Culture)
+   * rating.
    *
    * Accepted values: fmocUnspecified, fmocU, fmoc10, fmoc12, fmoc16, fmoc18,
    * fmocE, fmocUnrated
@@ -2864,7 +2864,7 @@ class ContentRating extends \Google\Collection
   }
   /**
    * The video's Irish Film Classification Office (IFCO - Ireland) rating. See
-   * the IFCO website for more information.
+   * the [IFCO](https://www.ifco.ie/) website for more information.
    *
    * Accepted values: ifcoUnspecified, ifcoG, ifcoPg, ifco12, ifco12a, ifco15,
    * ifco15a, ifco16, ifco18, ifcoUnrated
@@ -3039,7 +3039,7 @@ class ContentRating extends \Google\Collection
     return $this->mccypRating;
   }
   /**
-   * The video's rating system for Vietnam - MCST
+   * The video's rating system for Vietnam - MCST.
    *
    * Accepted values: mcstUnspecified, mcstP, mcst0, mcstC13, mcstC16,
    * mcst16plus, mcstC18, mcstGPg, mcstUnrated
@@ -3059,7 +3059,7 @@ class ContentRating extends \Google\Collection
   }
   /**
    * The video's rating from Singapore's Media Development Authority (MDA) and,
-   * specifically, it's Board of Film Censors (BFC).
+   * specifically, its Board of Film Censors (BFC).
    *
    * Accepted values: mdaUnspecified, mdaG, mdaPg, mdaPg13, mdaNc16, mdaM18,
    * mdaR21, mdaUnrated
@@ -3118,9 +3118,7 @@ class ContentRating extends \Google\Collection
     return $this->mekuRating;
   }
   /**
-   * The rating system for MENA countries, a clone of MPAA. It is needed to
-   * prevent titles go live w/o additional QC check, since some of them can be
-   * inappropriate for the countries at all. See b/33408548 for more details.
+   * The rating system for MENA countries, a clone of MPAA.
    *
    * Accepted values: menaMpaaUnspecified, menaMpaaG, menaMpaaPg, menaMpaaPg13,
    * menaMpaaR, menaMpaaUnrated
@@ -3216,8 +3214,8 @@ class ContentRating extends \Google\Collection
     return $this->mpaaRating;
   }
   /**
-   * The rating system for trailer, DVD, and Ad in the US. See
-   * http://movielabs.com/md/ratings/v2.3/html/US_MPAAT_Ratings.html.
+   * The rating system for trailer, DVD, and Ad in the US. See [US MPAAT
+   * Ratings](https://movielabs.com/md/ratings/v2.3/html/US_MPAAT_Ratings.html).
    *
    * Accepted values: mpaatUnspecified, mpaatGb, mpaatRb
    *
@@ -3293,7 +3291,8 @@ class ContentRating extends \Google\Collection
     return $this->nbcplRating;
   }
   /**
-   * The video's rating from the Bulgarian National Film Center.
+   * The video's rating from the [Bulgarian National Film
+   * Center](https://www.nfc.bg/).
    *
    * Accepted values: nfrcUnspecified, nfrcA, nfrcB, nfrcC, nfrcD, nfrcX,
    * nfrcUnrated
@@ -3331,7 +3330,7 @@ class ContentRating extends \Google\Collection
     return $this->nfvcbRating;
   }
   /**
-   * The video's rating from the Nacionãlais Kino centrs (National Film Centre
+   * The video's rating from the Nacionālais Kino centrs (National Film Centre
    * of Latvia).
    *
    * Accepted values: nkclvUnspecified, nkclvU, nkclv7plus, nkclv12plus,

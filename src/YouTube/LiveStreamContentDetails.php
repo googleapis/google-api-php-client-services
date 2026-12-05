@@ -20,7 +20,8 @@ namespace Google\Service\YouTube;
 class LiveStreamContentDetails extends \Google\Model
 {
   /**
-   * The ingestion URL where the closed captions of this stream are sent.
+   * Output only. The ingestion URL where the closed captions of this stream are
+   * sent.
    *
    * @var string
    */
@@ -29,23 +30,25 @@ class LiveStreamContentDetails extends \Google\Model
    * Indicates whether the stream is reusable, which means that it can be bound
    * to multiple broadcasts. It is common for broadcasters to reuse the same
    * stream for many different broadcasts if those broadcasts occur at different
-   * times. If you set this value to false, then the stream will not be
-   * reusable, which means that it can only be bound to one broadcast. Non-
-   * reusable streams differ from reusable streams in the following ways: * A
-   * non-reusable stream can only be bound to one broadcast. * A non-reusable
+   * times. The default value is `true`, and this property can't be changed
+   * after the stream is created. If you set this value to `false`, the stream
+   * isn't reusable, which means that it can only be bound to one broadcast.
+   * Non-reusable streams differ from reusable streams in the following ways: *
+   * A non-reusable stream can only be bound to one broadcast. * A non-reusable
    * stream might be deleted by an automated process after the broadcast ends. *
-   * The [`liveStreams.list`](https://developers.google.com/youtube/data/live/re
-   * ference/rest/v3/liveStreams/list) method does not list non-reusable streams
-   * if you call the method and set the mine parameter to true. The only way to
-   * use that method to retrieve the resource for a non-reusable stream is to
-   * use the id parameter to identify the stream.
+   * The [`liveStreams.list`](https://developers.google.com/youtube/data/referen
+   * ce/rest/v3/liveStreams/list) method doesn't list non-reusable streams if
+   * you call the method and set the `mine` parameter to `true`. The only way to
+   * retrieve the resource for a non-reusable stream using that method is to
+   * specify the stream's `id` parameter.
    *
    * @var bool
    */
   public $isReusable;
 
   /**
-   * The ingestion URL where the closed captions of this stream are sent.
+   * Output only. The ingestion URL where the closed captions of this stream are
+   * sent.
    *
    * @param string $closedCaptionsIngestionUrl
    */
@@ -64,16 +67,17 @@ class LiveStreamContentDetails extends \Google\Model
    * Indicates whether the stream is reusable, which means that it can be bound
    * to multiple broadcasts. It is common for broadcasters to reuse the same
    * stream for many different broadcasts if those broadcasts occur at different
-   * times. If you set this value to false, then the stream will not be
-   * reusable, which means that it can only be bound to one broadcast. Non-
-   * reusable streams differ from reusable streams in the following ways: * A
-   * non-reusable stream can only be bound to one broadcast. * A non-reusable
+   * times. The default value is `true`, and this property can't be changed
+   * after the stream is created. If you set this value to `false`, the stream
+   * isn't reusable, which means that it can only be bound to one broadcast.
+   * Non-reusable streams differ from reusable streams in the following ways: *
+   * A non-reusable stream can only be bound to one broadcast. * A non-reusable
    * stream might be deleted by an automated process after the broadcast ends. *
-   * The [`liveStreams.list`](https://developers.google.com/youtube/data/live/re
-   * ference/rest/v3/liveStreams/list) method does not list non-reusable streams
-   * if you call the method and set the mine parameter to true. The only way to
-   * use that method to retrieve the resource for a non-reusable stream is to
-   * use the id parameter to identify the stream.
+   * The [`liveStreams.list`](https://developers.google.com/youtube/data/referen
+   * ce/rest/v3/liveStreams/list) method doesn't list non-reusable streams if
+   * you call the method and set the `mine` parameter to `true`. The only way to
+   * retrieve the resource for a non-reusable stream using that method is to
+   * specify the stream's `id` parameter.
    *
    * @param bool $isReusable
    */

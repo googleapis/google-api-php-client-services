@@ -58,8 +58,8 @@ class ChannelSectionSnippet extends \Google\Model
   public const TYPE_postedPlaylists = 'postedPlaylists';
   public const TYPE_subscriptions = 'subscriptions';
   /**
-   * The ID that YouTube uses to uniquely identify the channel that published
-   * the channel section.
+   * Output only. The ID that YouTube uses to uniquely identify the channel that
+   * published the channel section.
    *
    * @var string
    */
@@ -74,7 +74,14 @@ class ChannelSectionSnippet extends \Google\Model
   protected $localizedType = ChannelSectionLocalization::class;
   protected $localizedDataType = '';
   /**
-   * The position of the channel section in the channel.
+   * The section's position on the channel page. This property uses a 0-based
+   * index, where `0` identifies the first section, `1` identifies the second
+   * section, and so forth. When omitted in a `channelSections.insert` request,
+   * the new section is appended to the end of the channel's sections; however,
+   * if the channel already has sections, the insert response returns the first
+   * existing section (`position` `0`) instead of the newly created section.
+   * When omitted in a `channelSections.update` request, the section keeps its
+   * existing position.
    *
    * @var string
    */
@@ -87,21 +94,26 @@ class ChannelSectionSnippet extends \Google\Model
    */
   public $style;
   /**
-   * The channel section's title for multiple_playlists and multiple_channels.
+   * The section's title. This property should be set when `snippet.type` is
+   * `multiplePlaylists` or `multipleChannels` and has a maximum length of 100
+   * bytes.
    *
    * @var string
    */
   public $title;
   /**
-   * The type of the channel section.
+   * The channel section's type. `channelsectionTypeUndefined` is returned in
+   * read responses for channel section types that the API doesn't represent and
+   * can't be set in `channelSections.insert` or `channelSections.update`
+   * requests.
    *
    * @var string
    */
   public $type;
 
   /**
-   * The ID that YouTube uses to uniquely identify the channel that published
-   * the channel section.
+   * Output only. The ID that YouTube uses to uniquely identify the channel that
+   * published the channel section.
    *
    * @param string $channelId
    */
@@ -153,7 +165,14 @@ class ChannelSectionSnippet extends \Google\Model
     return $this->localized;
   }
   /**
-   * The position of the channel section in the channel.
+   * The section's position on the channel page. This property uses a 0-based
+   * index, where `0` identifies the first section, `1` identifies the second
+   * section, and so forth. When omitted in a `channelSections.insert` request,
+   * the new section is appended to the end of the channel's sections; however,
+   * if the channel already has sections, the insert response returns the first
+   * existing section (`position` `0`) instead of the newly created section.
+   * When omitted in a `channelSections.update` request, the section keeps its
+   * existing position.
    *
    * @param string $position
    */
@@ -190,7 +209,9 @@ class ChannelSectionSnippet extends \Google\Model
     return $this->style;
   }
   /**
-   * The channel section's title for multiple_playlists and multiple_channels.
+   * The section's title. This property should be set when `snippet.type` is
+   * `multiplePlaylists` or `multipleChannels` and has a maximum length of 100
+   * bytes.
    *
    * @param string $title
    */
@@ -206,7 +227,10 @@ class ChannelSectionSnippet extends \Google\Model
     return $this->title;
   }
   /**
-   * The type of the channel section.
+   * The channel section's type. `channelsectionTypeUndefined` is returned in
+   * read responses for channel section types that the API doesn't represent and
+   * can't be set in `channelSections.insert` or `channelSections.update`
+   * requests.
    *
    * Accepted values: channelsectionTypeUndefined, singlePlaylist,
    * multiplePlaylists, popularUploads, recentUploads, likes, allPlaylists,

@@ -33,7 +33,7 @@ class I18nRegion extends \Google\Model
   public $id;
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#i18nRegion".
+   * `"youtube#i18nRegion"`.
    *
    * @var string
    */
@@ -75,7 +75,7 @@ class I18nRegion extends \Google\Model
   }
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#i18nRegion".
+   * `"youtube#i18nRegion"`.
    *
    * @param string $kind
    */
@@ -91,7 +91,7 @@ class I18nRegion extends \Google\Model
     return $this->kind;
   }
   /**
-   * The snippet object contains basic details about the i18n region, such as
+   * The `snippet` object contains basic details about the i18n region, such as
    * region code and human-readable name.
    *
    * @param I18nRegionSnippet $snippet

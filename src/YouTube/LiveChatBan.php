@@ -20,20 +20,20 @@ namespace Google\Service\YouTube;
 class LiveChatBan extends \Google\Model
 {
   /**
-   * Etag of this resource.
+   * Output only. Etag of this resource.
    *
    * @var string
    */
   public $etag;
   /**
-   * The ID that YouTube assigns to uniquely identify the ban.
+   * Output only. The ID that YouTube assigns to uniquely identify the ban.
    *
    * @var string
    */
   public $id;
   /**
-   * Identifies what kind of resource this is. Value: the fixed string
-   * `"youtube#liveChatBan"`.
+   * Output only. Identifies what kind of resource this is. Value: the fixed
+   * string `"youtube#liveChatBan"`.
    *
    * @var string
    */
@@ -42,7 +42,7 @@ class LiveChatBan extends \Google\Model
   protected $snippetDataType = '';
 
   /**
-   * Etag of this resource.
+   * Output only. Etag of this resource.
    *
    * @param string $etag
    */
@@ -58,7 +58,7 @@ class LiveChatBan extends \Google\Model
     return $this->etag;
   }
   /**
-   * The ID that YouTube assigns to uniquely identify the ban.
+   * Output only. The ID that YouTube assigns to uniquely identify the ban.
    *
    * @param string $id
    */
@@ -74,8 +74,8 @@ class LiveChatBan extends \Google\Model
     return $this->id;
   }
   /**
-   * Identifies what kind of resource this is. Value: the fixed string
-   * `"youtube#liveChatBan"`.
+   * Output only. Identifies what kind of resource this is. Value: the fixed
+   * string `"youtube#liveChatBan"`.
    *
    * @param string $kind
    */
@@ -91,7 +91,8 @@ class LiveChatBan extends \Google\Model
     return $this->kind;
   }
   /**
-   * The `snippet` object contains basic details about the ban.
+   * Required. The `snippet` object identifies the banned user and contains
+   * details about the ban.
    *
    * @param LiveChatBanSnippet $snippet
    */

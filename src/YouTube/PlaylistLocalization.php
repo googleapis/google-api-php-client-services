@@ -20,20 +20,20 @@ namespace Google\Service\YouTube;
 class PlaylistLocalization extends \Google\Model
 {
   /**
-   * The localized strings for playlist's description.
+   * The localized playlist description.
    *
    * @var string
    */
   public $description;
   /**
-   * The localized strings for playlist's title.
+   * The localized playlist title.
    *
    * @var string
    */
   public $title;
 
   /**
-   * The localized strings for playlist's description.
+   * The localized playlist description.
    *
    * @param string $description
    */
@@ -49,7 +49,7 @@ class PlaylistLocalization extends \Google\Model
     return $this->description;
   }
   /**
-   * The localized strings for playlist's title.
+   * The localized playlist title.
    *
    * @param string $title
    */

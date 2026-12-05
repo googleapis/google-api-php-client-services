@@ -20,20 +20,21 @@ namespace Google\Service\YouTube;
 class LiveChatModerator extends \Google\Model
 {
   /**
-   * Etag of this resource.
+   * Output only. Etag of this resource.
    *
    * @var string
    */
   public $etag;
   /**
-   * The ID that YouTube assigns to uniquely identify the moderator.
+   * Output only. The ID that YouTube assigns to uniquely identify the moderator
+   * for a specific live chat. Pass this value to `liveChatModerators.delete`.
    *
    * @var string
    */
   public $id;
   /**
-   * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#liveChatModerator".
+   * Output only. Identifies what kind of resource this is. Value: the fixed
+   * string "youtube#liveChatModerator".
    *
    * @var string
    */
@@ -42,7 +43,7 @@ class LiveChatModerator extends \Google\Model
   protected $snippetDataType = '';
 
   /**
-   * Etag of this resource.
+   * Output only. Etag of this resource.
    *
    * @param string $etag
    */
@@ -58,7 +59,8 @@ class LiveChatModerator extends \Google\Model
     return $this->etag;
   }
   /**
-   * The ID that YouTube assigns to uniquely identify the moderator.
+   * Output only. The ID that YouTube assigns to uniquely identify the moderator
+   * for a specific live chat. Pass this value to `liveChatModerators.delete`.
    *
    * @param string $id
    */
@@ -74,8 +76,8 @@ class LiveChatModerator extends \Google\Model
     return $this->id;
   }
   /**
-   * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#liveChatModerator".
+   * Output only. Identifies what kind of resource this is. Value: the fixed
+   * string "youtube#liveChatModerator".
    *
    * @param string $kind
    */
@@ -91,7 +93,7 @@ class LiveChatModerator extends \Google\Model
     return $this->kind;
   }
   /**
-   * The snippet object contains basic details about the moderator.
+   * Required. The snippet object contains basic details about the moderator.
    *
    * @param LiveChatModeratorSnippet $snippet
    */

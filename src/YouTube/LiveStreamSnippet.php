@@ -20,19 +20,26 @@ namespace Google\Service\YouTube;
 class LiveStreamSnippet extends \Google\Model
 {
   /**
-   * The ID that YouTube uses to uniquely identify the channel that is
-   * transmitting the stream.
+   * Output only. The ID that YouTube uses to uniquely identify the channel that
+   * is transmitting the stream.
    *
    * @var string
    */
   public $channelId;
   /**
-   * The stream's description. The value cannot be longer than 10000 characters.
+   * The stream's description. The value can't exceed 10,000 bytes (UTF-8
+   * encoded) and can't contain `<` or `>` characters. Leading and trailing
+   * whitespace is trimmed.
    *
    * @var string
    */
   public $description;
   /**
+   * Output only. Deprecated: Indicates whether this stream is the channel's
+   * default stream. YouTube stopped creating default streams in October 2020,
+   * so this value is `false` for streams created after that time.
+   *
+   * @deprecated
    * @var bool
    */
   public $isDefaultStream;
@@ -43,15 +50,17 @@ class LiveStreamSnippet extends \Google\Model
    */
   public $publishedAt;
   /**
-   * The stream's title. The value must be between 1 and 128 characters long.
+   * The stream's title. The value must be between 1 and 128 characters long and
+   * can't contain `<` or `>` characters. Leading and trailing whitespace is
+   * trimmed.
    *
    * @var string
    */
   public $title;
 
   /**
-   * The ID that YouTube uses to uniquely identify the channel that is
-   * transmitting the stream.
+   * Output only. The ID that YouTube uses to uniquely identify the channel that
+   * is transmitting the stream.
    *
    * @param string $channelId
    */
@@ -67,7 +76,9 @@ class LiveStreamSnippet extends \Google\Model
     return $this->channelId;
   }
   /**
-   * The stream's description. The value cannot be longer than 10000 characters.
+   * The stream's description. The value can't exceed 10,000 bytes (UTF-8
+   * encoded) and can't contain `<` or `>` characters. Leading and trailing
+   * whitespace is trimmed.
    *
    * @param string $description
    */
@@ -83,6 +94,11 @@ class LiveStreamSnippet extends \Google\Model
     return $this->description;
   }
   /**
+   * Output only. Deprecated: Indicates whether this stream is the channel's
+   * default stream. YouTube stopped creating default streams in October 2020,
+   * so this value is `false` for streams created after that time.
+   *
+   * @deprecated
    * @param bool $isDefaultStream
    */
   public function setIsDefaultStream($isDefaultStream)
@@ -90,6 +106,7 @@ class LiveStreamSnippet extends \Google\Model
     $this->isDefaultStream = $isDefaultStream;
   }
   /**
+   * @deprecated
    * @return bool
    */
   public function getIsDefaultStream()
@@ -113,7 +130,9 @@ class LiveStreamSnippet extends \Google\Model
     return $this->publishedAt;
   }
   /**
-   * The stream's title. The value must be between 1 and 128 characters long.
+   * The stream's title. The value must be between 1 and 128 characters long and
+   * can't contain `<` or `>` characters. Leading and trailing whitespace is
+   * trimmed.
    *
    * @param string $title
    */

@@ -23,7 +23,7 @@ class LiveChatMessageListResponse extends \Google\Collection
   protected $activePollItemType = LiveChatMessage::class;
   protected $activePollItemDataType = '';
   /**
-   * Etag of this resource.
+   * Output only. Etag of this resource.
    *
    * @var string
    */
@@ -38,13 +38,17 @@ class LiveChatMessageListResponse extends \Google\Collection
   protected $itemsType = LiveChatMessage::class;
   protected $itemsDataType = 'array';
   /**
-   * Identifies what kind of resource this is. Value: the fixed string
-   * `"youtube#liveChatMessageListResponse"`.
+   * Output only. Identifies what kind of resource this is. Value: the fixed
+   * string `"youtube#liveChatMessageListResponse"`.
    *
    * @var string
    */
   public $kind;
   /**
+   * The token to pass as the `pageToken` parameter to retrieve the next page of
+   * messages, or to reopen `liveChatMessages.streamList` after the server
+   * closes the stream or your client disconnects.
+   *
    * @var string
    */
   public $nextPageToken;
@@ -57,7 +61,9 @@ class LiveChatMessageListResponse extends \Google\Collection
   protected $pageInfoType = PageInfo::class;
   protected $pageInfoDataType = '';
   /**
-   * The amount of time the client should wait before polling again.
+   * The amount of time, in milliseconds, that the client should wait before
+   * polling again. Returned by `liveChatMessages.list` only; omitted by
+   * `liveChatMessages.streamList`.
    *
    * @var string
    */
@@ -73,7 +79,9 @@ class LiveChatMessageListResponse extends \Google\Collection
   public $visitorId;
 
   /**
-   * Set when there is an active poll.
+   * The active poll, returned as a `liveChatMessage` resource whose
+   * `snippet.type` is `pollEvent`. Set when there is an active poll; at most
+   * one active poll can exist per chat.
    *
    * @param LiveChatMessage $activePollItem
    */
@@ -89,7 +97,7 @@ class LiveChatMessageListResponse extends \Google\Collection
     return $this->activePollItem;
   }
   /**
-   * Etag of this resource.
+   * Output only. Etag of this resource.
    *
    * @param string $etag
    */
@@ -123,6 +131,8 @@ class LiveChatMessageListResponse extends \Google\Collection
     return $this->eventId;
   }
   /**
+   * A list of messages. Each item is a `liveChatMessage` resource.
+   *
    * @param LiveChatMessage[] $items
    */
   public function setItems($items)
@@ -137,8 +147,8 @@ class LiveChatMessageListResponse extends \Google\Collection
     return $this->items;
   }
   /**
-   * Identifies what kind of resource this is. Value: the fixed string
-   * `"youtube#liveChatMessageListResponse"`.
+   * Output only. Identifies what kind of resource this is. Value: the fixed
+   * string `"youtube#liveChatMessageListResponse"`.
    *
    * @param string $kind
    */
@@ -154,6 +164,10 @@ class LiveChatMessageListResponse extends \Google\Collection
     return $this->kind;
   }
   /**
+   * The token to pass as the `pageToken` parameter to retrieve the next page of
+   * messages, or to reopen `liveChatMessages.streamList` after the server
+   * closes the stream or your client disconnects.
+   *
    * @param string $nextPageToken
    */
   public function setNextPageToken($nextPageToken)
@@ -200,7 +214,9 @@ class LiveChatMessageListResponse extends \Google\Collection
     return $this->pageInfo;
   }
   /**
-   * The amount of time the client should wait before polling again.
+   * The amount of time, in milliseconds, that the client should wait before
+   * polling again. Returned by `liveChatMessages.list` only; omitted by
+   * `liveChatMessages.streamList`.
    *
    * @param string $pollingIntervalMillis
    */

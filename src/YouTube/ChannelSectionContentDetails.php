@@ -21,21 +21,33 @@ class ChannelSectionContentDetails extends \Google\Collection
 {
   protected $collection_key = 'playlists';
   /**
-   * The channel ids for type multiple_channels.
+   * A list of 1 to 100 unique public channel IDs featured in a channel section.
+   * Specify this property only when `snippet.type` is `multipleChannels`. The
+   * API returns `channelsNotExpected` for `singlePlaylist` and
+   * `multiplePlaylists` sections and ignores the property for other section
+   * types.
    *
    * @var string[]
    */
   public $channels;
   /**
-   * The playlist ids for type single_playlist and multiple_playlists. For
-   * singlePlaylist, only one playlistId is allowed.
+   * A list of one or more unique public playlist IDs featured in a channel
+   * section. Specify this property only when `snippet.type` is `singlePlaylist`
+   * or `multiplePlaylists`. The API returns `playlistsNotExpected` for
+   * `multipleChannels` sections and ignores the property for other section
+   * types. For `singlePlaylist`, specify exactly one playlist ID. For
+   * `multiplePlaylists`, specify between 1 and 100 playlist IDs.
    *
    * @var string[]
    */
   public $playlists;
 
   /**
-   * The channel ids for type multiple_channels.
+   * A list of 1 to 100 unique public channel IDs featured in a channel section.
+   * Specify this property only when `snippet.type` is `multipleChannels`. The
+   * API returns `channelsNotExpected` for `singlePlaylist` and
+   * `multiplePlaylists` sections and ignores the property for other section
+   * types.
    *
    * @param string[] $channels
    */
@@ -51,8 +63,12 @@ class ChannelSectionContentDetails extends \Google\Collection
     return $this->channels;
   }
   /**
-   * The playlist ids for type single_playlist and multiple_playlists. For
-   * singlePlaylist, only one playlistId is allowed.
+   * A list of one or more unique public playlist IDs featured in a channel
+   * section. Specify this property only when `snippet.type` is `singlePlaylist`
+   * or `multiplePlaylists`. The API returns `playlistsNotExpected` for
+   * `multipleChannels` sections and ignores the property for other section
+   * types. For `singlePlaylist`, specify exactly one playlist ID. For
+   * `multiplePlaylists`, specify between 1 and 100 playlist IDs.
    *
    * @param string[] $playlists
    */

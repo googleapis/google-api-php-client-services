@@ -20,15 +20,24 @@ namespace Google\Service\YouTube;
 class LiveChatPollDetailsPollMetadataPollOption extends \Google\Model
 {
   /**
+   * The text displayed for this poll choice. Maximum length is 35 characters.
+   *
    * @var string
    */
   public $optionText;
   /**
+   * Output only. The vote count for this poll option. For an active poll,
+   * present only when the request is authorized by the channel owner or a user
+   * who has voted; for a closed poll, present with the final vote count. Do not
+   * set this field when creating a poll.
+   *
    * @var string
    */
   public $tally;
 
   /**
+   * The text displayed for this poll choice. Maximum length is 35 characters.
+   *
    * @param string $optionText
    */
   public function setOptionText($optionText)
@@ -43,6 +52,11 @@ class LiveChatPollDetailsPollMetadataPollOption extends \Google\Model
     return $this->optionText;
   }
   /**
+   * Output only. The vote count for this poll option. For an active poll,
+   * present only when the request is authorized by the channel owner or a user
+   * who has voted; for a closed poll, present with the final vote count. Do not
+   * set this field when creating a poll.
+   *
    * @param string $tally
    */
   public function setTally($tally)

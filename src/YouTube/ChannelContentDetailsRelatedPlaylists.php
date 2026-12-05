@@ -31,17 +31,18 @@ class ChannelContentDetailsRelatedPlaylists extends \Google\Model
    */
   public $favorites;
   /**
-   * The ID of the playlist that contains the channel"s liked videos. Use the [`
+   * The ID of the playlist that contains the channel's liked videos. Use the [`
    * playlistItems.insert`](https://developers.google.com/youtube/data/reference
    * /rest/v3/playlistItems/insert) and [`playlistItems.delete`](https://develop
-   * ers.google.com/youtube/data/reference/rest/v3/playlistItems/delete) to add
-   * or remove items from that list.
+   * ers.google.com/youtube/data/reference/rest/v3/playlistItems/delete) methods
+   * to add or remove items from that list. Populated with `"LL"` only for the
+   * channel owner (empty string for other callers).
    *
    * @var string
    */
   public $likes;
   /**
-   * The ID of the playlist that contains the channel"s uploaded videos. Use the
+   * The ID of the playlist that contains the channel's uploaded videos. Use the
    * [`videos.insert`](https://developers.google.com/youtube/data/reference/rest
    * /v3/videos/insert) method to upload new videos and the [`videos.delete`](ht
    * tps://developers.google.com/youtube/data/reference/rest/v3/videos/delete)
@@ -96,11 +97,12 @@ class ChannelContentDetailsRelatedPlaylists extends \Google\Model
     return $this->favorites;
   }
   /**
-   * The ID of the playlist that contains the channel"s liked videos. Use the [`
+   * The ID of the playlist that contains the channel's liked videos. Use the [`
    * playlistItems.insert`](https://developers.google.com/youtube/data/reference
    * /rest/v3/playlistItems/insert) and [`playlistItems.delete`](https://develop
-   * ers.google.com/youtube/data/reference/rest/v3/playlistItems/delete) to add
-   * or remove items from that list.
+   * ers.google.com/youtube/data/reference/rest/v3/playlistItems/delete) methods
+   * to add or remove items from that list. Populated with `"LL"` only for the
+   * channel owner (empty string for other callers).
    *
    * @param string $likes
    */
@@ -116,7 +118,7 @@ class ChannelContentDetailsRelatedPlaylists extends \Google\Model
     return $this->likes;
   }
   /**
-   * The ID of the playlist that contains the channel"s uploaded videos. Use the
+   * The ID of the playlist that contains the channel's uploaded videos. Use the
    * [`videos.insert`](https://developers.google.com/youtube/data/reference/rest
    * /v3/videos/insert) method to upload new videos and the [`videos.delete`](ht
    * tps://developers.google.com/youtube/data/reference/rest/v3/videos/delete)

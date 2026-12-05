@@ -20,19 +20,20 @@ namespace Google\Service\YouTube;
 class LiveChatGiftDetails extends \Google\Model
 {
   /**
-   * The alternative text to be used for accessibility.
+   * The alternative text to use for accessibility.
    *
    * @var string
    */
   public $altText;
   /**
-   * The number of times the gift has been sent in a row.
+   * The number of times the gift has been sent in a row. Omitted when the gift
+   * is not part of a combo.
    *
    * @var int
    */
   public $comboCount;
   /**
-   * The duration of the gift.
+   * The duration to display the gift.
    *
    * @var string
    */
@@ -44,7 +45,7 @@ class LiveChatGiftDetails extends \Google\Model
    */
   public $giftName;
   /**
-   * The URL of the gift image.
+   * The URL of the gift asset.
    *
    * @var string
    */
@@ -56,20 +57,20 @@ class LiveChatGiftDetails extends \Google\Model
    */
   public $hasVisualEffect;
   /**
-   * The value of the gift in jewels.
+   * The number of Jewels redeemed for the gift.
    *
    * @var int
    */
   public $jewelsAmount;
   /**
-   * The BCP-47 language code of the gift.
+   * The BCP-47 language code of `altText` and `giftName`.
    *
    * @var string
    */
   public $language;
 
   /**
-   * The alternative text to be used for accessibility.
+   * The alternative text to use for accessibility.
    *
    * @param string $altText
    */
@@ -85,7 +86,8 @@ class LiveChatGiftDetails extends \Google\Model
     return $this->altText;
   }
   /**
-   * The number of times the gift has been sent in a row.
+   * The number of times the gift has been sent in a row. Omitted when the gift
+   * is not part of a combo.
    *
    * @param int $comboCount
    */
@@ -101,7 +103,7 @@ class LiveChatGiftDetails extends \Google\Model
     return $this->comboCount;
   }
   /**
-   * The duration of the gift.
+   * The duration to display the gift.
    *
    * @param string $giftDuration
    */
@@ -133,7 +135,7 @@ class LiveChatGiftDetails extends \Google\Model
     return $this->giftName;
   }
   /**
-   * The URL of the gift image.
+   * The URL of the gift asset.
    *
    * @param string $giftUrl
    */
@@ -165,7 +167,7 @@ class LiveChatGiftDetails extends \Google\Model
     return $this->hasVisualEffect;
   }
   /**
-   * The value of the gift in jewels.
+   * The number of Jewels redeemed for the gift.
    *
    * @param int $jewelsAmount
    */
@@ -181,7 +183,7 @@ class LiveChatGiftDetails extends \Google\Model
     return $this->jewelsAmount;
   }
   /**
-   * The BCP-47 language code of the gift.
+   * The BCP-47 language code of `altText` and `giftName`.
    *
    * @param string $language
    */

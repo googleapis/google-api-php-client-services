@@ -20,13 +20,16 @@ namespace Google\Service\YouTube;
 class ChannelSnippet extends \Google\Model
 {
   /**
-   * The country of the channel.
+   * The country with which the channel is associated. Set this value using
+   * `brandingSettings.channel.country`.
    *
    * @var string
    */
   public $country;
   /**
-   * The custom url of the channel.
+   * The channel's custom URL (`@handle` or legacy custom URL). The [YouTube
+   * Help Center](https://support.google.com/youtube/answer/2657968) explains
+   * custom URLs and handles.
    *
    * @var string
    */
@@ -38,7 +41,8 @@ class ChannelSnippet extends \Google\Model
    */
   public $defaultLanguage;
   /**
-   * The description of the channel.
+   * The description of the channel. The property value has a maximum length of
+   * 1,000 characters.
    *
    * @var string
    */
@@ -61,7 +65,8 @@ class ChannelSnippet extends \Google\Model
   public $title;
 
   /**
-   * The country of the channel.
+   * The country with which the channel is associated. Set this value using
+   * `brandingSettings.channel.country`.
    *
    * @param string $country
    */
@@ -77,7 +82,9 @@ class ChannelSnippet extends \Google\Model
     return $this->country;
   }
   /**
-   * The custom url of the channel.
+   * The channel's custom URL (`@handle` or legacy custom URL). The [YouTube
+   * Help Center](https://support.google.com/youtube/answer/2657968) explains
+   * custom URLs and handles.
    *
    * @param string $customUrl
    */
@@ -109,7 +116,8 @@ class ChannelSnippet extends \Google\Model
     return $this->defaultLanguage;
   }
   /**
-   * The description of the channel.
+   * The description of the channel. The property value has a maximum length of
+   * 1,000 characters.
    *
    * @param string $description
    */
@@ -125,7 +133,10 @@ class ChannelSnippet extends \Google\Model
     return $this->description;
   }
   /**
-   * Localized title and description, read-only.
+   * Localized title and description, read-only. This object contains the
+   * localized metadata for the language requested in the `hl` parameter, or
+   * falls back to the channel's `defaultLanguage` if no matching localization
+   * exists in `localizations`.
    *
    * @param ChannelLocalization $localized
    */
@@ -159,16 +170,13 @@ class ChannelSnippet extends \Google\Model
   /**
    * A map of thumbnail images associated with the channel. For each object in
    * the map, the key is the name of the thumbnail image, and the value is an
-   * object that contains other information about the thumbnail. When displaying
-   * thumbnails in your application, make sure that your code uses the image
-   * URLs exactly as they are returned in API responses. For example, your
-   * application should not use the http domain instead of the https domain in a
-   * URL returned in an API response. Beginning in July 2018, channel thumbnail
-   * URLs will only be available in the https domain, which is how the URLs
-   * appear in API responses. After that time, you might see broken images in
-   * your application if it tries to load YouTube images from the http domain.
-   * Thumbnail images might be empty for newly created channels and might take
-   * up to one day to populate.
+   * object that contains other information about the thumbnail. Valid key
+   * values are `default` (88px wide and 88px tall), `medium` (240px wide and
+   * 240px tall), and `high` (800px wide and 800px tall). When displaying
+   * thumbnails in your application, use the image URLs exactly as returned in
+   * API responses. Channel thumbnail URLs use the `https` domain; loading them
+   * over `http` might fail. Thumbnail images might be empty for newly created
+   * channels and can take up to one day to populate.
    *
    * @param ThumbnailDetails $thumbnails
    */

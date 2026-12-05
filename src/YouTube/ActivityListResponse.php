@@ -103,6 +103,8 @@ class ActivityListResponse extends \Google\Collection
     return $this->eventId;
   }
   /**
+   * A list of activities that match the request criteria.
+   *
    * @param Activity[] $items
    */
   public function setItems($items)

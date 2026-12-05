@@ -22,8 +22,9 @@ class ImageSettings extends \Google\Model
   protected $backgroundImageUrlType = LocalizedProperty::class;
   protected $backgroundImageUrlDataType = '';
   /**
-   * This is generated when a ChannelBanner.Insert request has succeeded for the
-   * given channel.
+   * This value is generated when a [`channelBanners.insert`](https://developers
+   * .google.com/youtube/data/reference/rest/v3/channelBanners/insert) request
+   * succeeds for the channel.
    *
    * @var string
    */
@@ -168,8 +169,9 @@ class ImageSettings extends \Google\Model
     return $this->backgroundImageUrl;
   }
   /**
-   * This is generated when a ChannelBanner.Insert request has succeeded for the
-   * given channel.
+   * This value is generated when a [`channelBanners.insert`](https://developers
+   * .google.com/youtube/data/reference/rest/v3/channelBanners/insert) request
+   * succeeds for the channel.
    *
    * @param string $bannerExternalUrl
    */

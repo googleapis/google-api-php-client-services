@@ -20,25 +20,34 @@ namespace Google\Service\YouTube;
 class ChannelStatistics extends \Google\Model
 {
   /**
-   * The number of comments for the channel.
+   * Deprecated: This property isn't populated.
    *
+   * @deprecated
    * @var string
    */
   public $commentCount;
   /**
-   * Whether or not the number of subscribers is shown for this user.
+   * Indicates whether the channel's subscriber count is hidden from public view
+   * (`true` means the subscriber count is hidden).
    *
    * @var bool
    */
   public $hiddenSubscriberCount;
   /**
-   * The number of subscribers that the channel has.
+   * The number of subscribers that the channel has. This value is rounded down
+   * to three significant figures, as explained in the [API revision history](ht
+   * tps://developers.google.com/youtube/data/revision_history#release_notes_09_
+   * 10_2019) and the [YouTube Help
+   * Center](https://support.google.com/youtube/answer/6051134). If
+   * `hiddenSubscriberCount` is `true`, this value is returned only to the
+   * channel owner.
    *
    * @var string
    */
   public $subscriberCount;
   /**
-   * The number of videos uploaded to the channel.
+   * The number of public videos uploaded to the channel. Private and unlisted
+   * videos aren't included, even when requested by the channel owner.
    *
    * @var string
    */
@@ -57,8 +66,9 @@ class ChannelStatistics extends \Google\Model
   public $viewCount;
 
   /**
-   * The number of comments for the channel.
+   * Deprecated: This property isn't populated.
    *
+   * @deprecated
    * @param string $commentCount
    */
   public function setCommentCount($commentCount)
@@ -66,6 +76,7 @@ class ChannelStatistics extends \Google\Model
     $this->commentCount = $commentCount;
   }
   /**
+   * @deprecated
    * @return string
    */
   public function getCommentCount()
@@ -73,7 +84,8 @@ class ChannelStatistics extends \Google\Model
     return $this->commentCount;
   }
   /**
-   * Whether or not the number of subscribers is shown for this user.
+   * Indicates whether the channel's subscriber count is hidden from public view
+   * (`true` means the subscriber count is hidden).
    *
    * @param bool $hiddenSubscriberCount
    */
@@ -89,7 +101,13 @@ class ChannelStatistics extends \Google\Model
     return $this->hiddenSubscriberCount;
   }
   /**
-   * The number of subscribers that the channel has.
+   * The number of subscribers that the channel has. This value is rounded down
+   * to three significant figures, as explained in the [API revision history](ht
+   * tps://developers.google.com/youtube/data/revision_history#release_notes_09_
+   * 10_2019) and the [YouTube Help
+   * Center](https://support.google.com/youtube/answer/6051134). If
+   * `hiddenSubscriberCount` is `true`, this value is returned only to the
+   * channel owner.
    *
    * @param string $subscriberCount
    */
@@ -105,7 +123,8 @@ class ChannelStatistics extends \Google\Model
     return $this->subscriberCount;
   }
   /**
-   * The number of videos uploaded to the channel.
+   * The number of public videos uploaded to the channel. Private and unlisted
+   * videos aren't included, even when requested by the channel owner.
    *
    * @param string $videoCount
    */

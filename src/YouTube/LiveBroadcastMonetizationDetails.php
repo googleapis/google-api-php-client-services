@@ -23,6 +23,12 @@ class LiveBroadcastMonetizationDetails extends \Google\Model
   protected $cuepointScheduleDataType = '';
 
   /**
+   * Automated midroll ad cuepoint schedule for the broadcast. Required when
+   * `adsMonetizationStatus` is `on`, and must be omitted when
+   * `adsMonetizationStatus` is `off`. Pause-only updates can set only
+   * `cuepointSchedule.pauseAdsUntil` without specifying `adsMonetizationStatus`
+   * or `cuepointSchedule.enabled`.
+   *
    * @param CuepointSchedule $cuepointSchedule
    */
   public function setCuepointSchedule(CuepointSchedule $cuepointSchedule)
