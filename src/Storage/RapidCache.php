@@ -45,8 +45,8 @@ class RapidCache extends \Google\Model
    */
   public $createTime;
   /**
-   * The ID of the resource, including the project number, bucket name and rapid
-   * cache ID.
+   * The ID of the resource, including the bucket name and Rapid Cache ID, in
+   * the format {bucket}/{rapidCacheId}. For example, example-bucket/us-east1-b.
    *
    * @var string
    */
@@ -174,8 +174,8 @@ class RapidCache extends \Google\Model
     return $this->createTime;
   }
   /**
-   * The ID of the resource, including the project number, bucket name and rapid
-   * cache ID.
+   * The ID of the resource, including the bucket name and Rapid Cache ID, in
+   * the format {bucket}/{rapidCacheId}. For example, example-bucket/us-east1-b.
    *
    * @param string $id
    */

@@ -44,8 +44,9 @@ class AnywhereCache extends \Google\Model
    */
   public $createTime;
   /**
-   * The ID of the resource, including the project number, bucket name and
-   * anywhere cache ID.
+   * The ID of the resource, including the bucket name and Anywhere Cache ID, in
+   * the format {bucket}/{anywhereCacheId}. For example, example-bucket/us-
+   * east1-b.
    *
    * @var string
    */
@@ -166,8 +167,9 @@ class AnywhereCache extends \Google\Model
     return $this->createTime;
   }
   /**
-   * The ID of the resource, including the project number, bucket name and
-   * anywhere cache ID.
+   * The ID of the resource, including the bucket name and Anywhere Cache ID, in
+   * the format {bucket}/{anywhereCacheId}. For example, example-bucket/us-
+   * east1-b.
    *
    * @param string $id
    */
