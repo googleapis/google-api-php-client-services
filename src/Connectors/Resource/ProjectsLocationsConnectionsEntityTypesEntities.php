@@ -86,6 +86,12 @@ class ProjectsLocationsConnectionsEntityTypesEntities extends \Google\Service\Re
    * {type}
    * @param array $optParams Optional parameters.
    *
+   * @opt_param string conditionParameterTypes Optional. Data types for each entry
+   * in `condition_parameter_values`. Must be empty or the same length as
+   * `condition_parameter_values`; empty lists and `DATA_TYPE_UNSPECIFIED` entries
+   * default to `VARCHAR`.
+   * @opt_param string conditionParameterValues Optional. Values bound, in order,
+   * to the `?` placeholders in `conditions`.
    * @opt_param string conditions Required. Conditions to be used when deleting
    * entities. From a proto standpoint, There are no restrictions on what can be
    * passed using this field. The connector documentation should have information
@@ -143,6 +149,12 @@ class ProjectsLocationsConnectionsEntityTypesEntities extends \Google\Service\Re
    * pe}
    * @param array $optParams Optional parameters.
    *
+   * @opt_param string conditionParameterTypes Optional. Data types for each entry
+   * in `condition_parameter_values`. Must be empty or the same length as
+   * `condition_parameter_values`; empty lists and `DATA_TYPE_UNSPECIFIED` entries
+   * default to `VARCHAR`.
+   * @opt_param string conditionParameterValues Optional. Values bound, in order,
+   * to the `?` placeholders in `conditions`.
    * @opt_param string conditions Conditions to be used when listing entities.
    * From a proto standpoint, There are no restrictions on what can be passed
    * using this field. The connector documentation should have information about
@@ -202,6 +214,12 @@ class ProjectsLocationsConnectionsEntityTypesEntities extends \Google\Service\Re
    * @param Entity $postBody
    * @param array $optParams Optional parameters.
    *
+   * @opt_param string conditionParameterTypes Optional. Data types for each entry
+   * in `condition_parameter_values`. Must be empty or the same length as
+   * `condition_parameter_values`; empty lists and `DATA_TYPE_UNSPECIFIED` entries
+   * default to `VARCHAR`.
+   * @opt_param string conditionParameterValues Optional. Values bound, in order,
+   * to the `?` placeholders in `conditions`.
    * @opt_param string conditions Required. Conditions to be used when updating
    * entities. From a proto standpoint, There are no restrictions on what can be
    * passed using this field. The connector documentation should have information

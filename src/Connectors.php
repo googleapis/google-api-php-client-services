@@ -333,6 +333,16 @@ class Connectors extends \Google\Service
                   'type' => 'string',
                   'required' => true,
                 ],
+                'conditionParameterTypes' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                  'repeated' => true,
+                ],
+                'conditionParameterValues' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                  'repeated' => true,
+                ],
                 'conditions' => [
                   'location' => 'query',
                   'type' => 'string',
@@ -364,6 +374,16 @@ class Connectors extends \Google\Service
                   'location' => 'path',
                   'type' => 'string',
                   'required' => true,
+                ],
+                'conditionParameterTypes' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                  'repeated' => true,
+                ],
+                'conditionParameterValues' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                  'repeated' => true,
                 ],
                 'conditions' => [
                   'location' => 'query',
@@ -414,6 +434,16 @@ class Connectors extends \Google\Service
                   'location' => 'path',
                   'type' => 'string',
                   'required' => true,
+                ],
+                'conditionParameterTypes' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                  'repeated' => true,
+                ],
+                'conditionParameterValues' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                  'repeated' => true,
                 ],
                 'conditions' => [
                   'location' => 'query',
