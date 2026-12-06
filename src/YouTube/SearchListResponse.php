@@ -103,7 +103,7 @@ class SearchListResponse extends \Google\Collection
     return $this->eventId;
   }
   /**
-   * Pagination information for token pagination.
+   * A list of search results that match the search criteria.
    *
    * @param SearchResult[] $items
    */

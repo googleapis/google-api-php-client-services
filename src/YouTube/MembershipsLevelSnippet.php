@@ -20,7 +20,7 @@ namespace Google\Service\YouTube;
 class MembershipsLevelSnippet extends \Google\Model
 {
   /**
-   * The id of the channel that's offering channel memberships.
+   * The YouTube channel ID of the creator that owns the pricing level.
    *
    * @var string
    */
@@ -29,7 +29,7 @@ class MembershipsLevelSnippet extends \Google\Model
   protected $levelDetailsDataType = '';
 
   /**
-   * The id of the channel that's offering channel memberships.
+   * The YouTube channel ID of the creator that owns the pricing level.
    *
    * @param string $creatorChannelId
    */

@@ -28,14 +28,19 @@ class VideoTrainability extends \Google\Collection
   public $etag;
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#videoTrainability".
+   * `"youtube#videoTrainability"`.
    *
    * @var string
    */
   public $kind;
   /**
-   * Specifies who is allowed to train on the video. Valid values are: - a
-   * single string "all" - a single string "none" - a list of allowed parties
+   * Specifies who is allowed to train AI models on the video. Valid values are:
+   * * A single string `"All"`, indicating that any third party can use the
+   * video for training. * A single string `"None"`, indicating that the video
+   * isn't permitted for training. The API also returns `["None"]` when a video
+   * has no third-party training setting enabled (the default), isn't found, or
+   * isn't accessible. * A list of allowed third-party company names (for
+   * example, `"Amazon"`, `"Meta"`, or `"OpenAI"`).
    *
    * @var string[]
    */
@@ -65,7 +70,7 @@ class VideoTrainability extends \Google\Collection
   }
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#videoTrainability".
+   * `"youtube#videoTrainability"`.
    *
    * @param string $kind
    */
@@ -81,8 +86,13 @@ class VideoTrainability extends \Google\Collection
     return $this->kind;
   }
   /**
-   * Specifies who is allowed to train on the video. Valid values are: - a
-   * single string "all" - a single string "none" - a list of allowed parties
+   * Specifies who is allowed to train AI models on the video. Valid values are:
+   * * A single string `"All"`, indicating that any third party can use the
+   * video for training. * A single string `"None"`, indicating that the video
+   * isn't permitted for training. The API also returns `["None"]` when a video
+   * has no third-party training setting enabled (the default), isn't found, or
+   * isn't accessible. * A list of allowed third-party company names (for
+   * example, `"Amazon"`, `"Meta"`, or `"OpenAI"`).
    *
    * @param string[] $permitted
    */

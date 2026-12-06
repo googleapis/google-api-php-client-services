@@ -21,8 +21,8 @@ class MembershipsDurationAtLevel extends \Google\Model
 {
   /**
    * The membership level ID. Corresponds to the [`id`](https://developers.googl
-   * e.com/youtube/data/reference/rest/v3/membershipsLevels#id) property of a
-   * `membershipsLevel` resource.
+   * e.com/youtube/data/reference/rest/v3/membershipsLevels#MembershipsLevel.FIE
+   * LDS.id) property of a `membershipsLevel` resource.
    *
    * @var string
    */
@@ -47,8 +47,8 @@ class MembershipsDurationAtLevel extends \Google\Model
 
   /**
    * The membership level ID. Corresponds to the [`id`](https://developers.googl
-   * e.com/youtube/data/reference/rest/v3/membershipsLevels#id) property of a
-   * `membershipsLevel` resource.
+   * e.com/youtube/data/reference/rest/v3/membershipsLevels#MembershipsLevel.FIE
+   * LDS.id) property of a `membershipsLevel` resource.
    *
    * @param string $level
    */

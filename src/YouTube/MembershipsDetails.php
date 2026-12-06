@@ -30,8 +30,8 @@ class MembershipsDetails extends \Google\Collection
   /**
    * The ID of the highest membership level that the member channel can access.
    * Corresponds to the [`id`](https://developers.google.com/youtube/data/refere
-   * nce/rest/v3/membershipsLevels#id) property of a `membershipsLevel`
-   * resource.
+   * nce/rest/v3/membershipsLevels#MembershipsLevel.FIELDS.id) property of a
+   * `membershipsLevel` resource.
    *
    * @var string
    */
@@ -71,8 +71,8 @@ class MembershipsDetails extends \Google\Collection
   /**
    * The ID of the highest membership level that the member channel can access.
    * Corresponds to the [`id`](https://developers.google.com/youtube/data/refere
-   * nce/rest/v3/membershipsLevels#id) property of a `membershipsLevel`
-   * resource.
+   * nce/rest/v3/membershipsLevels#MembershipsLevel.FIELDS.id) property of a
+   * `membershipsLevel` resource.
    *
    * @param string $highestAccessibleLevel
    */

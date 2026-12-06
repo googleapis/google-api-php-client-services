@@ -30,15 +30,21 @@ use Google\Service\YouTube\I18nLanguageListResponse;
 class I18nLanguages extends \Google\Service\Resource
 {
   /**
-   * Retrieves a list of resources, possibly filtered.
+   * Returns a list of application languages that the YouTube website supports.
+   * This method doesn't require OAuth 2.0 authorization and doesn't define
+   * method-specific errors. For general API errors, see [Error messages](https://
+   * developers.google.com/youtube/data/reference/rest/v3/errors#general). For
+   * code examples, see [i18nLanguages.list code snippets](https://developers.goog
+   * le.com/youtube/data/code_samples/code_snippets?method=i18nLanguages.list).
    * (i18nLanguages.listI18nLanguages)
    *
-   * @param string|array $part The *part* parameter specifies the i18nLanguage
-   * resource properties that the API response will include. Set the parameter
-   * value to snippet.
+   * @param string|array $part Required. Specifies the `i18nLanguage` resource
+   * properties that the API response includes. Set the parameter value to
+   * `snippet` (or `id` to omit the `snippet` object).
    * @param array $optParams Optional parameters.
    *
-   * @opt_param string hl
+   * @opt_param string hl Specifies the language used for text values in the API
+   * response. The default value is `en_US`.
    * @return I18nLanguageListResponse
    * @throws \Google\Service\Exception
    */

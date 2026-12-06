@@ -21,6 +21,8 @@ class PlaylistItemListResponse extends \Google\Collection
 {
   protected $collection_key = 'items';
   /**
+   * Etag of this resource.
+   *
    * @var string
    */
   public $etag;
@@ -34,13 +36,13 @@ class PlaylistItemListResponse extends \Google\Collection
   protected $itemsDataType = 'array';
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#playlistItemListResponse".
+   * `"youtube#playlistItemListResponse"`.
    *
    * @var string
    */
   public $kind;
   /**
-   * The token that can be used as the value of the pageToken parameter to
+   * The token that can be used as the value of the `pageToken` parameter to
    * retrieve the next page in the result set.
    *
    * @var string
@@ -49,7 +51,7 @@ class PlaylistItemListResponse extends \Google\Collection
   protected $pageInfoType = PageInfo::class;
   protected $pageInfoDataType = '';
   /**
-   * The token that can be used as the value of the pageToken parameter to
+   * The token that can be used as the value of the `pageToken` parameter to
    * retrieve the previous page in the result set.
    *
    * @var string
@@ -65,6 +67,8 @@ class PlaylistItemListResponse extends \Google\Collection
   public $visitorId;
 
   /**
+   * Etag of this resource.
+   *
    * @param string $etag
    */
   public function setEtag($etag)
@@ -112,7 +116,7 @@ class PlaylistItemListResponse extends \Google\Collection
   }
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#playlistItemListResponse".
+   * `"youtube#playlistItemListResponse"`.
    *
    * @param string $kind
    */
@@ -128,7 +132,7 @@ class PlaylistItemListResponse extends \Google\Collection
     return $this->kind;
   }
   /**
-   * The token that can be used as the value of the pageToken parameter to
+   * The token that can be used as the value of the `pageToken` parameter to
    * retrieve the next page in the result set.
    *
    * @param string $nextPageToken
@@ -161,7 +165,7 @@ class PlaylistItemListResponse extends \Google\Collection
     return $this->pageInfo;
   }
   /**
-   * The token that can be used as the value of the pageToken parameter to
+   * The token that can be used as the value of the `pageToken` parameter to
    * retrieve the previous page in the result set.
    *
    * @param string $prevPageToken

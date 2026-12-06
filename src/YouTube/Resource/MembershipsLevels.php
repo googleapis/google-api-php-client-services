@@ -30,12 +30,25 @@ use Google\Service\YouTube\MembershipsLevelListResponse;
 class MembershipsLevels extends \Google\Service\Resource
 {
   /**
-   * Retrieves a list of all pricing levels offered by a creator to the fans.
+   * Returns the approved pricing levels offered by the channel that authorized
+   * the API request. This method applies only to the authorized, channel-
+   * memberships-enabled YouTube channel (or a channel delegated during OAuth
+   * consent where the caller holds monetization read permission). Approved levels
+   * are returned in implicit display order (from lowest to highest price) with
+   * the following outcomes: * If channel memberships are enabled or paused and
+   * the channel has approved pricing levels, the API returns the list of levels.
+   * * If channel memberships are enabled or paused with no approved pricing
+   * levels, the API returns an empty list. * If channel memberships aren't
+   * enabled (or the authenticated account has no channel), the API returns a `400
+   * channelMembershipsNotEnabled` error. For method-specific error responses, see
+   * [membershipsLevels.list errors](https://developers.google.com/youtube/data/re
+   * ference/rest/v3/errors#membershipsLevels_youtube.membershipsLevels.list).
    * (membershipsLevels.listMembershipsLevels)
    *
-   * @param string|array $part The *part* parameter specifies the membershipsLevel
-   * resource parts that the API response will include. Supported values are id
-   * and snippet.
+   * @param string|array $part Required. Specifies a comma-separated list of one
+   * or more `membershipsLevel` resource parts that the API response includes.
+   * Valid values are `id` and `snippet`. The `id` property is always included in
+   * each returned resource, even if you only request `snippet`.
    * @param array $optParams Optional parameters.
    * @return MembershipsLevelListResponse
    * @throws \Google\Service\Exception
