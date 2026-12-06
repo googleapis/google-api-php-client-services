@@ -24,7 +24,7 @@ class MultiZoneConfig extends \Google\Model
    */
   public const TARGET_SHAPE_TARGET_SHAPE_UNSPECIFIED = 'TARGET_SHAPE_UNSPECIFIED';
   /**
-   * Instances may exist in any Zones within the Region.
+   * Instances may exist in any zone within the region.
    */
   public const TARGET_SHAPE_ANY = 'ANY';
   /**
