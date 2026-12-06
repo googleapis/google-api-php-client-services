@@ -27,6 +27,13 @@ class LoadSnapshotRequest extends \Google\Model
    */
   public $skipAirflowOverridesSetting;
   /**
+   * Optional. Whether or not to skip setting Airflow RBAC configuration when
+   * loading the environment's state.
+   *
+   * @var bool
+   */
+  public $skipAirflowRbacConfigSetting;
+  /**
    * Whether or not to skip setting environment variables when loading the
    * environment's state.
    *
@@ -71,6 +78,23 @@ class LoadSnapshotRequest extends \Google\Model
   public function getSkipAirflowOverridesSetting()
   {
     return $this->skipAirflowOverridesSetting;
+  }
+  /**
+   * Optional. Whether or not to skip setting Airflow RBAC configuration when
+   * loading the environment's state.
+   *
+   * @param bool $skipAirflowRbacConfigSetting
+   */
+  public function setSkipAirflowRbacConfigSetting($skipAirflowRbacConfigSetting)
+  {
+    $this->skipAirflowRbacConfigSetting = $skipAirflowRbacConfigSetting;
+  }
+  /**
+   * @return bool
+   */
+  public function getSkipAirflowRbacConfigSetting()
+  {
+    return $this->skipAirflowRbacConfigSetting;
   }
   /**
    * Whether or not to skip setting environment variables when loading the
