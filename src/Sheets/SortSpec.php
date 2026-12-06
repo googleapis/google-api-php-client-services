@@ -78,6 +78,8 @@ class SortSpec extends \Google\Model
    * The background fill color to sort by; cells with this fill color are sorted
    * to the top. Mutually exclusive with foreground_color, and must be an RGB-
    * type color. If background_color is also set, this field takes precedence.
+   * Theme colors can be used by converting them to RGB colors before setting
+   * based on SpreadsheetTheme.
    *
    * @param ColorStyle $backgroundColorStyle
    */
@@ -148,7 +150,8 @@ class SortSpec extends \Google\Model
    * The foreground color to sort by; cells with this foreground color are
    * sorted to the top. Mutually exclusive with background_color, and must be an
    * RGB-type color. If foreground_color is also set, this field takes
-   * precedence.
+   * precedence. Theme colors can be used by converting them to RGB colors
+   * before setting based on SpreadsheetTheme.
    *
    * @param ColorStyle $foregroundColorStyle
    */
