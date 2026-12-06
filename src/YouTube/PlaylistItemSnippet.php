@@ -20,26 +20,29 @@ namespace Google\Service\YouTube;
 class PlaylistItemSnippet extends \Google\Model
 {
   /**
-   * The ID that YouTube uses to uniquely identify the user that added the item
-   * to the playlist.
+   * Output only. The ID that YouTube uses to uniquely identify the channel that
+   * owns the playlist item.
    *
    * @var string
    */
   public $channelId;
   /**
-   * Channel title for the channel that the playlist item belongs to.
+   * Output only. The channel title of the channel that the playlist item
+   * belongs to.
    *
    * @var string
    */
   public $channelTitle;
   /**
-   * The item's description.
+   * Output only. The item's description. For private videos that aren't
+   * accessible to the caller, this value is `"This video is private."`; for
+   * deleted videos, it is `"This video is unavailable."`.
    *
    * @var string
    */
   public $description;
   /**
-   * The ID that YouTube uses to uniquely identify thGe playlist that the
+   * The ID that YouTube uses to uniquely identify the playlist that the
    * playlist item is in.
    *
    * @var string
@@ -47,8 +50,8 @@ class PlaylistItemSnippet extends \Google\Model
   public $playlistId;
   /**
    * The order in which the item appears in the playlist. The value uses a zero-
-   * based index, so the first item has a position of 0, the second item has a
-   * position of 1, and so forth.
+   * based index, so the first item has a position of `0`, the second item has a
+   * position of `1`, and so forth.
    *
    * @var string
    */
@@ -64,27 +67,31 @@ class PlaylistItemSnippet extends \Google\Model
   protected $thumbnailsType = ThumbnailDetails::class;
   protected $thumbnailsDataType = '';
   /**
-   * The item's title.
+   * Output only. The item's title. For private videos that aren't accessible to
+   * the caller, this value is `"Private video"`; for deleted videos, it is
+   * `"Deleted video"`.
    *
    * @var string
    */
   public $title;
   /**
-   * Channel id for the channel this video belongs to.
+   * Output only. The channel ID of the channel that uploaded this video.
+   * Omitted for private or deleted videos that aren't accessible to the caller.
    *
    * @var string
    */
   public $videoOwnerChannelId;
   /**
-   * Channel title for the channel this video belongs to.
+   * Output only. The channel title of the channel that uploaded this video.
+   * Omitted for private or deleted videos that aren't accessible to the caller.
    *
    * @var string
    */
   public $videoOwnerChannelTitle;
 
   /**
-   * The ID that YouTube uses to uniquely identify the user that added the item
-   * to the playlist.
+   * Output only. The ID that YouTube uses to uniquely identify the channel that
+   * owns the playlist item.
    *
    * @param string $channelId
    */
@@ -100,7 +107,8 @@ class PlaylistItemSnippet extends \Google\Model
     return $this->channelId;
   }
   /**
-   * Channel title for the channel that the playlist item belongs to.
+   * Output only. The channel title of the channel that the playlist item
+   * belongs to.
    *
    * @param string $channelTitle
    */
@@ -116,7 +124,9 @@ class PlaylistItemSnippet extends \Google\Model
     return $this->channelTitle;
   }
   /**
-   * The item's description.
+   * Output only. The item's description. For private videos that aren't
+   * accessible to the caller, this value is `"This video is private."`; for
+   * deleted videos, it is `"This video is unavailable."`.
    *
    * @param string $description
    */
@@ -132,7 +142,7 @@ class PlaylistItemSnippet extends \Google\Model
     return $this->description;
   }
   /**
-   * The ID that YouTube uses to uniquely identify thGe playlist that the
+   * The ID that YouTube uses to uniquely identify the playlist that the
    * playlist item is in.
    *
    * @param string $playlistId
@@ -150,8 +160,8 @@ class PlaylistItemSnippet extends \Google\Model
   }
   /**
    * The order in which the item appears in the playlist. The value uses a zero-
-   * based index, so the first item has a position of 0, the second item has a
-   * position of 1, and so forth.
+   * based index, so the first item has a position of `0`, the second item has a
+   * position of `1`, and so forth.
    *
    * @param string $position
    */
@@ -183,8 +193,10 @@ class PlaylistItemSnippet extends \Google\Model
     return $this->publishedAt;
   }
   /**
-   * The id object contains information that can be used to uniquely identify
-   * the resource that is included in the playlist as the playlist item.
+   * The `resourceId` object contains information that can be used to uniquely
+   * identify the resource that is included in the playlist as the playlist
+   * item. For playlist items, `kind` must be `youtube#video` and `videoId`
+   * identifies the video.
    *
    * @param ResourceId $resourceId
    */
@@ -200,9 +212,9 @@ class PlaylistItemSnippet extends \Google\Model
     return $this->resourceId;
   }
   /**
-   * A map of thumbnail images associated with the playlist item. For each
-   * object in the map, the key is the name of the thumbnail image, and the
-   * value is an object that contains other information about the thumbnail.
+   * Output only. A map of thumbnail images associated with the playlist item.
+   * For each object in the map, the key is the name of the thumbnail image, and
+   * the value is an object that contains other information about the thumbnail.
    *
    * @param ThumbnailDetails $thumbnails
    */
@@ -218,7 +230,9 @@ class PlaylistItemSnippet extends \Google\Model
     return $this->thumbnails;
   }
   /**
-   * The item's title.
+   * Output only. The item's title. For private videos that aren't accessible to
+   * the caller, this value is `"Private video"`; for deleted videos, it is
+   * `"Deleted video"`.
    *
    * @param string $title
    */
@@ -234,7 +248,8 @@ class PlaylistItemSnippet extends \Google\Model
     return $this->title;
   }
   /**
-   * Channel id for the channel this video belongs to.
+   * Output only. The channel ID of the channel that uploaded this video.
+   * Omitted for private or deleted videos that aren't accessible to the caller.
    *
    * @param string $videoOwnerChannelId
    */
@@ -250,7 +265,8 @@ class PlaylistItemSnippet extends \Google\Model
     return $this->videoOwnerChannelId;
   }
   /**
-   * Channel title for the channel this video belongs to.
+   * Output only. The channel title of the channel that uploaded this video.
+   * Omitted for private or deleted videos that aren't accessible to the caller.
    *
    * @param string $videoOwnerChannelTitle
    */

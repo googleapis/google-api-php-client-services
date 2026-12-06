@@ -23,14 +23,22 @@ class PlaylistItemStatus extends \Google\Model
   public const PRIVACY_STATUS_unlisted = 'unlisted';
   public const PRIVACY_STATUS_private = 'private';
   /**
-   * This resource's privacy status.
+   * Output only. The playlist item's privacy status. The channel that uploaded
+   * the video that the playlist item represents can set this value using either
+   * the [`videos.insert`](https://developers.google.com/youtube/data/reference/
+   * rest/v3/videos/insert) or [`videos.update`](https://developers.google.com/y
+   * outube/data/reference/rest/v3/videos/update) method.
    *
    * @var string
    */
   public $privacyStatus;
 
   /**
-   * This resource's privacy status.
+   * Output only. The playlist item's privacy status. The channel that uploaded
+   * the video that the playlist item represents can set this value using either
+   * the [`videos.insert`](https://developers.google.com/youtube/data/reference/
+   * rest/v3/videos/insert) or [`videos.update`](https://developers.google.com/y
+   * outube/data/reference/rest/v3/videos/update) method.
    *
    * Accepted values: public, unlisted, private
    *

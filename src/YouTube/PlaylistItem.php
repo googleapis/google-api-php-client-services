@@ -34,8 +34,8 @@ class PlaylistItem extends \Google\Model
    */
   public $id;
   /**
-   * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#playlistItem".
+   * Output only. Identifies what kind of resource this is. Value: the fixed
+   * string `"youtube#playlistItem"`.
    *
    * @var string
    */
@@ -46,9 +46,9 @@ class PlaylistItem extends \Google\Model
   protected $statusDataType = '';
 
   /**
-   * The contentDetails object is included in the resource if the included item
-   * is a YouTube video. The object contains additional information about the
-   * video.
+   * The `contentDetails` object is included in the resource if the included
+   * item is a YouTube video. The object contains additional information about
+   * the video.
    *
    * @param PlaylistItemContentDetails $contentDetails
    */
@@ -96,8 +96,8 @@ class PlaylistItem extends \Google\Model
     return $this->id;
   }
   /**
-   * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#playlistItem".
+   * Output only. Identifies what kind of resource this is. Value: the fixed
+   * string `"youtube#playlistItem"`.
    *
    * @param string $kind
    */
@@ -113,8 +113,8 @@ class PlaylistItem extends \Google\Model
     return $this->kind;
   }
   /**
-   * The snippet object contains basic details about the playlist item, such as
-   * its title and position in the playlist.
+   * The `snippet` object contains basic details about the playlist item, such
+   * as its title and position in the playlist.
    *
    * @param PlaylistItemSnippet $snippet
    */
@@ -130,7 +130,7 @@ class PlaylistItem extends \Google\Model
     return $this->snippet;
   }
   /**
-   * The status object contains information about the playlist item's privacy
+   * The `status` object contains information about the playlist item's privacy
    * status.
    *
    * @param PlaylistItemStatus $status

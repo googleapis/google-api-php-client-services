@@ -38,7 +38,6 @@ class Search extends \Google\Service\Resource
    * @param array $optParams Optional parameters.
    *
    * @opt_param string channelId Filter on resources belonging to this channelId.
-   * (Force TAP rebuild)
    * @opt_param string channelType Add a filter on the channel search.
    * @opt_param string eventType Filter on the livestream status of the videos.
    * @opt_param bool forContentOwner Search owned by a content owner.
@@ -77,8 +76,8 @@ class Search extends \Google\Service\Resource
    * @opt_param string safeSearch Indicates whether the search results should
    * include restricted content as well as standard content.
    * @opt_param string topicId Restrict results to a particular topic.
-   * @opt_param string type Restrict results to a particular set of resource types
-   * from One Platform.
+   * @opt_param string type Restrict results to a particular set of resource
+   * types.
    * @opt_param string videoCaption Filter on the presence of captions on the
    * videos.
    * @opt_param string videoCategoryId Filter on videos in a specific category.

@@ -20,6 +20,8 @@ namespace Google\Service\YouTube;
 class ChannelBannerResource extends \Google\Model
 {
   /**
+   * Etag of this resource.
+   *
    * @var string
    */
   public $etag;
@@ -38,6 +40,8 @@ class ChannelBannerResource extends \Google\Model
   public $url;
 
   /**
+   * Etag of this resource.
+   *
    * @param string $etag
    */
   public function setEtag($etag)

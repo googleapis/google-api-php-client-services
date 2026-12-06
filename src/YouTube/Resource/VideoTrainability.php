@@ -30,11 +30,18 @@ use Google\Service\YouTube\VideoTrainability as VideoTrainabilityModel;
 class VideoTrainability extends \Google\Service\Resource
 {
   /**
-   * Returns the trainability status of a video. (videoTrainability.get)
+   * Returns the trainability status of a video. Calling this method doesn't
+   * require authentication, an API key, or YouTube Data API quota units.
+   * Authenticated requests are also accepted. If the requested video isn't found
+   * or isn't accessible, the API returns HTTP 200 with `permitted` set to
+   * `["None"]`. For method-specific error responses, see [videoTrainability.get e
+   * rrors](https://developers.google.com/youtube/data/reference/rest/v3/errors#vi
+   * deoTrainability_youtube.videoTrainability.get). (videoTrainability.get)
    *
    * @param array $optParams Optional parameters.
    *
-   * @opt_param string id The ID of the video to retrieve.
+   * @opt_param string id The ID of the video to retrieve. You must provide a
+   * video ID.
    * @return VideoTrainabilityModel
    * @throws \Google\Service\Exception
    */

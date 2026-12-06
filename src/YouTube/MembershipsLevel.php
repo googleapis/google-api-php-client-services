@@ -26,14 +26,15 @@ class MembershipsLevel extends \Google\Model
    */
   public $etag;
   /**
-   * The ID that YouTube assigns to uniquely identify the memberships level.
+   * The ID that YouTube assigns to uniquely identify the membership level. This
+   * value doesn't change even if the level's display name changes.
    *
    * @var string
    */
   public $id;
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#membershipsLevelListResponse".
+   * `"youtube#membershipsLevel"`.
    *
    * @var string
    */
@@ -58,7 +59,8 @@ class MembershipsLevel extends \Google\Model
     return $this->etag;
   }
   /**
-   * The ID that YouTube assigns to uniquely identify the memberships level.
+   * The ID that YouTube assigns to uniquely identify the membership level. This
+   * value doesn't change even if the level's display name changes.
    *
    * @param string $id
    */
@@ -75,7 +77,7 @@ class MembershipsLevel extends \Google\Model
   }
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#membershipsLevelListResponse".
+   * `"youtube#membershipsLevel"`.
    *
    * @param string $kind
    */
@@ -91,7 +93,7 @@ class MembershipsLevel extends \Google\Model
     return $this->kind;
   }
   /**
-   * The snippet object contains basic details about the level.
+   * The `snippet` object contains basic details about the membership level.
    *
    * @param MembershipsLevelSnippet $snippet
    */

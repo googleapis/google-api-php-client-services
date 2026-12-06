@@ -32,8 +32,8 @@ class Caption extends \Google\Model
    */
   public $id;
   /**
-   * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#caption".
+   * Output only. Identifies what kind of resource this is. Value: the fixed
+   * string `"youtube#caption"`.
    *
    * @var string
    */
@@ -74,8 +74,8 @@ class Caption extends \Google\Model
     return $this->id;
   }
   /**
-   * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#caption".
+   * Output only. Identifies what kind of resource this is. Value: the fixed
+   * string `"youtube#caption"`.
    *
    * @param string $kind
    */
@@ -91,7 +91,7 @@ class Caption extends \Google\Model
     return $this->kind;
   }
   /**
-   * The snippet object contains basic details about the caption.
+   * The `snippet` object contains basic details about the caption.
    *
    * @param CaptionSnippet $snippet
    */

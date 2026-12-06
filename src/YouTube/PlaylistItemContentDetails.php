@@ -20,37 +20,31 @@ namespace Google\Service\YouTube;
 class PlaylistItemContentDetails extends \Google\Model
 {
   /**
-   * The time, measured in seconds from the start of the video, when the video
-   * should stop playing. (The playlist owner can specify the times when the
-   * video should start and stop playing when the video is played in the context
-   * of the playlist.) By default, assume that the video.endTime is the end of
-   * the video.
+   * Deprecated: This property is ignored if set.
    *
    * @deprecated
    * @var string
    */
   public $endAt;
   /**
-   * A user-generated note for this item.
+   * A user-generated note for this item. The property value has a maximum
+   * length of 280 characters. Set this property using `playlistItems.update`.
    *
    * @var string
    */
   public $note;
   /**
-   * The time, measured in seconds from the start of the video, when the video
-   * should start playing. (The playlist owner can specify the times when the
-   * video should start and stop playing when the video is played in the context
-   * of the playlist.) The default value is 0.
+   * Deprecated: This property is ignored if set.
    *
    * @deprecated
    * @var string
    */
   public $startAt;
   /**
-   * The ID that YouTube uses to uniquely identify a video. To [retrieve the
-   * `video` resource](https://developers.google.com/youtube/data/reference/rest
-   * /v3/videos/list), set the id query parameter to this value in your API
-   * request.
+   * Output only. The ID that YouTube uses to uniquely identify a video. To
+   * retrieve the [`video`](https://developers.google.com/youtube/data/reference
+   * /rest/v3/videos/list) resource, set the `id` query parameter to this value
+   * in your API request.
    *
    * @var string
    */
@@ -63,11 +57,7 @@ class PlaylistItemContentDetails extends \Google\Model
   public $videoPublishedAt;
 
   /**
-   * The time, measured in seconds from the start of the video, when the video
-   * should stop playing. (The playlist owner can specify the times when the
-   * video should start and stop playing when the video is played in the context
-   * of the playlist.) By default, assume that the video.endTime is the end of
-   * the video.
+   * Deprecated: This property is ignored if set.
    *
    * @deprecated
    * @param string $endAt
@@ -85,7 +75,8 @@ class PlaylistItemContentDetails extends \Google\Model
     return $this->endAt;
   }
   /**
-   * A user-generated note for this item.
+   * A user-generated note for this item. The property value has a maximum
+   * length of 280 characters. Set this property using `playlistItems.update`.
    *
    * @param string $note
    */
@@ -101,10 +92,7 @@ class PlaylistItemContentDetails extends \Google\Model
     return $this->note;
   }
   /**
-   * The time, measured in seconds from the start of the video, when the video
-   * should start playing. (The playlist owner can specify the times when the
-   * video should start and stop playing when the video is played in the context
-   * of the playlist.) The default value is 0.
+   * Deprecated: This property is ignored if set.
    *
    * @deprecated
    * @param string $startAt
@@ -122,10 +110,10 @@ class PlaylistItemContentDetails extends \Google\Model
     return $this->startAt;
   }
   /**
-   * The ID that YouTube uses to uniquely identify a video. To [retrieve the
-   * `video` resource](https://developers.google.com/youtube/data/reference/rest
-   * /v3/videos/list), set the id query parameter to this value in your API
-   * request.
+   * Output only. The ID that YouTube uses to uniquely identify a video. To
+   * retrieve the [`video`](https://developers.google.com/youtube/data/reference
+   * /rest/v3/videos/list) resource, set the `id` query parameter to this value
+   * in your API request.
    *
    * @param string $videoId
    */

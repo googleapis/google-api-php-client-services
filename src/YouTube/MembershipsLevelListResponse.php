@@ -37,13 +37,13 @@ class MembershipsLevelListResponse extends \Google\Collection
   protected $itemsDataType = 'array';
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#membershipsLevelListResponse".
+   * `"youtube#membershipsLevelListResponse"`.
    *
    * @var string
    */
   public $kind;
   /**
-   * The visitorId identifies the visitor.
+   * Identifies the visitor.
    *
    * @deprecated
    * @var string
@@ -85,7 +85,8 @@ class MembershipsLevelListResponse extends \Google\Collection
     return $this->eventId;
   }
   /**
-   * A list of pricing levels offered by a creator to the fans.
+   * A list of `membershipsLevel` resources owned by the channel that authorized
+   * the API request.
    *
    * @param MembershipsLevel[] $items
    */
@@ -102,7 +103,7 @@ class MembershipsLevelListResponse extends \Google\Collection
   }
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#membershipsLevelListResponse".
+   * `"youtube#membershipsLevelListResponse"`.
    *
    * @param string $kind
    */
@@ -118,7 +119,7 @@ class MembershipsLevelListResponse extends \Google\Collection
     return $this->kind;
   }
   /**
-   * The visitorId identifies the visitor.
+   * Identifies the visitor.
    *
    * @deprecated
    * @param string $visitorId

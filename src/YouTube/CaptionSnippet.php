@@ -33,63 +33,73 @@ class CaptionSnippet extends \Google\Model
   public const TRACK_KIND_ASR = 'ASR';
   public const TRACK_KIND_forced = 'forced';
   /**
-   * The type of audio track associated with the caption track.
+   * The type of audio track associated with the caption track. `unknown` is the
+   * default value; `primary` corresponds to the video's primary audio track;
+   * `commentary` corresponds to an alternate audio track with commentary, such
+   * as director's commentary; `descriptive` corresponds to an alternate audio
+   * track with additional descriptive audio. This property is read-only;
+   * setting it in a `captions.insert` request fails with `400 invalidMetadata`.
    *
    * @var string
    */
   public $audioTrackType;
   /**
    * The reason that YouTube failed to process the caption track. This property
-   * is only present if the state property's value is failed.
+   * is only present if the `snippet.status` property's value is `failed`.
+   * `unknownFormat` means the track's format wasn't recognized;
+   * `unsupportedFormat` means the format isn't supported; `processingFailed`
+   * means YouTube failed to process the uploaded track. This property is read-
+   * only; setting it in a `captions.insert` request fails with `400
+   * invalidMetadata`.
    *
    * @var string
    */
   public $failureReason;
   /**
-   * Indicates whether YouTube synchronized the caption track to the audio track
-   * in the video. The value will be true if a sync was explicitly requested
-   * when the caption track was uploaded. For example, when calling the
-   * captions.insert or captions.update methods, you can set the sync parameter
-   * to true to instruct YouTube to sync the uploaded track to the video. If the
-   * value is false, YouTube uses the time codes in the uploaded caption track
-   * to determine when to display captions.
+   * Indicates whether YouTube automatically synchronized the caption track to
+   * the video's audio track. If the value is `false`, YouTube uses the time
+   * codes in the uploaded caption track to determine when to display captions.
+   * This property is read-only; setting it in a `captions.insert` request fails
+   * with `400 invalidMetadata`.
    *
    * @var bool
    */
   public $isAutoSynced;
   /**
    * Indicates whether the track contains closed captions for the deaf and hard
-   * of hearing. The default value is false.
+   * of hearing. The default value is `false`. This property is read-only;
+   * setting it in a `captions.insert` request fails with `400 invalidMetadata`.
    *
    * @var bool
    */
   public $isCC;
   /**
-   * Indicates whether the caption track is a draft. If the value is true, then
-   * the track is not publicly visible. The default value is false. @mutable
-   * youtube.captions.insert youtube.captions.update
+   * Indicates whether the caption track is a draft. If the value is `true`,
+   * then the track is not publicly visible. The default value is `false`.
    *
    * @var bool
    */
   public $isDraft;
   /**
-   * Indicates whether caption track is formatted for "easy reader," meaning it
-   * is at a third-grade level for language learners. The default value is
-   * false.
+   * Indicates whether the caption track is formatted for "easy reader," meaning
+   * it is at a third-grade level for language learners. The default value is
+   * `false`. This property is read-only; setting it in a `captions.insert`
+   * request fails with `400 invalidMetadata`.
    *
    * @var bool
    */
   public $isEasyReader;
   /**
    * Indicates whether the caption track uses large text for the vision-
-   * impaired. The default value is false.
+   * impaired. The default value is `false`. This property is read-only; setting
+   * it in a `captions.insert` request fails with `400 invalidMetadata`.
    *
    * @var bool
    */
   public $isLarge;
   /**
-   * The language of the caption track. The property value is a BCP-47 language
-   * tag.
+   * The language of the caption track. The property value is a
+   * [BCP-47](https://www.rfc-editor.org/info/bcp47/) language tag.
    *
    * @var string
    */
@@ -102,33 +112,48 @@ class CaptionSnippet extends \Google\Model
   public $lastUpdated;
   /**
    * The name of the caption track. The name is intended to be visible to the
-   * user as an option during playback.
+   * user as an option during playback. The maximum supported length is 150
+   * bytes (UTF-8 encoded).
    *
    * @var string
    */
   public $name;
   /**
-   * The caption track's status.
+   * The caption track's status. `serving` indicates the track has been
+   * processed and is available to serve (draft tracks remain hidden from
+   * viewers); `syncing` indicates the track is being processed; `failed`
+   * indicates YouTube failed to process the track. This property is read-only;
+   * setting it in a `captions.insert` request fails with `400 invalidMetadata`.
    *
    * @var string
    */
   public $status;
   /**
-   * The caption track's type.
+   * The caption track's type. `standard` (the default) identifies a regular
+   * caption track; `ASR` identifies a track generated using automatic speech
+   * recognition; `forced` identifies a track that plays when no other track is
+   * selected in the player (for example, subtitles for an alien language). This
+   * property is read-only; setting it in a `captions.insert` request fails with
+   * `400 invalidMetadata`.
    *
    * @var string
    */
   public $trackKind;
   /**
    * The ID that YouTube uses to uniquely identify the video associated with the
-   * caption track. @mutable youtube.captions.insert
+   * caption track.
    *
    * @var string
    */
   public $videoId;
 
   /**
-   * The type of audio track associated with the caption track.
+   * The type of audio track associated with the caption track. `unknown` is the
+   * default value; `primary` corresponds to the video's primary audio track;
+   * `commentary` corresponds to an alternate audio track with commentary, such
+   * as director's commentary; `descriptive` corresponds to an alternate audio
+   * track with additional descriptive audio. This property is read-only;
+   * setting it in a `captions.insert` request fails with `400 invalidMetadata`.
    *
    * Accepted values: unknown, primary, commentary, descriptive
    *
@@ -147,7 +172,12 @@ class CaptionSnippet extends \Google\Model
   }
   /**
    * The reason that YouTube failed to process the caption track. This property
-   * is only present if the state property's value is failed.
+   * is only present if the `snippet.status` property's value is `failed`.
+   * `unknownFormat` means the track's format wasn't recognized;
+   * `unsupportedFormat` means the format isn't supported; `processingFailed`
+   * means YouTube failed to process the uploaded track. This property is read-
+   * only; setting it in a `captions.insert` request fails with `400
+   * invalidMetadata`.
    *
    * Accepted values: unknownFormat, unsupportedFormat, processingFailed
    *
@@ -165,13 +195,11 @@ class CaptionSnippet extends \Google\Model
     return $this->failureReason;
   }
   /**
-   * Indicates whether YouTube synchronized the caption track to the audio track
-   * in the video. The value will be true if a sync was explicitly requested
-   * when the caption track was uploaded. For example, when calling the
-   * captions.insert or captions.update methods, you can set the sync parameter
-   * to true to instruct YouTube to sync the uploaded track to the video. If the
-   * value is false, YouTube uses the time codes in the uploaded caption track
-   * to determine when to display captions.
+   * Indicates whether YouTube automatically synchronized the caption track to
+   * the video's audio track. If the value is `false`, YouTube uses the time
+   * codes in the uploaded caption track to determine when to display captions.
+   * This property is read-only; setting it in a `captions.insert` request fails
+   * with `400 invalidMetadata`.
    *
    * @param bool $isAutoSynced
    */
@@ -188,7 +216,8 @@ class CaptionSnippet extends \Google\Model
   }
   /**
    * Indicates whether the track contains closed captions for the deaf and hard
-   * of hearing. The default value is false.
+   * of hearing. The default value is `false`. This property is read-only;
+   * setting it in a `captions.insert` request fails with `400 invalidMetadata`.
    *
    * @param bool $isCC
    */
@@ -204,9 +233,8 @@ class CaptionSnippet extends \Google\Model
     return $this->isCC;
   }
   /**
-   * Indicates whether the caption track is a draft. If the value is true, then
-   * the track is not publicly visible. The default value is false. @mutable
-   * youtube.captions.insert youtube.captions.update
+   * Indicates whether the caption track is a draft. If the value is `true`,
+   * then the track is not publicly visible. The default value is `false`.
    *
    * @param bool $isDraft
    */
@@ -222,9 +250,10 @@ class CaptionSnippet extends \Google\Model
     return $this->isDraft;
   }
   /**
-   * Indicates whether caption track is formatted for "easy reader," meaning it
-   * is at a third-grade level for language learners. The default value is
-   * false.
+   * Indicates whether the caption track is formatted for "easy reader," meaning
+   * it is at a third-grade level for language learners. The default value is
+   * `false`. This property is read-only; setting it in a `captions.insert`
+   * request fails with `400 invalidMetadata`.
    *
    * @param bool $isEasyReader
    */
@@ -241,7 +270,8 @@ class CaptionSnippet extends \Google\Model
   }
   /**
    * Indicates whether the caption track uses large text for the vision-
-   * impaired. The default value is false.
+   * impaired. The default value is `false`. This property is read-only; setting
+   * it in a `captions.insert` request fails with `400 invalidMetadata`.
    *
    * @param bool $isLarge
    */
@@ -257,8 +287,8 @@ class CaptionSnippet extends \Google\Model
     return $this->isLarge;
   }
   /**
-   * The language of the caption track. The property value is a BCP-47 language
-   * tag.
+   * The language of the caption track. The property value is a
+   * [BCP-47](https://www.rfc-editor.org/info/bcp47/) language tag.
    *
    * @param string $language
    */
@@ -291,7 +321,8 @@ class CaptionSnippet extends \Google\Model
   }
   /**
    * The name of the caption track. The name is intended to be visible to the
-   * user as an option during playback.
+   * user as an option during playback. The maximum supported length is 150
+   * bytes (UTF-8 encoded).
    *
    * @param string $name
    */
@@ -307,7 +338,11 @@ class CaptionSnippet extends \Google\Model
     return $this->name;
   }
   /**
-   * The caption track's status.
+   * The caption track's status. `serving` indicates the track has been
+   * processed and is available to serve (draft tracks remain hidden from
+   * viewers); `syncing` indicates the track is being processed; `failed`
+   * indicates YouTube failed to process the track. This property is read-only;
+   * setting it in a `captions.insert` request fails with `400 invalidMetadata`.
    *
    * Accepted values: serving, syncing, failed
    *
@@ -325,7 +360,12 @@ class CaptionSnippet extends \Google\Model
     return $this->status;
   }
   /**
-   * The caption track's type.
+   * The caption track's type. `standard` (the default) identifies a regular
+   * caption track; `ASR` identifies a track generated using automatic speech
+   * recognition; `forced` identifies a track that plays when no other track is
+   * selected in the player (for example, subtitles for an alien language). This
+   * property is read-only; setting it in a `captions.insert` request fails with
+   * `400 invalidMetadata`.
    *
    * Accepted values: standard, ASR, forced
    *
@@ -344,7 +384,7 @@ class CaptionSnippet extends \Google\Model
   }
   /**
    * The ID that YouTube uses to uniquely identify the video associated with the
-   * caption track. @mutable youtube.captions.insert
+   * caption track.
    *
    * @param string $videoId
    */

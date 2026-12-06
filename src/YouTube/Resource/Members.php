@@ -51,7 +51,8 @@ class Members extends \Google\Service\Resource
    * @opt_param string hasAccessToLevel Specifies a membership level ID that sets
    * the minimum level members in the result set must have access to. Corresponds
    * to the [`id`](https://developers.google.com/youtube/data/reference/rest/v3/me
-   * mbershipsLevels#id) property of a `membershipsLevel` resource.
+   * mbershipsLevels#MembershipsLevel.FIELDS.id) property of a `membershipsLevel`
+   * resource.
    * @opt_param string maxResults Specifies the maximum number of items returned
    * in the result set. Acceptable values are `0` to `1000`, inclusive. The
    * default value is `5`.

@@ -42,7 +42,7 @@ class I18nLanguageListResponse extends \Google\Collection
    */
   public $kind;
   /**
-   * The visitorId identifies the visitor.
+   * Identifies the visitor.
    *
    * @var string
    */
@@ -81,8 +81,7 @@ class I18nLanguageListResponse extends \Google\Collection
     return $this->eventId;
   }
   /**
-   * A list of supported i18n languages. In this map, the i18n language ID is
-   * the map key, and its value is the corresponding i18nLanguage resource.
+   * A list of supported i18n languages.
    *
    * @param I18nLanguage[] $items
    */
@@ -115,7 +114,7 @@ class I18nLanguageListResponse extends \Google\Collection
     return $this->kind;
   }
   /**
-   * The visitorId identifies the visitor.
+   * Identifies the visitor.
    *
    * @param string $visitorId
    */
