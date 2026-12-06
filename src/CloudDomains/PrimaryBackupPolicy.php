@@ -21,6 +21,10 @@ class PrimaryBackupPolicy extends \Google\Model
 {
   protected $backupGeoTargetsType = GeoPolicy::class;
   protected $backupGeoTargetsDataType = '';
+  /**
+   * @var string
+   */
+  public $kind;
   protected $primaryTargetsType = HealthCheckTargets::class;
   protected $primaryTargetsDataType = '';
   /**
@@ -48,6 +52,20 @@ class PrimaryBackupPolicy extends \Google\Model
   public function getBackupGeoTargets()
   {
     return $this->backupGeoTargets;
+  }
+  /**
+   * @param string $kind
+   */
+  public function setKind($kind)
+  {
+    $this->kind = $kind;
+  }
+  /**
+   * @return string
+   */
+  public function getKind()
+  {
+    return $this->kind;
   }
   /**
    * Endpoints that are health checked before making the routing decision.

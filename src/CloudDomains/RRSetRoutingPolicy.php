@@ -32,6 +32,10 @@ class RRSetRoutingPolicy extends \Google\Model
    * @var string
    */
   public $healthCheck;
+  /**
+   * @var string
+   */
+  public $kind;
   protected $primaryBackupType = PrimaryBackupPolicy::class;
   protected $primaryBackupDataType = '';
   protected $wrrType = WrrPolicy::class;
@@ -87,6 +91,20 @@ class RRSetRoutingPolicy extends \Google\Model
   public function getHealthCheck()
   {
     return $this->healthCheck;
+  }
+  /**
+   * @param string $kind
+   */
+  public function setKind($kind)
+  {
+    $this->kind = $kind;
+  }
+  /**
+   * @return string
+   */
+  public function getKind()
+  {
+    return $this->kind;
   }
   /**
    * @param PrimaryBackupPolicy $primaryBackup

@@ -19,7 +19,7 @@ namespace Google\Service\CloudDomains;
 
 class GeoPolicy extends \Google\Collection
 {
-  protected $collection_key = 'item';
+  protected $collection_key = 'items';
   /**
    * Without fencing, if health check fails for all configured items in the
    * current geo bucket, we failover to the next nearest geo bucket. With
@@ -32,8 +32,12 @@ class GeoPolicy extends \Google\Collection
    * @var bool
    */
   public $enableFencing;
-  protected $itemType = GeoPolicyItem::class;
-  protected $itemDataType = 'array';
+  protected $itemsType = GeoPolicyItem::class;
+  protected $itemsDataType = 'array';
+  /**
+   * @var string
+   */
+  public $kind;
 
   /**
    * Without fencing, if health check fails for all configured items in the
@@ -61,18 +65,32 @@ class GeoPolicy extends \Google\Collection
    * The primary geo routing configuration. If there are multiple items with the
    * same location, an error is returned instead.
    *
-   * @param GeoPolicyItem[] $item
+   * @param GeoPolicyItem[] $items
    */
-  public function setItem($item)
+  public function setItems($items)
   {
-    $this->item = $item;
+    $this->items = $items;
   }
   /**
    * @return GeoPolicyItem[]
    */
-  public function getItem()
+  public function getItems()
   {
-    return $this->item;
+    return $this->items;
+  }
+  /**
+   * @param string $kind
+   */
+  public function setKind($kind)
+  {
+    $this->kind = $kind;
+  }
+  /**
+   * @return string
+   */
+  public function getKind()
+  {
+    return $this->kind;
   }
 }
 

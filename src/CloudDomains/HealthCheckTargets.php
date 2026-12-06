@@ -19,7 +19,7 @@ namespace Google\Service\CloudDomains;
 
 class HealthCheckTargets extends \Google\Collection
 {
-  protected $collection_key = 'internalLoadBalancer';
+  protected $collection_key = 'internalLoadBalancers';
   /**
    * The Internet IP addresses to be health checked. The format matches the
    * format of ResourceRecordSet.rrdata as defined in RFC 1035 (section 5) and
@@ -28,8 +28,8 @@ class HealthCheckTargets extends \Google\Collection
    * @var string[]
    */
   public $externalEndpoints;
-  protected $internalLoadBalancerType = LoadBalancerTarget::class;
-  protected $internalLoadBalancerDataType = 'array';
+  protected $internalLoadBalancersType = LoadBalancerTarget::class;
+  protected $internalLoadBalancersDataType = 'array';
 
   /**
    * The Internet IP addresses to be health checked. The format matches the
@@ -52,18 +52,18 @@ class HealthCheckTargets extends \Google\Collection
   /**
    * Configuration for internal load balancers to be health checked.
    *
-   * @param LoadBalancerTarget[] $internalLoadBalancer
+   * @param LoadBalancerTarget[] $internalLoadBalancers
    */
-  public function setInternalLoadBalancer($internalLoadBalancer)
+  public function setInternalLoadBalancers($internalLoadBalancers)
   {
-    $this->internalLoadBalancer = $internalLoadBalancer;
+    $this->internalLoadBalancers = $internalLoadBalancers;
   }
   /**
    * @return LoadBalancerTarget[]
    */
-  public function getInternalLoadBalancer()
+  public function getInternalLoadBalancers()
   {
-    return $this->internalLoadBalancer;
+    return $this->internalLoadBalancers;
   }
 }
 

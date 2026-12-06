@@ -19,23 +19,41 @@ namespace Google\Service\CloudDomains;
 
 class WrrPolicy extends \Google\Collection
 {
-  protected $collection_key = 'item';
-  protected $itemType = WrrPolicyItem::class;
-  protected $itemDataType = 'array';
+  protected $collection_key = 'items';
+  protected $itemsType = WrrPolicyItem::class;
+  protected $itemsDataType = 'array';
+  /**
+   * @var string
+   */
+  public $kind;
 
   /**
-   * @param WrrPolicyItem[] $item
+   * @param WrrPolicyItem[] $items
    */
-  public function setItem($item)
+  public function setItems($items)
   {
-    $this->item = $item;
+    $this->items = $items;
   }
   /**
    * @return WrrPolicyItem[]
    */
-  public function getItem()
+  public function getItems()
   {
-    return $this->item;
+    return $this->items;
+  }
+  /**
+   * @param string $kind
+   */
+  public function setKind($kind)
+  {
+    $this->kind = $kind;
+  }
+  /**
+   * @return string
+   */
+  public function getKind()
+  {
+    return $this->kind;
   }
 }
 
