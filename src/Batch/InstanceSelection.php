@@ -20,6 +20,10 @@ namespace Google\Service\Batch;
 class InstanceSelection extends \Google\Collection
 {
   protected $collection_key = 'machineTypes';
+  protected $bootDiskType = Disk::class;
+  protected $bootDiskDataType = '';
+  protected $disksType = AttachedDisk::class;
+  protected $disksDataType = 'array';
   /**
    * Required. The Compute Engine machine type IDs. Only the machine type ID is
    * supported, such as `n1-standard-16`. Full or partial URLs are not accepted.
@@ -41,6 +45,42 @@ class InstanceSelection extends \Google\Collection
    */
   public $rank;
 
+  /**
+   * Optional. Boot disk to be created and attached to instances created from
+   * this selection. It overrides the boot disk specified in the instance
+   * properties. (e.g., overriding `boot` disk type to Hyperdisk for 4th-gen
+   * machine types)
+   *
+   * @param Disk $bootDisk
+   */
+  public function setBootDisk(Disk $bootDisk)
+  {
+    $this->bootDisk = $bootDisk;
+  }
+  /**
+   * @return Disk
+   */
+  public function getBootDisk()
+  {
+    return $this->bootDisk;
+  }
+  /**
+   * Optional. List of disks to be attached to instances created from this
+   * selection. They override the disks specified in the instance properties.
+   *
+   * @param AttachedDisk[] $disks
+   */
+  public function setDisks($disks)
+  {
+    $this->disks = $disks;
+  }
+  /**
+   * @return AttachedDisk[]
+   */
+  public function getDisks()
+  {
+    return $this->disks;
+  }
   /**
    * Required. The Compute Engine machine type IDs. Only the machine type ID is
    * supported, such as `n1-standard-16`. Full or partial URLs are not accepted.
