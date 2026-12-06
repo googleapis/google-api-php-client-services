@@ -61,6 +61,8 @@ class SoftwareConfig extends \Google\Collection
    * @var string[]
    */
   public $airflowConfigOverrides;
+  protected $airflowRbacConfigType = AirflowRbacConfig::class;
+  protected $airflowRbacConfigDataType = '';
   /**
    * Optional. The selected mode of audit logs replication. This field is
    * supported for Cloud Composer environments in versions
@@ -176,6 +178,22 @@ class SoftwareConfig extends \Google\Collection
   public function getAirflowConfigOverrides()
   {
     return $this->airflowConfigOverrides;
+  }
+  /**
+   * Optional. The Airflow Role-Based Access Control (RBAC) configuration.
+   *
+   * @param AirflowRbacConfig $airflowRbacConfig
+   */
+  public function setAirflowRbacConfig(AirflowRbacConfig $airflowRbacConfig)
+  {
+    $this->airflowRbacConfig = $airflowRbacConfig;
+  }
+  /**
+   * @return AirflowRbacConfig
+   */
+  public function getAirflowRbacConfig()
+  {
+    return $this->airflowRbacConfig;
   }
   /**
    * Optional. The selected mode of audit logs replication. This field is
