@@ -20,6 +20,15 @@ namespace Google\Service\Firebaseappcheck;
 class GoogleFirebaseAppcheckV1AppAttestConfig extends \Google\Model
 {
   /**
+   * This checksum is computed by the server based on the value of other fields,
+   * and may be sent on update and delete requests to ensure the client has an
+   * up-to-date value before proceeding. This etag is strongly validated as
+   * defined by RFC 7232.
+   *
+   * @var string
+   */
+  public $etag;
+  /**
    * Required. The relative resource name of the App Attest configuration
    * object, in the format: ```
    * projects/{project_number}/apps/{app_id}/appAttestConfig ```
@@ -36,6 +45,25 @@ class GoogleFirebaseAppcheckV1AppAttestConfig extends \Google\Model
    */
   public $tokenTtl;
 
+  /**
+   * This checksum is computed by the server based on the value of other fields,
+   * and may be sent on update and delete requests to ensure the client has an
+   * up-to-date value before proceeding. This etag is strongly validated as
+   * defined by RFC 7232.
+   *
+   * @param string $etag
+   */
+  public function setEtag($etag)
+  {
+    $this->etag = $etag;
+  }
+  /**
+   * @return string
+   */
+  public function getEtag()
+  {
+    return $this->etag;
+  }
   /**
    * Required. The relative resource name of the App Attest configuration
    * object, in the format: ```
