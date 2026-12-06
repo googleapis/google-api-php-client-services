@@ -95,7 +95,8 @@ class FilterCriteria extends \Google\Collection
    * The background fill color to filter by; only cells with this fill color are
    * shown. This field is mutually exclusive with visible_foreground_color, and
    * must be set to an RGB-type color. If visible_background_color is also set,
-   * this field takes precedence.
+   * this field takes precedence. Theme colors can be used by converting them to
+   * RGB colors before setting based on SpreadsheetTheme.
    *
    * @param ColorStyle $visibleBackgroundColorStyle
    */
@@ -134,7 +135,8 @@ class FilterCriteria extends \Google\Collection
    * The foreground color to filter by; only cells with this foreground color
    * are shown. This field is mutually exclusive with visible_background_color,
    * and must be set to an RGB-type color. If visible_foreground_color is also
-   * set, this field takes precedence.
+   * set, this field takes precedence. Theme colors can be used by converting
+   * them to RGB colors before setting based on SpreadsheetTheme.
    *
    * @param ColorStyle $visibleForegroundColorStyle
    */
