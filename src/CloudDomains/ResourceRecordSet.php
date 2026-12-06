@@ -19,7 +19,11 @@ namespace Google\Service\CloudDomains;
 
 class ResourceRecordSet extends \Google\Collection
 {
-  protected $collection_key = 'signatureRrdata';
+  protected $collection_key = 'signatureRrdatas';
+  /**
+   * @var string
+   */
+  public $kind;
   /**
    * For example, www.example.com.
    *
@@ -34,13 +38,11 @@ class ResourceRecordSet extends \Google\Collection
    *
    * @var string[]
    */
-  public $rrdata;
+  public $rrdatas;
   /**
-   * As defined in RFC 4034 (section 3.2).
-   *
    * @var string[]
    */
-  public $signatureRrdata;
+  public $signatureRrdatas;
   /**
    * Number of seconds that this `ResourceRecordSet` can be cached by resolvers.
    *
@@ -55,6 +57,20 @@ class ResourceRecordSet extends \Google\Collection
    */
   public $type;
 
+  /**
+   * @param string $kind
+   */
+  public function setKind($kind)
+  {
+    $this->kind = $kind;
+  }
+  /**
+   * @return string
+   */
+  public function getKind()
+  {
+    return $this->kind;
+  }
   /**
    * For example, www.example.com.
    *
@@ -94,34 +110,32 @@ class ResourceRecordSet extends \Google\Collection
    * As defined in RFC 1035 (section 5) and RFC 1034 (section 3.6.1) -- see
    * examples.
    *
-   * @param string[] $rrdata
+   * @param string[] $rrdatas
    */
-  public function setRrdata($rrdata)
+  public function setRrdatas($rrdatas)
   {
-    $this->rrdata = $rrdata;
+    $this->rrdatas = $rrdatas;
   }
   /**
    * @return string[]
    */
-  public function getRrdata()
+  public function getRrdatas()
   {
-    return $this->rrdata;
+    return $this->rrdatas;
   }
   /**
-   * As defined in RFC 4034 (section 3.2).
-   *
-   * @param string[] $signatureRrdata
+   * @param string[] $signatureRrdatas
    */
-  public function setSignatureRrdata($signatureRrdata)
+  public function setSignatureRrdatas($signatureRrdatas)
   {
-    $this->signatureRrdata = $signatureRrdata;
+    $this->signatureRrdatas = $signatureRrdatas;
   }
   /**
    * @return string[]
    */
-  public function getSignatureRrdata()
+  public function getSignatureRrdatas()
   {
-    return $this->signatureRrdata;
+    return $this->signatureRrdatas;
   }
   /**
    * Number of seconds that this `ResourceRecordSet` can be cached by resolvers.

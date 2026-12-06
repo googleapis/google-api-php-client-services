@@ -55,6 +55,10 @@ class LoadBalancerTarget extends \Google\Model
    */
   public $ipProtocol;
   /**
+   * @var string
+   */
+  public $kind;
+  /**
    * The type of load balancer specified by this target. This value must match
    * the configuration of the load balancer located at the LoadBalancerTarget's
    * IP address, port, and region. Use the following: - *regionalL4ilb*: for a
@@ -125,6 +129,20 @@ class LoadBalancerTarget extends \Google\Model
   public function getIpProtocol()
   {
     return $this->ipProtocol;
+  }
+  /**
+   * @param string $kind
+   */
+  public function setKind($kind)
+  {
+    $this->kind = $kind;
+  }
+  /**
+   * @return string
+   */
+  public function getKind()
+  {
+    return $this->kind;
   }
   /**
    * The type of load balancer specified by this target. This value must match

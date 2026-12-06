@@ -19,13 +19,17 @@ namespace Google\Service\CloudDomains;
 
 class WrrPolicyItem extends \Google\Collection
 {
-  protected $collection_key = 'signatureRrdata';
+  protected $collection_key = 'signatureRrdatas';
   protected $healthCheckedTargetsType = HealthCheckTargets::class;
   protected $healthCheckedTargetsDataType = '';
   /**
+   * @var string
+   */
+  public $kind;
+  /**
    * @var string[]
    */
-  public $rrdata;
+  public $rrdatas;
   /**
    * DNSSEC generated signatures for all the `rrdata` within this item. When
    * using health-checked targets for DNSSEC-enabled zones, you can only use at
@@ -33,7 +37,7 @@ class WrrPolicyItem extends \Google\Collection
    *
    * @var string[]
    */
-  public $signatureRrdata;
+  public $signatureRrdatas;
   /**
    * The weight corresponding to this `WrrPolicyItem` object. When multiple
    * `WrrPolicyItem` objects are configured, the probability of returning an
@@ -65,36 +69,50 @@ class WrrPolicyItem extends \Google\Collection
     return $this->healthCheckedTargets;
   }
   /**
-   * @param string[] $rrdata
+   * @param string $kind
    */
-  public function setRrdata($rrdata)
+  public function setKind($kind)
   {
-    $this->rrdata = $rrdata;
+    $this->kind = $kind;
+  }
+  /**
+   * @return string
+   */
+  public function getKind()
+  {
+    return $this->kind;
+  }
+  /**
+   * @param string[] $rrdatas
+   */
+  public function setRrdatas($rrdatas)
+  {
+    $this->rrdatas = $rrdatas;
   }
   /**
    * @return string[]
    */
-  public function getRrdata()
+  public function getRrdatas()
   {
-    return $this->rrdata;
+    return $this->rrdatas;
   }
   /**
    * DNSSEC generated signatures for all the `rrdata` within this item. When
    * using health-checked targets for DNSSEC-enabled zones, you can only use at
    * most one health-checked IP address per item.
    *
-   * @param string[] $signatureRrdata
+   * @param string[] $signatureRrdatas
    */
-  public function setSignatureRrdata($signatureRrdata)
+  public function setSignatureRrdatas($signatureRrdatas)
   {
-    $this->signatureRrdata = $signatureRrdata;
+    $this->signatureRrdatas = $signatureRrdatas;
   }
   /**
    * @return string[]
    */
-  public function getSignatureRrdata()
+  public function getSignatureRrdatas()
   {
-    return $this->signatureRrdata;
+    return $this->signatureRrdatas;
   }
   public function setWeight($weight)
   {
