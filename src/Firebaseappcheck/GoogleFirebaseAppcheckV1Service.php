@@ -122,10 +122,10 @@ class GoogleFirebaseAppcheckV1Service extends \Google\Model
    */
   public $enforcementMode;
   /**
-   * Optional. This checksum is computed by the server based on the value of
-   * other fields, and may be sent on update and delete requests to ensure the
-   * client has an up-to-date value before proceeding. This etag is strongly
-   * validated as defined by RFC 7232.
+   * This checksum is computed by the server based on the value of other fields,
+   * and may be sent on update and delete requests to ensure the client has an
+   * up-to-date value before proceeding. This etag is strongly validated as
+   * defined by RFC 7232.
    *
    * @var string
    */
@@ -197,10 +197,10 @@ class GoogleFirebaseAppcheckV1Service extends \Google\Model
     return $this->enforcementMode;
   }
   /**
-   * Optional. This checksum is computed by the server based on the value of
-   * other fields, and may be sent on update and delete requests to ensure the
-   * client has an up-to-date value before proceeding. This etag is strongly
-   * validated as defined by RFC 7232.
+   * This checksum is computed by the server based on the value of other fields,
+   * and may be sent on update and delete requests to ensure the client has an
+   * up-to-date value before proceeding. This etag is strongly validated as
+   * defined by RFC 7232.
    *
    * @param string $etag
    */
