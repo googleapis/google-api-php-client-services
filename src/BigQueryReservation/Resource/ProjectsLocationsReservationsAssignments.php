@@ -184,8 +184,8 @@ class ProjectsLocationsReservationsAssignments extends \Google\Service\Resource
     return $this->call('move', [$params], Assignment::class);
   }
   /**
-   * Updates an existing assignment. Only the `priority` field can be updated.
-   * (assignments.patch)
+   * Updates an existing assignment. You can update only the `scheduling_policy`
+   * field on scheduling policy assignments. (assignments.patch)
    *
    * @param string $name Output only. Name of the resource. E.g.:
    * `projects/myproject/locations/US/reservations/team1-prod/assignments/123`.
