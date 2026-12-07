@@ -20,12 +20,42 @@ namespace Google\Service\Spanner;
 class InstanceReplicaSelection extends \Google\Model
 {
   /**
+   * Not specified.
+   */
+  public const REPLICA_TYPE_REPLICA_TYPE_UNSPECIFIED = 'REPLICA_TYPE_UNSPECIFIED';
+  /**
+   * Read-write replicas support both reads and writes. These replicas: *
+   * Maintain a full copy of your data. * Serve reads. * Can vote whether to
+   * commit a write. * Participate in leadership election. * Are eligible to
+   * become a leader.
+   */
+  public const REPLICA_TYPE_READ_WRITE = 'READ_WRITE';
+  /**
+   * Read-only replicas only support reads (not writes). Read-only replicas: *
+   * Maintain a full copy of your data. * Serve reads. * Do not participate in
+   * voting to commit writes. * Are not eligible to become a leader.
+   */
+  public const REPLICA_TYPE_READ_ONLY = 'READ_ONLY';
+  /**
+   * Witness replicas don't support reads but do participate in voting to commit
+   * writes. Witness replicas: * Do not maintain a full copy of data. * Do not
+   * serve reads. * Vote whether to commit writes. * Participate in leader
+   * election but are not eligible to become leader.
+   */
+  public const REPLICA_TYPE_WITNESS = 'WITNESS';
+  /**
    * Required. Name of the location of the replicas (for example, "us-
    * central1").
    *
    * @var string
    */
   public $location;
+  /**
+   * Optional. The type of replica.
+   *
+   * @var string
+   */
+  public $replicaType;
 
   /**
    * Required. Name of the location of the replicas (for example, "us-
@@ -43,6 +73,24 @@ class InstanceReplicaSelection extends \Google\Model
   public function getLocation()
   {
     return $this->location;
+  }
+  /**
+   * Optional. The type of replica.
+   *
+   * Accepted values: REPLICA_TYPE_UNSPECIFIED, READ_WRITE, READ_ONLY, WITNESS
+   *
+   * @param self::REPLICA_TYPE_* $replicaType
+   */
+  public function setReplicaType($replicaType)
+  {
+    $this->replicaType = $replicaType;
+  }
+  /**
+   * @return self::REPLICA_TYPE_*
+   */
+  public function getReplicaType()
+  {
+    return $this->replicaType;
   }
 }
 
