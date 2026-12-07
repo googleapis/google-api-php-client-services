@@ -17,10 +17,13 @@
 
 namespace Google\Service\CloudDataplex\Resource;
 
+use Google\Service\CloudDataplex\GoogleCloudDataplexV1EntryLinkType;
+use Google\Service\CloudDataplex\GoogleCloudDataplexV1ListEntryLinkTypesResponse;
 use Google\Service\CloudDataplex\GoogleIamV1Policy;
 use Google\Service\CloudDataplex\GoogleIamV1SetIamPolicyRequest;
 use Google\Service\CloudDataplex\GoogleIamV1TestIamPermissionsRequest;
 use Google\Service\CloudDataplex\GoogleIamV1TestIamPermissionsResponse;
+use Google\Service\CloudDataplex\GoogleLongrunningOperation;
 
 /**
  * The "entryLinkTypes" collection of methods.
@@ -32,6 +35,64 @@ use Google\Service\CloudDataplex\GoogleIamV1TestIamPermissionsResponse;
  */
 class ProjectsLocationsEntryLinkTypes extends \Google\Service\Resource
 {
+  /**
+   * Creates an EntryLinkType (entryLinkTypes.create)
+   *
+   * @param string $parent Required. The resource name of the parent Location, of
+   * the form: projects/{project_number}/locations/{location_id} where location_id
+   * refers to a Google Cloud region.
+   * @param GoogleCloudDataplexV1EntryLinkType $postBody
+   * @param array $optParams Optional parameters.
+   *
+   * @opt_param string entryLinkTypeId Required. EntryLinkType identifier. * Must
+   * contain only lowercase letters, numbers and hyphens. * Must start with a
+   * letter. * Must be between 1-63 characters. * Must end with a number or a
+   * letter. * Must be unique within the Project.
+   * @opt_param bool validateOnly Optional. The service validates the request
+   * without performing any mutations. The default is false.
+   * @return GoogleLongrunningOperation
+   * @throws \Google\Service\Exception
+   */
+  public function create($parent, GoogleCloudDataplexV1EntryLinkType $postBody, $optParams = [])
+  {
+    $params = ['parent' => $parent, 'postBody' => $postBody];
+    $params = array_merge($params, $optParams);
+    return $this->call('create', [$params], GoogleLongrunningOperation::class);
+  }
+  /**
+   * Deletes an EntryLinkType resource. (entryLinkTypes.delete)
+   *
+   * @param string $name Required. The resource name of the EntryLinkType: project
+   * s/{project_number}/locations/{location_id}/entryLinkTypes/{entry_link_type}
+   * @param array $optParams Optional parameters.
+   *
+   * @opt_param string etag Optional. If the client provided etag value does not
+   * match the current etag value, the DeleteEntryLinkType method returns an
+   * ABORTED error response.
+   * @return GoogleLongrunningOperation
+   * @throws \Google\Service\Exception
+   */
+  public function delete($name, $optParams = [])
+  {
+    $params = ['name' => $name];
+    $params = array_merge($params, $optParams);
+    return $this->call('delete', [$params], GoogleLongrunningOperation::class);
+  }
+  /**
+   * Retrieves an EntryLinkType resource. (entryLinkTypes.get)
+   *
+   * @param string $name Required. The resource name of the EntryLinkType: project
+   * s/{project_number}/locations/{location_id}/entryLinkTypes/{entry_link_type}.
+   * @param array $optParams Optional parameters.
+   * @return GoogleCloudDataplexV1EntryLinkType
+   * @throws \Google\Service\Exception
+   */
+  public function get($name, $optParams = [])
+  {
+    $params = ['name' => $name];
+    $params = array_merge($params, $optParams);
+    return $this->call('get', [$params], GoogleCloudDataplexV1EntryLinkType::class);
+  }
   /**
    * Gets the access control policy for a resource. Returns an empty policy if the
    * resource exists and does not have a policy set. (entryLinkTypes.getIamPolicy)
@@ -61,6 +122,59 @@ class ProjectsLocationsEntryLinkTypes extends \Google\Service\Resource
     $params = ['resource' => $resource];
     $params = array_merge($params, $optParams);
     return $this->call('getIamPolicy', [$params], GoogleIamV1Policy::class);
+  }
+  /**
+   * Lists EntryLinkType resources in a project and location.
+   * (entryLinkTypes.listProjectsLocationsEntryLinkTypes)
+   *
+   * @param string $parent Required. The resource name of the EntryLinkType
+   * location, of the form: projects/{project_number}/locations/{location_id}
+   * where location_id refers to a Google Cloud region.
+   * @param array $optParams Optional parameters.
+   *
+   * @opt_param string filter Optional. Filter request. Filters are case-
+   * sensitive. The service supports the following formats: labels.key1 = "value1"
+   * labels:key1 name = "value"These restrictions can be combined using logical
+   * operators AND and OR, and negation operators NOT and -.
+   * @opt_param string orderBy Optional. Orders the result by name or create_time
+   * fields. If not specified, the ordering is undefined.
+   * @opt_param int pageSize Optional. Maximum number of EntryLinkTypes to return.
+   * The service may return fewer than this value. If unspecified, the service
+   * returns at most 10 EntryLinkTypes. The maximum value is 1000; values above
+   * 1000 will be coerced to 1000.
+   * @opt_param string pageToken Optional. Page token received from a previous
+   * ListEntryLinkTypes call. Provide this to retrieve the subsequent page. When
+   * paginating, all other parameters you provided to ListEntryLinkTypes must
+   * match the call that provided the page token.
+   * @return GoogleCloudDataplexV1ListEntryLinkTypesResponse
+   * @throws \Google\Service\Exception
+   */
+  public function listProjectsLocationsEntryLinkTypes($parent, $optParams = [])
+  {
+    $params = ['parent' => $parent];
+    $params = array_merge($params, $optParams);
+    return $this->call('list', [$params], GoogleCloudDataplexV1ListEntryLinkTypesResponse::class);
+  }
+  /**
+   * Updates an EntryLinkType resource. (entryLinkTypes.patch)
+   *
+   * @param string $name Output only. Immutable. Identifier. The relative resource
+   * name of EntryLinkType, of the form: projects/{project_number}/locations/{loca
+   * tion_id}/entryLinkTypes/{entry_link_type}.
+   * @param GoogleCloudDataplexV1EntryLinkType $postBody
+   * @param array $optParams Optional parameters.
+   *
+   * @opt_param string updateMask Required. Mask of fields to update.
+   * @opt_param bool validateOnly Optional. Only validate the request, but do not
+   * perform mutations. The default is false.
+   * @return GoogleLongrunningOperation
+   * @throws \Google\Service\Exception
+   */
+  public function patch($name, GoogleCloudDataplexV1EntryLinkType $postBody, $optParams = [])
+  {
+    $params = ['name' => $name, 'postBody' => $postBody];
+    $params = array_merge($params, $optParams);
+    return $this->call('patch', [$params], GoogleLongrunningOperation::class);
   }
   /**
    * Sets the access control policy on the specified resource. Replaces any

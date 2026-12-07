@@ -18,6 +18,7 @@
 namespace Google\Service\CloudDataplex\Resource;
 
 use Google\Service\CloudDataplex\GoogleCloudDataplexV1EntryLink;
+use Google\Service\CloudDataplex\GoogleCloudDataplexV1ListEntryLinksResponse;
 
 /**
  * The "entryLinks" collection of methods.
@@ -82,6 +83,39 @@ class ProjectsLocationsEntryGroupsEntryLinks extends \Google\Service\Resource
     $params = ['name' => $name];
     $params = array_merge($params, $optParams);
     return $this->call('get', [$params], GoogleCloudDataplexV1EntryLink::class);
+  }
+  /**
+   * Lists Entry Links within an Entry Group.
+   * (entryLinks.listProjectsLocationsEntryGroupsEntryLinks)
+   *
+   * @param string $parent Required. The resource name of the EntryGroup, of the
+   * form: projects/{project_number}/locations/{location_id}/entryGroups/{entry_gr
+   * oup_id}.
+   * @param array $optParams Optional parameters.
+   *
+   * @opt_param string filter A filter on the entry links to return. Filters are
+   * case-sensitive. You can filter the request by the following fields:
+   * entry_link_type: Filters all the entry links of the specified entry link
+   * type. entry_references.name: Filters all the entry links that have the
+   * specified entry as a reference.Example filter expressions: entry_link_type="p
+   * rojects/{project_number}/locations/{location_id}/entryLinkTypes/{entry_link_t
+   * ype}" entry_references.name="projects/{project_number}/locations/{location_id
+   * }/entryGroups/{entry_group_id}/entries/{entry_id}"Note that filter supports
+   * only project number in the filter expression. Project ID is not supported.
+   * @opt_param int pageSize Maximum number of EntryLinks to return. The service
+   * may return fewer than this value. If unspecified, at most 10 EntryLinks will
+   * be returned. The maximum value is 1000; values above 1000 will be coerced to
+   * 1000.
+   * @opt_param string pageToken Page token received from a previous
+   * ListEntryLinks call. Provide this to retrieve the subsequent page.
+   * @return GoogleCloudDataplexV1ListEntryLinksResponse
+   * @throws \Google\Service\Exception
+   */
+  public function listProjectsLocationsEntryGroupsEntryLinks($parent, $optParams = [])
+  {
+    $params = ['parent' => $parent];
+    $params = array_merge($params, $optParams);
+    return $this->call('list', [$params], GoogleCloudDataplexV1ListEntryLinksResponse::class);
   }
   /**
    * Updates an Entry Link. (entryLinks.patch)

@@ -21,8 +21,8 @@ class GoogleCloudDataplexV1BatchChangeMetadataRequestDescriptionJob extends \Goo
 {
   /**
    * Optional. The name of the job that created the batch change. For example: p
-   * rojects/{project_number}/locations/{location_id}/enrichmentTasks/{enrichmen
-   * t_task_id}/runs/{enrichment_run_id}
+   * rojects/{project_number}/locations/{location_id}/agentTasks/{agent_task_id}
+   * /runs/{agent_run_id}
    *
    * @var string
    */
@@ -36,8 +36,8 @@ class GoogleCloudDataplexV1BatchChangeMetadataRequestDescriptionJob extends \Goo
 
   /**
    * Optional. The name of the job that created the batch change. For example: p
-   * rojects/{project_number}/locations/{location_id}/enrichmentTasks/{enrichmen
-   * t_task_id}/runs/{enrichment_run_id}
+   * rojects/{project_number}/locations/{location_id}/agentTasks/{agent_task_id}
+   * /runs/{agent_run_id}
    *
    * @param string $name
    */
