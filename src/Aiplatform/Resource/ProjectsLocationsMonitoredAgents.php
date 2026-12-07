@@ -42,9 +42,8 @@ class ProjectsLocationsMonitoredAgents extends \Google\Service\Resource
    * `projects/{project}/locations/{location}/monitoredAgents/-` This is the on-
    * demand data-deletion path for customers who have deleted the underlying logs
    * / observability data a model was trained on. It deletes only the derived
-   * model artifacts in the tenant project (it does NOT delete the scope, tenant
-   * project, or monitoring). To stop monitoring an agent entirely, disable it via
-   * DisableMonitoredAgent. See go/aad-clear-training-data.
+   * model artifacts (it does NOT delete the scope or stop monitoring). To stop
+   * monitoring an agent entirely, disable it via DisableMonitoredAgent.
    * (monitoredAgents.clearTrainingData)
    *
    * @param string $name Required. The MonitoredAgent whose trained model

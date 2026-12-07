@@ -22,24 +22,31 @@ class GoogleCloudAiplatformV1ReasoningEngineSpec extends \Google\Collection
   /**
    * Default value. Use a custom service account if the `service_account` field
    * is set, otherwise use the default Vertex AI Reasoning Engine Service Agent
-   * in the project. Same behavior as SERVICE_ACCOUNT.
+   * in the project. Same behavior as `SERVICE_ACCOUNT`. WARNING: The default
+   * service agent is shared across all Reasoning Engines in the project that do
+   * not specify an isolated identity or custom service account; see
+   * `identity_type` for security guidance.
    */
   public const IDENTITY_TYPE_IDENTITY_TYPE_UNSPECIFIED = 'IDENTITY_TYPE_UNSPECIFIED';
   /**
    * Use a custom service account if the `service_account` field is set,
    * otherwise use the default Vertex AI Reasoning Engine Service Agent in the
-   * project.
+   * project. WARNING: The default service agent is shared across all Reasoning
+   * Engines in the project that do not specify an isolated identity or custom
+   * service account; see `identity_type` for security guidance.
    */
   public const IDENTITY_TYPE_SERVICE_ACCOUNT = 'SERVICE_ACCOUNT';
   /**
-   * Use Agent Identity. The `service_account` field must not be set.
+   * Use Agent Identity. The `service_account` field must not be set. Restrict
+   * `aiplatform.reasoningEngines.update` permissions on the engine because any
+   * principal permitted to update it can run code as its identity.
    */
   public const IDENTITY_TYPE_AGENT_IDENTITY = 'AGENT_IDENTITY';
   protected $collection_key = 'classMethods';
   /**
    * Optional. The OSS agent framework used to develop the agent. Currently
    * supported values: "google-adk", "langchain", "langgraph", "ag2", "llama-
-   * index", "custom".
+   * index", "custom", "claude-sdk", "openai-sdk".
    *
    * @var string
    */
@@ -59,12 +66,17 @@ class GoogleCloudAiplatformV1ReasoningEngineSpec extends \Google\Collection
   protected $deploymentSpecDataType = '';
   /**
    * Output only. The identity to use for the Reasoning Engine. It can contain
-   * one of the following values: * service-{project}@gcp-sa-aiplatform-
-   * re.googleapis.com (for SERVICE_AGENT identity type) *
-   * {name}@{project}.gserviceaccount.com (for SERVICE_ACCOUNT identity type) *
-   * agents.global.{org}.system.id.goog/resources/aiplatform/projects/{project}/
-   * locations/{location}/reasoningEngines/{reasoning_engine} (for
-   * AGENT_IDENTITY identity type)
+   * one of the following values: * service-{project_number}@gcp-sa-aiplatform-
+   * re.iam.gserviceaccount.com (for the default service agent when
+   * `identity_type` is `IDENTITY_TYPE_UNSPECIFIED` or `SERVICE_ACCOUNT` and
+   * `service_account` is not set) * {name}@{project}.iam.gserviceaccount.com
+   * (for a custom `service_account` when `identity_type` is
+   * `IDENTITY_TYPE_UNSPECIFIED` or `SERVICE_ACCOUNT`) * agents.global.org-
+   * {org}.system.id.goog/resources/aiplatform/projects/{project}/locations/{loc
+   * ation}/reasoningEngines/{reasoning_engine} (or
+   * `agents.global.proj-{project_number}.system.id.goog/...` for org-less
+   * projects; for `AGENT_IDENTITY` identity type — prepend `principal://` when
+   * used in IAM policy bindings)
    *
    * @var string
    */
@@ -73,7 +85,16 @@ class GoogleCloudAiplatformV1ReasoningEngineSpec extends \Google\Collection
    * Optional. The identity type to use for the Reasoning Engine. If not
    * specified, the `service_account` field will be used if set, otherwise the
    * default Vertex AI Reasoning Engine Service Agent in the project will be
-   * used.
+   * used. WARNING: The default Vertex AI Reasoning Engine Service Agent
+   * (`service-{project_number}@gcp-sa-aiplatform-re.iam.gserviceaccount.com`)
+   * is shared across all Reasoning Engines in the project that do not specify
+   * an isolated identity or custom service account. Any permissions or secrets
+   * granted to it can be accessed by any principal permitted to deploy or
+   * update agents in the project (even without using `secret_env`, by calling
+   * APIs directly from agent code). Prefer `AGENT_IDENTITY` (and restrict
+   * `aiplatform.reasoningEngines.update` permissions on the engine) or a
+   * dedicated custom `service_account` when granting access to sensitive
+   * resources such as Secret Manager secrets.
    *
    * @var string
    */
@@ -84,8 +105,18 @@ class GoogleCloudAiplatformV1ReasoningEngineSpec extends \Google\Collection
    * Optional. The service account that the Reasoning Engine artifact runs as.
    * It should have "roles/storage.objectViewer" for reading the user project's
    * Cloud Storage and "roles/aiplatform.user" for using Vertex extensions. If
-   * not specified, the Vertex AI Reasoning Engine Service Agent in the project
-   * will be used.
+   * not specified and `identity_type` is not `AGENT_IDENTITY`, the default
+   * Vertex AI Reasoning Engine Service Agent in the project will be used.
+   * WARNING: The default Vertex AI Reasoning Engine Service Agent
+   * (`service-{project_number}@gcp-sa-aiplatform-re.iam.gserviceaccount.com`)
+   * is shared across all Reasoning Engines in the project that do not specify
+   * an isolated identity or custom service account. Any permissions or secrets
+   * granted to it can be accessed by any principal permitted to deploy or
+   * update agents in the project (even without using `secret_env`, by calling
+   * APIs directly from agent code). For sensitive resources such as Secret
+   * Manager secrets, use `identity_type = AGENT_IDENTITY` (restricting
+   * `aiplatform.reasoningEngines.update` access to that engine) or a dedicated
+   * custom `service_account`.
    *
    * @var string
    */
@@ -96,7 +127,7 @@ class GoogleCloudAiplatformV1ReasoningEngineSpec extends \Google\Collection
   /**
    * Optional. The OSS agent framework used to develop the agent. Currently
    * supported values: "google-adk", "langchain", "langgraph", "ag2", "llama-
-   * index", "custom".
+   * index", "custom", "claude-sdk", "openai-sdk".
    *
    * @param string $agentFramework
    */
@@ -178,12 +209,17 @@ class GoogleCloudAiplatformV1ReasoningEngineSpec extends \Google\Collection
   }
   /**
    * Output only. The identity to use for the Reasoning Engine. It can contain
-   * one of the following values: * service-{project}@gcp-sa-aiplatform-
-   * re.googleapis.com (for SERVICE_AGENT identity type) *
-   * {name}@{project}.gserviceaccount.com (for SERVICE_ACCOUNT identity type) *
-   * agents.global.{org}.system.id.goog/resources/aiplatform/projects/{project}/
-   * locations/{location}/reasoningEngines/{reasoning_engine} (for
-   * AGENT_IDENTITY identity type)
+   * one of the following values: * service-{project_number}@gcp-sa-aiplatform-
+   * re.iam.gserviceaccount.com (for the default service agent when
+   * `identity_type` is `IDENTITY_TYPE_UNSPECIFIED` or `SERVICE_ACCOUNT` and
+   * `service_account` is not set) * {name}@{project}.iam.gserviceaccount.com
+   * (for a custom `service_account` when `identity_type` is
+   * `IDENTITY_TYPE_UNSPECIFIED` or `SERVICE_ACCOUNT`) * agents.global.org-
+   * {org}.system.id.goog/resources/aiplatform/projects/{project}/locations/{loc
+   * ation}/reasoningEngines/{reasoning_engine} (or
+   * `agents.global.proj-{project_number}.system.id.goog/...` for org-less
+   * projects; for `AGENT_IDENTITY` identity type — prepend `principal://` when
+   * used in IAM policy bindings)
    *
    * @param string $effectiveIdentity
    */
@@ -202,7 +238,16 @@ class GoogleCloudAiplatformV1ReasoningEngineSpec extends \Google\Collection
    * Optional. The identity type to use for the Reasoning Engine. If not
    * specified, the `service_account` field will be used if set, otherwise the
    * default Vertex AI Reasoning Engine Service Agent in the project will be
-   * used.
+   * used. WARNING: The default Vertex AI Reasoning Engine Service Agent
+   * (`service-{project_number}@gcp-sa-aiplatform-re.iam.gserviceaccount.com`)
+   * is shared across all Reasoning Engines in the project that do not specify
+   * an isolated identity or custom service account. Any permissions or secrets
+   * granted to it can be accessed by any principal permitted to deploy or
+   * update agents in the project (even without using `secret_env`, by calling
+   * APIs directly from agent code). Prefer `AGENT_IDENTITY` (and restrict
+   * `aiplatform.reasoningEngines.update` permissions on the engine) or a
+   * dedicated custom `service_account` when granting access to sensitive
+   * resources such as Secret Manager secrets.
    *
    * Accepted values: IDENTITY_TYPE_UNSPECIFIED, SERVICE_ACCOUNT, AGENT_IDENTITY
    *
@@ -243,8 +288,18 @@ class GoogleCloudAiplatformV1ReasoningEngineSpec extends \Google\Collection
    * Optional. The service account that the Reasoning Engine artifact runs as.
    * It should have "roles/storage.objectViewer" for reading the user project's
    * Cloud Storage and "roles/aiplatform.user" for using Vertex extensions. If
-   * not specified, the Vertex AI Reasoning Engine Service Agent in the project
-   * will be used.
+   * not specified and `identity_type` is not `AGENT_IDENTITY`, the default
+   * Vertex AI Reasoning Engine Service Agent in the project will be used.
+   * WARNING: The default Vertex AI Reasoning Engine Service Agent
+   * (`service-{project_number}@gcp-sa-aiplatform-re.iam.gserviceaccount.com`)
+   * is shared across all Reasoning Engines in the project that do not specify
+   * an isolated identity or custom service account. Any permissions or secrets
+   * granted to it can be accessed by any principal permitted to deploy or
+   * update agents in the project (even without using `secret_env`, by calling
+   * APIs directly from agent code). For sensitive resources such as Secret
+   * Manager secrets, use `identity_type = AGENT_IDENTITY` (restricting
+   * `aiplatform.reasoningEngines.update` access to that engine) or a dedicated
+   * custom `service_account`.
    *
    * @param string $serviceAccount
    */

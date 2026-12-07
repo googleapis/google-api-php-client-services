@@ -20,6 +20,34 @@ namespace Google\Service\Aiplatform;
 class GenaiVertexV1DocumentContent extends \Google\Model
 {
   /**
+   * Default. Uses model-specific processing.
+   */
+  public const PROCESSING_TYPE_PROCESSING_UNSPECIFIED = 'PROCESSING_UNSPECIFIED';
+  /**
+   * All extracted pages placed in context.
+   */
+  public const PROCESSING_TYPE_STATIC = 'STATIC';
+  /**
+   * Default value. This value is unused.
+   */
+  public const RESOLUTION_MEDIA_RESOLUTION_UNSPECIFIED = 'MEDIA_RESOLUTION_UNSPECIFIED';
+  /**
+   * Low resolution.
+   */
+  public const RESOLUTION_LOW = 'LOW';
+  /**
+   * Medium resolution.
+   */
+  public const RESOLUTION_MEDIUM = 'MEDIUM';
+  /**
+   * High resolution.
+   */
+  public const RESOLUTION_HIGH = 'HIGH';
+  /**
+   * Ultra high resolution.
+   */
+  public const RESOLUTION_ULTRA_HIGH = 'ULTRA_HIGH';
+  /**
    * The document content.
    *
    * @var string
@@ -33,6 +61,19 @@ class GenaiVertexV1DocumentContent extends \Google\Model
    * @var string
    */
   public $mimeTypeString;
+  protected $processingConfigType = GenaiVertexV1DocumentContentDocumentMediaProcessing::class;
+  protected $processingConfigDataType = '';
+  /**
+   * @var string
+   */
+  public $processingType;
+  /**
+   * The resolution of the media. Applicable when PAGE_IMAGE is selected in
+   * content_layers.
+   *
+   * @var string
+   */
+  public $resolution;
   /**
    * The URI of the document.
    *
@@ -73,6 +114,54 @@ class GenaiVertexV1DocumentContent extends \Google\Model
   public function getMimeTypeString()
   {
     return $this->mimeTypeString;
+  }
+  /**
+   * @param GenaiVertexV1DocumentContentDocumentMediaProcessing $processingConfig
+   */
+  public function setProcessingConfig(GenaiVertexV1DocumentContentDocumentMediaProcessing $processingConfig)
+  {
+    $this->processingConfig = $processingConfig;
+  }
+  /**
+   * @return GenaiVertexV1DocumentContentDocumentMediaProcessing
+   */
+  public function getProcessingConfig()
+  {
+    return $this->processingConfig;
+  }
+  /**
+   * @param self::PROCESSING_TYPE_* $processingType
+   */
+  public function setProcessingType($processingType)
+  {
+    $this->processingType = $processingType;
+  }
+  /**
+   * @return self::PROCESSING_TYPE_*
+   */
+  public function getProcessingType()
+  {
+    return $this->processingType;
+  }
+  /**
+   * The resolution of the media. Applicable when PAGE_IMAGE is selected in
+   * content_layers.
+   *
+   * Accepted values: MEDIA_RESOLUTION_UNSPECIFIED, LOW, MEDIUM, HIGH,
+   * ULTRA_HIGH
+   *
+   * @param self::RESOLUTION_* $resolution
+   */
+  public function setResolution($resolution)
+  {
+    $this->resolution = $resolution;
+  }
+  /**
+   * @return self::RESOLUTION_*
+   */
+  public function getResolution()
+  {
+    return $this->resolution;
   }
   /**
    * The URI of the document.

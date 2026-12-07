@@ -17,8 +17,15 @@
 
 namespace Google\Service\Aiplatform;
 
-class GenaiVertexV1VideoContentStaticMediaProcessing extends \Google\Model
+class GenaiVertexV1VideoContentStaticMediaProcessing extends \Google\Collection
 {
+  protected $collection_key = 'contentLayers';
+  /**
+   * Optional. Content layers to extract from the video.
+   *
+   * @var string[]
+   */
+  public $contentLayers;
   /**
    * Optional. Segment end time. Specified as a decimal number of seconds
    * followed by an 's' suffix, e.g., "30s". Must be non-negative and greater
@@ -41,6 +48,22 @@ class GenaiVertexV1VideoContentStaticMediaProcessing extends \Google\Model
    */
   public $startOffset;
 
+  /**
+   * Optional. Content layers to extract from the video.
+   *
+   * @param string[] $contentLayers
+   */
+  public function setContentLayers($contentLayers)
+  {
+    $this->contentLayers = $contentLayers;
+  }
+  /**
+   * @return string[]
+   */
+  public function getContentLayers()
+  {
+    return $this->contentLayers;
+  }
   /**
    * Optional. Segment end time. Specified as a decimal number of seconds
    * followed by an 's' suffix, e.g., "30s". Must be non-negative and greater

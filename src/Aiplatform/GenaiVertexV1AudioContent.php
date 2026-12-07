@@ -20,6 +20,14 @@ namespace Google\Service\Aiplatform;
 class GenaiVertexV1AudioContent extends \Google\Model
 {
   /**
+   * Default. Uses model-specific processing.
+   */
+  public const PROCESSING_TYPE_PROCESSING_UNSPECIFIED = 'PROCESSING_UNSPECIFIED';
+  /**
+   * All audio placed in context.
+   */
+  public const PROCESSING_TYPE_STATIC = 'STATIC';
+  /**
    * The number of audio channels.
    *
    * @var int
@@ -39,6 +47,12 @@ class GenaiVertexV1AudioContent extends \Google\Model
    * @var string
    */
   public $mimeTypeString;
+  protected $processingConfigType = GenaiVertexV1AudioContentAudioMediaProcessing::class;
+  protected $processingConfigDataType = '';
+  /**
+   * @var string
+   */
+  public $processingType;
   /**
    * The sample rate of the audio.
    *
@@ -101,6 +115,34 @@ class GenaiVertexV1AudioContent extends \Google\Model
   public function getMimeTypeString()
   {
     return $this->mimeTypeString;
+  }
+  /**
+   * @param GenaiVertexV1AudioContentAudioMediaProcessing $processingConfig
+   */
+  public function setProcessingConfig(GenaiVertexV1AudioContentAudioMediaProcessing $processingConfig)
+  {
+    $this->processingConfig = $processingConfig;
+  }
+  /**
+   * @return GenaiVertexV1AudioContentAudioMediaProcessing
+   */
+  public function getProcessingConfig()
+  {
+    return $this->processingConfig;
+  }
+  /**
+   * @param self::PROCESSING_TYPE_* $processingType
+   */
+  public function setProcessingType($processingType)
+  {
+    $this->processingType = $processingType;
+  }
+  /**
+   * @return self::PROCESSING_TYPE_*
+   */
+  public function getProcessingType()
+  {
+    return $this->processingType;
   }
   /**
    * The sample rate of the audio.

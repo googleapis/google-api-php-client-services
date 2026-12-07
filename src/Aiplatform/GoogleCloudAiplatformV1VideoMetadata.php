@@ -17,8 +17,15 @@
 
 namespace Google\Service\Aiplatform;
 
-class GoogleCloudAiplatformV1VideoMetadata extends \Google\Model
+class GoogleCloudAiplatformV1VideoMetadata extends \Google\Collection
 {
+  protected $collection_key = 'contentLayers';
+  /**
+   * Optional. Content layers to return. If empty, defaults to [FRAMES, AUDIO].
+   *
+   * @var string[]
+   */
+  public $contentLayers;
   /**
    * Optional. The end offset of the video.
    *
@@ -39,6 +46,22 @@ class GoogleCloudAiplatformV1VideoMetadata extends \Google\Model
    */
   public $startOffset;
 
+  /**
+   * Optional. Content layers to return. If empty, defaults to [FRAMES, AUDIO].
+   *
+   * @param string[] $contentLayers
+   */
+  public function setContentLayers($contentLayers)
+  {
+    $this->contentLayers = $contentLayers;
+  }
+  /**
+   * @return string[]
+   */
+  public function getContentLayers()
+  {
+    return $this->contentLayers;
+  }
   /**
    * Optional. The end offset of the video.
    *
