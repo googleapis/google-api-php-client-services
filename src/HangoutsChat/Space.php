@@ -34,6 +34,18 @@ class Space extends \Google\Model
    */
   public const PREDEFINED_PERMISSION_SETTINGS_ANNOUNCEMENT_SPACE = 'ANNOUNCEMENT_SPACE';
   /**
+   * Unspecified. Don't use.
+   */
+  public const SESSION_STATE_SPACE_SESSION_STATE_UNSPECIFIED = 'SPACE_SESSION_STATE_UNSPECIFIED';
+  /**
+   * Space does not have session support.
+   */
+  public const SESSION_STATE_NOT_SUPPORTED = 'NOT_SUPPORTED';
+  /**
+   * Space supports session based on threads.
+   */
+  public const SESSION_STATE_THREAD = 'THREAD';
+  /**
    * Default value. Do not use.
    */
   public const SPACE_HISTORY_STATE_HISTORY_STATE_UNSPECIFIED = 'HISTORY_STATE_UNSPECIFIED';
@@ -220,6 +232,19 @@ class Space extends \Google\Model
    * @var string
    */
   public $predefinedPermissionSettings;
+  /**
+   * Output only. Timestamp at which the space's session support status becomes
+   * supported. Unset if the space does not have session support enabled.
+   *
+   * @var string
+   */
+  public $sessionEnableTime;
+  /**
+   * Output only. Session state of the space.
+   *
+   * @var string
+   */
+  public $sessionState;
   /**
    * Optional. Whether the space is a DM between a Chat app and a single human.
    *
@@ -546,6 +571,41 @@ class Space extends \Google\Model
   public function getPredefinedPermissionSettings()
   {
     return $this->predefinedPermissionSettings;
+  }
+  /**
+   * Output only. Timestamp at which the space's session support status becomes
+   * supported. Unset if the space does not have session support enabled.
+   *
+   * @param string $sessionEnableTime
+   */
+  public function setSessionEnableTime($sessionEnableTime)
+  {
+    $this->sessionEnableTime = $sessionEnableTime;
+  }
+  /**
+   * @return string
+   */
+  public function getSessionEnableTime()
+  {
+    return $this->sessionEnableTime;
+  }
+  /**
+   * Output only. Session state of the space.
+   *
+   * Accepted values: SPACE_SESSION_STATE_UNSPECIFIED, NOT_SUPPORTED, THREAD
+   *
+   * @param self::SESSION_STATE_* $sessionState
+   */
+  public function setSessionState($sessionState)
+  {
+    $this->sessionState = $sessionState;
+  }
+  /**
+   * @return self::SESSION_STATE_*
+   */
+  public function getSessionState()
+  {
+    return $this->sessionState;
   }
   /**
    * Optional. Whether the space is a DM between a Chat app and a single human.
