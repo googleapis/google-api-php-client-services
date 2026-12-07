@@ -111,6 +111,8 @@ class Reservation extends \Google\Collection
    * @var string
    */
   public $edition;
+  protected $failoverEventType = FailoverEvent::class;
+  protected $failoverEventDataType = '';
   /**
    * Optional. If false, any query or pipeline job using this reservation will
    * use idle slots from other reservations within the same admin project. If
@@ -341,6 +343,23 @@ class Reservation extends \Google\Collection
   public function getEdition()
   {
     return $this->edition;
+  }
+  /**
+   * Output only. Information about the most recent failover operation on this
+   * reservation.
+   *
+   * @param FailoverEvent $failoverEvent
+   */
+  public function setFailoverEvent(FailoverEvent $failoverEvent)
+  {
+    $this->failoverEvent = $failoverEvent;
+  }
+  /**
+   * @return FailoverEvent
+   */
+  public function getFailoverEvent()
+  {
+    return $this->failoverEvent;
   }
   /**
    * Optional. If false, any query or pipeline job using this reservation will
