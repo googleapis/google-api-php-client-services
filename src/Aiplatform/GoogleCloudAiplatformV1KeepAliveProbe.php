@@ -23,7 +23,10 @@ class GoogleCloudAiplatformV1KeepAliveProbe extends \Google\Model
   protected $httpGetDataType = '';
   /**
    * Optional. Specifies the maximum duration (in seconds) to keep the instance
-   * alive via this probe. Can be a maximum of 3600 seconds (1 hour).
+   * alive via this probe after the last request completes. Can be between 900
+   * and 3600 seconds (15 minutes to 1 hour). Defaults to 900 seconds when
+   * `http_get` is specified, or 3600 seconds when an empty `KeepAliveProbe`
+   * (`{}`) is used.
    *
    * @var int
    */
@@ -47,7 +50,10 @@ class GoogleCloudAiplatformV1KeepAliveProbe extends \Google\Model
   }
   /**
    * Optional. Specifies the maximum duration (in seconds) to keep the instance
-   * alive via this probe. Can be a maximum of 3600 seconds (1 hour).
+   * alive via this probe after the last request completes. Can be between 900
+   * and 3600 seconds (15 minutes to 1 hour). Defaults to 900 seconds when
+   * `http_get` is specified, or 3600 seconds when an empty `KeepAliveProbe`
+   * (`{}`) is used.
    *
    * @param int $maxSeconds
    */

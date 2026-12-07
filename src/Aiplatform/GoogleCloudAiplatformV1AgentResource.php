@@ -88,8 +88,6 @@ class GoogleCloudAiplatformV1AgentResource extends \Google\Model
    * `/{service}`. For example, `aws_lambda:123456789012:us-east-2:inventory-
    * agent`. * `AGENT_TYPE_OTHER`: a stable identifier for the agent, such as
    * the full resource name of its runtime or its OpenTelemetry `service.name`.
-   * * `CODING_HARNESS`: the agent name its capture plugin reports, such as
-   * `claude_code`.
    *
    * @var string
    */
@@ -142,8 +140,6 @@ class GoogleCloudAiplatformV1AgentResource extends \Google\Model
    * `/{service}`. For example, `aws_lambda:123456789012:us-east-2:inventory-
    * agent`. * `AGENT_TYPE_OTHER`: a stable identifier for the agent, such as
    * the full resource name of its runtime or its OpenTelemetry `service.name`.
-   * * `CODING_HARNESS`: the agent name its capture plugin reports, such as
-   * `claude_code`.
    *
    * @param string $agent
    */
