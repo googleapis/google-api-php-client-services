@@ -40,6 +40,10 @@ class GitHubConfig extends \Google\Model
    */
   public const GITHUB_APP_DATAFORM = 'DATAFORM';
   /**
+   * The CX Agent Studio GitHub Application.
+   */
+  public const GITHUB_APP_CX_AGENT_STUDIO = 'CX_AGENT_STUDIO';
+  /**
    * Optional. GitHub App installation id.
    *
    * @var string
@@ -101,7 +105,7 @@ class GitHubConfig extends \Google\Model
    * GitHub user or organization.
    *
    * Accepted values: GIT_HUB_APP_UNSPECIFIED, DEVELOPER_CONNECT, FIREBASE,
-   * GEMINI_CODE_ASSIST, DATAFORM
+   * GEMINI_CODE_ASSIST, DATAFORM, CX_AGENT_STUDIO
    *
    * @param self::GITHUB_APP_* $githubApp
    */
