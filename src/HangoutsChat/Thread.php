@@ -37,6 +37,8 @@ class Thread extends \Google\Model
    * @var string
    */
   public $threadKey;
+  protected $threadMetadataType = ThreadMetadata::class;
+  protected $threadMetadataDataType = '';
 
   /**
    * Identifier. Resource name of the thread. Example:
@@ -75,6 +77,24 @@ class Thread extends \Google\Model
   public function getThreadKey()
   {
     return $this->threadKey;
+  }
+  /**
+   * Optional. Thread metadata for rendering and managing this thread as a
+   * session. For details, see [Organize conversations into
+   * sessions](https://developers.google.com/workspace/chat/sessions).
+   *
+   * @param ThreadMetadata $threadMetadata
+   */
+  public function setThreadMetadata(ThreadMetadata $threadMetadata)
+  {
+    $this->threadMetadata = $threadMetadata;
+  }
+  /**
+   * @return ThreadMetadata
+   */
+  public function getThreadMetadata()
+  {
+    return $this->threadMetadata;
   }
 }
 
