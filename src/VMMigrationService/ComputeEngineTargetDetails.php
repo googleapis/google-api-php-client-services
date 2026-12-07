@@ -196,7 +196,8 @@ class ComputeEngineTargetDetails extends \Google\Collection
    */
   public $secureBoot;
   /**
-   * The service account to associate the VM with.
+   * The service account to associate the VM with. The caller must have the
+   * `iam.serviceAccounts.actAs` permission on this service account.
    *
    * @var string
    */
@@ -586,7 +587,8 @@ class ComputeEngineTargetDetails extends \Google\Collection
     return $this->secureBoot;
   }
   /**
-   * The service account to associate the VM with.
+   * The service account to associate the VM with. The caller must have the
+   * `iam.serviceAccounts.actAs` permission on this service account.
    *
    * @param string $serviceAccount
    */

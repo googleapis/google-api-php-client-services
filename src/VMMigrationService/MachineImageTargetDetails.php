@@ -221,7 +221,8 @@ class MachineImageTargetDetails extends \Google\Collection
   }
   /**
    * Optional. The service account to assign to the instance created by the
-   * machine image.
+   * machine image. The caller must have the `iam.serviceAccounts.actAs`
+   * permission on this service account.
    *
    * @param ServiceAccount $serviceAccount
    */

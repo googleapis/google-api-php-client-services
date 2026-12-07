@@ -91,7 +91,8 @@ class DisksMigrationVmTargetDefaults extends \Google\Collection
    */
   public $secureBoot;
   /**
-   * Optional. The service account to associate the VM with.
+   * Optional. The service account to associate the VM with. The caller must
+   * have the `iam.serviceAccounts.actAs` permission on this service account.
    *
    * @var string
    */
@@ -331,7 +332,8 @@ class DisksMigrationVmTargetDefaults extends \Google\Collection
     return $this->secureBoot;
   }
   /**
-   * Optional. The service account to associate the VM with.
+   * Optional. The service account to associate the VM with. The caller must
+   * have the `iam.serviceAccounts.actAs` permission on this service account.
    *
    * @param string $serviceAccount
    */
