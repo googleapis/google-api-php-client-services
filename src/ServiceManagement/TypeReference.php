@@ -23,9 +23,7 @@ class TypeReference extends \Google\Model
    * The name of the type that the annotated, generic field may represent. If
    * the type is in the same protobuf package, the value can be the simple
    * message name e.g., `"MyMessage"`. Otherwise, the value must be the fully-
-   * qualified message name e.g., `"google.library.v1.Book"`. If the type(s) are
-   * unknown to the service (e.g. the field accepts generic user input), use the
-   * wildcard `"*"` to denote this behavior. See
+   * qualified message name e.g., `"google.library.v1.Book"`. See
    * [AIP-202](https://google.aip.dev/202#type-references) for more details.
    *
    * @var string
@@ -36,9 +34,7 @@ class TypeReference extends \Google\Model
    * The name of the type that the annotated, generic field may represent. If
    * the type is in the same protobuf package, the value can be the simple
    * message name e.g., `"MyMessage"`. Otherwise, the value must be the fully-
-   * qualified message name e.g., `"google.library.v1.Book"`. If the type(s) are
-   * unknown to the service (e.g. the field accepts generic user input), use the
-   * wildcard `"*"` to denote this behavior. See
+   * qualified message name e.g., `"google.library.v1.Book"`. See
    * [AIP-202](https://google.aip.dev/202#type-references) for more details.
    *
    * @param string $typeName
