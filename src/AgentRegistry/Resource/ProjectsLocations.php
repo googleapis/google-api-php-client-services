@@ -47,10 +47,8 @@ class ProjectsLocations extends \Google\Service\Resource
     return $this->call('get', [$params], Location::class);
   }
   /**
-   * ========================================================================= #
-   * Skill Encryption Spec Service Methods Gets the customer-managed encryption
-   * key (CMEK) configuration for Skills in a specific project and location.
-   * (locations.getSkillEncryptionSpec)
+   * Gets the customer-managed encryption key (CMEK) configuration for Skills in a
+   * specific project and location. (locations.getSkillEncryptionSpec)
    *
    * @param string $name Required. The name of the SkillEncryptionSpec to
    * retrieve. Format:
