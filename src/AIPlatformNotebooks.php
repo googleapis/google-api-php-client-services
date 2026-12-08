@@ -40,6 +40,9 @@ class AIPlatformNotebooks extends \Google\Service
   /** See, edit, configure, and delete your Google Cloud Agent Platform Workbench Instances data and see the email address for your Google Account. */
   const NOTEBOOKS =
       "https://www.googleapis.com/auth/notebooks";
+  /** See your Google Cloud Agent Platform Workbench Instances data and the email address of your Google Account. */
+  const NOTEBOOKS_READONLY =
+      "https://www.googleapis.com/auth/notebooks.readonly";
 
   public $projects_locations;
   public $projects_locations_instances;
@@ -268,6 +271,16 @@ class AIPlatformNotebooks extends \Google\Service
               ],
             ],'reportInfoSystem' => [
               'path' => 'v2/{+name}:reportInfoSystem',
+              'httpMethod' => 'POST',
+              'parameters' => [
+                'name' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
+            ],'reportTelemetry' => [
+              'path' => 'v2/{+name}:reportTelemetry',
               'httpMethod' => 'POST',
               'parameters' => [
                 'name' => [

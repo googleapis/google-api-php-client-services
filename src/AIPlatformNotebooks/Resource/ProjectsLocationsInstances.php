@@ -29,6 +29,8 @@ use Google\Service\AIPlatformNotebooks\ListInstancesResponse;
 use Google\Service\AIPlatformNotebooks\Operation;
 use Google\Service\AIPlatformNotebooks\Policy;
 use Google\Service\AIPlatformNotebooks\ReportInstanceInfoSystemRequest;
+use Google\Service\AIPlatformNotebooks\ReportInstanceTelemetryRequest;
+use Google\Service\AIPlatformNotebooks\ReportInstanceTelemetryResponse;
 use Google\Service\AIPlatformNotebooks\ResetInstanceRequest;
 use Google\Service\AIPlatformNotebooks\ResizeDiskRequest;
 use Google\Service\AIPlatformNotebooks\RestoreInstanceRequest;
@@ -221,10 +223,8 @@ class ProjectsLocationsInstances extends \Google\Service\Resource
    * Lists instances in a given project and location.
    * (instances.listProjectsLocationsInstances)
    *
-   * @param string $parent Required. The parent of the instance. Formats: -
-   * `projects/{project_id}/locations/{location}` to list instances in a specific
-   * zone. - `projects/{project_id}/locations/-` to list instances in all
-   * locations.
+   * @param string $parent Required. Format:
+   * `parent=projects/{project_id}/locations/{location}`
    * @param array $optParams Optional parameters.
    *
    * @opt_param string filter Optional. List filter.
@@ -301,6 +301,24 @@ class ProjectsLocationsInstances extends \Google\Service\Resource
     $params = ['name' => $name, 'postBody' => $postBody];
     $params = array_merge($params, $optParams);
     return $this->call('reportInfoSystem', [$params], Operation::class);
+  }
+  /**
+   * Called by the telemetry agent on Workbench Instances to report usage events,
+   * such as notebook file actions in JupyterLab. Do not use this method directly.
+   * Design doc: go/wbi_telemetry (instances.reportTelemetry)
+   *
+   * @param string $name Required. Format:
+   * `projects/{project_id}/locations/{location}/instances/{instance_id}`
+   * @param ReportInstanceTelemetryRequest $postBody
+   * @param array $optParams Optional parameters.
+   * @return ReportInstanceTelemetryResponse
+   * @throws \Google\Service\Exception
+   */
+  public function reportTelemetry($name, ReportInstanceTelemetryRequest $postBody, $optParams = [])
+  {
+    $params = ['name' => $name, 'postBody' => $postBody];
+    $params = array_merge($params, $optParams);
+    return $this->call('reportTelemetry', [$params], ReportInstanceTelemetryResponse::class);
   }
   /**
    * Resets a notebook instance. (instances.reset)
