@@ -32,6 +32,14 @@ class TwoLeggedOAuth extends \Google\Model
    */
   public $clientSecret;
   /**
+   * Optional. Secret Manager secret version for the client secret. This field
+   * is mutually exclusive with `client_secret`. If both are provided, the
+   * request will fail.
+   *
+   * @var string
+   */
+  public $clientSecretSecretVersion;
+  /**
    * Optional. The token endpoint of the OAuth client.
    *
    * @var string
@@ -69,6 +77,24 @@ class TwoLeggedOAuth extends \Google\Model
   public function getClientSecret()
   {
     return $this->clientSecret;
+  }
+  /**
+   * Optional. Secret Manager secret version for the client secret. This field
+   * is mutually exclusive with `client_secret`. If both are provided, the
+   * request will fail.
+   *
+   * @param string $clientSecretSecretVersion
+   */
+  public function setClientSecretSecretVersion($clientSecretSecretVersion)
+  {
+    $this->clientSecretSecretVersion = $clientSecretSecretVersion;
+  }
+  /**
+   * @return string
+   */
+  public function getClientSecretSecretVersion()
+  {
+    return $this->clientSecretSecretVersion;
   }
   /**
    * Optional. The token endpoint of the OAuth client.

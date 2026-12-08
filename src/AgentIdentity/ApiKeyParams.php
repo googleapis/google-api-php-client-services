@@ -25,6 +25,14 @@ class ApiKeyParams extends \Google\Model
    * @var string
    */
   public $apiKey;
+  /**
+   * Optional. Secret Manager secret version for the API key. This field is
+   * mutually exclusive with `api_key`. If both are provided, the request will
+   * fail.
+   *
+   * @var string
+   */
+  public $apiKeySecretVersion;
 
   /**
    * Optional. Input only. The API key for this auth provider.
@@ -41,6 +49,24 @@ class ApiKeyParams extends \Google\Model
   public function getApiKey()
   {
     return $this->apiKey;
+  }
+  /**
+   * Optional. Secret Manager secret version for the API key. This field is
+   * mutually exclusive with `api_key`. If both are provided, the request will
+   * fail.
+   *
+   * @param string $apiKeySecretVersion
+   */
+  public function setApiKeySecretVersion($apiKeySecretVersion)
+  {
+    $this->apiKeySecretVersion = $apiKeySecretVersion;
+  }
+  /**
+   * @return string
+   */
+  public function getApiKeySecretVersion()
+  {
+    return $this->apiKeySecretVersion;
   }
 }
 
