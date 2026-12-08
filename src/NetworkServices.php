@@ -42,6 +42,7 @@ class NetworkServices extends \Google\Service
   public $projects_locations_agentConnectivityTemplates;
   public $projects_locations_agentGateways;
   public $projects_locations_authzExtensions;
+  public $projects_locations_cdnEdgeExtensions;
   public $projects_locations_edgeCacheKeysets;
   public $projects_locations_edgeCacheOrigins;
   public $projects_locations_edgeCacheServices;
@@ -354,6 +355,102 @@ class NetworkServices extends \Google\Service
               ],
             ],'list' => [
               'path' => 'v1/{+parent}/authzExtensions',
+              'httpMethod' => 'GET',
+              'parameters' => [
+                'parent' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'filter' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+                'orderBy' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+                'pageSize' => [
+                  'location' => 'query',
+                  'type' => 'integer',
+                ],
+                'pageToken' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+              ],
+            ],'patch' => [
+              'path' => 'v1/{+name}',
+              'httpMethod' => 'PATCH',
+              'parameters' => [
+                'name' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'requestId' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+                'updateMask' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+              ],
+            ],
+          ]
+        ]
+    );
+    $this->projects_locations_cdnEdgeExtensions = new NetworkServices\Resource\ProjectsLocationsCdnEdgeExtensions(
+        $this,
+        $this->serviceName,
+        'cdnEdgeExtensions',
+        [
+          'methods' => [
+            'create' => [
+              'path' => 'v1/{+parent}/cdnEdgeExtensions',
+              'httpMethod' => 'POST',
+              'parameters' => [
+                'parent' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'cdnEdgeExtensionId' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+                'requestId' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+              ],
+            ],'delete' => [
+              'path' => 'v1/{+name}',
+              'httpMethod' => 'DELETE',
+              'parameters' => [
+                'name' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'requestId' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+              ],
+            ],'get' => [
+              'path' => 'v1/{+name}',
+              'httpMethod' => 'GET',
+              'parameters' => [
+                'name' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
+            ],'list' => [
+              'path' => 'v1/{+parent}/cdnEdgeExtensions',
               'httpMethod' => 'GET',
               'parameters' => [
                 'parent' => [

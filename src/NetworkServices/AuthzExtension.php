@@ -46,7 +46,7 @@ class AuthzExtension extends \Google\Collection
   /**
    * The extension service uses Envoy's `ext_authz` gRPC API. The backend
    * service for the extension must use HTTP2 or H2C as the protocol.
-   * `EXT_AUTHZ_GRPC` is only supported for regional `AuthzExtension` resources.
+   * `EXT_AUTHZ_GRPC` is only supported for `AuthzExtension` resources.
    */
   public const WIRE_FORMAT_EXT_AUTHZ_GRPC = 'EXT_AUTHZ_GRPC';
   protected $collection_key = 'forwardHeaders';
@@ -179,9 +179,7 @@ class AuthzExtension extends \Google\Collection
   public $updateTime;
   /**
    * Optional. The format of communication supported by the callout extension.
-   * This field is supported only for regional `AuthzExtension` resources. If
-   * not specified, the default value `EXT_PROC_GRPC` is used. Global
-   * `AuthzExtension` resources use the `EXT_PROC_GRPC` wire format.
+   * If not specified, the default value `EXT_PROC_GRPC` is used.
    *
    * @var string
    */
@@ -449,9 +447,7 @@ class AuthzExtension extends \Google\Collection
   }
   /**
    * Optional. The format of communication supported by the callout extension.
-   * This field is supported only for regional `AuthzExtension` resources. If
-   * not specified, the default value `EXT_PROC_GRPC` is used. Global
-   * `AuthzExtension` resources use the `EXT_PROC_GRPC` wire format.
+   * If not specified, the default value `EXT_PROC_GRPC` is used.
    *
    * Accepted values: WIRE_FORMAT_UNSPECIFIED, EXT_PROC_GRPC, EXT_AUTHZ_GRPC
    *
