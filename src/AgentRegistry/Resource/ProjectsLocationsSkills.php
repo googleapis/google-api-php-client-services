@@ -37,10 +37,8 @@ use Google\Service\AgentRegistry\Skill;
 class ProjectsLocationsSkills extends \Google\Service\Resource
 {
   /**
-   * ========================================================================= #
-   * Skills Collection APIs Creates a Skill resource container, optionally
-   * publishing the initial SkillRevision inline in a single, atomic CRUD
-   * roundtrip. (skills.create)
+   * Creates a Skill resource container, optionally publishing the initial
+   * SkillRevision inline in a single, atomic CRUD roundtrip. (skills.create)
    *
    * @param string $parent Required. The project and location location to
    * bootstrap.
