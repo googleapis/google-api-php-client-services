@@ -91,6 +91,8 @@ class AuthProvider extends \Google\Collection
    * @var string
    */
   public $name;
+  protected $policyMemberType = ResourcePolicyMember::class;
+  protected $policyMemberDataType = '';
   /**
    * Output only. The state of the auth provider.
    *
@@ -266,6 +268,23 @@ class AuthProvider extends \Google\Collection
   public function getName()
   {
     return $this->name;
+  }
+  /**
+   * Output only. The IAM principal identifiers for this auth provider's
+   * resource identity, used to represent this resource in IAM policies.
+   *
+   * @param ResourcePolicyMember $policyMember
+   */
+  public function setPolicyMember(ResourcePolicyMember $policyMember)
+  {
+    $this->policyMember = $policyMember;
+  }
+  /**
+   * @return ResourcePolicyMember
+   */
+  public function getPolicyMember()
+  {
+    return $this->policyMember;
   }
   /**
    * Output only. The state of the auth provider.

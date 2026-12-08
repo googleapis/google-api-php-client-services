@@ -28,7 +28,10 @@ class ConnectorReferenceAuthProvider extends \Google\Collection
    */
   public $authorizationDetails;
   /**
-   * Required. The name of the referenced connector.
+   * Required. The name of the referenced connector. For Gemini Enterprise, this
+   * is either a Data Connector name (`projects/{project}/locations/{location}/c
+   * ollections/{collection}/dataConnector`) or an Authorization name
+   * (`projects/{project}/locations/{location}/authorizations/{authorization}`).
    *
    * @var string
    */
@@ -52,7 +55,10 @@ class ConnectorReferenceAuthProvider extends \Google\Collection
     return $this->authorizationDetails;
   }
   /**
-   * Required. The name of the referenced connector.
+   * Required. The name of the referenced connector. For Gemini Enterprise, this
+   * is either a Data Connector name (`projects/{project}/locations/{location}/c
+   * ollections/{collection}/dataConnector`) or an Authorization name
+   * (`projects/{project}/locations/{location}/authorizations/{authorization}`).
    *
    * @param string $connector
    */
