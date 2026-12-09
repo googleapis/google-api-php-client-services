@@ -84,6 +84,8 @@ class ChannelProfile extends \Google\Model
    * @var bool
    */
   public $disableDtmf;
+  protected $googleTelephonyConfigType = ChannelProfileGoogleTelephonyConfig::class;
+  protected $googleTelephonyConfigDataType = '';
   protected $instagramConfigType = ChannelProfileInstagramConfig::class;
   protected $instagramConfigDataType = '';
   /**
@@ -160,6 +162,22 @@ class ChannelProfile extends \Google\Model
   public function getDisableDtmf()
   {
     return $this->disableDtmf;
+  }
+  /**
+   * Optional. Configuration specific to Google Telephony Platform deployments.
+   *
+   * @param ChannelProfileGoogleTelephonyConfig $googleTelephonyConfig
+   */
+  public function setGoogleTelephonyConfig(ChannelProfileGoogleTelephonyConfig $googleTelephonyConfig)
+  {
+    $this->googleTelephonyConfig = $googleTelephonyConfig;
+  }
+  /**
+   * @return ChannelProfileGoogleTelephonyConfig
+   */
+  public function getGoogleTelephonyConfig()
+  {
+    return $this->googleTelephonyConfig;
   }
   /**
    * Optional. Configuration specific to Instagram deployments.
