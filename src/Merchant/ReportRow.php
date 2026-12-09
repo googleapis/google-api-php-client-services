@@ -39,6 +39,22 @@ class ReportRow extends \Google\Model
   protected $productPerformanceViewDataType = '';
   protected $productViewType = ProductView::class;
   protected $productViewDataType = '';
+  protected $youtubeCampaignProductsStatsViewType = YoutubeCampaignProductsStatsView::class;
+  protected $youtubeCampaignProductsStatsViewDataType = '';
+  protected $youtubeCampaignVideosStatsViewType = YoutubeCampaignVideosStatsView::class;
+  protected $youtubeCampaignVideosStatsViewDataType = '';
+  protected $youtubeCampaignsStatsViewType = YoutubeCampaignsStatsView::class;
+  protected $youtubeCampaignsStatsViewDataType = '';
+  protected $youtubeContentPerformanceViewType = YoutubeContentPerformanceView::class;
+  protected $youtubeContentPerformanceViewDataType = '';
+  protected $youtubeCreatorPerformanceViewType = YoutubeCreatorPerformanceView::class;
+  protected $youtubeCreatorPerformanceViewDataType = '';
+  protected $youtubeIndividualCampaignStatsViewType = YoutubeIndividualCampaignStatsView::class;
+  protected $youtubeIndividualCampaignStatsViewDataType = '';
+  protected $youtubeProductSoldStatsViewType = YoutubeProductSoldStatsView::class;
+  protected $youtubeProductSoldStatsViewDataType = '';
+  protected $youtubeProductTaggedStatsViewType = YoutubeProductTaggedStatsView::class;
+  protected $youtubeProductTaggedStatsViewDataType = '';
 
   /**
    * Fields available for query in `best_sellers_brand_view` table.
@@ -202,6 +218,135 @@ class ReportRow extends \Google\Model
   public function getProductView()
   {
     return $this->productView;
+  }
+  /**
+   * Fields available for query in `youtube_campaign_products_stats_view` table.
+   *
+   * @param YoutubeCampaignProductsStatsView $youtubeCampaignProductsStatsView
+   */
+  public function setYoutubeCampaignProductsStatsView(YoutubeCampaignProductsStatsView $youtubeCampaignProductsStatsView)
+  {
+    $this->youtubeCampaignProductsStatsView = $youtubeCampaignProductsStatsView;
+  }
+  /**
+   * @return YoutubeCampaignProductsStatsView
+   */
+  public function getYoutubeCampaignProductsStatsView()
+  {
+    return $this->youtubeCampaignProductsStatsView;
+  }
+  /**
+   * Fields available for query in `youtube_campaign_videos_stats_view` table.
+   *
+   * @param YoutubeCampaignVideosStatsView $youtubeCampaignVideosStatsView
+   */
+  public function setYoutubeCampaignVideosStatsView(YoutubeCampaignVideosStatsView $youtubeCampaignVideosStatsView)
+  {
+    $this->youtubeCampaignVideosStatsView = $youtubeCampaignVideosStatsView;
+  }
+  /**
+   * @return YoutubeCampaignVideosStatsView
+   */
+  public function getYoutubeCampaignVideosStatsView()
+  {
+    return $this->youtubeCampaignVideosStatsView;
+  }
+  /**
+   * Fields available for query in `youtube_campaigns_stats_view` table.
+   *
+   * @param YoutubeCampaignsStatsView $youtubeCampaignsStatsView
+   */
+  public function setYoutubeCampaignsStatsView(YoutubeCampaignsStatsView $youtubeCampaignsStatsView)
+  {
+    $this->youtubeCampaignsStatsView = $youtubeCampaignsStatsView;
+  }
+  /**
+   * @return YoutubeCampaignsStatsView
+   */
+  public function getYoutubeCampaignsStatsView()
+  {
+    return $this->youtubeCampaignsStatsView;
+  }
+  /**
+   * Fields available for query in `youtube_content_performance_view` table.
+   *
+   * @param YoutubeContentPerformanceView $youtubeContentPerformanceView
+   */
+  public function setYoutubeContentPerformanceView(YoutubeContentPerformanceView $youtubeContentPerformanceView)
+  {
+    $this->youtubeContentPerformanceView = $youtubeContentPerformanceView;
+  }
+  /**
+   * @return YoutubeContentPerformanceView
+   */
+  public function getYoutubeContentPerformanceView()
+  {
+    return $this->youtubeContentPerformanceView;
+  }
+  /**
+   * Fields available for query in `youtube_creator_performance_view` table.
+   *
+   * @param YoutubeCreatorPerformanceView $youtubeCreatorPerformanceView
+   */
+  public function setYoutubeCreatorPerformanceView(YoutubeCreatorPerformanceView $youtubeCreatorPerformanceView)
+  {
+    $this->youtubeCreatorPerformanceView = $youtubeCreatorPerformanceView;
+  }
+  /**
+   * @return YoutubeCreatorPerformanceView
+   */
+  public function getYoutubeCreatorPerformanceView()
+  {
+    return $this->youtubeCreatorPerformanceView;
+  }
+  /**
+   * Fields available for query in `youtube_individual_campaign_stats_view`
+   * table.
+   *
+   * @param YoutubeIndividualCampaignStatsView $youtubeIndividualCampaignStatsView
+   */
+  public function setYoutubeIndividualCampaignStatsView(YoutubeIndividualCampaignStatsView $youtubeIndividualCampaignStatsView)
+  {
+    $this->youtubeIndividualCampaignStatsView = $youtubeIndividualCampaignStatsView;
+  }
+  /**
+   * @return YoutubeIndividualCampaignStatsView
+   */
+  public function getYoutubeIndividualCampaignStatsView()
+  {
+    return $this->youtubeIndividualCampaignStatsView;
+  }
+  /**
+   * Fields available for query in `youtube_product_sold_stats_view` table.
+   *
+   * @param YoutubeProductSoldStatsView $youtubeProductSoldStatsView
+   */
+  public function setYoutubeProductSoldStatsView(YoutubeProductSoldStatsView $youtubeProductSoldStatsView)
+  {
+    $this->youtubeProductSoldStatsView = $youtubeProductSoldStatsView;
+  }
+  /**
+   * @return YoutubeProductSoldStatsView
+   */
+  public function getYoutubeProductSoldStatsView()
+  {
+    return $this->youtubeProductSoldStatsView;
+  }
+  /**
+   * Fields available for query in `youtube_product_tagged_stats_view` table.
+   *
+   * @param YoutubeProductTaggedStatsView $youtubeProductTaggedStatsView
+   */
+  public function setYoutubeProductTaggedStatsView(YoutubeProductTaggedStatsView $youtubeProductTaggedStatsView)
+  {
+    $this->youtubeProductTaggedStatsView = $youtubeProductTaggedStatsView;
+  }
+  /**
+   * @return YoutubeProductTaggedStatsView
+   */
+  public function getYoutubeProductTaggedStatsView()
+  {
+    return $this->youtubeProductTaggedStatsView;
   }
 }
 
