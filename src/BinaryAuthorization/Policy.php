@@ -68,8 +68,8 @@ class Policy extends \Google\Collection
   protected $kubernetesServiceAccountAdmissionRulesType = AdmissionRule::class;
   protected $kubernetesServiceAccountAdmissionRulesDataType = 'map';
   /**
-   * Output only. The resource name, in the format `projects/policy`. There is
-   * at most one policy per project.
+   * Identifier. The resource name, in the format `projects/policy`. There is at
+   * most one policy per project.
    *
    * @var string
    */
@@ -249,8 +249,8 @@ class Policy extends \Google\Collection
     return $this->kubernetesServiceAccountAdmissionRules;
   }
   /**
-   * Output only. The resource name, in the format `projects/policy`. There is
-   * at most one policy per project.
+   * Identifier. The resource name, in the format `projects/policy`. There is at
+   * most one policy per project.
    *
    * @param string $name
    */
