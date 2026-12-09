@@ -31,8 +31,10 @@ use Google\Service\AndroidPublisher\RefundExternalTransactionRequest;
 class Externaltransactions extends \Google\Service\Resource
 {
   /**
-   * Creates a new external transaction.
-   * (externaltransactions.createexternaltransaction)
+   * Creates a new external transaction. See [Configure Play Console
+   * permissions](https://developer.android.com/google/play/billing/outside-gpb-
+   * backend#configure-permissions) for required Play Console permissions to use
+   * this API. (externaltransactions.createexternaltransaction)
    *
    * @param string $parent Required. The parent resource where this external
    * transaction will be created. Format: applications/{package_name}
@@ -55,8 +57,10 @@ class Externaltransactions extends \Google\Service\Resource
     return $this->call('createexternaltransaction', [$params], ExternalTransaction::class);
   }
   /**
-   * Gets an existing external transaction.
-   * (externaltransactions.getexternaltransaction)
+   * Gets an existing external transaction. See [Configure Play Console
+   * permissions](https://developer.android.com/google/play/billing/outside-gpb-
+   * backend#configure-permissions) for required Play Console permissions to use
+   * this API. (externaltransactions.getexternaltransaction)
    *
    * @param string $name Required. The name of the external transaction to
    * retrieve. Format:
@@ -72,8 +76,11 @@ class Externaltransactions extends \Google\Service\Resource
     return $this->call('getexternaltransaction', [$params], ExternalTransaction::class);
   }
   /**
-   * Refunds or partially refunds an existing external transaction.
-   * (externaltransactions.refundexternaltransaction)
+   * Refunds or partially refunds an existing external transaction. See [Configure
+   * Play Console
+   * permissions](https://developer.android.com/google/play/billing/outside-gpb-
+   * backend#configure-permissions) for required Play Console permissions to use
+   * this API. (externaltransactions.refundexternaltransaction)
    *
    * @param string $name Required. The name of the external transaction that will
    * be refunded. Format:
