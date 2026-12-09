@@ -201,6 +201,8 @@ class GoogleDevtoolsCloudbuildV1BuildOptions extends \Google\Collection
    * @var string
    */
   public $machineType;
+  protected $metricsType = GoogleDevtoolsCloudbuildV1Metrics::class;
+  protected $metricsDataType = '';
   protected $poolType = GoogleDevtoolsCloudbuildV1PoolOption::class;
   protected $poolDataType = '';
   /**
@@ -439,6 +441,22 @@ class GoogleDevtoolsCloudbuildV1BuildOptions extends \Google\Collection
   public function getMachineType()
   {
     return $this->machineType;
+  }
+  /**
+   * Optional. Custom build metrics configuration.
+   *
+   * @param GoogleDevtoolsCloudbuildV1Metrics $metrics
+   */
+  public function setMetrics(GoogleDevtoolsCloudbuildV1Metrics $metrics)
+  {
+    $this->metrics = $metrics;
+  }
+  /**
+   * @return GoogleDevtoolsCloudbuildV1Metrics
+   */
+  public function getMetrics()
+  {
+    return $this->metrics;
   }
   /**
    * Optional. Specification for execution on a `WorkerPool`. See [running
