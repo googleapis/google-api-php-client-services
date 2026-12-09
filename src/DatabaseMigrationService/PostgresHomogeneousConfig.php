@@ -32,6 +32,13 @@ class PostgresHomogeneousConfig extends \Google\Model
    * @var int
    */
   public $maxAdditionalSubscriptions;
+  /**
+   * Optional. Indicates whether binary format for initial data copy and logical
+   * replication (CDC) should be skipped (falling back to text format).
+   *
+   * @var bool
+   */
+  public $skipBinaryReplication;
 
   /**
    * Required. Whether the migration is native logical.
@@ -65,6 +72,23 @@ class PostgresHomogeneousConfig extends \Google\Model
   public function getMaxAdditionalSubscriptions()
   {
     return $this->maxAdditionalSubscriptions;
+  }
+  /**
+   * Optional. Indicates whether binary format for initial data copy and logical
+   * replication (CDC) should be skipped (falling back to text format).
+   *
+   * @param bool $skipBinaryReplication
+   */
+  public function setSkipBinaryReplication($skipBinaryReplication)
+  {
+    $this->skipBinaryReplication = $skipBinaryReplication;
+  }
+  /**
+   * @return bool
+   */
+  public function getSkipBinaryReplication()
+  {
+    return $this->skipBinaryReplication;
   }
 }
 

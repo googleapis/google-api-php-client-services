@@ -65,7 +65,8 @@ class EntityStatusView extends \Google\Collection
   /**
    * The DDL Kind selected for apply. If UNSPECIFIED, the entity wasn't
    * converted yet. For SUMMARY view, this rolls up from descendants with the
-   * logic of UNSPECIFIED < DETERMINISTIC < AI. USER_EDIT is not propagated.
+   * logic of UNSPECIFIED < DETERMINISTIC < AI. USER_EDIT and AI_EDIT are not
+   * propagated.
    *
    * @var string
    */
@@ -74,8 +75,8 @@ class EntityStatusView extends \Google\Collection
   protected $draftEntityDataType = '';
   /**
    * If ddl_kind is USER_EDIT, this holds the DDL kind of the original content -
-   * DETERMINISTIC or AI. Otherwise, this is DDL_KIND_UNSPECIFIED. Relevant only
-   * for FULL view.
+   * DETERMINISTIC, AI, or AI_EDIT. Otherwise, this is DDL_KIND_UNSPECIFIED.
+   * Relevant only for FULL view.
    *
    * @var string
    */
@@ -122,7 +123,8 @@ class EntityStatusView extends \Google\Collection
   /**
    * The DDL Kind selected for apply. If UNSPECIFIED, the entity wasn't
    * converted yet. For SUMMARY view, this rolls up from descendants with the
-   * logic of UNSPECIFIED < DETERMINISTIC < AI. USER_EDIT is not propagated.
+   * logic of UNSPECIFIED < DETERMINISTIC < AI. USER_EDIT and AI_EDIT are not
+   * propagated.
    *
    * Accepted values: DDL_KIND_UNSPECIFIED, SOURCE, DETERMINISTIC, AI, USER_EDIT
    *
@@ -157,8 +159,8 @@ class EntityStatusView extends \Google\Collection
   }
   /**
    * If ddl_kind is USER_EDIT, this holds the DDL kind of the original content -
-   * DETERMINISTIC or AI. Otherwise, this is DDL_KIND_UNSPECIFIED. Relevant only
-   * for FULL view.
+   * DETERMINISTIC, AI, or AI_EDIT. Otherwise, this is DDL_KIND_UNSPECIFIED.
+   * Relevant only for FULL view.
    *
    * Accepted values: DDL_KIND_UNSPECIFIED, SOURCE, DETERMINISTIC, AI, USER_EDIT
    *

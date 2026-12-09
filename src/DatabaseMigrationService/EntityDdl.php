@@ -145,7 +145,7 @@ class EntityDdl extends \Google\Collection
   public $ddlType;
   /**
    * If ddl_kind is USER_EDIT, this holds the DDL kind of the original content -
-   * DETERMINISTIC or AI. Otherwise, this is DDL_KIND_UNSPECIFIED.
+   * DETERMINISTIC, AI, or AI_EDIT. Otherwise, this is DDL_KIND_UNSPECIFIED.
    *
    * @var string
    */
@@ -222,7 +222,7 @@ class EntityDdl extends \Google\Collection
   }
   /**
    * If ddl_kind is USER_EDIT, this holds the DDL kind of the original content -
-   * DETERMINISTIC or AI. Otherwise, this is DDL_KIND_UNSPECIFIED.
+   * DETERMINISTIC, AI, or AI_EDIT. Otherwise, this is DDL_KIND_UNSPECIFIED.
    *
    * Accepted values: DDL_KIND_UNSPECIFIED, SOURCE, DETERMINISTIC, AI, USER_EDIT
    *

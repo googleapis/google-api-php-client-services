@@ -33,6 +33,13 @@ class SqlServerDagConfig extends \Google\Model
    * @var string
    */
   public $sourceAg;
+  /**
+   * Optional. Whether to use manual seeding via backups in Cloud Storage before
+   * joining the Distributed Availability Group. Only used by DAG migrations.
+   *
+   * @var bool
+   */
+  public $useManualSeeding;
 
   /**
    * Required. The name of the linked server that points to the source SQL
@@ -67,6 +74,23 @@ class SqlServerDagConfig extends \Google\Model
   public function getSourceAg()
   {
     return $this->sourceAg;
+  }
+  /**
+   * Optional. Whether to use manual seeding via backups in Cloud Storage before
+   * joining the Distributed Availability Group. Only used by DAG migrations.
+   *
+   * @param bool $useManualSeeding
+   */
+  public function setUseManualSeeding($useManualSeeding)
+  {
+    $this->useManualSeeding = $useManualSeeding;
+  }
+  /**
+   * @return bool
+   */
+  public function getUseManualSeeding()
+  {
+    return $this->useManualSeeding;
   }
 }
 
