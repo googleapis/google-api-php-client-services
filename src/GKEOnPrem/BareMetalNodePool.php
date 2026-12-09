@@ -128,6 +128,8 @@ class BareMetalNodePool extends \Google\Model
   public $updateTime;
   protected $upgradePolicyType = BareMetalNodePoolUpgradePolicy::class;
   protected $upgradePolicyDataType = '';
+  protected $validationCheckType = ValidationCheck::class;
+  protected $validationCheckDataType = '';
 
   /**
    * Annotations on the bare metal node pool. This field has the same
@@ -350,6 +352,22 @@ class BareMetalNodePool extends \Google\Model
   public function getUpgradePolicy()
   {
     return $this->upgradePolicy;
+  }
+  /**
+   * Output only. The validation check for the node pool.
+   *
+   * @param ValidationCheck $validationCheck
+   */
+  public function setValidationCheck(ValidationCheck $validationCheck)
+  {
+    $this->validationCheck = $validationCheck;
+  }
+  /**
+   * @return ValidationCheck
+   */
+  public function getValidationCheck()
+  {
+    return $this->validationCheck;
   }
 }
 
