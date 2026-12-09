@@ -27,8 +27,7 @@ class MachineConfiguration extends \Google\Model
    */
   public $baselineSlots;
   /**
-   * The number of CPUs. Deprecated. Use vcpu_count instead. TODO(b/342344482)
-   * add proto validations again after bug fix.
+   * The number of CPUs. Deprecated. Use vcpu_count instead.
    *
    * @deprecated
    * @var int
@@ -42,8 +41,7 @@ class MachineConfiguration extends \Google\Model
    */
   public $maxReservationSlots;
   /**
-   * Memory size in bytes. TODO(b/342344482) add proto validations again after
-   * bug fix.
+   * Memory size in bytes.
    *
    * @var string
    */
@@ -55,8 +53,7 @@ class MachineConfiguration extends \Google\Model
    */
   public $shardCount;
   /**
-   * Optional. The number of vCPUs. TODO(b/342344482) add proto validations
-   * again after bug fix.
+   * Optional. The number of vCPUs.
    *
    * @var 
    */
@@ -80,8 +77,7 @@ class MachineConfiguration extends \Google\Model
     return $this->baselineSlots;
   }
   /**
-   * The number of CPUs. Deprecated. Use vcpu_count instead. TODO(b/342344482)
-   * add proto validations again after bug fix.
+   * The number of CPUs. Deprecated. Use vcpu_count instead.
    *
    * @deprecated
    * @param int $cpuCount
@@ -116,8 +112,7 @@ class MachineConfiguration extends \Google\Model
     return $this->maxReservationSlots;
   }
   /**
-   * Memory size in bytes. TODO(b/342344482) add proto validations again after
-   * bug fix.
+   * Memory size in bytes.
    *
    * @param string $memorySizeInBytes
    */
