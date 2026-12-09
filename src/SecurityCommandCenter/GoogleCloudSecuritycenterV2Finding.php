@@ -110,6 +110,8 @@ class GoogleCloudSecuritycenterV2Finding extends \Google\Collection
   protected $dataRetentionDeletionEventsDataType = 'array';
   protected $databaseType = GoogleCloudSecuritycenterV2Database::class;
   protected $databaseDataType = '';
+  protected $dataprocType = GoogleCloudSecuritycenterV2Dataproc::class;
+  protected $dataprocDataType = '';
   /**
    * @var string
    */
@@ -638,6 +640,20 @@ class GoogleCloudSecuritycenterV2Finding extends \Google\Collection
   public function getDatabase()
   {
     return $this->database;
+  }
+  /**
+   * @param GoogleCloudSecuritycenterV2Dataproc $dataproc
+   */
+  public function setDataproc(GoogleCloudSecuritycenterV2Dataproc $dataproc)
+  {
+    $this->dataproc = $dataproc;
+  }
+  /**
+   * @return GoogleCloudSecuritycenterV2Dataproc
+   */
+  public function getDataproc()
+  {
+    return $this->dataproc;
   }
   /**
    * @param string $description

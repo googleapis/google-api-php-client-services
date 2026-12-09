@@ -19,6 +19,9 @@ namespace Google\Service\SecurityCommandCenter;
 
 class GoogleCloudSecuritycenterV2ExternalExposure extends \Google\Collection
 {
+  public const FIREWALL_DIRECTION_FIREWALL_DIRECTION_UNSPECIFIED = 'FIREWALL_DIRECTION_UNSPECIFIED';
+  public const FIREWALL_DIRECTION_FIREWALL_DIRECTION_INGRESS = 'FIREWALL_DIRECTION_INGRESS';
+  public const FIREWALL_DIRECTION_FIREWALL_DIRECTION_EGRESS = 'FIREWALL_DIRECTION_EGRESS';
   protected $collection_key = 'httpResponse';
   /**
    * @var string
@@ -28,6 +31,10 @@ class GoogleCloudSecuritycenterV2ExternalExposure extends \Google\Collection
    * @var string
    */
   public $backendService;
+  /**
+   * @var string
+   */
+  public $detector;
   /**
    * @var string
    */
@@ -43,6 +50,42 @@ class GoogleCloudSecuritycenterV2ExternalExposure extends \Google\Collection
   /**
    * @var string
    */
+  public $firewallDirection;
+  /**
+   * @var int
+   */
+  public $firewallPolicyPriority;
+  /**
+   * @var int
+   */
+  public $firewallPriority;
+  /**
+   * @var string
+   */
+  public $firewallRuleType;
+  /**
+   * @var string[]
+   */
+  public $firewallSecureTargetTags;
+  /**
+   * @var string
+   */
+  public $firewallServiceAccount;
+  /**
+   * @var string[]
+   */
+  public $firewallSourceRanges;
+  /**
+   * @var string[]
+   */
+  public $firewallTargetTags;
+  /**
+   * @var string
+   */
+  public $firewallTargetType;
+  /**
+   * @var string
+   */
   public $forwardingRule;
   /**
    * @var string
@@ -50,6 +93,10 @@ class GoogleCloudSecuritycenterV2ExternalExposure extends \Google\Collection
   public $hostnameUri;
   protected $httpResponseType = GoogleCloudSecuritycenterV2HttpResponse::class;
   protected $httpResponseDataType = 'array';
+  /**
+   * @var bool
+   */
+  public $iapEnabled;
   /**
    * @var string
    */
@@ -65,7 +112,15 @@ class GoogleCloudSecuritycenterV2ExternalExposure extends \Google\Collection
   /**
    * @var string
    */
+  public $loadBalancerType;
+  /**
+   * @var string
+   */
   public $networkEndpointGroup;
+  /**
+   * @var string
+   */
+  public $networkEndpointGroupType;
   /**
    * @var string
    */
@@ -132,6 +187,20 @@ class GoogleCloudSecuritycenterV2ExternalExposure extends \Google\Collection
     return $this->backendService;
   }
   /**
+   * @param string $detector
+   */
+  public function setDetector($detector)
+  {
+    $this->detector = $detector;
+  }
+  /**
+   * @return string
+   */
+  public function getDetector()
+  {
+    return $this->detector;
+  }
+  /**
    * @param string $exposedApplication
    */
   public function setExposedApplication($exposedApplication)
@@ -172,6 +241,132 @@ class GoogleCloudSecuritycenterV2ExternalExposure extends \Google\Collection
   public function getExposedService()
   {
     return $this->exposedService;
+  }
+  /**
+   * @param self::FIREWALL_DIRECTION_* $firewallDirection
+   */
+  public function setFirewallDirection($firewallDirection)
+  {
+    $this->firewallDirection = $firewallDirection;
+  }
+  /**
+   * @return self::FIREWALL_DIRECTION_*
+   */
+  public function getFirewallDirection()
+  {
+    return $this->firewallDirection;
+  }
+  /**
+   * @param int $firewallPolicyPriority
+   */
+  public function setFirewallPolicyPriority($firewallPolicyPriority)
+  {
+    $this->firewallPolicyPriority = $firewallPolicyPriority;
+  }
+  /**
+   * @return int
+   */
+  public function getFirewallPolicyPriority()
+  {
+    return $this->firewallPolicyPriority;
+  }
+  /**
+   * @param int $firewallPriority
+   */
+  public function setFirewallPriority($firewallPriority)
+  {
+    $this->firewallPriority = $firewallPriority;
+  }
+  /**
+   * @return int
+   */
+  public function getFirewallPriority()
+  {
+    return $this->firewallPriority;
+  }
+  /**
+   * @param string $firewallRuleType
+   */
+  public function setFirewallRuleType($firewallRuleType)
+  {
+    $this->firewallRuleType = $firewallRuleType;
+  }
+  /**
+   * @return string
+   */
+  public function getFirewallRuleType()
+  {
+    return $this->firewallRuleType;
+  }
+  /**
+   * @param string[] $firewallSecureTargetTags
+   */
+  public function setFirewallSecureTargetTags($firewallSecureTargetTags)
+  {
+    $this->firewallSecureTargetTags = $firewallSecureTargetTags;
+  }
+  /**
+   * @return string[]
+   */
+  public function getFirewallSecureTargetTags()
+  {
+    return $this->firewallSecureTargetTags;
+  }
+  /**
+   * @param string $firewallServiceAccount
+   */
+  public function setFirewallServiceAccount($firewallServiceAccount)
+  {
+    $this->firewallServiceAccount = $firewallServiceAccount;
+  }
+  /**
+   * @return string
+   */
+  public function getFirewallServiceAccount()
+  {
+    return $this->firewallServiceAccount;
+  }
+  /**
+   * @param string[] $firewallSourceRanges
+   */
+  public function setFirewallSourceRanges($firewallSourceRanges)
+  {
+    $this->firewallSourceRanges = $firewallSourceRanges;
+  }
+  /**
+   * @return string[]
+   */
+  public function getFirewallSourceRanges()
+  {
+    return $this->firewallSourceRanges;
+  }
+  /**
+   * @param string[] $firewallTargetTags
+   */
+  public function setFirewallTargetTags($firewallTargetTags)
+  {
+    $this->firewallTargetTags = $firewallTargetTags;
+  }
+  /**
+   * @return string[]
+   */
+  public function getFirewallTargetTags()
+  {
+    return $this->firewallTargetTags;
+  }
+  /**
+   * @param string $firewallTargetType
+   */
+  public function setFirewallTargetType($firewallTargetType)
+  {
+    $this->firewallTargetType = $firewallTargetType;
+  }
+  /**
+   * @return string
+   */
+  public function getFirewallTargetType()
+  {
+    return $this->firewallTargetType;
   }
   /**
    * @param string $forwardingRule
@@ -216,6 +411,20 @@ class GoogleCloudSecuritycenterV2ExternalExposure extends \Google\Collection
     return $this->httpResponse;
   }
   /**
+   * @param bool $iapEnabled
+   */
+  public function setIapEnabled($iapEnabled)
+  {
+    $this->iapEnabled = $iapEnabled;
+  }
+  /**
+   * @return bool
+   */
+  public function getIapEnabled()
+  {
+    return $this->iapEnabled;
+  }
+  /**
    * @param string $instanceGroup
    */
   public function setInstanceGroup($instanceGroup)
@@ -258,6 +467,20 @@ class GoogleCloudSecuritycenterV2ExternalExposure extends \Google\Collection
     return $this->loadBalancerFirewallPolicy;
   }
   /**
+   * @param string $loadBalancerType
+   */
+  public function setLoadBalancerType($loadBalancerType)
+  {
+    $this->loadBalancerType = $loadBalancerType;
+  }
+  /**
+   * @return string
+   */
+  public function getLoadBalancerType()
+  {
+    return $this->loadBalancerType;
+  }
+  /**
    * @param string $networkEndpointGroup
    */
   public function setNetworkEndpointGroup($networkEndpointGroup)
@@ -270,6 +493,20 @@ class GoogleCloudSecuritycenterV2ExternalExposure extends \Google\Collection
   public function getNetworkEndpointGroup()
   {
     return $this->networkEndpointGroup;
+  }
+  /**
+   * @param string $networkEndpointGroupType
+   */
+  public function setNetworkEndpointGroupType($networkEndpointGroupType)
+  {
+    $this->networkEndpointGroupType = $networkEndpointGroupType;
+  }
+  /**
+   * @return string
+   */
+  public function getNetworkEndpointGroupType()
+  {
+    return $this->networkEndpointGroupType;
   }
   /**
    * @param string $networkIngressFirewallPolicy
