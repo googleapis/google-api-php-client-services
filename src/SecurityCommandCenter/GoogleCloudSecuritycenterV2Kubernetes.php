@@ -24,6 +24,8 @@ class GoogleCloudSecuritycenterV2Kubernetes extends \Google\Collection
   protected $accessReviewsDataType = 'array';
   protected $bindingsType = GoogleCloudSecuritycenterV2Binding::class;
   protected $bindingsDataType = 'array';
+  protected $clustersType = GoogleCloudSecuritycenterV2KubernetesCluster::class;
+  protected $clustersDataType = 'array';
   protected $nodePoolsType = GoogleCloudSecuritycenterV2NodePool::class;
   protected $nodePoolsDataType = 'array';
   protected $nodesType = GoogleCloudSecuritycenterV2Node::class;
@@ -62,6 +64,20 @@ class GoogleCloudSecuritycenterV2Kubernetes extends \Google\Collection
   public function getBindings()
   {
     return $this->bindings;
+  }
+  /**
+   * @param GoogleCloudSecuritycenterV2KubernetesCluster[] $clusters
+   */
+  public function setClusters($clusters)
+  {
+    $this->clusters = $clusters;
+  }
+  /**
+   * @return GoogleCloudSecuritycenterV2KubernetesCluster[]
+   */
+  public function getClusters()
+  {
+    return $this->clusters;
   }
   /**
    * @param GoogleCloudSecuritycenterV2NodePool[] $nodePools

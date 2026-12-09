@@ -25,6 +25,10 @@ class GoogleCloudSecuritycenterV2AdcApplication extends \Google\Model
    * @var string
    */
   public $name;
+  /**
+   * @var string
+   */
+  public $targetResource;
 
   /**
    * @param GoogleCloudSecuritycenterV2ResourceApplicationAttributes $attributes
@@ -53,6 +57,20 @@ class GoogleCloudSecuritycenterV2AdcApplication extends \Google\Model
   public function getName()
   {
     return $this->name;
+  }
+  /**
+   * @param string $targetResource
+   */
+  public function setTargetResource($targetResource)
+  {
+    $this->targetResource = $targetResource;
+  }
+  /**
+   * @return string
+   */
+  public function getTargetResource()
+  {
+    return $this->targetResource;
   }
 }
 

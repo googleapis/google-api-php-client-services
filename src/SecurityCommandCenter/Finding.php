@@ -106,6 +106,8 @@ class Finding extends \Google\Collection
   protected $dataRetentionDeletionEventsDataType = 'array';
   protected $databaseType = Database::class;
   protected $databaseDataType = '';
+  protected $dataprocType = Dataproc::class;
+  protected $dataprocDataType = '';
   /**
    * @var string
    */
@@ -620,6 +622,20 @@ class Finding extends \Google\Collection
   public function getDatabase()
   {
     return $this->database;
+  }
+  /**
+   * @param Dataproc $dataproc
+   */
+  public function setDataproc(Dataproc $dataproc)
+  {
+    $this->dataproc = $dataproc;
+  }
+  /**
+   * @return Dataproc
+   */
+  public function getDataproc()
+  {
+    return $this->dataproc;
   }
   /**
    * @param string $description
