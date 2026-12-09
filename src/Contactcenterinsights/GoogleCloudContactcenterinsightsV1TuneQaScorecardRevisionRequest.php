@@ -20,9 +20,9 @@ namespace Google\Service\Contactcenterinsights;
 class GoogleCloudContactcenterinsightsV1TuneQaScorecardRevisionRequest extends \Google\Model
 {
   /**
-   * Required. Filter for selecting the feedback labels that needs to be used
-   * for training. This filter can be used to limit the feedback labels used for
-   * tuning to a feedback labels created or updated for a specific time-window
+   * Optional. Filter for selecting the feedback labels that need to be used for
+   * training. This filter can be used to limit the feedback labels used for
+   * tuning to feedback labels created or updated for a specific time-window
    * etc.
    *
    * @var string
@@ -39,9 +39,9 @@ class GoogleCloudContactcenterinsightsV1TuneQaScorecardRevisionRequest extends \
   public $validateOnly;
 
   /**
-   * Required. Filter for selecting the feedback labels that needs to be used
-   * for training. This filter can be used to limit the feedback labels used for
-   * tuning to a feedback labels created or updated for a specific time-window
+   * Optional. Filter for selecting the feedback labels that need to be used for
+   * training. This filter can be used to limit the feedback labels used for
+   * tuning to feedback labels created or updated for a specific time-window
    * etc.
    *
    * @param string $filter
