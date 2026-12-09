@@ -124,8 +124,9 @@ class SetDraftEntityDdlRequest extends \Google\Model
    */
   public const ENTITY_TYPE_DATABASE_ENTITY_TYPE_DATABASE = 'DATABASE_ENTITY_TYPE_DATABASE';
   /**
-   * Optional. Which DDL (Deterministic/AI) the updated DDL is based on.
-   * Defaults to DETERMINISTIC if not specified.
+   * Optional. Which DDL (DETERMINISTIC, AI, AI_EDIT, or USER_EDIT) the updated
+   * DDL is based on when ddl_kind is USER_EDIT. Defaults to DETERMINISTIC if
+   * not specified.
    *
    * @var string
    */
@@ -137,7 +138,7 @@ class SetDraftEntityDdlRequest extends \Google\Model
    */
   public $ddl;
   /**
-   * Optional. The updated DDL Kind. Can be either USER_EDIT (default) or AI.
+   * Optional. The updated DDL Kind. Can be USER_EDIT (default), AI, or AI_EDIT.
    *
    * @var string
    */
@@ -155,15 +156,17 @@ class SetDraftEntityDdlRequest extends \Google\Model
    */
   public $entityType;
   /**
-   * Optional. An optional explanation of the generated DDL if ddl_kind is AI.
+   * Optional. An optional explanation of the generated DDL if ddl_kind is AI or
+   * AI_EDIT.
    *
    * @var string
    */
   public $explanation;
 
   /**
-   * Optional. Which DDL (Deterministic/AI) the updated DDL is based on.
-   * Defaults to DETERMINISTIC if not specified.
+   * Optional. Which DDL (DETERMINISTIC, AI, AI_EDIT, or USER_EDIT) the updated
+   * DDL is based on when ddl_kind is USER_EDIT. Defaults to DETERMINISTIC if
+   * not specified.
    *
    * Accepted values: DDL_KIND_UNSPECIFIED, SOURCE, DETERMINISTIC, AI, USER_EDIT
    *
@@ -197,7 +200,7 @@ class SetDraftEntityDdlRequest extends \Google\Model
     return $this->ddl;
   }
   /**
-   * Optional. The updated DDL Kind. Can be either USER_EDIT (default) or AI.
+   * Optional. The updated DDL Kind. Can be USER_EDIT (default), AI, or AI_EDIT.
    *
    * Accepted values: DDL_KIND_UNSPECIFIED, SOURCE, DETERMINISTIC, AI, USER_EDIT
    *
@@ -257,7 +260,8 @@ class SetDraftEntityDdlRequest extends \Google\Model
     return $this->entityType;
   }
   /**
-   * Optional. An optional explanation of the generated DDL if ddl_kind is AI.
+   * Optional. An optional explanation of the generated DDL if ddl_kind is AI or
+   * AI_EDIT.
    *
    * @param string $explanation
    */
