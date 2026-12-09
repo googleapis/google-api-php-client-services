@@ -55,8 +55,9 @@ class AutomatedBackupPolicy extends \Google\Collection
    */
   public $locations;
   /**
-   * Required. How long the automated backups should be retained. Values must be
-   * at least 3 days and at most 90 days.
+   * Optional. How long the automated backups should be retained. Values must be
+   * at least 3 days and at most 90 days. Required unless automated backups are
+   * disabled.
    *
    * @var string
    */
@@ -137,8 +138,9 @@ class AutomatedBackupPolicy extends \Google\Collection
     return $this->locations;
   }
   /**
-   * Required. How long the automated backups should be retained. Values must be
-   * at least 3 days and at most 90 days.
+   * Optional. How long the automated backups should be retained. Values must be
+   * at least 3 days and at most 90 days. Required unless automated backups are
+   * disabled.
    *
    * @param string $retentionPeriod
    */

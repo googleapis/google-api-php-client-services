@@ -19,29 +19,6 @@ namespace Google\Service\BigtableAdmin;
 
 class GoogleBigtableAdminV2MemoryLayerMemoryConfig extends \Google\Model
 {
-  /**
-   * Output only. Reporting the current size of the memory layer in GiB.
-   *
-   * @var int
-   */
-  public $storageSizeGib;
-
-  /**
-   * Output only. Reporting the current size of the memory layer in GiB.
-   *
-   * @param int $storageSizeGib
-   */
-  public function setStorageSizeGib($storageSizeGib)
-  {
-    $this->storageSizeGib = $storageSizeGib;
-  }
-  /**
-   * @return int
-   */
-  public function getStorageSizeGib()
-  {
-    return $this->storageSizeGib;
-  }
 }
 
 // Adding a class alias for backwards compatibility with the previous class name.
