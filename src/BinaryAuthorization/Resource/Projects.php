@@ -55,7 +55,7 @@ class Projects extends \Google\Service\Resource
    * if the project does not exist, `INVALID_ARGUMENT` if the request is
    * malformed. (projects.updatePolicy)
    *
-   * @param string $name Output only. The resource name, in the format
+   * @param string $name Identifier. The resource name, in the format
    * `projects/policy`. There is at most one policy per project.
    * @param Policy $postBody
    * @param array $optParams Optional parameters.
