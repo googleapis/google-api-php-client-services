@@ -329,9 +329,11 @@ class Cluster extends \Google\Model
     return $this->annotations;
   }
   /**
-   * The automated backup policy for this cluster. If no policy is provided then
-   * the default policy will be used. If backups are supported for the cluster,
-   * the default policy takes one backup a day, has a backup window of 1 hour,
+   * The automated backup policy for this cluster. Automated backups are
+   * disabled by default and must be explicitly enabled by setting `enabled` to
+   * true. If no policy is provided then the default policy (with `enabled` set
+   * to false) will be used. When enabled with default settings on a supported
+   * cluster, the policy takes one backup a day, has a backup window of 1 hour,
    * and retains backups for 14 days. For more information on the defaults,
    * consult the documentation for the message type.
    *

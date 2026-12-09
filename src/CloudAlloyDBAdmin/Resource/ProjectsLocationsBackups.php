@@ -113,7 +113,10 @@ class ProjectsLocationsBackups extends \Google\Service\Resource
    * Lists Backups in a given project and location.
    * (backups.listProjectsLocationsBackups)
    *
-   * @param string $parent Required. Parent value for ListBackupsRequest
+   * @param string $parent Required. The name of the parent resource. For the
+   * required format, see the comment on the `Backup.name` field. Additionally,
+   * you can perform an aggregated list operation by specifying a value with the
+   * following format: * `projects/{project}/locations/-`
    * @param array $optParams Optional parameters.
    *
    * @opt_param string filter Filtering results

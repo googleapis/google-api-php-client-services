@@ -29,8 +29,9 @@ class AutomatedBackupPolicy extends \Google\Model
    */
   public $backupWindow;
   /**
-   * Whether automated automated backups are enabled. If not set, defaults to
-   * true.
+   * Whether automated backups are enabled. Automated backups are disabled by
+   * default; if not set, defaults to false. Must be explicitly set to true to
+   * enable automated backups.
    *
    * @var bool
    */
@@ -78,8 +79,9 @@ class AutomatedBackupPolicy extends \Google\Model
     return $this->backupWindow;
   }
   /**
-   * Whether automated automated backups are enabled. If not set, defaults to
-   * true.
+   * Whether automated backups are enabled. Automated backups are disabled by
+   * default; if not set, defaults to false. Must be explicitly set to true to
+   * enable automated backups.
    *
    * @param bool $enabled
    */
