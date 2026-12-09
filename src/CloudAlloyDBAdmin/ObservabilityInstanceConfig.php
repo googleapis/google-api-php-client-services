@@ -41,7 +41,7 @@ class ObservabilityInstanceConfig extends \Google\Model
   public $preserveComments;
   /**
    * Number of query execution plans captured by Insights per minute for all
-   * queries combined. The default value is 200. Any integer between 0 to 200 is
+   * queries combined. The default value is 20. Any integer between 0 to 200 is
    * considered valid.
    *
    * @var int
@@ -131,7 +131,7 @@ class ObservabilityInstanceConfig extends \Google\Model
   }
   /**
    * Number of query execution plans captured by Insights per minute for all
-   * queries combined. The default value is 200. Any integer between 0 to 200 is
+   * queries combined. The default value is 20. Any integer between 0 to 200 is
    * considered valid.
    *
    * @param int $queryPlansPerMinute
