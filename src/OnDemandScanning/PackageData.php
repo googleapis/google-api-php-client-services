@@ -146,6 +146,12 @@ class PackageData extends \Google\Collection
    */
   public $unused;
   /**
+   * The vendor of the package, used to disambiguate CPE matches.
+   *
+   * @var string
+   */
+  public $vendor;
+  /**
    * The version of the package being analysed
    *
    * @var string
@@ -453,6 +459,22 @@ class PackageData extends \Google\Collection
   public function getUnused()
   {
     return $this->unused;
+  }
+  /**
+   * The vendor of the package, used to disambiguate CPE matches.
+   *
+   * @param string $vendor
+   */
+  public function setVendor($vendor)
+  {
+    $this->vendor = $vendor;
+  }
+  /**
+   * @return string
+   */
+  public function getVendor()
+  {
+    return $this->vendor;
   }
   /**
    * The version of the package being analysed
