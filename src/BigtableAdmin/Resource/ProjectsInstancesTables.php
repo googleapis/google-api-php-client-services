@@ -125,7 +125,7 @@ class ProjectsInstancesTables extends \Google\Service\Resource
   /**
    * Generates a consistency token for a Table, which can be used in
    * CheckConsistency to check whether mutations to the table that finished before
-   * this call started have been replicated. The tokens will be available for 90
+   * this call started have been replicated. The tokens will be available for 30
    * days. (tables.generateConsistencyToken)
    *
    * @param string $name Required. The unique name of the Table for which to
@@ -238,8 +238,13 @@ class ProjectsInstancesTables extends \Google\Service\Resource
    * @param Table $postBody
    * @param array $optParams Optional parameters.
    *
-   * @opt_param bool ignoreWarnings Optional. If true, ignore safety checks when
-   * updating the table.
+   * @opt_param bool ignoreWarnings Optional. If true, ignore the following safety
+   * checks when updating the table: * Clearing `row_key_schema` on the table,
+   * which might be a backward-incompatible change. Otherwise, clearing an
+   * existing `row_key_schema` fails with an `INVALID_ARGUMENT` error. * Enabling
+   * `tiered_storage_config` on an existing table, which can increase read latency
+   * if appropriate time range filters are missing. Otherwise, enabling tiered
+   * storage on an existing table fails with a `FAILED_PRECONDITION` error.
    * @opt_param string updateMask Required. The list of fields to update. A mask
    * specifying which fields (e.g. `change_stream_config`) in the `table` field
    * should be updated. This mask is relative to the `table` field, not to the
@@ -249,8 +254,11 @@ class ProjectsInstancesTables extends \Google\Service\Resource
    * `deletion_protection` * `automated_backup_policy` *
    * `automated_backup_policy.retention_period` *
    * `automated_backup_policy.frequency` * `automated_backup_policy.locations` *
-   * `row_key_schema` If `column_families` is set in `update_mask`, it will return
-   * an UNIMPLEMENTED error.
+   * `row_key_schema` * `tiered_storage_config` *
+   * `tiered_storage_config.infrequent_access` *
+   * `tiered_storage_config.infrequent_access.include_if_older_than` If
+   * `column_families` is set in `update_mask`, it will return an UNIMPLEMENTED
+   * error.
    * @return Operation
    * @throws \Google\Service\Exception
    */
