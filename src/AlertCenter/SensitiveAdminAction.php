@@ -25,6 +25,8 @@ class SensitiveAdminAction extends \Google\Model
    * @var string
    */
   public $actorEmail;
+  protected $adminPasswordResetEventType = AdminPasswordResetEvent::class;
+  protected $adminPasswordResetEventDataType = '';
   /**
    * The time at which event occurred
    *
@@ -57,6 +59,22 @@ class SensitiveAdminAction extends \Google\Model
   public function getActorEmail()
   {
     return $this->actorEmail;
+  }
+  /**
+   * Event occurred when password was reset for admin in customer's account
+   *
+   * @param AdminPasswordResetEvent $adminPasswordResetEvent
+   */
+  public function setAdminPasswordResetEvent(AdminPasswordResetEvent $adminPasswordResetEvent)
+  {
+    $this->adminPasswordResetEvent = $adminPasswordResetEvent;
+  }
+  /**
+   * @return AdminPasswordResetEvent
+   */
+  public function getAdminPasswordResetEvent()
+  {
+    return $this->adminPasswordResetEvent;
   }
   /**
    * The time at which event occurred
