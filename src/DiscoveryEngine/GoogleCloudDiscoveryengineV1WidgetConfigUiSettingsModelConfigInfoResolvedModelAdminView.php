@@ -43,6 +43,13 @@ class GoogleCloudDiscoveryengineV1WidgetConfigUiSettingsModelConfigInfoResolvedM
    * @var string[]
    */
   public $regions;
+  /**
+   * Output only. Whether this model's prompts and responses may be logged for
+   * abuse monitoring.
+   *
+   * @var bool
+   */
+  public $sensitivePromptLogging;
 
   /**
    * Output only. Whether the admin can toggle this model's enabled/disabled
@@ -96,6 +103,23 @@ class GoogleCloudDiscoveryengineV1WidgetConfigUiSettingsModelConfigInfoResolvedM
   public function getRegions()
   {
     return $this->regions;
+  }
+  /**
+   * Output only. Whether this model's prompts and responses may be logged for
+   * abuse monitoring.
+   *
+   * @param bool $sensitivePromptLogging
+   */
+  public function setSensitivePromptLogging($sensitivePromptLogging)
+  {
+    $this->sensitivePromptLogging = $sensitivePromptLogging;
+  }
+  /**
+   * @return bool
+   */
+  public function getSensitivePromptLogging()
+  {
+    return $this->sensitivePromptLogging;
   }
 }
 

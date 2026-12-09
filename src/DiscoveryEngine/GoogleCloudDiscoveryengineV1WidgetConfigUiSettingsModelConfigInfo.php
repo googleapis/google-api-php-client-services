@@ -19,7 +19,7 @@ namespace Google\Service\DiscoveryEngine;
 
 class GoogleCloudDiscoveryengineV1WidgetConfigUiSettingsModelConfigInfo extends \Google\Collection
 {
-  protected $collection_key = 'resolvedModels';
+  protected $collection_key = 'virtualModels';
   /**
    * Output only. The `model_id` a client must send when the end-user picks the
    * "Auto" entry (the empty `model_id`). Populated only for surfaces known to
@@ -42,6 +42,8 @@ class GoogleCloudDiscoveryengineV1WidgetConfigUiSettingsModelConfigInfo extends 
   public $defaultModelId;
   protected $resolvedModelsType = GoogleCloudDiscoveryengineV1WidgetConfigUiSettingsModelConfigInfoResolvedModel::class;
   protected $resolvedModelsDataType = 'array';
+  protected $virtualModelsType = GoogleCloudDiscoveryengineV1WidgetConfigUiSettingsModelConfigInfoVirtualModel::class;
+  protected $virtualModelsDataType = 'array';
 
   /**
    * Output only. The `model_id` a client must send when the end-user picks the
@@ -99,6 +101,26 @@ class GoogleCloudDiscoveryengineV1WidgetConfigUiSettingsModelConfigInfo extends 
   public function getResolvedModels()
   {
     return $this->resolvedModels;
+  }
+  /**
+   * Output only. Virtual models available in the selector, in display order.
+   * Kept separate from `resolved_models` for backward compatibility with
+   * clients that only send concrete model ids. Populated only on Sobi surfaces
+   * when a virtual model entry is offered and resolves to a concrete `model_id`
+   * present in `resolved_models`.
+   *
+   * @param GoogleCloudDiscoveryengineV1WidgetConfigUiSettingsModelConfigInfoVirtualModel[] $virtualModels
+   */
+  public function setVirtualModels($virtualModels)
+  {
+    $this->virtualModels = $virtualModels;
+  }
+  /**
+   * @return GoogleCloudDiscoveryengineV1WidgetConfigUiSettingsModelConfigInfoVirtualModel[]
+   */
+  public function getVirtualModels()
+  {
+    return $this->virtualModels;
   }
 }
 
