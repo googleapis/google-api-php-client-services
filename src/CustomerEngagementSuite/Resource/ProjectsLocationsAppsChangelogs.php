@@ -70,6 +70,8 @@ class ProjectsLocationsAppsChangelogs extends \Google\Service\Resource
    * default.
    * @opt_param string pageToken Optional. The next_page_token value returned from
    * a previous list AgentService.ListChangelogs call.
+   * @opt_param string view Optional. Specifies whether response should include
+   * all fields or just the metadata.
    * @return ListChangelogsResponse
    * @throws \Google\Service\Exception
    */
