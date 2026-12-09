@@ -26,7 +26,7 @@ class GoogleCloudContactcenterinsightsV1CorrelationRule extends \Google\Model
    */
   public $active;
   /**
-   * Optional. A cel expression (go/cel) to be evaluated as a boolean value. Two
+   * Optional. A cel expression to be evaluated as a boolean value. Two
    * variables conversation_a and conversation_b will be available for
    * evaluation. This expression should evaluate to true if conversation_a and
    * conversation_b should be joined. This is used as an extra constraint on top
@@ -39,8 +39,8 @@ class GoogleCloudContactcenterinsightsV1CorrelationRule extends \Google\Model
    */
   public $constraintExpression;
   /**
-   * Optional. A cel expression (go/cel) to be evaluated as a string value. This
-   * string value will be used as the join key for the correlation.
+   * Optional. A cel expression to be evaluated as a string value. This string
+   * value will be used as the join key for the correlation.
    *
    * @var string
    */
@@ -69,7 +69,7 @@ class GoogleCloudContactcenterinsightsV1CorrelationRule extends \Google\Model
     return $this->active;
   }
   /**
-   * Optional. A cel expression (go/cel) to be evaluated as a boolean value. Two
+   * Optional. A cel expression to be evaluated as a boolean value. Two
    * variables conversation_a and conversation_b will be available for
    * evaluation. This expression should evaluate to true if conversation_a and
    * conversation_b should be joined. This is used as an extra constraint on top
@@ -92,8 +92,8 @@ class GoogleCloudContactcenterinsightsV1CorrelationRule extends \Google\Model
     return $this->constraintExpression;
   }
   /**
-   * Optional. A cel expression (go/cel) to be evaluated as a string value. This
-   * string value will be used as the join key for the correlation.
+   * Optional. A cel expression to be evaluated as a string value. This string
+   * value will be used as the join key for the correlation.
    *
    * @param string $joinKeyExpression
    */
