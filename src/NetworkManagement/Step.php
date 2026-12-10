@@ -199,6 +199,10 @@ class Step extends \Google\Model
    */
   public const STATE_SERVERLESS_EXTERNAL_CONNECTION = 'SERVERLESS_EXTERNAL_CONNECTION';
   /**
+   * Forwarding state: arriving at a Google-managed service endpoint.
+   */
+  public const STATE_ARRIVE_AT_GOOGLE_MANAGED_SERVICE = 'ARRIVE_AT_GOOGLE_MANAGED_SERVICE';
+  /**
    * Forwarding state: Layer 7 packet inspection by the firewall endpoint based
    * on the configured security profile group.
    */
@@ -310,6 +314,8 @@ class Step extends \Google\Model
   protected $gkeNetworkPolicySkippedDataType = '';
   protected $gkePodType = GkePodInfo::class;
   protected $gkePodDataType = '';
+  protected $googleManagedServiceType = GoogleManagedServiceInfo::class;
+  protected $googleManagedServiceDataType = '';
   protected $googleServiceType = GoogleServiceInfo::class;
   protected $googleServiceDataType = '';
   protected $hybridSubnetType = HybridSubnetInfo::class;
@@ -723,6 +729,22 @@ class Step extends \Google\Model
     return $this->gkePod;
   }
   /**
+   * Display information of a Google-managed service.
+   *
+   * @param GoogleManagedServiceInfo $googleManagedService
+   */
+  public function setGoogleManagedService(GoogleManagedServiceInfo $googleManagedService)
+  {
+    $this->googleManagedService = $googleManagedService;
+  }
+  /**
+   * @return GoogleManagedServiceInfo
+   */
+  public function getGoogleManagedService()
+  {
+    return $this->googleManagedService;
+  }
+  /**
    * Display information of a Google service
    *
    * @param GoogleServiceInfo $googleService
@@ -1034,11 +1056,11 @@ class Step extends \Google\Model
    * ARRIVE_AT_GKE_POD, ARRIVE_AT_SERVERLESS_ENDPOINT,
    * DIRECT_VPC_EGRESS_CONNECTION,
    * RESOLVE_DIRECT_VPC_INGRESS_DESTINATION_IP_ADDRESS,
-   * SERVERLESS_EXTERNAL_CONNECTION, NGFW_PACKET_INSPECTION, NAT,
-   * SKIP_GKE_POD_IP_MASQUERADING, SKIP_GKE_INGRESS_NETWORK_POLICY,
-   * SKIP_GKE_EGRESS_NETWORK_POLICY, APPLY_INGRESS_GKE_NETWORK_POLICY,
-   * APPLY_EGRESS_GKE_NETWORK_POLICY, PROXY_CONNECTION, DELIVER, DROP, FORWARD,
-   * ABORT, VIEWER_PERMISSION_MISSING
+   * SERVERLESS_EXTERNAL_CONNECTION, ARRIVE_AT_GOOGLE_MANAGED_SERVICE,
+   * NGFW_PACKET_INSPECTION, NAT, SKIP_GKE_POD_IP_MASQUERADING,
+   * SKIP_GKE_INGRESS_NETWORK_POLICY, SKIP_GKE_EGRESS_NETWORK_POLICY,
+   * APPLY_INGRESS_GKE_NETWORK_POLICY, APPLY_EGRESS_GKE_NETWORK_POLICY,
+   * PROXY_CONNECTION, DELIVER, DROP, FORWARD, ABORT, VIEWER_PERMISSION_MISSING
    *
    * @param self::STATE_* $state
    */

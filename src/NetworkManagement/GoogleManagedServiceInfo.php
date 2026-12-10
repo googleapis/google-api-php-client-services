@@ -24,10 +24,6 @@ class GoogleManagedServiceInfo extends \Google\Model
    */
   public const SERVICE_TYPE_SERVICE_TYPE_UNSPECIFIED = 'SERVICE_TYPE_UNSPECIFIED';
   /**
-   * Unsupported Google-managed service.
-   */
-  public const SERVICE_TYPE_UNSUPPORTED = 'UNSUPPORTED';
-  /**
    * Cloud SQL Instance.
    */
   public const SERVICE_TYPE_CLOUD_SQL = 'CLOUD_SQL';
@@ -44,14 +40,22 @@ class GoogleManagedServiceInfo extends \Google\Model
    */
   public const SERVICE_TYPE_REDIS_INSTANCE = 'REDIS_INSTANCE';
   /**
-   * IP address of the Google-managed service endpoint.
+   * DMS Private Connection.
+   */
+  public const SERVICE_TYPE_DMS_PRIVATE_CONNECTION = 'DMS_PRIVATE_CONNECTION';
+  /**
+   * Datastream Private Connection.
+   */
+  public const SERVICE_TYPE_DATASTREAM_PRIVATE_CONNECTION = 'DATASTREAM_PRIVATE_CONNECTION';
+  /**
+   * IP address of the Google-managed service endpoint (if relevant).
    *
    * @var string
    */
   public $ipAddress;
   /**
-   * URI of the Google-managed service endpoint network, it is empty if the IP
-   * address is a public IP address.
+   * URI of the Google-managed service endpoint network (if relevant). Format:
+   * `projects/{project}/global/networks/{network}`
    *
    * @var string
    */
@@ -63,14 +67,17 @@ class GoogleManagedServiceInfo extends \Google\Model
    */
   public $serviceType;
   /**
-   * URI of the Google-managed service.
+   * URI of the Google-managed service. For example: *
+   * `"projects/{project}/instances/{instance}"` (Cloud SQL) *
+   * `"projects/{project}/locations/{location}/instances/{instance}"` (Redis
+   * Instance)
    *
    * @var string
    */
   public $serviceUri;
 
   /**
-   * IP address of the Google-managed service endpoint.
+   * IP address of the Google-managed service endpoint (if relevant).
    *
    * @param string $ipAddress
    */
@@ -86,8 +93,8 @@ class GoogleManagedServiceInfo extends \Google\Model
     return $this->ipAddress;
   }
   /**
-   * URI of the Google-managed service endpoint network, it is empty if the IP
-   * address is a public IP address.
+   * URI of the Google-managed service endpoint network (if relevant). Format:
+   * `projects/{project}/global/networks/{network}`
    *
    * @param string $networkUri
    */
@@ -105,8 +112,9 @@ class GoogleManagedServiceInfo extends \Google\Model
   /**
    * Type of a Google-managed service.
    *
-   * Accepted values: SERVICE_TYPE_UNSPECIFIED, UNSUPPORTED, CLOUD_SQL,
-   * GKE_CLUSTER_CONTROL_PLANE, REDIS_CLUSTER, REDIS_INSTANCE
+   * Accepted values: SERVICE_TYPE_UNSPECIFIED, CLOUD_SQL,
+   * GKE_CLUSTER_CONTROL_PLANE, REDIS_CLUSTER, REDIS_INSTANCE,
+   * DMS_PRIVATE_CONNECTION, DATASTREAM_PRIVATE_CONNECTION
    *
    * @param self::SERVICE_TYPE_* $serviceType
    */
@@ -122,7 +130,10 @@ class GoogleManagedServiceInfo extends \Google\Model
     return $this->serviceType;
   }
   /**
-   * URI of the Google-managed service.
+   * URI of the Google-managed service. For example: *
+   * `"projects/{project}/instances/{instance}"` (Cloud SQL) *
+   * `"projects/{project}/locations/{location}/instances/{instance}"` (Redis
+   * Instance)
    *
    * @param string $serviceUri
    */
