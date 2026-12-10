@@ -125,6 +125,8 @@ class Backend extends \Google\Collection
   /**
    * Optional. A field that, if true, indicates that incoming request logs are
    * disabled for this backend. Incoming request logs are enabled by default.
+   * See [Firebase documentation](https://firebase.google.com/docs/app-
+   * hosting/logging) for more details.
    *
    * @var bool
    */
@@ -389,6 +391,8 @@ class Backend extends \Google\Collection
   /**
    * Optional. A field that, if true, indicates that incoming request logs are
    * disabled for this backend. Incoming request logs are enabled by default.
+   * See [Firebase documentation](https://firebase.google.com/docs/app-
+   * hosting/logging) for more details.
    *
    * @param bool $requestLogsDisabled
    */
