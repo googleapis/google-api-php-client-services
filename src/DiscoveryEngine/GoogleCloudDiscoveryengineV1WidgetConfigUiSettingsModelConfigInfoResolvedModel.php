@@ -37,6 +37,14 @@ class GoogleCloudDiscoveryengineV1WidgetConfigUiSettingsModelConfigInfoResolvedM
    */
   public $displayName;
   /**
+   * Output only. The effort level to run Sobi tasks on this model at (e.g.
+   * `high`). Empty means the backend names none. Valid values are those of
+   * `TaskSpec.ModelConfig.effort_level` in the Sobi TaskService API .
+   *
+   * @var string
+   */
+  public $effortLevel;
+  /**
    * Output only. Groups models that render together in the selector. Models
    * sharing a value form one group; empty means the model belongs to no group.
    * Compared for equality only -- never parsed, and never shown to a user, so
@@ -146,6 +154,24 @@ class GoogleCloudDiscoveryengineV1WidgetConfigUiSettingsModelConfigInfoResolvedM
   public function getDisplayName()
   {
     return $this->displayName;
+  }
+  /**
+   * Output only. The effort level to run Sobi tasks on this model at (e.g.
+   * `high`). Empty means the backend names none. Valid values are those of
+   * `TaskSpec.ModelConfig.effort_level` in the Sobi TaskService API .
+   *
+   * @param string $effortLevel
+   */
+  public function setEffortLevel($effortLevel)
+  {
+    $this->effortLevel = $effortLevel;
+  }
+  /**
+   * @return string
+   */
+  public function getEffortLevel()
+  {
+    return $this->effortLevel;
   }
   /**
    * Output only. Groups models that render together in the selector. Models
