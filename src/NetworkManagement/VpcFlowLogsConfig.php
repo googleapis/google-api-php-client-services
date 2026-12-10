@@ -86,7 +86,9 @@ class VpcFlowLogsConfig extends \Google\Collection
    */
   public const METADATA_EXCLUDE_ALL_METADATA = 'EXCLUDE_ALL_METADATA';
   /**
-   * Include only custom fields (specified in metadata_fields).
+   * Include only custom fields (specified in metadata_fields). If
+   * metadata_fields is empty, only base fields are exported (matching
+   * EXCLUDE_ALL_METADATA).
    */
   public const METADATA_CUSTOM_METADATA = 'CUSTOM_METADATA';
   /**
@@ -188,7 +190,9 @@ class VpcFlowLogsConfig extends \Google\Collection
   public $metadata;
   /**
    * Optional. Custom metadata fields to include in the reported VPC flow logs.
-   * Can only be specified if "metadata" was set to CUSTOM_METADATA.
+   * Can only be specified if "metadata" was set to CUSTOM_METADATA. If empty
+   * when "metadata" is CUSTOM_METADATA, only base fields are exported (matching
+   * EXCLUDE_ALL_METADATA).
    *
    * @var string[]
    */
@@ -433,7 +437,9 @@ class VpcFlowLogsConfig extends \Google\Collection
   }
   /**
    * Optional. Custom metadata fields to include in the reported VPC flow logs.
-   * Can only be specified if "metadata" was set to CUSTOM_METADATA.
+   * Can only be specified if "metadata" was set to CUSTOM_METADATA. If empty
+   * when "metadata" is CUSTOM_METADATA, only base fields are exported (matching
+   * EXCLUDE_ALL_METADATA).
    *
    * @param string[] $metadataFields
    */

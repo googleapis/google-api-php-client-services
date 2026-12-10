@@ -90,7 +90,9 @@ class ProjectsLocationsNetworkMonitoringProvidersMonitoringPoints extends \Googl
     return $this->call('downloadInstallScript', [$params], HttpBody::class);
   }
   /**
-   * Downloads an install script for a specific Container MonitoringPoint.
+   * Downloads an install script for a specific Container MonitoringPoint. Only
+   * MonitoringPoints whose `connection_status` isn't `ONLINE` can be recreated;
+   * otherwise, the request fails with `FAILED_PRECONDITION`.
    * (monitoringPoints.downloadRecreateInstallScript)
    *
    * @param string $name Required. Resource name of the MonitoringPoint. Format: p
