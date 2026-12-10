@@ -70,6 +70,16 @@ class MongodbSslConfig extends \Google\Model
    * @var string
    */
   public $secretManagerStoredClientKey;
+  /**
+   * Optional. The hostname mentioned in the Subject or SAN extension of the
+   * server certificate. If not provided, the server certificate is verified
+   * against the configured host address. For multi-host or SRV clusters, this
+   * single value applies to all discovered members, which must present a shared
+   * or wildcard SAN.
+   *
+   * @var string
+   */
+  public $serverCertificateHostname;
 
   /**
    * Optional. Input only. PEM-encoded certificate of the CA that signed the
@@ -191,6 +201,26 @@ class MongodbSslConfig extends \Google\Model
   public function getSecretManagerStoredClientKey()
   {
     return $this->secretManagerStoredClientKey;
+  }
+  /**
+   * Optional. The hostname mentioned in the Subject or SAN extension of the
+   * server certificate. If not provided, the server certificate is verified
+   * against the configured host address. For multi-host or SRV clusters, this
+   * single value applies to all discovered members, which must present a shared
+   * or wildcard SAN.
+   *
+   * @param string $serverCertificateHostname
+   */
+  public function setServerCertificateHostname($serverCertificateHostname)
+  {
+    $this->serverCertificateHostname = $serverCertificateHostname;
+  }
+  /**
+   * @return string
+   */
+  public function getServerCertificateHostname()
+  {
+    return $this->serverCertificateHostname;
   }
 }
 
