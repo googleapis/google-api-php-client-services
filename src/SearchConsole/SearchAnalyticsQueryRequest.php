@@ -39,6 +39,18 @@ class SearchAnalyticsQueryRequest extends \Google\Collection
    * Include hourly data, full and partial. Required when grouping by HOUR.
    */
   public const DATA_STATE_HOURLY_ALL = 'HOURLY_ALL';
+  /**
+   * Default value, should not be used.
+   */
+  public const SCOPE_SCOPE_UNSPECIFIED = 'SCOPE_UNSPECIFIED';
+  /**
+   * Overall performance, including generative AI.
+   */
+  public const SCOPE_OVERALL = 'OVERALL';
+  /**
+   * Performance in generative AI features only.
+   */
+  public const SCOPE_GENERATIVE_AI = 'GENERATIVE_AI';
   public const SEARCH_TYPE_WEB = 'WEB';
   public const SEARCH_TYPE_IMAGE = 'IMAGE';
   public const SEARCH_TYPE_VIDEO = 'VIDEO';
@@ -127,6 +139,14 @@ class SearchAnalyticsQueryRequest extends \Google\Collection
    * @var int
    */
   public $rowLimit;
+  /**
+   * Optional. [Optional] The performance scope within the requested `type`:
+   * overall performance (default), or performance in generative AI features
+   * only.
+   *
+   * @var string
+   */
+  public $scope;
   /**
    * [Optional; Default is \"web\"] The search type to filter for.
    *
@@ -275,6 +295,26 @@ class SearchAnalyticsQueryRequest extends \Google\Collection
   public function getRowLimit()
   {
     return $this->rowLimit;
+  }
+  /**
+   * Optional. [Optional] The performance scope within the requested `type`:
+   * overall performance (default), or performance in generative AI features
+   * only.
+   *
+   * Accepted values: SCOPE_UNSPECIFIED, OVERALL, GENERATIVE_AI
+   *
+   * @param self::SCOPE_* $scope
+   */
+  public function setScope($scope)
+  {
+    $this->scope = $scope;
+  }
+  /**
+   * @return self::SCOPE_*
+   */
+  public function getScope()
+  {
+    return $this->scope;
   }
   /**
    * [Optional; Default is \"web\"] The search type to filter for.

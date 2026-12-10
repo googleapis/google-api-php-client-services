@@ -42,6 +42,8 @@ class WmxSite extends \Google\Model
    * @var string
    */
   public $permissionLevel;
+  protected $platformPropertyType = ScPlatformProperty::class;
+  protected $platformPropertyDataType = '';
   /**
    * The URL of the site.
    *
@@ -67,6 +69,23 @@ class WmxSite extends \Google\Model
   public function getPermissionLevel()
   {
     return $this->permissionLevel;
+  }
+  /**
+   * Set for platform properties (site URLs starting with `sc-creator-
+   * profile:`).
+   *
+   * @param ScPlatformProperty $platformProperty
+   */
+  public function setPlatformProperty(ScPlatformProperty $platformProperty)
+  {
+    $this->platformProperty = $platformProperty;
+  }
+  /**
+   * @return ScPlatformProperty
+   */
+  public function getPlatformProperty()
+  {
+    return $this->platformProperty;
   }
   /**
    * The URL of the site.
