@@ -26,8 +26,8 @@ class GoogleCloudDiscoveryengineV1WidgetConfigUiSettingsModelConfigInfo extends 
    * have no true "Auto" mode, where leaving the model unset would fall back to
    * a platform default rather than a backend-chosen model. Empty on every other
    * surface, where "Auto" is resolved server-side, and when none of the
-   * surface's ranked models is available. When set, it is always one of the
-   * non-empty `model_id`s present in `resolved_models`.
+   * surface's ranked models is eligible. When set, it is always one of the non-
+   * empty `model_id`s present in `resolved_models`.
    *
    * @var string
    */
@@ -51,8 +51,8 @@ class GoogleCloudDiscoveryengineV1WidgetConfigUiSettingsModelConfigInfo extends 
    * have no true "Auto" mode, where leaving the model unset would fall back to
    * a platform default rather than a backend-chosen model. Empty on every other
    * surface, where "Auto" is resolved server-side, and when none of the
-   * surface's ranked models is available. When set, it is always one of the
-   * non-empty `model_id`s present in `resolved_models`.
+   * surface's ranked models is eligible. When set, it is always one of the non-
+   * empty `model_id`s present in `resolved_models`.
    *
    * @param string $autoModelId
    */
@@ -106,8 +106,8 @@ class GoogleCloudDiscoveryengineV1WidgetConfigUiSettingsModelConfigInfo extends 
    * Output only. Virtual models available in the selector, in display order.
    * Kept separate from `resolved_models` for backward compatibility with
    * clients that only send concrete model ids. Populated only on Sobi surfaces
-   * when a virtual model entry is offered and resolves to a concrete `model_id`
-   * present in `resolved_models`.
+   * when a virtual model entry is offered and resolves to an eligible concrete
+   * `model_id`.
    *
    * @param GoogleCloudDiscoveryengineV1WidgetConfigUiSettingsModelConfigInfoVirtualModel[] $virtualModels
    */
