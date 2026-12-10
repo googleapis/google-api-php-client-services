@@ -63,7 +63,7 @@ class Approval extends \Google\Collection
   public $approvalId;
   /**
    * The revision ID of the file when the approval completed successfully. This
-   * is only set when the approval status is APPROVED.
+   * is only set when the approval status is `APPROVED`.
    *
    * @var string
    */
@@ -139,7 +139,7 @@ class Approval extends \Google\Collection
   }
   /**
    * The revision ID of the file when the approval completed successfully. This
-   * is only set when the approval status is APPROVED.
+   * is only set when the approval status is `APPROVED`.
    *
    * @param string $approvedRevisionId
    */
