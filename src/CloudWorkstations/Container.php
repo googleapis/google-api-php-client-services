@@ -55,9 +55,10 @@ class Container extends \Google\Collection
    */
   public $image;
   /**
-   * Optional. If set, overrides the USER specified in the image with the given
-   * uid.
+   * Optional. Deprecated: Specify USER in your container image instead. This
+   * still runs the container in privileged mode.
    *
+   * @deprecated
    * @var int
    */
   public $runAsUser;
@@ -143,9 +144,10 @@ class Container extends \Google\Collection
     return $this->image;
   }
   /**
-   * Optional. If set, overrides the USER specified in the image with the given
-   * uid.
+   * Optional. Deprecated: Specify USER in your container image instead. This
+   * still runs the container in privileged mode.
    *
+   * @deprecated
    * @param int $runAsUser
    */
   public function setRunAsUser($runAsUser)
@@ -153,6 +155,7 @@ class Container extends \Google\Collection
     $this->runAsUser = $runAsUser;
   }
   /**
+   * @deprecated
    * @return int
    */
   public function getRunAsUser()
