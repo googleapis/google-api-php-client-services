@@ -20,16 +20,16 @@ namespace Google\Service\APIhub;
 class GoogleCloudApihubV1AgentRegistrySyncConfig extends \Google\Model
 {
   /**
-   * Optional. If true, the MCP data sync to the Agent Registry will be
-   * disabled. The default value is false.
+   * Optional. If true, agents and MCP servers in the API Hub instance do not
+   * sync to the Agent Registry. The default value is false.
    *
    * @var bool
    */
   public $disabled;
 
   /**
-   * Optional. If true, the MCP data sync to the Agent Registry will be
-   * disabled. The default value is false.
+   * Optional. If true, agents and MCP servers in the API Hub instance do not
+   * sync to the Agent Registry. The default value is false.
    *
    * @param bool $disabled
    */

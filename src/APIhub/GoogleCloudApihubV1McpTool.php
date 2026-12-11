@@ -17,8 +17,9 @@
 
 namespace Google\Service\APIhub;
 
-class GoogleCloudApihubV1McpTool extends \Google\Model
+class GoogleCloudApihubV1McpTool extends \Google\Collection
 {
+  protected $collection_key = 'icons';
   protected $annotationsType = GoogleCloudApihubV1ToolAnnotations::class;
   protected $annotationsDataType = '';
   /**
@@ -27,8 +28,17 @@ class GoogleCloudApihubV1McpTool extends \Google\Model
    * @var string
    */
   public $description;
+  protected $iconsType = GoogleCloudApihubV1McpIcon::class;
+  protected $iconsDataType = 'array';
   protected $inputSchemaType = GoogleCloudApihubV1OperationSchema::class;
   protected $inputSchemaDataType = '';
+  /**
+   * Optional. Free-form `_meta` object from the MCP tool definition. An empty
+   * object is returned as absent.
+   *
+   * @var array[]
+   */
+  public $meta;
   /**
    * Required. The name of the tool, unique within its parent scope (version).
    *
@@ -77,6 +87,22 @@ class GoogleCloudApihubV1McpTool extends \Google\Model
     return $this->description;
   }
   /**
+   * Optional. Icons for the tool. Order is preserved.
+   *
+   * @param GoogleCloudApihubV1McpIcon[] $icons
+   */
+  public function setIcons($icons)
+  {
+    $this->icons = $icons;
+  }
+  /**
+   * @return GoogleCloudApihubV1McpIcon[]
+   */
+  public function getIcons()
+  {
+    return $this->icons;
+  }
+  /**
    * Optional. Input schema for the operation. This can be parsed only from MCP
    * schema type.
    *
@@ -92,6 +118,23 @@ class GoogleCloudApihubV1McpTool extends \Google\Model
   public function getInputSchema()
   {
     return $this->inputSchema;
+  }
+  /**
+   * Optional. Free-form `_meta` object from the MCP tool definition. An empty
+   * object is returned as absent.
+   *
+   * @param array[] $meta
+   */
+  public function setMeta($meta)
+  {
+    $this->meta = $meta;
+  }
+  /**
+   * @return array[]
+   */
+  public function getMeta()
+  {
+    return $this->meta;
   }
   /**
    * Required. The name of the tool, unique within its parent scope (version).

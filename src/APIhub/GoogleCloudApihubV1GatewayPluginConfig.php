@@ -28,7 +28,7 @@ class GoogleCloudApihubV1GatewayPluginConfig extends \Google\Model
   /**
    * Required. The name of the gateway plugin instance for which the config is
    * to be specified. Format: projects/{project}/locations/{location}/plugins/{p
-   * lugin}/pluginInstances/{plugin_instance}
+   * lugin}/instances/{instance}
    *
    * @var string
    */
@@ -85,7 +85,7 @@ class GoogleCloudApihubV1GatewayPluginConfig extends \Google\Model
   /**
    * Required. The name of the gateway plugin instance for which the config is
    * to be specified. Format: projects/{project}/locations/{location}/plugins/{p
-   * lugin}/pluginInstances/{plugin_instance}
+   * lugin}/instances/{instance}
    *
    * @param string $pluginInstance
    */

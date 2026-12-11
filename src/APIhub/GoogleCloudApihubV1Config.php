@@ -67,8 +67,9 @@ class GoogleCloudApihubV1Config extends \Google\Model
   public $vertexLocation;
 
   /**
-   * Optional. The configuration for syncing MCP data in the API Hub instance to
-   * the Agent Registry.
+   * Optional. The configuration for syncing agents and MCP servers in the API
+   * Hub instance to the Agent Registry. The update mask path
+   * `config.agent_registry_sync_config` changes `disabled` only.
    *
    * @param GoogleCloudApihubV1AgentRegistrySyncConfig $agentRegistrySyncConfig
    */

@@ -20,6 +20,15 @@ namespace Google\Service\APIhub;
 class GoogleCloudApihubV1McpToolConfig extends \Google\Model
 {
   /**
+   * Optional. The reverse-proxy base path to serve this tool from. For Apigee
+   * X, must be a base path of an Apigee deployment of the tool's spec in
+   * `target_project`, in the same environment group as the target environment.
+   * If unset, the first base path of the oldest such deployment is used.
+   *
+   * @var string
+   */
+  public $basePath;
+  /**
    * Required. Description of what the tool does and how it is used. Description
    * serves as key reference for the agent to know about the tool capabilities.
    *
@@ -37,6 +46,25 @@ class GoogleCloudApihubV1McpToolConfig extends \Google\Model
    */
   public $toolId;
 
+  /**
+   * Optional. The reverse-proxy base path to serve this tool from. For Apigee
+   * X, must be a base path of an Apigee deployment of the tool's spec in
+   * `target_project`, in the same environment group as the target environment.
+   * If unset, the first base path of the oldest such deployment is used.
+   *
+   * @param string $basePath
+   */
+  public function setBasePath($basePath)
+  {
+    $this->basePath = $basePath;
+  }
+  /**
+   * @return string
+   */
+  public function getBasePath()
+  {
+    return $this->basePath;
+  }
   /**
    * Required. Description of what the tool does and how it is used. Description
    * serves as key reference for the agent to know about the tool capabilities.

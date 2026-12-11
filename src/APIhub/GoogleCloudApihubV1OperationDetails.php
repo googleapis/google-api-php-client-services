@@ -19,6 +19,8 @@ namespace Google\Service\APIhub;
 
 class GoogleCloudApihubV1OperationDetails extends \Google\Model
 {
+  protected $a2aAgentSkillType = GoogleCloudApihubV1A2AAgentSkill::class;
+  protected $a2aAgentSkillDataType = '';
   /**
    * Optional. For OpenAPI spec, this will be set if `operation.deprecated`is
    * marked as `true` in the spec.
@@ -41,6 +43,25 @@ class GoogleCloudApihubV1OperationDetails extends \Google\Model
   protected $mcpToolType = GoogleCloudApihubV1McpTool::class;
   protected $mcpToolDataType = '';
 
+  /**
+   * The A2A Agent Skill Operation, representing a distinct capability or
+   * function declared in an A2A Agent Card. Skill Operations can only be
+   * created by uploading an A2A Agent Card spec (spec_type=a2a-agent-card);
+   * direct creation via CreateApiOperation is rejected.
+   *
+   * @param GoogleCloudApihubV1A2AAgentSkill $a2aAgentSkill
+   */
+  public function setA2aAgentSkill(GoogleCloudApihubV1A2AAgentSkill $a2aAgentSkill)
+  {
+    $this->a2aAgentSkill = $a2aAgentSkill;
+  }
+  /**
+   * @return GoogleCloudApihubV1A2AAgentSkill
+   */
+  public function getA2aAgentSkill()
+  {
+    return $this->a2aAgentSkill;
+  }
   /**
    * Optional. For OpenAPI spec, this will be set if `operation.deprecated`is
    * marked as `true` in the spec.

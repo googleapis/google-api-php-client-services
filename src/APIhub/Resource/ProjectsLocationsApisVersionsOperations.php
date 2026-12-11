@@ -188,11 +188,11 @@ class ProjectsLocationsApisVersionsOperations extends \Google\Service\Resource
    * details.mcp_tool.annotations.destructive_hint *
    * details.mcp_tool.annotations.idempotent_hint *
    * details.mcp_tool.annotations.open_world_hint *
-   * details.mcp_tool.annotations.additional_hints The update_mask should be used
-   * to specify the fields being updated. An operation can be updated only if the
-   * operation was created via CreateApiOperation API. If the operation was
-   * created by parsing the spec, then it can be edited by updating the spec.
-   * (operations.patch)
+   * details.mcp_tool.annotations.additional_hints * details.mcp_tool.icons *
+   * details.mcp_tool.meta The update_mask should be used to specify the fields
+   * being updated. An operation can be updated only if the operation was created
+   * via CreateApiOperation API. If the operation was created by parsing the spec,
+   * then it can be edited by updating the spec. (operations.patch)
    *
    * @param string $name Identifier. The name of the operation. Format: `projects/
    * {project}/locations/{location}/apis/{api}/versions/{version}/operations/{oper
