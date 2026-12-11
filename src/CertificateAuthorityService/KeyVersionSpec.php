@@ -56,6 +56,26 @@ class KeyVersionSpec extends \Google\Model
    */
   public const ALGORITHM_EC_P384_SHA384 = 'EC_P384_SHA384';
   /**
+   * Not specified.
+   */
+  public const PROTECTION_LEVEL_PROTECTION_LEVEL_UNSPECIFIED = 'PROTECTION_LEVEL_UNSPECIFIED';
+  /**
+   * Crypto operations are performed in software.
+   */
+  public const PROTECTION_LEVEL_SOFTWARE = 'SOFTWARE';
+  /**
+   * Crypto operations are performed in a Hardware Security Module.
+   */
+  public const PROTECTION_LEVEL_HSM = 'HSM';
+  /**
+   * Crypto operations are performed by an external key manager.
+   */
+  public const PROTECTION_LEVEL_EXTERNAL = 'EXTERNAL';
+  /**
+   * Crypto operations are performed in an EKM-over-VPC backend.
+   */
+  public const PROTECTION_LEVEL_EXTERNAL_VPC = 'EXTERNAL_VPC';
+  /**
    * The algorithm to use for creating a managed Cloud KMS key for a for a
    * simplified experience. All managed keys will be have their ProtectionLevel
    * as `HSM`.
@@ -71,6 +91,12 @@ class KeyVersionSpec extends \Google\Model
    * @var string
    */
   public $cloudKmsKeyVersion;
+  /**
+   * Output only. The protection level of the CA's KMS key.
+   *
+   * @var string
+   */
+  public $protectionLevel;
 
   /**
    * The algorithm to use for creating a managed Cloud KMS key for a for a
@@ -112,6 +138,25 @@ class KeyVersionSpec extends \Google\Model
   public function getCloudKmsKeyVersion()
   {
     return $this->cloudKmsKeyVersion;
+  }
+  /**
+   * Output only. The protection level of the CA's KMS key.
+   *
+   * Accepted values: PROTECTION_LEVEL_UNSPECIFIED, SOFTWARE, HSM, EXTERNAL,
+   * EXTERNAL_VPC
+   *
+   * @param self::PROTECTION_LEVEL_* $protectionLevel
+   */
+  public function setProtectionLevel($protectionLevel)
+  {
+    $this->protectionLevel = $protectionLevel;
+  }
+  /**
+   * @return self::PROTECTION_LEVEL_*
+   */
+  public function getProtectionLevel()
+  {
+    return $this->protectionLevel;
   }
 }
 
