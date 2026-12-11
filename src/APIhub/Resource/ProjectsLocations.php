@@ -128,7 +128,7 @@ class ProjectsLocations extends \Google\Service\Resource
    *
    * @opt_param string filter Optional. The filter expression.
    * @opt_param int pageSize Optional. The maximum number of results to return.
-   * Default to 100.
+   * Default to 50.
    * @opt_param string pageToken Optional. A page token, received from a previous
    * `RetrieveApiViews` call. Provide this to retrieve the subsequent page.
    * @opt_param string view Required. The view type to return.

@@ -116,7 +116,7 @@ class ProjectsLocationsApiHubInstances extends \Google\Service\Resource
    * @param GoogleCloudApihubV1ApiHubInstance $postBody
    * @param array $optParams Optional parameters.
    *
-   * @opt_param string updateMask Optional. The list of fields to update.
+   * @opt_param string updateMask Required. The list of fields to update.
    * @return GoogleLongrunningOperation
    * @throws \Google\Service\Exception
    */
