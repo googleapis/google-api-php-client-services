@@ -20,6 +20,18 @@ namespace Google\Service\Dataform;
 class InvocationConfig extends \Google\Collection
 {
   /**
+   * Default. Yaml value from `workflow_settings.yaml` is used.
+   */
+  public const EFFECTIVE_LINEAGE_EMISSION_MODE_LINEAGE_EMISSION_MODE_UNSPECIFIED = 'LINEAGE_EMISSION_MODE_UNSPECIFIED';
+  /**
+   * Emit OpenLineage events for this invocation.
+   */
+  public const EFFECTIVE_LINEAGE_EMISSION_MODE_ENABLED = 'ENABLED';
+  /**
+   * Suppress OpenLineage events for this invocation.
+   */
+  public const EFFECTIVE_LINEAGE_EMISSION_MODE_DISABLED = 'DISABLED';
+  /**
    * Default value.
    */
   public const EXECUTION_MODE_EXECUTION_MODE_UNSPECIFIED = 'EXECUTION_MODE_UNSPECIFIED';
@@ -36,6 +48,18 @@ class InvocationConfig extends \Google\Collection
    * Run unit tests only.
    */
   public const EXECUTION_MODE_UNIT_TESTS_ONLY = 'UNIT_TESTS_ONLY';
+  /**
+   * Default. Yaml value from `workflow_settings.yaml` is used.
+   */
+  public const LINEAGE_EMISSION_MODE_LINEAGE_EMISSION_MODE_UNSPECIFIED = 'LINEAGE_EMISSION_MODE_UNSPECIFIED';
+  /**
+   * Emit OpenLineage events for this invocation.
+   */
+  public const LINEAGE_EMISSION_MODE_ENABLED = 'ENABLED';
+  /**
+   * Suppress OpenLineage events for this invocation.
+   */
+  public const LINEAGE_EMISSION_MODE_DISABLED = 'DISABLED';
   /**
    * Default value. This value is unused.
    */
@@ -59,6 +83,14 @@ class InvocationConfig extends \Google\Collection
    * @var int
    */
   public $concurrentActionsLimit;
+  /**
+   * Output only. Indicates whether OpenLineage events are emitted for actions
+   * in this workflow invocation. Reflects the resolved emission state (from
+   * `workflow_settings.yaml` and `lineage_emission_mode`).
+   *
+   * @var string
+   */
+  public $effectiveLineageEmissionMode;
   protected $endUserAuthConfigType = EndUserAuthenticationConfig::class;
   protected $endUserAuthConfigDataType = '';
   /**
@@ -81,6 +113,13 @@ class InvocationConfig extends \Google\Collection
   public $includedTags;
   protected $includedTargetsType = Target::class;
   protected $includedTargetsDataType = 'array';
+  /**
+   * Optional. Override for OpenLineage emission (set on an invocation or a
+   * WorkflowConfig).
+   *
+   * @var string
+   */
+  public $lineageEmissionMode;
   /**
    * Optional. Specifies the priority for query execution in BigQuery. More
    * information can be found at https://cloud.google.com/bigquery/docs/running-
@@ -125,6 +164,26 @@ class InvocationConfig extends \Google\Collection
   public function getConcurrentActionsLimit()
   {
     return $this->concurrentActionsLimit;
+  }
+  /**
+   * Output only. Indicates whether OpenLineage events are emitted for actions
+   * in this workflow invocation. Reflects the resolved emission state (from
+   * `workflow_settings.yaml` and `lineage_emission_mode`).
+   *
+   * Accepted values: LINEAGE_EMISSION_MODE_UNSPECIFIED, ENABLED, DISABLED
+   *
+   * @param self::EFFECTIVE_LINEAGE_EMISSION_MODE_* $effectiveLineageEmissionMode
+   */
+  public function setEffectiveLineageEmissionMode($effectiveLineageEmissionMode)
+  {
+    $this->effectiveLineageEmissionMode = $effectiveLineageEmissionMode;
+  }
+  /**
+   * @return self::EFFECTIVE_LINEAGE_EMISSION_MODE_*
+   */
+  public function getEffectiveLineageEmissionMode()
+  {
+    return $this->effectiveLineageEmissionMode;
   }
   /**
    * Optional. Configuration for end user authentication. Do not set if
@@ -209,6 +268,25 @@ class InvocationConfig extends \Google\Collection
   public function getIncludedTargets()
   {
     return $this->includedTargets;
+  }
+  /**
+   * Optional. Override for OpenLineage emission (set on an invocation or a
+   * WorkflowConfig).
+   *
+   * Accepted values: LINEAGE_EMISSION_MODE_UNSPECIFIED, ENABLED, DISABLED
+   *
+   * @param self::LINEAGE_EMISSION_MODE_* $lineageEmissionMode
+   */
+  public function setLineageEmissionMode($lineageEmissionMode)
+  {
+    $this->lineageEmissionMode = $lineageEmissionMode;
+  }
+  /**
+   * @return self::LINEAGE_EMISSION_MODE_*
+   */
+  public function getLineageEmissionMode()
+  {
+    return $this->lineageEmissionMode;
   }
   /**
    * Optional. Specifies the priority for query execution in BigQuery. More

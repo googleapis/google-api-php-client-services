@@ -48,6 +48,8 @@ class CompilationResultAction extends \Google\Model
   protected $notebookDataType = '';
   protected $operationsType = Operations::class;
   protected $operationsDataType = '';
+  protected $propertyGraphType = PropertyGraph::class;
+  protected $propertyGraphDataType = '';
   protected $relationType = Relation::class;
   protected $relationDataType = '';
   protected $targetType = Target::class;
@@ -200,6 +202,22 @@ class CompilationResultAction extends \Google\Model
   public function getOperations()
   {
     return $this->operations;
+  }
+  /**
+   * The property graph created by this action.
+   *
+   * @param PropertyGraph $propertyGraph
+   */
+  public function setPropertyGraph(PropertyGraph $propertyGraph)
+  {
+    $this->propertyGraph = $propertyGraph;
+  }
+  /**
+   * @return PropertyGraph
+   */
+  public function getPropertyGraph()
+  {
+    return $this->propertyGraph;
   }
   /**
    * The database relation created/updated by this action.
