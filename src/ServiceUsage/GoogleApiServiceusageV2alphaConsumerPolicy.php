@@ -98,9 +98,9 @@ class GoogleApiServiceusageV2alphaConsumerPolicy extends \Google\Collection
     return $this->createTime;
   }
   /**
-   * Enable rules define usable services, groups, and categories. There can
-   * currently be at most one `EnableRule`. This restriction will be lifted in
-   * later releases.
+   * Enable rules define usable services, groups, categories, and catalogs.
+   * There can currently be at most one `EnableRule`. This restriction will be
+   * lifted in later releases.
    *
    * @param GoogleApiServiceusageV2alphaEnableRule[] $enableRules
    */
