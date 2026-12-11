@@ -58,6 +58,8 @@ class PostgreSql extends \Google\Model
    * sharing a database with other tools or legacy applications.
    */
   public const SCHEMA_VALIDATION_COMPATIBLE = 'COMPATIBLE';
+  protected $alloydbType = AlloyDbInstance::class;
+  protected $alloydbDataType = '';
   protected $cloudSqlType = CloudSqlInstance::class;
   protected $cloudSqlDataType = '';
   /**
@@ -111,6 +113,22 @@ class PostgreSql extends \Google\Model
    */
   public $unlinked;
 
+  /**
+   * AlloyDB configurations.
+   *
+   * @param AlloyDbInstance $alloydb
+   */
+  public function setAlloydb(AlloyDbInstance $alloydb)
+  {
+    $this->alloydb = $alloydb;
+  }
+  /**
+   * @return AlloyDbInstance
+   */
+  public function getAlloydb()
+  {
+    return $this->alloydb;
+  }
   /**
    * Cloud SQL configurations.
    *
