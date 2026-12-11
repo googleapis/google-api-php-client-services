@@ -40,6 +40,10 @@ class GoogleCloudDatacatalogLineageConfigmanagementV1ConfigIngestionIngestionRul
    */
   public const INTEGRATION_MANAGED_AIRFLOW = 'MANAGED_AIRFLOW';
   /**
+   * Looker Original
+   */
+  public const INTEGRATION_LOOKER_ORIGINAL = 'LOOKER_ORIGINAL';
+  /**
    * Required. Integration to which the rule applies. This field can be used to
    * specify the integration against which the ingestion rule should be applied.
    *
@@ -52,7 +56,7 @@ class GoogleCloudDatacatalogLineageConfigmanagementV1ConfigIngestionIngestionRul
    * specify the integration against which the ingestion rule should be applied.
    *
    * Accepted values: INTEGRATION_UNSPECIFIED, BIGQUERY, DATAPROC, LOOKER_CORE,
-   * MANAGED_AIRFLOW
+   * MANAGED_AIRFLOW, LOOKER_ORIGINAL
    *
    * @param self::INTEGRATION_* $integration
    */
