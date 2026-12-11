@@ -24,7 +24,7 @@ class OpenGitRepositoryLinkPullRequestRequest extends \Google\Model
 
   /**
    * Required. The Pull Request details to open. Input fields used: title, body,
-   * head_ref, base_ref.
+   * head_ref, base_ref, source_branch_deletion_policy.
    *
    * @param PullRequest $pullRequest
    */

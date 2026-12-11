@@ -37,6 +37,18 @@ class PullRequest extends \Google\Model
    */
   public const MERGEABILITY_COMPUTING = 'COMPUTING';
   /**
+   * Default value. Uses the upstream repository's default setting.
+   */
+  public const SOURCE_BRANCH_DELETION_POLICY_SOURCE_BRANCH_DELETION_POLICY_UNSPECIFIED = 'SOURCE_BRANCH_DELETION_POLICY_UNSPECIFIED';
+  /**
+   * Delete the source branch when the pull request is merged.
+   */
+  public const SOURCE_BRANCH_DELETION_POLICY_DELETE_ON_MERGE = 'DELETE_ON_MERGE';
+  /**
+   * Keep the source branch when the pull request is merged.
+   */
+  public const SOURCE_BRANCH_DELETION_POLICY_KEEP_ON_MERGE = 'KEEP_ON_MERGE';
+  /**
    * Default value.
    */
   public const STATE_STATE_UNSPECIFIED = 'STATE_UNSPECIFIED';
@@ -129,6 +141,17 @@ class PullRequest extends \Google\Model
    * @var string
    */
   public $mergeability;
+  /**
+   * Optional. Policy for deleting the source branch when the Pull Request is
+   * merged. Currently supported only for GitLab and GitLab Enterprise; ignored
+   * when opening a Pull Request on other providers, and left
+   * `SOURCE_BRANCH_DELETION_POLICY_UNSPECIFIED` in responses when not populated
+   * by the provider. If `SOURCE_BRANCH_DELETION_POLICY_UNSPECIFIED` when
+   * opening a Pull Request, the upstream repository's default setting is used.
+   *
+   * @var string
+   */
+  public $sourceBranchDeletionPolicy;
   /**
    * Output only. The current state of the PR.
    *
@@ -331,6 +354,30 @@ class PullRequest extends \Google\Model
   public function getMergeability()
   {
     return $this->mergeability;
+  }
+  /**
+   * Optional. Policy for deleting the source branch when the Pull Request is
+   * merged. Currently supported only for GitLab and GitLab Enterprise; ignored
+   * when opening a Pull Request on other providers, and left
+   * `SOURCE_BRANCH_DELETION_POLICY_UNSPECIFIED` in responses when not populated
+   * by the provider. If `SOURCE_BRANCH_DELETION_POLICY_UNSPECIFIED` when
+   * opening a Pull Request, the upstream repository's default setting is used.
+   *
+   * Accepted values: SOURCE_BRANCH_DELETION_POLICY_UNSPECIFIED,
+   * DELETE_ON_MERGE, KEEP_ON_MERGE
+   *
+   * @param self::SOURCE_BRANCH_DELETION_POLICY_* $sourceBranchDeletionPolicy
+   */
+  public function setSourceBranchDeletionPolicy($sourceBranchDeletionPolicy)
+  {
+    $this->sourceBranchDeletionPolicy = $sourceBranchDeletionPolicy;
+  }
+  /**
+   * @return self::SOURCE_BRANCH_DELETION_POLICY_*
+   */
+  public function getSourceBranchDeletionPolicy()
+  {
+    return $this->sourceBranchDeletionPolicy;
   }
   /**
    * Output only. The current state of the PR.
