@@ -27,6 +27,14 @@ class VideoPerformanceAd extends \Google\Collection
    * @var string[]
    */
   public $actionButtonLabels;
+  /**
+   * Optional. The business name shown on the ad. This setting is required
+   * unless defaultBusinessName is set for the parent advertiser. If this field
+   * is unset, the advertiser's default business name is used.
+   *
+   * @var string
+   */
+  public $businessName;
   protected $companionBannersType = ImageAsset::class;
   protected $companionBannersDataType = 'array';
   /**
@@ -77,6 +85,8 @@ class VideoPerformanceAd extends \Google\Collection
    * @var string[]
    */
   public $headlines;
+  protected $logoType = ImageAsset::class;
+  protected $logoDataType = '';
   /**
    * Optional. The list of long headlines shown on the call-to-action banner.
    * Must be set unless the parent line item's lineItemType is
@@ -95,6 +105,12 @@ class VideoPerformanceAd extends \Google\Collection
    * @var string
    */
   public $trackingUrl;
+  /**
+   * Optional. The tracking URL specified by the user manually.
+   *
+   * @var string
+   */
+  public $userSpecifiedTrackingUrl;
   protected $videosType = YoutubeVideoDetails::class;
   protected $videosDataType = 'array';
 
@@ -114,6 +130,24 @@ class VideoPerformanceAd extends \Google\Collection
   public function getActionButtonLabels()
   {
     return $this->actionButtonLabels;
+  }
+  /**
+   * Optional. The business name shown on the ad. This setting is required
+   * unless defaultBusinessName is set for the parent advertiser. If this field
+   * is unset, the advertiser's default business name is used.
+   *
+   * @param string $businessName
+   */
+  public function setBusinessName($businessName)
+  {
+    $this->businessName = $businessName;
+  }
+  /**
+   * @return string
+   */
+  public function getBusinessName()
+  {
+    return $this->businessName;
   }
   /**
    * Optional. The list of companion banners used by this ad.
@@ -250,6 +284,24 @@ class VideoPerformanceAd extends \Google\Collection
     return $this->headlines;
   }
   /**
+   * Optional. The logo image used by this ad. This setting is required unless
+   * defaultLogoAssetId is set for the parent advertiser. If this field is
+   * unset, the advertiser's default logo asset is used.
+   *
+   * @param ImageAsset $logo
+   */
+  public function setLogo(ImageAsset $logo)
+  {
+    $this->logo = $logo;
+  }
+  /**
+   * @return ImageAsset
+   */
+  public function getLogo()
+  {
+    return $this->logo;
+  }
+  /**
    * Optional. The list of long headlines shown on the call-to-action banner.
    * Must be set unless the parent line item's lineItemType is
    * `LINE_ITEM_TYPE_YOUTUBE_AND_PARTNERS_NON_SKIPPABLE`, in which case this
@@ -286,6 +338,22 @@ class VideoPerformanceAd extends \Google\Collection
   public function getTrackingUrl()
   {
     return $this->trackingUrl;
+  }
+  /**
+   * Optional. The tracking URL specified by the user manually.
+   *
+   * @param string $userSpecifiedTrackingUrl
+   */
+  public function setUserSpecifiedTrackingUrl($userSpecifiedTrackingUrl)
+  {
+    $this->userSpecifiedTrackingUrl = $userSpecifiedTrackingUrl;
+  }
+  /**
+   * @return string
+   */
+  public function getUserSpecifiedTrackingUrl()
+  {
+    return $this->userSpecifiedTrackingUrl;
   }
   /**
    * Required. The list of YouTube video assets used by this ad.

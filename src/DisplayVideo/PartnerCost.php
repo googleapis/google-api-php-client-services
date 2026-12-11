@@ -24,16 +24,6 @@ class PartnerCost extends \Google\Model
    */
   public const COST_TYPE_PARTNER_COST_TYPE_UNSPECIFIED = 'PARTNER_COST_TYPE_UNSPECIFIED';
   /**
-   * The cost is charged for using Scope3 (previously known as Adloox). Billed
-   * by the partner.
-   */
-  public const COST_TYPE_PARTNER_COST_TYPE_ADLOOX = 'PARTNER_COST_TYPE_ADLOOX';
-  /**
-   * The cost is charged for using Scope3 (previously known as Adloox) Pre-Bid.
-   * Billed through DV360.
-   */
-  public const COST_TYPE_PARTNER_COST_TYPE_ADLOOX_PREBID = 'PARTNER_COST_TYPE_ADLOOX_PREBID';
-  /**
    * The cost is charged for using AdSafe. Billed by the partner.
    */
   public const COST_TYPE_PARTNER_COST_TYPE_ADSAFE = 'PARTNER_COST_TYPE_ADSAFE';
@@ -150,6 +140,14 @@ class PartnerCost extends \Google\Model
    */
   public const COST_TYPE_PARTNER_COST_TYPE_SCIBIDS_FEE = 'PARTNER_COST_TYPE_SCIBIDS_FEE';
   /**
+   * The cost is charged for using Peer39. Billed by the partner.
+   */
+  public const COST_TYPE_PARTNER_COST_TYPE_PEER39 = 'PARTNER_COST_TYPE_PEER39';
+  /**
+   * The cost is charged for using Peer39 Pre-Bid. Billed through DV360.
+   */
+  public const COST_TYPE_PARTNER_COST_TYPE_PEER39_PREBID = 'PARTNER_COST_TYPE_PEER39_PREBID';
+  /**
    * Value is not specified or is unknown in this version.
    */
   public const FEE_TYPE_PARTNER_COST_FEE_TYPE_UNSPECIFIED = 'PARTNER_COST_FEE_TYPE_UNSPECIFIED';
@@ -210,7 +208,7 @@ class PartnerCost extends \Google\Model
   public $feeType;
   /**
    * The invoice type for this partner cost. * Required when cost_type is one
-   * of: - `PARTNER_COST_TYPE_ADLOOX` - `PARTNER_COST_TYPE_DOUBLE_VERIFY` -
+   * of: - `PARTNER_COST_TYPE_PEER39` - `PARTNER_COST_TYPE_DOUBLE_VERIFY` -
    * `PARTNER_COST_TYPE_INTEGRAL_AD_SCIENCE`. * Output only for other types.
    *
    * @var string
@@ -220,8 +218,7 @@ class PartnerCost extends \Google\Model
   /**
    * Required. The type of the partner cost.
    *
-   * Accepted values: PARTNER_COST_TYPE_UNSPECIFIED, PARTNER_COST_TYPE_ADLOOX,
-   * PARTNER_COST_TYPE_ADLOOX_PREBID, PARTNER_COST_TYPE_ADSAFE,
+   * Accepted values: PARTNER_COST_TYPE_UNSPECIFIED, PARTNER_COST_TYPE_ADSAFE,
    * PARTNER_COST_TYPE_ADXPOSE, PARTNER_COST_TYPE_AGGREGATE_KNOWLEDGE,
    * PARTNER_COST_TYPE_AGENCY_TRADING_DESK, PARTNER_COST_TYPE_DV360_FEE,
    * PARTNER_COST_TYPE_COMSCORE_VCE, PARTNER_COST_TYPE_DATA_MANAGEMENT_PLATFORM,
@@ -235,7 +232,8 @@ class PartnerCost extends \Google\Model
    * PARTNER_COST_TYPE_TRUST_METRICS, PARTNER_COST_TYPE_VIZU,
    * PARTNER_COST_TYPE_CUSTOM_FEE_1, PARTNER_COST_TYPE_CUSTOM_FEE_2,
    * PARTNER_COST_TYPE_CUSTOM_FEE_3, PARTNER_COST_TYPE_CUSTOM_FEE_4,
-   * PARTNER_COST_TYPE_CUSTOM_FEE_5, PARTNER_COST_TYPE_SCIBIDS_FEE
+   * PARTNER_COST_TYPE_CUSTOM_FEE_5, PARTNER_COST_TYPE_SCIBIDS_FEE,
+   * PARTNER_COST_TYPE_PEER39, PARTNER_COST_TYPE_PEER39_PREBID
    *
    * @param self::COST_TYPE_* $costType
    */
@@ -308,7 +306,7 @@ class PartnerCost extends \Google\Model
   }
   /**
    * The invoice type for this partner cost. * Required when cost_type is one
-   * of: - `PARTNER_COST_TYPE_ADLOOX` - `PARTNER_COST_TYPE_DOUBLE_VERIFY` -
+   * of: - `PARTNER_COST_TYPE_PEER39` - `PARTNER_COST_TYPE_DOUBLE_VERIFY` -
    * `PARTNER_COST_TYPE_INTEGRAL_AD_SCIENCE`. * Output only for other types.
    *
    * Accepted values: PARTNER_COST_INVOICE_TYPE_UNSPECIFIED,

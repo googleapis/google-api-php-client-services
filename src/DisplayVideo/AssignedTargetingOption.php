@@ -170,10 +170,6 @@ class AssignedTargetingOption extends \Google\Model
    */
   public const TARGETING_TYPE_TARGETING_TYPE_CATEGORY = 'TARGETING_TYPE_CATEGORY';
   /**
-   * Purchase impressions from specific deals and auction packages.
-   */
-  public const TARGETING_TYPE_TARGETING_TYPE_INVENTORY_SOURCE = 'TARGETING_TYPE_INVENTORY_SOURCE';
-  /**
    * Target ads to a specific language (for example, English or Japanese).
    */
   public const TARGETING_TYPE_TARGETING_TYPE_LANGUAGE = 'TARGETING_TYPE_LANGUAGE';
@@ -261,9 +257,37 @@ class AssignedTargetingOption extends \Google\Model
    */
   public const TARGETING_TYPE_TARGETING_TYPE_CONTENT_THEME_EXCLUSION = 'TARGETING_TYPE_CONTENT_THEME_EXCLUSION';
   /**
+   * Target ads to a specific lookalike audience.
+   */
+  public const TARGETING_TYPE_TARGETING_TYPE_LOOKALIKE_AUDIENCE = 'TARGETING_TYPE_LOOKALIKE_AUDIENCE';
+  /**
+   * Target ads to a specific google audience.
+   */
+  public const TARGETING_TYPE_TARGETING_TYPE_GOOGLE_AUDIENCE = 'TARGETING_TYPE_GOOGLE_AUDIENCE';
+  /**
+   * Target ads to a specific custom list.
+   */
+  public const TARGETING_TYPE_TARGETING_TYPE_CUSTOM_LIST = 'TARGETING_TYPE_CUSTOM_LIST';
+  /**
+   * Target ads to a specific combined audience.
+   */
+  public const TARGETING_TYPE_TARGETING_TYPE_COMBINED_AUDIENCE = 'TARGETING_TYPE_COMBINED_AUDIENCE';
+  /**
+   * Target ads to a specific first party and partner audience.
+   */
+  public const TARGETING_TYPE_TARGETING_TYPE_FIRST_PARTY_AND_PARTNER_AUDIENCE = 'TARGETING_TYPE_FIRST_PARTY_AND_PARTNER_AUDIENCE';
+  /**
+   * Target ads to a specific auction package.
+   */
+  public const TARGETING_TYPE_TARGETING_TYPE_AUCTION_PACKAGE = 'TARGETING_TYPE_AUCTION_PACKAGE';
+  /**
    * Target ads to a specific YouTube channel pack.
    */
   public const TARGETING_TYPE_TARGETING_TYPE_YOUTUBE_CHANNEL_PACK = 'TARGETING_TYPE_YOUTUBE_CHANNEL_PACK';
+  /**
+   * Target ads to a specific inventory source deal.
+   */
+  public const TARGETING_TYPE_TARGETING_TYPE_INVENTORY_SOURCE_DEAL = 'TARGETING_TYPE_INVENTORY_SOURCE_DEAL';
   protected $ageRangeDetailsType = AgeRangeAssignedTargetingOptionDetails::class;
   protected $ageRangeDetailsDataType = '';
   protected $appCategoryDetailsType = AppCategoryAssignedTargetingOptionDetails::class;
@@ -298,6 +322,8 @@ class AssignedTargetingOption extends \Google\Model
    * @var string
    */
   public $assignedTargetingOptionIdAlias;
+  protected $auctionPackageDetailsType = AuctionPackageAssignedTargetingOptionDetails::class;
+  protected $auctionPackageDetailsDataType = '';
   protected $audienceGroupDetailsType = AudienceGroupAssignedTargetingOptionDetails::class;
   protected $audienceGroupDetailsDataType = '';
   protected $audioContentTypeDetailsType = AudioContentTypeAssignedTargetingOptionDetails::class;
@@ -314,6 +340,8 @@ class AssignedTargetingOption extends \Google\Model
   protected $categoryDetailsDataType = '';
   protected $channelDetailsType = ChannelAssignedTargetingOptionDetails::class;
   protected $channelDetailsDataType = '';
+  protected $combinedAudienceDetailsType = CombinedAudienceAssignedTargetingOptionDetails::class;
+  protected $combinedAudienceDetailsDataType = '';
   protected $contentDurationDetailsType = ContentDurationAssignedTargetingOptionDetails::class;
   protected $contentDurationDetailsDataType = '';
   protected $contentGenreDetailsType = ContentGenreAssignedTargetingOptionDetails::class;
@@ -326,6 +354,8 @@ class AssignedTargetingOption extends \Google\Model
   protected $contentStreamTypeDetailsDataType = '';
   protected $contentThemeExclusionDetailsType = ContentThemeAssignedTargetingOptionDetails::class;
   protected $contentThemeExclusionDetailsDataType = '';
+  protected $customListDetailsType = CustomListAssignedTargetingOptionDetails::class;
+  protected $customListDetailsDataType = '';
   protected $dayAndTimeDetailsType = DayAndTimeAssignedTargetingOptionDetails::class;
   protected $dayAndTimeDetailsDataType = '';
   protected $deviceMakeModelDetailsType = DeviceMakeModelAssignedTargetingOptionDetails::class;
@@ -338,10 +368,14 @@ class AssignedTargetingOption extends \Google\Model
   protected $environmentDetailsDataType = '';
   protected $exchangeDetailsType = ExchangeAssignedTargetingOptionDetails::class;
   protected $exchangeDetailsDataType = '';
+  protected $firstPartyAndPartnerAudienceDetailsType = FirstPartyAndPartnerAudienceAssignedTargetingOptionDetails::class;
+  protected $firstPartyAndPartnerAudienceDetailsDataType = '';
   protected $genderDetailsType = GenderAssignedTargetingOptionDetails::class;
   protected $genderDetailsDataType = '';
   protected $geoRegionDetailsType = GeoRegionAssignedTargetingOptionDetails::class;
   protected $geoRegionDetailsDataType = '';
+  protected $googleAudienceDetailsType = GoogleAudienceAssignedTargetingOptionDetails::class;
+  protected $googleAudienceDetailsDataType = '';
   protected $householdIncomeDetailsType = HouseholdIncomeAssignedTargetingOptionDetails::class;
   protected $householdIncomeDetailsDataType = '';
   /**
@@ -358,6 +392,8 @@ class AssignedTargetingOption extends \Google\Model
   protected $keywordDetailsDataType = '';
   protected $languageDetailsType = LanguageAssignedTargetingOptionDetails::class;
   protected $languageDetailsDataType = '';
+  protected $lookalikeAudienceDetailsType = LookalikeAudienceAssignedTargetingOptionDetails::class;
+  protected $lookalikeAudienceDetailsDataType = '';
   /**
    * Output only. The resource name for this assigned targeting option.
    *
@@ -511,6 +547,23 @@ class AssignedTargetingOption extends \Google\Model
     return $this->assignedTargetingOptionIdAlias;
   }
   /**
+   * Auction package details. This field is populated when the targeting_type is
+   * `TARGETING_TYPE_AUCTION_PACKAGE`.
+   *
+   * @param AuctionPackageAssignedTargetingOptionDetails $auctionPackageDetails
+   */
+  public function setAuctionPackageDetails(AuctionPackageAssignedTargetingOptionDetails $auctionPackageDetails)
+  {
+    $this->auctionPackageDetails = $auctionPackageDetails;
+  }
+  /**
+   * @return AuctionPackageAssignedTargetingOptionDetails
+   */
+  public function getAuctionPackageDetails()
+  {
+    return $this->auctionPackageDetails;
+  }
+  /**
    * Audience targeting details. This field will be populated when the
    * targeting_type is `TARGETING_TYPE_AUDIENCE_GROUP`. You can only target one
    * audience group option per resource.
@@ -654,6 +707,23 @@ class AssignedTargetingOption extends \Google\Model
     return $this->channelDetails;
   }
   /**
+   * Combined audience details. This field will be populated when the
+   * targeting_type is `TARGETING_TYPE_COMBINED_AUDIENCE`.
+   *
+   * @param CombinedAudienceAssignedTargetingOptionDetails $combinedAudienceDetails
+   */
+  public function setCombinedAudienceDetails(CombinedAudienceAssignedTargetingOptionDetails $combinedAudienceDetails)
+  {
+    $this->combinedAudienceDetails = $combinedAudienceDetails;
+  }
+  /**
+   * @return CombinedAudienceAssignedTargetingOptionDetails
+   */
+  public function getCombinedAudienceDetails()
+  {
+    return $this->combinedAudienceDetails;
+  }
+  /**
    * Content duration details. This field will be populated when the
    * targeting_type is `TARGETING_TYPE_CONTENT_DURATION`.
    *
@@ -758,6 +828,23 @@ class AssignedTargetingOption extends \Google\Model
   public function getContentThemeExclusionDetails()
   {
     return $this->contentThemeExclusionDetails;
+  }
+  /**
+   * Custom list details. This field will be populated when the targeting_type
+   * is `TARGETING_TYPE_CUSTOM_LIST`.
+   *
+   * @param CustomListAssignedTargetingOptionDetails $customListDetails
+   */
+  public function setCustomListDetails(CustomListAssignedTargetingOptionDetails $customListDetails)
+  {
+    $this->customListDetails = $customListDetails;
+  }
+  /**
+   * @return CustomListAssignedTargetingOptionDetails
+   */
+  public function getCustomListDetails()
+  {
+    return $this->customListDetails;
   }
   /**
    * Day and time details. This field will be populated when the targeting_type
@@ -867,6 +954,23 @@ class AssignedTargetingOption extends \Google\Model
     return $this->exchangeDetails;
   }
   /**
+   * First party and partner audience details. This field will be populated when
+   * the targeting_type is `TARGETING_TYPE_FIRST_PARTY_AND_PARTNER_AUDIENCE`.
+   *
+   * @param FirstPartyAndPartnerAudienceAssignedTargetingOptionDetails $firstPartyAndPartnerAudienceDetails
+   */
+  public function setFirstPartyAndPartnerAudienceDetails(FirstPartyAndPartnerAudienceAssignedTargetingOptionDetails $firstPartyAndPartnerAudienceDetails)
+  {
+    $this->firstPartyAndPartnerAudienceDetails = $firstPartyAndPartnerAudienceDetails;
+  }
+  /**
+   * @return FirstPartyAndPartnerAudienceAssignedTargetingOptionDetails
+   */
+  public function getFirstPartyAndPartnerAudienceDetails()
+  {
+    return $this->firstPartyAndPartnerAudienceDetails;
+  }
+  /**
    * Gender details. This field will be populated when the targeting_type is
    * `TARGETING_TYPE_GENDER`.
    *
@@ -899,6 +1003,23 @@ class AssignedTargetingOption extends \Google\Model
   public function getGeoRegionDetails()
   {
     return $this->geoRegionDetails;
+  }
+  /**
+   * Google audience details. This field will be populated when the
+   * targeting_type is `TARGETING_TYPE_GOOGLE_AUDIENCE`.
+   *
+   * @param GoogleAudienceAssignedTargetingOptionDetails $googleAudienceDetails
+   */
+  public function setGoogleAudienceDetails(GoogleAudienceAssignedTargetingOptionDetails $googleAudienceDetails)
+  {
+    $this->googleAudienceDetails = $googleAudienceDetails;
+  }
+  /**
+   * @return GoogleAudienceAssignedTargetingOptionDetails
+   */
+  public function getGoogleAudienceDetails()
+  {
+    return $this->googleAudienceDetails;
   }
   /**
    * Household income details. This field will be populated when the
@@ -938,8 +1059,7 @@ class AssignedTargetingOption extends \Google\Model
   }
   /**
    * Inventory source details. This field will be populated when the
-   * targeting_type is `TARGETING_TYPE_INVENTORY_SOURCE` or
-   * `TARGETING_TYPE_INVENTORY_SOURCE_DEAL`.
+   * targeting_type is `TARGETING_TYPE_INVENTORY_SOURCE_DEAL`.
    *
    * @param InventorySourceAssignedTargetingOptionDetails $inventorySourceDetails
    */
@@ -1006,6 +1126,23 @@ class AssignedTargetingOption extends \Google\Model
   public function getLanguageDetails()
   {
     return $this->languageDetails;
+  }
+  /**
+   * Lookalike audience details. This field will be populated when the
+   * targeting_type is `TARGETING_TYPE_LOOKALIKE_AUDIENCE`.
+   *
+   * @param LookalikeAudienceAssignedTargetingOptionDetails $lookalikeAudienceDetails
+   */
+  public function setLookalikeAudienceDetails(LookalikeAudienceAssignedTargetingOptionDetails $lookalikeAudienceDetails)
+  {
+    $this->lookalikeAudienceDetails = $lookalikeAudienceDetails;
+  }
+  /**
+   * @return LookalikeAudienceAssignedTargetingOptionDetails
+   */
+  public function getLookalikeAudienceDetails()
+  {
+    return $this->lookalikeAudienceDetails;
   }
   /**
    * Output only. The resource name for this assigned targeting option.
@@ -1251,16 +1388,21 @@ class AssignedTargetingOption extends \Google\Model
    * TARGETING_TYPE_CARRIER_AND_ISP, TARGETING_TYPE_OPERATING_SYSTEM,
    * TARGETING_TYPE_DEVICE_MAKE_MODEL, TARGETING_TYPE_KEYWORD,
    * TARGETING_TYPE_NEGATIVE_KEYWORD_LIST, TARGETING_TYPE_VIEWABILITY,
-   * TARGETING_TYPE_CATEGORY, TARGETING_TYPE_INVENTORY_SOURCE,
-   * TARGETING_TYPE_LANGUAGE, TARGETING_TYPE_AUTHORIZED_SELLER_STATUS,
-   * TARGETING_TYPE_GEO_REGION, TARGETING_TYPE_INVENTORY_SOURCE_GROUP,
-   * TARGETING_TYPE_EXCHANGE, TARGETING_TYPE_SUB_EXCHANGE, TARGETING_TYPE_POI,
+   * TARGETING_TYPE_CATEGORY, TARGETING_TYPE_LANGUAGE,
+   * TARGETING_TYPE_AUTHORIZED_SELLER_STATUS, TARGETING_TYPE_GEO_REGION,
+   * TARGETING_TYPE_INVENTORY_SOURCE_GROUP, TARGETING_TYPE_EXCHANGE,
+   * TARGETING_TYPE_SUB_EXCHANGE, TARGETING_TYPE_POI,
    * TARGETING_TYPE_BUSINESS_CHAIN, TARGETING_TYPE_CONTENT_DURATION,
    * TARGETING_TYPE_CONTENT_STREAM_TYPE, TARGETING_TYPE_NATIVE_CONTENT_POSITION,
    * TARGETING_TYPE_OMID, TARGETING_TYPE_AUDIO_CONTENT_TYPE,
    * TARGETING_TYPE_CONTENT_GENRE, TARGETING_TYPE_YOUTUBE_VIDEO,
    * TARGETING_TYPE_YOUTUBE_CHANNEL, TARGETING_TYPE_SESSION_POSITION,
-   * TARGETING_TYPE_CONTENT_THEME_EXCLUSION, TARGETING_TYPE_YOUTUBE_CHANNEL_PACK
+   * TARGETING_TYPE_CONTENT_THEME_EXCLUSION, TARGETING_TYPE_LOOKALIKE_AUDIENCE,
+   * TARGETING_TYPE_GOOGLE_AUDIENCE, TARGETING_TYPE_CUSTOM_LIST,
+   * TARGETING_TYPE_COMBINED_AUDIENCE,
+   * TARGETING_TYPE_FIRST_PARTY_AND_PARTNER_AUDIENCE,
+   * TARGETING_TYPE_AUCTION_PACKAGE, TARGETING_TYPE_YOUTUBE_CHANNEL_PACK,
+   * TARGETING_TYPE_INVENTORY_SOURCE_DEAL
    *
    * @param self::TARGETING_TYPE_* $targetingType
    */

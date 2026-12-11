@@ -1,0 +1,116 @@
+<?php
+/*
+ * Copyright 2014 Google Inc.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License. You may obtain a copy of
+ * the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
+ */
+
+namespace Google\Service\DisplayVideo;
+
+class GoogleAudienceAssignedTargetingOptionDetails extends \Google\Model
+{
+  /**
+   * Default value when type is not specified or is unknown.
+   */
+  public const GOOGLE_AUDIENCE_TYPE_GOOGLE_AUDIENCE_TYPE_UNSPECIFIED = 'GOOGLE_AUDIENCE_TYPE_UNSPECIFIED';
+  /**
+   * Affinity type Google audience.
+   */
+  public const GOOGLE_AUDIENCE_TYPE_GOOGLE_AUDIENCE_TYPE_AFFINITY = 'GOOGLE_AUDIENCE_TYPE_AFFINITY';
+  /**
+   * In-Market type Google audience.
+   */
+  public const GOOGLE_AUDIENCE_TYPE_GOOGLE_AUDIENCE_TYPE_IN_MARKET = 'GOOGLE_AUDIENCE_TYPE_IN_MARKET';
+  /**
+   * Life-Event type Google audience.
+   */
+  public const GOOGLE_AUDIENCE_TYPE_GOOGLE_AUDIENCE_TYPE_LIFE_EVENT = 'GOOGLE_AUDIENCE_TYPE_LIFE_EVENT';
+  /**
+   * Extended-Demographic type Google audience.
+   */
+  public const GOOGLE_AUDIENCE_TYPE_GOOGLE_AUDIENCE_TYPE_EXTENDED_DEMOGRAPHIC = 'GOOGLE_AUDIENCE_TYPE_EXTENDED_DEMOGRAPHIC';
+  /**
+   * Required. Id of the Google audience.
+   *
+   * @var string
+   */
+  public $googleAudienceId;
+  /**
+   * Required. The type of the Google audience.
+   *
+   * @var string
+   */
+  public $googleAudienceType;
+  /**
+   * Optional. Indicates if this option is being negatively targeted.
+   *
+   * @var bool
+   */
+  public $negative;
+
+  /**
+   * Required. Id of the Google audience.
+   *
+   * @param string $googleAudienceId
+   */
+  public function setGoogleAudienceId($googleAudienceId)
+  {
+    $this->googleAudienceId = $googleAudienceId;
+  }
+  /**
+   * @return string
+   */
+  public function getGoogleAudienceId()
+  {
+    return $this->googleAudienceId;
+  }
+  /**
+   * Required. The type of the Google audience.
+   *
+   * Accepted values: GOOGLE_AUDIENCE_TYPE_UNSPECIFIED,
+   * GOOGLE_AUDIENCE_TYPE_AFFINITY, GOOGLE_AUDIENCE_TYPE_IN_MARKET,
+   * GOOGLE_AUDIENCE_TYPE_LIFE_EVENT, GOOGLE_AUDIENCE_TYPE_EXTENDED_DEMOGRAPHIC
+   *
+   * @param self::GOOGLE_AUDIENCE_TYPE_* $googleAudienceType
+   */
+  public function setGoogleAudienceType($googleAudienceType)
+  {
+    $this->googleAudienceType = $googleAudienceType;
+  }
+  /**
+   * @return self::GOOGLE_AUDIENCE_TYPE_*
+   */
+  public function getGoogleAudienceType()
+  {
+    return $this->googleAudienceType;
+  }
+  /**
+   * Optional. Indicates if this option is being negatively targeted.
+   *
+   * @param bool $negative
+   */
+  public function setNegative($negative)
+  {
+    $this->negative = $negative;
+  }
+  /**
+   * @return bool
+   */
+  public function getNegative()
+  {
+    return $this->negative;
+  }
+}
+
+// Adding a class alias for backwards compatibility with the previous class name.
+class_alias(GoogleAudienceAssignedTargetingOptionDetails::class, 'Google_Service_DisplayVideo_GoogleAudienceAssignedTargetingOptionDetails');

@@ -29,6 +29,10 @@ class DoubleVerifyFraudInvalidTraffic extends \Google\Model
    */
   public const AVOIDED_FRAUD_OPTION_AD_IMPRESSION_FRAUD_100 = 'AD_IMPRESSION_FRAUD_100';
   /**
+   * 75% or Higher Fraud & IVT.
+   */
+  public const AVOIDED_FRAUD_OPTION_AD_IMPRESSION_FRAUD_75 = 'AD_IMPRESSION_FRAUD_75';
+  /**
    * 50% or Higher Fraud & IVT.
    */
   public const AVOIDED_FRAUD_OPTION_AD_IMPRESSION_FRAUD_50 = 'AD_IMPRESSION_FRAUD_50';
@@ -89,9 +93,9 @@ class DoubleVerifyFraudInvalidTraffic extends \Google\Model
    * Avoid Sites and Apps with historical Fraud & IVT.
    *
    * Accepted values: FRAUD_UNSPECIFIED, AD_IMPRESSION_FRAUD_100,
-   * AD_IMPRESSION_FRAUD_50, AD_IMPRESSION_FRAUD_25, AD_IMPRESSION_FRAUD_10,
-   * AD_IMPRESSION_FRAUD_8, AD_IMPRESSION_FRAUD_6, AD_IMPRESSION_FRAUD_4,
-   * AD_IMPRESSION_FRAUD_2
+   * AD_IMPRESSION_FRAUD_75, AD_IMPRESSION_FRAUD_50, AD_IMPRESSION_FRAUD_25,
+   * AD_IMPRESSION_FRAUD_10, AD_IMPRESSION_FRAUD_8, AD_IMPRESSION_FRAUD_6,
+   * AD_IMPRESSION_FRAUD_4, AD_IMPRESSION_FRAUD_2
    *
    * @param self::AVOIDED_FRAUD_OPTION_* $avoidedFraudOption
    */

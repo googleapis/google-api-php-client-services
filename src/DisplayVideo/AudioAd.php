@@ -39,6 +39,12 @@ class AudioAd extends \Google\Model
    * @var string
    */
   public $trackingUrl;
+  /**
+   * Optional. The tracking URL specified by the user manually.
+   *
+   * @var string
+   */
+  public $userSpecifiedTrackingUrl;
   protected $videoType = YoutubeVideoDetails::class;
   protected $videoDataType = '';
 
@@ -91,6 +97,22 @@ class AudioAd extends \Google\Model
   public function getTrackingUrl()
   {
     return $this->trackingUrl;
+  }
+  /**
+   * Optional. The tracking URL specified by the user manually.
+   *
+   * @param string $userSpecifiedTrackingUrl
+   */
+  public function setUserSpecifiedTrackingUrl($userSpecifiedTrackingUrl)
+  {
+    $this->userSpecifiedTrackingUrl = $userSpecifiedTrackingUrl;
+  }
+  /**
+   * @return string
+   */
+  public function getUserSpecifiedTrackingUrl()
+  {
+    return $this->userSpecifiedTrackingUrl;
   }
   /**
    * The YouTube video of the ad.

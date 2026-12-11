@@ -57,6 +57,10 @@ class InsertionOrder extends \Google\Collection
    */
   public const INSERTION_ORDER_TYPE_OVER_THE_TOP = 'OVER_THE_TOP';
   /**
+   * Out-of-home.
+   */
+  public const INSERTION_ORDER_TYPE_OUT_OF_HOME = 'OUT_OF_HOME';
+  /**
    * Type value is not specified or is unknown in this version.
    */
   public const OPTIMIZATION_OBJECTIVE_OPTIMIZATION_OBJECTIVE_UNSPECIFIED = 'OPTIMIZATION_OBJECTIVE_UNSPECIFIED';
@@ -171,7 +175,7 @@ class InsertionOrder extends \Google\Collection
    */
   public $name;
   /**
-   * Optional. Required. The optimization objective of the insertion order.
+   * Required. The optimization objective of the insertion order.
    *
    * @var string
    */
@@ -346,7 +350,8 @@ class InsertionOrder extends \Google\Collection
    * Optional. The type of insertion order. If this field is unspecified in
    * creation, the value defaults to `RTB`.
    *
-   * Accepted values: INSERTION_ORDER_TYPE_UNSPECIFIED, RTB, OVER_THE_TOP
+   * Accepted values: INSERTION_ORDER_TYPE_UNSPECIFIED, RTB, OVER_THE_TOP,
+   * OUT_OF_HOME
    *
    * @param self::INSERTION_ORDER_TYPE_* $insertionOrderType
    */
@@ -412,7 +417,7 @@ class InsertionOrder extends \Google\Collection
     return $this->name;
   }
   /**
-   * Optional. Required. The optimization objective of the insertion order.
+   * Required. The optimization objective of the insertion order.
    *
    * Accepted values: OPTIMIZATION_OBJECTIVE_UNSPECIFIED, CONVERSION, CLICK,
    * BRAND_AWARENESS, CUSTOM, NO_OBJECTIVE

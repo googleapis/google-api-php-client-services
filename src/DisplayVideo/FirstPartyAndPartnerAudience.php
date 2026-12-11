@@ -143,8 +143,6 @@ class FirstPartyAndPartnerAudience extends \Google\Model
    * @var string
    */
   public $audienceType;
-  protected $contactInfoListType = ContactInfoList::class;
-  protected $contactInfoListDataType = '';
   /**
    * Optional. The user-provided description of the audience. Only applicable to
    * first party audiences.
@@ -230,8 +228,6 @@ class FirstPartyAndPartnerAudience extends \Google\Model
    * @var string
    */
   public $membershipDurationDays;
-  protected $mobileDeviceIdListType = MobileDeviceIdList::class;
-  protected $mobileDeviceIdListDataType = '';
   /**
    * Output only. The resource name of the first party and partner audience.
    *
@@ -324,23 +320,6 @@ class FirstPartyAndPartnerAudience extends \Google\Model
   public function getAudienceType()
   {
     return $this->audienceType;
-  }
-  /**
-   * Input only. A list of contact information to define the initial audience
-   * members. Only applicable to audience_type `CUSTOMER_MATCH_CONTACT_INFO`
-   *
-   * @param ContactInfoList $contactInfoList
-   */
-  public function setContactInfoList(ContactInfoList $contactInfoList)
-  {
-    $this->contactInfoList = $contactInfoList;
-  }
-  /**
-   * @return ContactInfoList
-   */
-  public function getContactInfoList()
-  {
-    return $this->contactInfoList;
   }
   /**
    * Optional. The user-provided description of the audience. Only applicable to
@@ -529,23 +508,6 @@ class FirstPartyAndPartnerAudience extends \Google\Model
   public function getMembershipDurationDays()
   {
     return $this->membershipDurationDays;
-  }
-  /**
-   * Input only. A list of mobile device IDs to define the initial audience
-   * members. Only applicable to audience_type `CUSTOMER_MATCH_DEVICE_ID`
-   *
-   * @param MobileDeviceIdList $mobileDeviceIdList
-   */
-  public function setMobileDeviceIdList(MobileDeviceIdList $mobileDeviceIdList)
-  {
-    $this->mobileDeviceIdList = $mobileDeviceIdList;
-  }
-  /**
-   * @return MobileDeviceIdList
-   */
-  public function getMobileDeviceIdList()
-  {
-    return $this->mobileDeviceIdList;
   }
   /**
    * Output only. The resource name of the first party and partner audience.

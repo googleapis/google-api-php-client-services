@@ -20,6 +20,8 @@ namespace Google\Service\DisplayVideo;
 class GenerateReachForecastRequest extends \Google\Collection
 {
   protected $collection_key = 'plannedProducts';
+  protected $additionalApplicationInfoType = AdditionalApplicationInfo::class;
+  protected $additionalApplicationInfoDataType = '';
   protected $campaignDurationType = CampaignDuration::class;
   protected $campaignDurationDataType = '';
   /**
@@ -43,6 +45,23 @@ class GenerateReachForecastRequest extends \Google\Collection
   protected $targetingType = Targeting::class;
   protected $targetingDataType = '';
 
+  /**
+   * Optional. Information on the identity of the application/tool sending the
+   * request.
+   *
+   * @param AdditionalApplicationInfo $additionalApplicationInfo
+   */
+  public function setAdditionalApplicationInfo(AdditionalApplicationInfo $additionalApplicationInfo)
+  {
+    $this->additionalApplicationInfo = $additionalApplicationInfo;
+  }
+  /**
+   * @return AdditionalApplicationInfo
+   */
+  public function getAdditionalApplicationInfo()
+  {
+    return $this->additionalApplicationInfo;
+  }
   /**
    * Required. The duration of the planned campaign.
    *
