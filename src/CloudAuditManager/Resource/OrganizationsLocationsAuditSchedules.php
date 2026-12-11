@@ -31,13 +31,14 @@ use Google\Service\CloudAuditManager\ListAuditSchedulesResponse;
 class OrganizationsLocationsAuditSchedules extends \Google\Service\Resource
 {
   /**
-   * Creates a new audit schedule in a given project and location.
-   * (auditSchedules.create)
+   * Creates a new audit schedule in a given location for an organization, folder,
+   * or project. (auditSchedules.create)
    *
-   * @param string $parent Required. Project or folder that this audit schedule is
-   * for, in one of the following formats: *
+   * @param string $parent Required. Project, folder, or organization that this
+   * audit schedule is for, in one of the following formats: *
    * `projects/{project}/locations/{location}` *
-   * `folders/{folder}/locations/{location}`
+   * `folders/{folder}/locations/{location}` *
+   * `organizations/{organization}/locations/{location}`
    * @param AuditSchedule $postBody
    * @param array $optParams Optional parameters.
    *
@@ -82,8 +83,8 @@ class OrganizationsLocationsAuditSchedules extends \Google\Service\Resource
     return $this->call('get', [$params], AuditSchedule::class);
   }
   /**
-   * Lists audit schedules in a given project and location.
-   * (auditSchedules.listOrganizationsLocationsAuditSchedules)
+   * Lists audit schedules in a given location for an organization, folder, or
+   * project. (auditSchedules.listOrganizationsLocationsAuditSchedules)
    *
    * @param string $parent Required. Parent for the audit schedule, in one of the
    * following formats: * `projects/{project}/locations/{location}` *
