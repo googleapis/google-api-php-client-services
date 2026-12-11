@@ -72,9 +72,9 @@ class Automation extends \Google\Collection
    */
   public $labels;
   /**
-   * Output only. Name of the `Automation`. Format is `projects/{project}/locati
-   * ons/{location}/deliveryPipelines/{delivery_pipeline}/automations/{automatio
-   * n}`.
+   * Identifier. Name of the `Automation`. Format is `projects/{project}/locatio
+   * ns/{location}/deliveryPipelines/{delivery_pipeline}/automations/{automation
+   * }`.
    *
    * @var string
    */
@@ -211,9 +211,9 @@ class Automation extends \Google\Collection
     return $this->labels;
   }
   /**
-   * Output only. Name of the `Automation`. Format is `projects/{project}/locati
-   * ons/{location}/deliveryPipelines/{delivery_pipeline}/automations/{automatio
-   * n}`.
+   * Identifier. Name of the `Automation`. Format is `projects/{project}/locatio
+   * ns/{location}/deliveryPipelines/{delivery_pipeline}/automations/{automation
+   * }`.
    *
    * @param string $name
    */
