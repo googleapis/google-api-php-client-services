@@ -59,6 +59,8 @@ class RelevanceAnalysis extends \Google\Model
   public $confidence;
   protected $evidenceType = Evidence::class;
   protected $evidenceDataType = '';
+  protected $profileMatchType = ProfileMatch::class;
+  protected $profileMatchDataType = '';
   /**
    * Human-readable explanation from the matcher, detailing why a particular
    * result is considered relevant or not relevant.
@@ -113,6 +115,22 @@ class RelevanceAnalysis extends \Google\Model
   public function getEvidence()
   {
     return $this->evidence;
+  }
+  /**
+   * Verified organization profile match.
+   *
+   * @param ProfileMatch $profileMatch
+   */
+  public function setProfileMatch(ProfileMatch $profileMatch)
+  {
+    $this->profileMatch = $profileMatch;
+  }
+  /**
+   * @return ProfileMatch
+   */
+  public function getProfileMatch()
+  {
+    return $this->profileMatch;
   }
   /**
    * Human-readable explanation from the matcher, detailing why a particular
