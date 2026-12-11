@@ -17,8 +17,6 @@
 
 namespace Google\Service\DisplayVideo\Resource;
 
-use Google\Service\DisplayVideo\EditCustomerMatchMembersRequest;
-use Google\Service\DisplayVideo\EditCustomerMatchMembersResponse;
 use Google\Service\DisplayVideo\FirstPartyAndPartnerAudience;
 use Google\Service\DisplayVideo\ListFirstPartyAndPartnerAudiencesResponse;
 
@@ -32,44 +30,6 @@ use Google\Service\DisplayVideo\ListFirstPartyAndPartnerAudiencesResponse;
  */
 class FirstPartyAndPartnerAudiences extends \Google\Service\Resource
 {
-  /**
-   * Creates a FirstPartyAndPartnerAudience. Only supported for the following
-   * audience_type: * `CUSTOMER_MATCH_CONTACT_INFO` * `CUSTOMER_MATCH_DEVICE_ID`
-   * (firstPartyAndPartnerAudiences.create)
-   *
-   * @param FirstPartyAndPartnerAudience $postBody
-   * @param array $optParams Optional parameters.
-   *
-   * @opt_param string advertiserId Required. The ID of the advertiser under whom
-   * the FirstPartyAndPartnerAudience will be created.
-   * @return FirstPartyAndPartnerAudience
-   * @throws \Google\Service\Exception
-   */
-  public function create(FirstPartyAndPartnerAudience $postBody, $optParams = [])
-  {
-    $params = ['postBody' => $postBody];
-    $params = array_merge($params, $optParams);
-    return $this->call('create', [$params], FirstPartyAndPartnerAudience::class);
-  }
-  /**
-   * Updates the member list of a Customer Match audience. Only supported for the
-   * following audience_type: * `CUSTOMER_MATCH_CONTACT_INFO` *
-   * `CUSTOMER_MATCH_DEVICE_ID`
-   * (firstPartyAndPartnerAudiences.editCustomerMatchMembers)
-   *
-   * @param string $firstPartyAndPartnerAudienceId Required. The ID of the
-   * Customer Match FirstPartyAndPartnerAudience whose members will be edited.
-   * @param EditCustomerMatchMembersRequest $postBody
-   * @param array $optParams Optional parameters.
-   * @return EditCustomerMatchMembersResponse
-   * @throws \Google\Service\Exception
-   */
-  public function editCustomerMatchMembers($firstPartyAndPartnerAudienceId, EditCustomerMatchMembersRequest $postBody, $optParams = [])
-  {
-    $params = ['firstPartyAndPartnerAudienceId' => $firstPartyAndPartnerAudienceId, 'postBody' => $postBody];
-    $params = array_merge($params, $optParams);
-    return $this->call('editCustomerMatchMembers', [$params], EditCustomerMatchMembersResponse::class);
-  }
   /**
    * Gets a first party or partner audience. (firstPartyAndPartnerAudiences.get)
    *
@@ -129,30 +89,6 @@ class FirstPartyAndPartnerAudiences extends \Google\Service\Resource
     $params = [];
     $params = array_merge($params, $optParams);
     return $this->call('list', [$params], ListFirstPartyAndPartnerAudiencesResponse::class);
-  }
-  /**
-   * Updates an existing FirstPartyAndPartnerAudience. Only supported for the
-   * following audience_type: * `CUSTOMER_MATCH_CONTACT_INFO` *
-   * `CUSTOMER_MATCH_DEVICE_ID` (firstPartyAndPartnerAudiences.patch)
-   *
-   * @param string $firstPartyAndPartnerAudienceId Identifier. The unique ID of
-   * the first party and partner audience. Assigned by the system.
-   * @param FirstPartyAndPartnerAudience $postBody
-   * @param array $optParams Optional parameters.
-   *
-   * @opt_param string advertiserId Required. The ID of the owner advertiser of
-   * the updated FirstPartyAndPartnerAudience.
-   * @opt_param string updateMask Required. The mask to control which fields to
-   * update. Updates are only supported for the following fields: * `displayName`
-   * * `description` * `membershipDurationDays`
-   * @return FirstPartyAndPartnerAudience
-   * @throws \Google\Service\Exception
-   */
-  public function patch($firstPartyAndPartnerAudienceId, FirstPartyAndPartnerAudience $postBody, $optParams = [])
-  {
-    $params = ['firstPartyAndPartnerAudienceId' => $firstPartyAndPartnerAudienceId, 'postBody' => $postBody];
-    $params = array_merge($params, $optParams);
-    return $this->call('patch', [$params], FirstPartyAndPartnerAudience::class);
   }
 }
 

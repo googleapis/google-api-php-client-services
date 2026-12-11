@@ -32,6 +32,8 @@ class AudienceGroupAssignedTargetingOptionDetails extends \Google\Collection
   protected $includedFirstPartyAndPartnerAudienceGroupsDataType = 'array';
   protected $includedGoogleAudienceGroupType = GoogleAudienceGroup::class;
   protected $includedGoogleAudienceGroupDataType = '';
+  protected $includedLookalikeAudienceGroupType = LookalikeAudienceGroup::class;
+  protected $includedLookalikeAudienceGroupDataType = '';
 
   /**
    * Optional. The first party and partner audience ids and recencies of the
@@ -144,6 +146,23 @@ class AudienceGroupAssignedTargetingOptionDetails extends \Google\Collection
   public function getIncludedGoogleAudienceGroup()
   {
     return $this->includedGoogleAudienceGroup;
+  }
+  /**
+   * Optional. The lookalike audience group ids of the included lookalike
+   * audience group. Contains lookalike audience group ids only.
+   *
+   * @param LookalikeAudienceGroup $includedLookalikeAudienceGroup
+   */
+  public function setIncludedLookalikeAudienceGroup(LookalikeAudienceGroup $includedLookalikeAudienceGroup)
+  {
+    $this->includedLookalikeAudienceGroup = $includedLookalikeAudienceGroup;
+  }
+  /**
+   * @return LookalikeAudienceGroup
+   */
+  public function getIncludedLookalikeAudienceGroup()
+  {
+    return $this->includedLookalikeAudienceGroup;
   }
 }
 

@@ -61,7 +61,7 @@ class YoutubeAndPartnersSettings extends \Google\Collection
    * suggestiveness.
    */
   public const EFFECTIVE_CONTENT_CATEGORY_YOUTUBE_AND_PARTNERS_CONTENT_CATEGORY_LIMITED = 'YOUTUBE_AND_PARTNERS_CONTENT_CATEGORY_LIMITED';
-  protected $collection_key = 'relatedVideoIds';
+  protected $collection_key = 'relatedVideos';
   /**
    * Output only. The kind of content on which the YouTube and Partners ads will
    * be shown. *Warning*: This field will be removed in the near future. Use
@@ -95,13 +95,8 @@ class YoutubeAndPartnersSettings extends \Google\Collection
    * @var string
    */
   public $linkedMerchantId;
-  /**
-   * Optional. The IDs of the videos appear below the primary video ad when the
-   * ad is playing in the YouTube app on mobile devices.
-   *
-   * @var string[]
-   */
-  public $relatedVideoIds;
+  protected $relatedVideosType = RelatedVideo::class;
+  protected $relatedVideosDataType = 'array';
   protected $targetFrequencyType = TargetFrequency::class;
   protected $targetFrequencyDataType = '';
   protected $thirdPartyMeasurementConfigsType = ThirdPartyMeasurementConfigs::class;
@@ -212,21 +207,22 @@ class YoutubeAndPartnersSettings extends \Google\Collection
     return $this->linkedMerchantId;
   }
   /**
-   * Optional. The IDs of the videos appear below the primary video ad when the
-   * ad is playing in the YouTube app on mobile devices.
+   * Optional. The related videos for the line item. These videos will appear
+   * below the primary video ad when playing in the YouTube app on mobile
+   * devices.
    *
-   * @param string[] $relatedVideoIds
+   * @param RelatedVideo[] $relatedVideos
    */
-  public function setRelatedVideoIds($relatedVideoIds)
+  public function setRelatedVideos($relatedVideos)
   {
-    $this->relatedVideoIds = $relatedVideoIds;
+    $this->relatedVideos = $relatedVideos;
   }
   /**
-   * @return string[]
+   * @return RelatedVideo[]
    */
-  public function getRelatedVideoIds()
+  public function getRelatedVideos()
   {
-    return $this->relatedVideoIds;
+    return $this->relatedVideos;
   }
   /**
    * Optional. The average number of times you want ads from this line item to

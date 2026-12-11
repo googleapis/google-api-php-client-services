@@ -17,7 +17,7 @@
 
 namespace Google\Service\DisplayVideo;
 
-class AdGroup extends \Google\Model
+class AdGroup extends \Google\Collection
 {
   /**
    * Format value is not specified or is unknown in this version.
@@ -62,6 +62,14 @@ class AdGroup extends \Google\Model
    */
   public const AD_GROUP_FORMAT_AD_GROUP_FORMAT_DEMAND_GEN = 'AD_GROUP_FORMAT_DEMAND_GEN';
   /**
+   * Not specified or unknown. Defaults to regular ad source.
+   */
+  public const AD_SOURCE_AD_SOURCE_UNSPECIFIED = 'AD_SOURCE_UNSPECIFIED';
+  /**
+   * Sourced from a DV360 Creative.
+   */
+  public const AD_SOURCE_AD_SOURCE_DV360_CREATIVE = 'AD_SOURCE_DV360_CREATIVE';
+  /**
    * Default value when status is not specified or is unknown in this version.
    */
   public const ENTITY_STATUS_ENTITY_STATUS_UNSPECIFIED = 'ENTITY_STATUS_UNSPECIFIED';
@@ -86,6 +94,7 @@ class AdGroup extends \Google\Model
    * The entity is scheduled for deletion.
    */
   public const ENTITY_STATUS_ENTITY_STATUS_SCHEDULED_FOR_DELETION = 'ENTITY_STATUS_SCHEDULED_FOR_DELETION';
+  protected $collection_key = 'creativeAssignments';
   /**
    * Required. Immutable. The format of the ads in the ad group.
    *
@@ -101,6 +110,13 @@ class AdGroup extends \Google\Model
   protected $adGroupInventoryControlType = AdGroupInventoryControl::class;
   protected $adGroupInventoryControlDataType = '';
   /**
+   * Optional. The source of the ads under this ad group. This field is only
+   * used when ads are generated automatically from a given source.
+   *
+   * @var string
+   */
+  public $adSource;
+  /**
    * Output only. The unique ID of the advertiser the ad group belongs to.
    *
    * @var string
@@ -108,6 +124,8 @@ class AdGroup extends \Google\Model
   public $advertiserId;
   protected $bidStrategyType = BiddingStrategy::class;
   protected $bidStrategyDataType = '';
+  protected $creativeAssignmentsType = CreativeAssignment::class;
+  protected $creativeAssignmentsDataType = 'array';
   /**
    * Required. The display name of the ad group. Must be UTF-8 encoded with a
    * maximum size of 255 bytes.
@@ -198,6 +216,25 @@ class AdGroup extends \Google\Model
     return $this->adGroupInventoryControl;
   }
   /**
+   * Optional. The source of the ads under this ad group. This field is only
+   * used when ads are generated automatically from a given source.
+   *
+   * Accepted values: AD_SOURCE_UNSPECIFIED, AD_SOURCE_DV360_CREATIVE
+   *
+   * @param self::AD_SOURCE_* $adSource
+   */
+  public function setAdSource($adSource)
+  {
+    $this->adSource = $adSource;
+  }
+  /**
+   * @return self::AD_SOURCE_*
+   */
+  public function getAdSource()
+  {
+    return $this->adSource;
+  }
+  /**
    * Output only. The unique ID of the advertiser the ad group belongs to.
    *
    * @param string $advertiserId
@@ -230,6 +267,23 @@ class AdGroup extends \Google\Model
   public function getBidStrategy()
   {
     return $this->bidStrategy;
+  }
+  /**
+   * Optional. The creatives used to generate ads under the ad group. This field
+   * can only be assigned if ad_source is `AD_SOURCE_DV360_CREATIVE`.
+   *
+   * @param CreativeAssignment[] $creativeAssignments
+   */
+  public function setCreativeAssignments($creativeAssignments)
+  {
+    $this->creativeAssignments = $creativeAssignments;
+  }
+  /**
+   * @return CreativeAssignment[]
+   */
+  public function getCreativeAssignments()
+  {
+    return $this->creativeAssignments;
   }
   /**
    * Required. The display name of the ad group. Must be UTF-8 encoded with a

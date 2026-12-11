@@ -32,7 +32,8 @@ use Google\Service\DisplayVideo\ListAdGroupAdsResponse;
 class AdvertisersAdGroupAds extends \Google\Service\Resource
 {
   /**
-   * Creates an ad group ad. (adGroupAds.create)
+   * Creates an ad group ad. This method is only supported for Demand Gen and
+   * video performance ads. (adGroupAds.create)
    *
    * @param string $advertiserId Output only. The unique ID of the advertiser the
    * ad belongs to.
@@ -48,7 +49,8 @@ class AdvertisersAdGroupAds extends \Google\Service\Resource
     return $this->call('create', [$params], AdGroupAd::class);
   }
   /**
-   * Deletes an ad group ad. (adGroupAds.delete)
+   * Deletes an ad group ad. This method is only supported for Demand Gen and
+   * video performance ads. (adGroupAds.delete)
    *
    * @param string $advertiserId Required. The ID of the advertiser the ad belongs
    * to.
@@ -121,7 +123,8 @@ class AdvertisersAdGroupAds extends \Google\Service\Resource
     return $this->call('list', [$params], ListAdGroupAdsResponse::class);
   }
   /**
-   * Updates an ad group ad. (adGroupAds.patch)
+   * Updates an ad group ad. This method is only supported for Demand Gen and
+   * video performance ads. (adGroupAds.patch)
    *
    * @param string $advertiserId Output only. The unique ID of the advertiser the
    * ad belongs to.

@@ -71,6 +71,14 @@ class AdGroupAd extends \Google\Collection
   protected $audioAdDataType = '';
   protected $bumperAdType = BumperAd::class;
   protected $bumperAdDataType = '';
+  /**
+   * Optional. Indicates if the ad contains altered or synthetic media. Should
+   * only be set for ads made by verified election advertisers. Only valid for
+   * YouTube ads.
+   *
+   * @var bool
+   */
+  public $containsSyntheticMedia;
   protected $dcmTrackingInfoType = DcmTrackingInfo::class;
   protected $dcmTrackingInfoDataType = '';
   protected $demandGenCarouselAdType = DemandGenCarouselAd::class;
@@ -108,6 +116,14 @@ class AdGroupAd extends \Google\Collection
   public $name;
   protected $nonSkippableAdType = NonSkippableAd::class;
   protected $nonSkippableAdDataType = '';
+  /**
+   * Output only. The ID of the Display & Video 360 creative used to generate
+   * this ad. This field will only be populated for ads generated from creatives
+   * assigned to the parent ad group.
+   *
+   * @var string
+   */
+  public $parentCreativeId;
   protected $videoDiscoverAdType = VideoDiscoveryAd::class;
   protected $videoDiscoverAdDataType = '';
   protected $videoPerformanceAdType = VideoPerformanceAd::class;
@@ -228,6 +244,24 @@ class AdGroupAd extends \Google\Collection
   public function getBumperAd()
   {
     return $this->bumperAd;
+  }
+  /**
+   * Optional. Indicates if the ad contains altered or synthetic media. Should
+   * only be set for ads made by verified election advertisers. Only valid for
+   * YouTube ads.
+   *
+   * @param bool $containsSyntheticMedia
+   */
+  public function setContainsSyntheticMedia($containsSyntheticMedia)
+  {
+    $this->containsSyntheticMedia = $containsSyntheticMedia;
+  }
+  /**
+   * @return bool
+   */
+  public function getContainsSyntheticMedia()
+  {
+    return $this->containsSyntheticMedia;
   }
   /**
    * Optional. The DCM tracking ad info. To remove the DCM tracking ad info,
@@ -437,6 +471,24 @@ class AdGroupAd extends \Google\Collection
     return $this->nonSkippableAd;
   }
   /**
+   * Output only. The ID of the Display & Video 360 creative used to generate
+   * this ad. This field will only be populated for ads generated from creatives
+   * assigned to the parent ad group.
+   *
+   * @param string $parentCreativeId
+   */
+  public function setParentCreativeId($parentCreativeId)
+  {
+    $this->parentCreativeId = $parentCreativeId;
+  }
+  /**
+   * @return string
+   */
+  public function getParentCreativeId()
+  {
+    return $this->parentCreativeId;
+  }
+  /**
    * Output only. Details of an [ad promoting a
    * video](//support.google.com/displayvideo/answer/6274216) that shows in
    * places of discovery.
@@ -455,9 +507,9 @@ class AdGroupAd extends \Google\Collection
     return $this->videoDiscoverAd;
   }
   /**
-   * Optional. Details of an [ad used in a video action
-   * campaign](//support.google.com/google-ads/answer/10147229) to drive actions
-   * to the business, service or product.
+   * Optional. Details of a YouTube ad that can be served across various
+   * formats, such as in-stream (bumper, skippable, non-skippable), Shorts, and
+   * in-feed.
    *
    * @param VideoPerformanceAd $videoPerformanceAd
    */
