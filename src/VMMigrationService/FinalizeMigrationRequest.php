@@ -19,6 +19,29 @@ namespace Google\Service\VMMigrationService;
 
 class FinalizeMigrationRequest extends \Google\Model
 {
+  /**
+   * Required. The name of the MigratingVm.
+   *
+   * @var string
+   */
+  public $migratingVm;
+
+  /**
+   * Required. The name of the MigratingVm.
+   *
+   * @param string $migratingVm
+   */
+  public function setMigratingVm($migratingVm)
+  {
+    $this->migratingVm = $migratingVm;
+  }
+  /**
+   * @return string
+   */
+  public function getMigratingVm()
+  {
+    return $this->migratingVm;
+  }
 }
 
 // Adding a class alias for backwards compatibility with the previous class name.

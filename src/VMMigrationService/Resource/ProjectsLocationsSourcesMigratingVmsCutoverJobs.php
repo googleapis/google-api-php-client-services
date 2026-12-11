@@ -17,6 +17,7 @@
 
 namespace Google\Service\VMMigrationService\Resource;
 
+use Google\Service\VMMigrationService\BatchCreateCutoverJobsRequest;
 use Google\Service\VMMigrationService\CancelCutoverJobRequest;
 use Google\Service\VMMigrationService\CutoverJob;
 use Google\Service\VMMigrationService\ListCutoverJobsResponse;
@@ -32,6 +33,28 @@ use Google\Service\VMMigrationService\Operation;
  */
 class ProjectsLocationsSourcesMigratingVmsCutoverJobs extends \Google\Service\Resource
 {
+  /**
+   * Initiates CutoverJobs for a batch of MigratingVms. (cutoverJobs.batchCreate)
+   *
+   * @param string $parent Required. The parent resource shared by all CutoverJobs
+   * being created. Format: `projects/{project}/locations/{location}/sources/{sour
+   * ce}/migratingVms/{migrating_vm}` The `source` and `migrating_vm` segments may
+   * be the wildcard `-` to create CutoverJobs across multiple sources or
+   * MigratingVms in the same project and location. If no wildcard is used, the
+   * `parent` field in each child request can either be empty or match this field.
+   * If `-` is used, each child request must specify a concrete `parent` matching
+   * all non-wildcard segments of this field.
+   * @param BatchCreateCutoverJobsRequest $postBody
+   * @param array $optParams Optional parameters.
+   * @return Operation
+   * @throws \Google\Service\Exception
+   */
+  public function batchCreate($parent, BatchCreateCutoverJobsRequest $postBody, $optParams = [])
+  {
+    $params = ['parent' => $parent, 'postBody' => $postBody];
+    $params = array_merge($params, $optParams);
+    return $this->call('batchCreate', [$params], Operation::class);
+  }
   /**
    * Initiates the cancellation of a running cutover job. (cutoverJobs.cancel)
    *
