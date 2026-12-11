@@ -149,9 +149,9 @@ class ProjectsLocationsDeliveryPipelinesAutomations extends \Google\Service\Reso
   /**
    * Updates the parameters of a single Automation resource. (automations.patch)
    *
-   * @param string $name Output only. Name of the `Automation`. Format is `project
-   * s/{project}/locations/{location}/deliveryPipelines/{delivery_pipeline}/automa
-   * tions/{automation}`.
+   * @param string $name Identifier. Name of the `Automation`. Format is `projects
+   * /{project}/locations/{location}/deliveryPipelines/{delivery_pipeline}/automat
+   * ions/{automation}`.
    * @param Automation $postBody
    * @param array $optParams Optional parameters.
    *
