@@ -17,6 +17,9 @@
 
 namespace Google\Service\VMMigrationService\Resource;
 
+use Google\Service\VMMigrationService\BatchCreateMigratingVmsRequest;
+use Google\Service\VMMigrationService\BatchFinalizeMigrationsRequest;
+use Google\Service\VMMigrationService\BatchStartMigrationsRequest;
 use Google\Service\VMMigrationService\ExtendMigrationRequest;
 use Google\Service\VMMigrationService\FinalizeMigrationRequest;
 use Google\Service\VMMigrationService\ListMigratingVmsResponse;
@@ -36,6 +39,72 @@ use Google\Service\VMMigrationService\StartMigrationRequest;
  */
 class ProjectsLocationsSourcesMigratingVms extends \Google\Service\Resource
 {
+  /**
+   * Creates a batch of MigratingVms in a given Source, or across Sources in a
+   * given project and location. (migratingVms.batchCreate)
+   *
+   * @param string $parent Required. The parent resource shared by all
+   * MigratingVms being created. Format:
+   * `projects/{project}/locations/{location}/sources/{source}` The `source`
+   * segment may be the wildcard `-` to create MigratingVms across multiple
+   * sources in the same project and location. If no wildcard is used, the
+   * `parent` field in each child request can either be empty or match this field.
+   * If `-` is used, each child request must specify a concrete `parent` matching
+   * the project and location in this field.
+   * @param BatchCreateMigratingVmsRequest $postBody
+   * @param array $optParams Optional parameters.
+   * @return Operation
+   * @throws \Google\Service\Exception
+   */
+  public function batchCreate($parent, BatchCreateMigratingVmsRequest $postBody, $optParams = [])
+  {
+    $params = ['parent' => $parent, 'postBody' => $postBody];
+    $params = array_merge($params, $optParams);
+    return $this->call('batchCreate', [$params], Operation::class);
+  }
+  /**
+   * Finalizes migration for a batch of MigratingVms in a given Source, or across
+   * Sources in a given project and location. Only applicable after cutover is
+   * done. (migratingVms.batchFinalizeMigrations)
+   *
+   * @param string $parent Required. The parent resource shared by all
+   * MigratingVms in the batch. Format:
+   * `projects/{project}/locations/{location}/sources/{source}` The `source`
+   * segment may be the wildcard `-` to act across multiple sources in the same
+   * project and location. Each child `migrating_vm` resource must belong to the
+   * specified project, location, and non-wildcard source.
+   * @param BatchFinalizeMigrationsRequest $postBody
+   * @param array $optParams Optional parameters.
+   * @return Operation
+   * @throws \Google\Service\Exception
+   */
+  public function batchFinalizeMigrations($parent, BatchFinalizeMigrationsRequest $postBody, $optParams = [])
+  {
+    $params = ['parent' => $parent, 'postBody' => $postBody];
+    $params = array_merge($params, $optParams);
+    return $this->call('batchFinalizeMigrations', [$params], Operation::class);
+  }
+  /**
+   * Starts migration for a batch of MigratingVms in a given Source, or across
+   * Sources in a given project and location. (migratingVms.batchStartMigrations)
+   *
+   * @param string $parent Required. The parent resource shared by all
+   * MigratingVms in the batch. Format:
+   * `projects/{project}/locations/{location}/sources/{source}` The `source`
+   * segment may be the wildcard `-` to act across multiple sources in the same
+   * project and location. Each child `migrating_vm` resource must belong to the
+   * specified project, location, and non-wildcard source.
+   * @param BatchStartMigrationsRequest $postBody
+   * @param array $optParams Optional parameters.
+   * @return Operation
+   * @throws \Google\Service\Exception
+   */
+  public function batchStartMigrations($parent, BatchStartMigrationsRequest $postBody, $optParams = [])
+  {
+    $params = ['parent' => $parent, 'postBody' => $postBody];
+    $params = array_merge($params, $optParams);
+    return $this->call('batchStartMigrations', [$params], Operation::class);
+  }
   /**
    * Creates a new MigratingVm in a given Source. (migratingVms.create)
    *

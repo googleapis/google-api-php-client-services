@@ -17,6 +17,7 @@
 
 namespace Google\Service\VMMigrationService\Resource;
 
+use Google\Service\VMMigrationService\BatchCreateCloneJobsRequest;
 use Google\Service\VMMigrationService\CancelCloneJobRequest;
 use Google\Service\VMMigrationService\CloneJob;
 use Google\Service\VMMigrationService\ListCloneJobsResponse;
@@ -32,6 +33,28 @@ use Google\Service\VMMigrationService\Operation;
  */
 class ProjectsLocationsSourcesMigratingVmsCloneJobs extends \Google\Service\Resource
 {
+  /**
+   * Initiates CloneJobs for a batch of MigratingVms. (cloneJobs.batchCreate)
+   *
+   * @param string $parent Required. The parent resource shared by all CloneJobs
+   * being created. Format: `projects/{project}/locations/{location}/sources/{sour
+   * ce}/migratingVms/{migrating_vm}` The `source` and `migrating_vm` segments may
+   * be the wildcard `-` to create CloneJobs across multiple sources or
+   * MigratingVms in the same project and location. If no wildcard is used, the
+   * `parent` field in each child request can either be empty or match this field.
+   * If `-` is used, each child request must specify a concrete `parent` matching
+   * all non-wildcard segments of this field.
+   * @param BatchCreateCloneJobsRequest $postBody
+   * @param array $optParams Optional parameters.
+   * @return Operation
+   * @throws \Google\Service\Exception
+   */
+  public function batchCreate($parent, BatchCreateCloneJobsRequest $postBody, $optParams = [])
+  {
+    $params = ['parent' => $parent, 'postBody' => $postBody];
+    $params = array_merge($params, $optParams);
+    return $this->call('batchCreate', [$params], Operation::class);
+  }
   /**
    * Initiates the cancellation of a running clone job. (cloneJobs.cancel)
    *

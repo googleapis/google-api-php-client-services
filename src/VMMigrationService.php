@@ -785,7 +785,37 @@ class VMMigrationService extends \Google\Service
         'migratingVms',
         [
           'methods' => [
-            'create' => [
+            'batchCreate' => [
+              'path' => 'v1/{+parent}/migratingVms:batchCreate',
+              'httpMethod' => 'POST',
+              'parameters' => [
+                'parent' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
+            ],'batchFinalizeMigrations' => [
+              'path' => 'v1/{+parent}/migratingVms:batchFinalizeMigrations',
+              'httpMethod' => 'POST',
+              'parameters' => [
+                'parent' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
+            ],'batchStartMigrations' => [
+              'path' => 'v1/{+parent}/migratingVms:batchStartMigrations',
+              'httpMethod' => 'POST',
+              'parameters' => [
+                'parent' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
+            ],'create' => [
               'path' => 'v1/{+parent}/migratingVms',
               'httpMethod' => 'POST',
               'parameters' => [
@@ -935,7 +965,17 @@ class VMMigrationService extends \Google\Service
         'cloneJobs',
         [
           'methods' => [
-            'cancel' => [
+            'batchCreate' => [
+              'path' => 'v1/{+parent}/cloneJobs:batchCreate',
+              'httpMethod' => 'POST',
+              'parameters' => [
+                'parent' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
+            ],'cancel' => [
               'path' => 'v1/{+name}:cancel',
               'httpMethod' => 'POST',
               'parameters' => [
@@ -1009,7 +1049,17 @@ class VMMigrationService extends \Google\Service
         'cutoverJobs',
         [
           'methods' => [
-            'cancel' => [
+            'batchCreate' => [
+              'path' => 'v1/{+parent}/cutoverJobs:batchCreate',
+              'httpMethod' => 'POST',
+              'parameters' => [
+                'parent' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
+            ],'cancel' => [
               'path' => 'v1/{+name}:cancel',
               'httpMethod' => 'POST',
               'parameters' => [
