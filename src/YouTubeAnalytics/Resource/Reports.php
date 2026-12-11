@@ -39,23 +39,28 @@ class Reports extends \Google\Service\Resource
    * financial metrics, this flag will be ignored. Responds with an error if the
    * specified currency is not recognized.", pattern: [A-Z]{3}
    * @opt_param string dimensions A comma-separated list of YouTube Analytics
-   * dimensions, such as `views` or `ageGroup,gender`. See the [Available
-   * Reports](/youtube/analytics/v2/available_reports) document for a list of the
-   * reports that you can retrieve and the dimensions used for those reports. Also
-   * see the [Dimensions](/youtube/analytics/v2/dimsmets/dims) document for
-   * definitions of those dimensions." pattern: [0-9a-zA-Z,]+
+   * dimensions, such as `views` or `ageGroup,gender`. See the [channel
+   * reports](https://developers.google.com/youtube/analytics/channel_reports) and
+   * [content owner reports](https://developers.google.com/youtube/analytics/conte
+   * nt_owner_reports) documentation for a list of the reports that you can
+   * retrieve and the dimensions used for those reports. Also see the
+   * [Dimensions](https://developers.google.com/youtube/analytics/dimensions)
+   * document for definitions of those dimensions. pattern: [0-9a-zA-Z,]+
    * @opt_param string endDate The end date for fetching YouTube Analytics data.
    * The value should be in `YYYY-MM-DD` format. required: true, pattern:
    * [0-9]{4}-[0-9]{2}-[0-9]{2}
    * @opt_param string filters A list of filters that should be applied when
-   * retrieving YouTube Analytics data. The [Available
-   * Reports](/youtube/analytics/v2/available_reports) document identifies the
-   * dimensions that can be used to filter each report, and the
-   * [Dimensions](/youtube/analytics/v2/dimsmets/dims) document defines those
-   * dimensions. If a request uses multiple filters, join them together with a
-   * semicolon (`;`), and the returned result table will satisfy both filters. For
-   * example, a filters parameter value of `video==dMH0bHeiRNg;country==IT`
-   * restricts the result set to include data for the given video in Italy.",
+   * retrieving YouTube Analytics data. The [channel
+   * reports](https://developers.google.com/youtube/analytics/channel_reports) and
+   * [content owner reports](https://developers.google.com/youtube/analytics/conte
+   * nt_owner_reports) documentation identifies the dimensions that can be used to
+   * filter each report, and the
+   * [Dimensions](https://developers.google.com/youtube/analytics/dimensions)
+   * document defines those dimensions. If a request uses multiple filters, join
+   * them together with a semicolon (`;`), and the returned result table will
+   * satisfy both filters. For example, a filters parameter value of
+   * `video==dMH0bHeiRNg;country==IT` restricts the result set to include data for
+   * the given video in Italy.",
    * @opt_param string ids Identifies the YouTube channel or content owner for
    * which you are retrieving YouTube Analytics data. - To request data for a
    * YouTube user, set the `ids` parameter value to `channel==CHANNEL_ID`, where
@@ -69,11 +74,13 @@ class Reports extends \Google\Service\Resource
    * @opt_param int maxResults The maximum number of rows to include in the
    * response.", minValue: 1
    * @opt_param string metrics A comma-separated list of YouTube Analytics
-   * metrics, such as `views` or `likes,dislikes`. See the [Available
-   * Reports](/youtube/analytics/v2/available_reports) document for a list of the
-   * reports that you can retrieve and the metrics available in each report, and
-   * see the [Metrics](/youtube/analytics/v2/dimsmets/mets) document for
-   * definitions of those metrics. required: true, pattern: [0-9a-zA-Z,]+
+   * metrics, such as `views` or `likes,dislikes`. See the [channel
+   * reports](https://developers.google.com/youtube/analytics/channel_reports) and
+   * [content owner reports](https://developers.google.com/youtube/analytics/conte
+   * nt_owner_reports) documentation for a list of the reports that you can
+   * retrieve and the metrics available in each report, and see the
+   * [Metrics](https://developers.google.com/youtube/analytics/metrics) document
+   * for definitions of those metrics. required: true, pattern: [0-9a-zA-Z,]+
    * @opt_param string sort A comma-separated list of dimensions or metrics that
    * determine the sort order for YouTube Analytics data. By default the sort
    * order is ascending. The '`-`' prefix causes descending sort order.", pattern:
