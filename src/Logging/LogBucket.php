@@ -80,8 +80,7 @@ class LogBucket extends \Google\Collection
   public $lifecycleState;
   /**
    * Optional. Whether the bucket is locked.The retention period on a locked
-   * bucket cannot be changed. Locked buckets may only be deleted if they are
-   * empty.
+   * bucket cannot be changed. Locked buckets cannot be deleted.
    *
    * @var bool
    */
@@ -230,8 +229,7 @@ class LogBucket extends \Google\Collection
   }
   /**
    * Optional. Whether the bucket is locked.The retention period on a locked
-   * bucket cannot be changed. Locked buckets may only be deleted if they are
-   * empty.
+   * bucket cannot be changed. Locked buckets cannot be deleted.
    *
    * @param bool $locked
    */
