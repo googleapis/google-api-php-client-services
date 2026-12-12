@@ -152,6 +152,15 @@ class Repository extends \Google\Model
   protected $mavenConfigType = MavenRepositoryConfig::class;
   protected $mavenConfigDataType = '';
   /**
+   * Optional. The maximum allowed size of the repository in bytes. If set to a
+   * positive value, pushes and uploads to the repository will be rejected once
+   * the repository size reaches or exceeds this limit. If `0`, no size limit is
+   * enforced. Only supported for `STANDARD_REPOSITORY`.
+   *
+   * @var string
+   */
+  public $maxSizeBytes;
+  /**
    * Optional. The mode of the repository.
    *
    * @var string
@@ -382,6 +391,25 @@ class Repository extends \Google\Model
   public function getMavenConfig()
   {
     return $this->mavenConfig;
+  }
+  /**
+   * Optional. The maximum allowed size of the repository in bytes. If set to a
+   * positive value, pushes and uploads to the repository will be rejected once
+   * the repository size reaches or exceeds this limit. If `0`, no size limit is
+   * enforced. Only supported for `STANDARD_REPOSITORY`.
+   *
+   * @param string $maxSizeBytes
+   */
+  public function setMaxSizeBytes($maxSizeBytes)
+  {
+    $this->maxSizeBytes = $maxSizeBytes;
+  }
+  /**
+   * @return string
+   */
+  public function getMaxSizeBytes()
+  {
+    return $this->maxSizeBytes;
   }
   /**
    * Optional. The mode of the repository.
