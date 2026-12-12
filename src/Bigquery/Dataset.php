@@ -141,10 +141,11 @@ class Dataset extends \Google\Collection
   protected $externalDatasetReferenceType = ExternalDatasetReference::class;
   protected $externalDatasetReferenceDataType = '';
   /**
-   * Optional. The failover reservation associated with the dataset in the
-   * regionless format. Example: .. To learn about about failover reservations
-   * see: https://docs.cloud.google.com/bigquery/docs/managed-disaster-
-   * recovery#overview
+   * Optional. The failover reservation associated with the dataset, in
+   * regionless format. For example, `{admin_project}.{failover_reservation}`.
+   * To learn about failover reservations, see [Managed disaster recovery
+   * overview](https://cloud.google.com/bigquery/docs/managed-disaster-
+   * recovery#overview).
    *
    * @var string
    */
@@ -532,10 +533,11 @@ class Dataset extends \Google\Collection
     return $this->externalDatasetReference;
   }
   /**
-   * Optional. The failover reservation associated with the dataset in the
-   * regionless format. Example: .. To learn about about failover reservations
-   * see: https://docs.cloud.google.com/bigquery/docs/managed-disaster-
-   * recovery#overview
+   * Optional. The failover reservation associated with the dataset, in
+   * regionless format. For example, `{admin_project}.{failover_reservation}`.
+   * To learn about failover reservations, see [Managed disaster recovery
+   * overview](https://cloud.google.com/bigquery/docs/managed-disaster-
+   * recovery#overview).
    *
    * @param string $failoverReservationId
    */

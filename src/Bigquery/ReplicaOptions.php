@@ -20,14 +20,16 @@ namespace Google\Service\Bigquery;
 class ReplicaOptions extends \Google\Model
 {
   /**
-   * Optional. Default KMS encryption key name.
+   * Optional. The default Cloud KMS encryption key resource name for the
+   * replica.
    *
    * @var string
    */
   public $defaultKmsKeyName;
 
   /**
-   * Optional. Default KMS encryption key name.
+   * Optional. The default Cloud KMS encryption key resource name for the
+   * replica.
    *
    * @param string $defaultKmsKeyName
    */
