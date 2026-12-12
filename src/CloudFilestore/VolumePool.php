@@ -36,6 +36,19 @@ class VolumePool extends \Google\Model
    */
   public const STATE_INVALID = 'INVALID';
   /**
+   * Volume pool is being created and is not ready for use yet.
+   */
+  public const STATE_CREATING = 'CREATING';
+  /**
+   * Volume pool has low available capacity, so creating a volume may fail with
+   * `RESOURCE_EXHAUSTED`.
+   */
+  public const STATE_LOW_AVAILABILITY = 'LOW_AVAILABILITY';
+  /**
+   * Volume pool is misconfigured and can't create the instances that back it.
+   */
+  public const STATE_BAD_CONFIG = 'BAD_CONFIG';
+  /**
    * Optional. The number of active volumes. Default: 100.
    *
    * @var int
@@ -259,7 +272,8 @@ class VolumePool extends \Google\Model
   /**
    * Output only. The state of the volume pool.
    *
-   * Accepted values: STATE_UNSPECIFIED, READY, DELETING, INVALID
+   * Accepted values: STATE_UNSPECIFIED, READY, DELETING, INVALID, CREATING,
+   * LOW_AVAILABILITY, BAD_CONFIG
    *
    * @param self::STATE_* $state
    */
