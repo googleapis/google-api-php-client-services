@@ -20,6 +20,13 @@ namespace Google\Service\DLP;
 class GooglePrivacyDlpV2DatabaseResourceRegex extends \Google\Model
 {
   /**
+   * Regular expression to test the cluster name against. If empty, all clusters
+   * match.
+   *
+   * @var string
+   */
+  public $clusterRegex;
+  /**
    * Regex to test the database name against. If empty, all databases match.
    *
    * @var string
@@ -48,6 +55,23 @@ class GooglePrivacyDlpV2DatabaseResourceRegex extends \Google\Model
    */
   public $projectIdRegex;
 
+  /**
+   * Regular expression to test the cluster name against. If empty, all clusters
+   * match.
+   *
+   * @param string $clusterRegex
+   */
+  public function setClusterRegex($clusterRegex)
+  {
+    $this->clusterRegex = $clusterRegex;
+  }
+  /**
+   * @return string
+   */
+  public function getClusterRegex()
+  {
+    return $this->clusterRegex;
+  }
   /**
    * Regex to test the database name against. If empty, all databases match.
    *

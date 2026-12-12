@@ -22,7 +22,7 @@ class GooglePrivacyDlpV2DataSourceType extends \Google\Model
   /**
    * A string that identifies the type of resource being profiled. Current
    * values: * google/bigquery/table * google/project * google/sql/table *
-   * google/gcs/bucket
+   * google/alloydb/table * google/gcs/bucket
    *
    * @var string
    */
@@ -31,7 +31,7 @@ class GooglePrivacyDlpV2DataSourceType extends \Google\Model
   /**
    * A string that identifies the type of resource being profiled. Current
    * values: * google/bigquery/table * google/project * google/sql/table *
-   * google/gcs/bucket
+   * google/alloydb/table * google/gcs/bucket
    *
    * @param string $dataSource
    */

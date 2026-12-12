@@ -98,7 +98,7 @@ class GooglePrivacyDlpV2FileStoreDataProfile extends \Google\Collection
   public $fileStoreLocation;
   /**
    * The file store path. * Cloud Storage: `gs://{bucket}` * Amazon S3:
-   * `s3://{bucket}` * Vertex AI dataset:
+   * `s3://{bucket}` * Managed dataset in Gemini:
    * `projects/{project_number}/locations/{location}/datasets/{dataset_id}`
    *
    * @var string
@@ -353,7 +353,7 @@ class GooglePrivacyDlpV2FileStoreDataProfile extends \Google\Collection
   }
   /**
    * The file store path. * Cloud Storage: `gs://{bucket}` * Amazon S3:
-   * `s3://{bucket}` * Vertex AI dataset:
+   * `s3://{bucket}` * Managed dataset in Gemini:
    * `projects/{project_number}/locations/{location}/datasets/{dataset_id}`
    *
    * @param string $fileStorePath

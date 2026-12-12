@@ -27,7 +27,7 @@ class GooglePrivacyDlpV2DiscoveryVertexDatasetFilter extends \Google\Model
   protected $vertexDatasetResourceReferenceDataType = '';
 
   /**
-   * A specific set of Vertex AI datasets for this filter to apply to.
+   * A specific set of managed datasets for this filter to apply to.
    *
    * @param GooglePrivacyDlpV2VertexDatasetCollection $collection
    */

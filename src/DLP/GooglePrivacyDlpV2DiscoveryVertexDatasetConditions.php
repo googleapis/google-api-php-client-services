@@ -20,14 +20,14 @@ namespace Google\Service\DLP;
 class GooglePrivacyDlpV2DiscoveryVertexDatasetConditions extends \Google\Model
 {
   /**
-   * Vertex AI dataset must have been created after this date. Used to avoid
+   * The managed dataset must have been created after this date. Used to avoid
    * backfilling.
    *
    * @var string
    */
   public $createdAfter;
   /**
-   * Minimum age a Vertex AI dataset must have. If set, the value must be 1 hour
+   * Minimum age a managed dataset must have. If set, the value must be 1 hour
    * or greater.
    *
    * @var string
@@ -35,7 +35,7 @@ class GooglePrivacyDlpV2DiscoveryVertexDatasetConditions extends \Google\Model
   public $minAge;
 
   /**
-   * Vertex AI dataset must have been created after this date. Used to avoid
+   * The managed dataset must have been created after this date. Used to avoid
    * backfilling.
    *
    * @param string $createdAfter
@@ -52,7 +52,7 @@ class GooglePrivacyDlpV2DiscoveryVertexDatasetConditions extends \Google\Model
     return $this->createdAfter;
   }
   /**
-   * Minimum age a Vertex AI dataset must have. If set, the value must be 1 hour
+   * Minimum age a managed dataset must have. If set, the value must be 1 hour
    * or greater.
    *
    * @param string $minAge

@@ -42,6 +42,8 @@ class GooglePrivacyDlpV2Connection extends \Google\Collection
    */
   public const STATE_ERROR = 'ERROR';
   protected $collection_key = 'errors';
+  protected $alloydbType = GooglePrivacyDlpV2AlloyDBProperties::class;
+  protected $alloydbDataType = '';
   protected $cloudSqlType = GooglePrivacyDlpV2CloudSqlProperties::class;
   protected $cloudSqlDataType = '';
   protected $errorsType = GooglePrivacyDlpV2Error::class;
@@ -60,6 +62,22 @@ class GooglePrivacyDlpV2Connection extends \Google\Collection
    */
   public $state;
 
+  /**
+   * Connect to an AlloyDB cluster.
+   *
+   * @param GooglePrivacyDlpV2AlloyDBProperties $alloydb
+   */
+  public function setAlloydb(GooglePrivacyDlpV2AlloyDBProperties $alloydb)
+  {
+    $this->alloydb = $alloydb;
+  }
+  /**
+   * @return GooglePrivacyDlpV2AlloyDBProperties
+   */
+  public function getAlloydb()
+  {
+    return $this->alloydb;
+  }
   /**
    * Connect to a Cloud SQL instance.
    *
