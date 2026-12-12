@@ -55,6 +55,22 @@ class NetworkConfig extends \Google\Model
    */
   public const IN_TRANSIT_ENCRYPTION_CONFIG_IN_TRANSIT_ENCRYPTION_INTER_NODE_TRANSPARENT = 'IN_TRANSIT_ENCRYPTION_INTER_NODE_TRANSPARENT';
   /**
+   * Default value.
+   */
+  public const NETWORK_SUITE_NETWORK_SUITE_UNSPECIFIED = 'NETWORK_SUITE_UNSPECIFIED';
+  /**
+   * Free tier offering basic networking capabilities.
+   */
+  public const NETWORK_SUITE_NETWORK_SUITE_ESSENTIALS = 'NETWORK_SUITE_ESSENTIALS';
+  /**
+   * Paid tier offering advanced networking capabilities.
+   */
+  public const NETWORK_SUITE_NETWORK_SUITE_STANDARD = 'NETWORK_SUITE_STANDARD';
+  /**
+   * Premium tier offering enterprise networking capabilities.
+   */
+  public const NETWORK_SUITE_NETWORK_SUITE_ENTERPRISE = 'NETWORK_SUITE_ENTERPRISE';
+  /**
    * Default value. Same as DISABLED
    */
   public const PRIVATE_IPV6_GOOGLE_ACCESS_PRIVATE_IPV6_GOOGLE_ACCESS_UNSPECIFIED = 'PRIVATE_IPV6_GOOGLE_ACCESS_UNSPECIFIED';
@@ -133,6 +149,8 @@ class NetworkConfig extends \Google\Model
   public $enableMultiNetworking;
   protected $gatewayApiConfigType = GatewayAPIConfig::class;
   protected $gatewayApiConfigDataType = '';
+  protected $granularNatConfigType = GranularNATConfig::class;
+  protected $granularNatConfigDataType = '';
   /**
    * Specify the details of in-transit encryption. Now named inter-node
    * transparent encryption.
@@ -151,6 +169,12 @@ class NetworkConfig extends \Google\Model
   public $network;
   protected $networkPerformanceConfigType = ClusterNetworkPerformanceConfig::class;
   protected $networkPerformanceConfigDataType = '';
+  /**
+   * Optional. The network suite tier for this cluster.
+   *
+   * @var string
+   */
+  public $networkSuite;
   /**
    * The desired state of IPv6 connectivity to Google Services. By default, no
    * private IPv6 access to or from Google Services (all access will be via
@@ -393,6 +417,22 @@ class NetworkConfig extends \Google\Model
     return $this->gatewayApiConfig;
   }
   /**
+   * Optional. Configuration of Granular NAT for this cluster.
+   *
+   * @param GranularNATConfig $granularNatConfig
+   */
+  public function setGranularNatConfig(GranularNATConfig $granularNatConfig)
+  {
+    $this->granularNatConfig = $granularNatConfig;
+  }
+  /**
+   * @return GranularNATConfig
+   */
+  public function getGranularNatConfig()
+  {
+    return $this->granularNatConfig;
+  }
+  /**
    * Specify the details of in-transit encryption. Now named inter-node
    * transparent encryption.
    *
@@ -447,6 +487,25 @@ class NetworkConfig extends \Google\Model
   public function getNetworkPerformanceConfig()
   {
     return $this->networkPerformanceConfig;
+  }
+  /**
+   * Optional. The network suite tier for this cluster.
+   *
+   * Accepted values: NETWORK_SUITE_UNSPECIFIED, NETWORK_SUITE_ESSENTIALS,
+   * NETWORK_SUITE_STANDARD, NETWORK_SUITE_ENTERPRISE
+   *
+   * @param self::NETWORK_SUITE_* $networkSuite
+   */
+  public function setNetworkSuite($networkSuite)
+  {
+    $this->networkSuite = $networkSuite;
+  }
+  /**
+   * @return self::NETWORK_SUITE_*
+   */
+  public function getNetworkSuite()
+  {
+    return $this->networkSuite;
   }
   /**
    * The desired state of IPv6 connectivity to Google Services. By default, no

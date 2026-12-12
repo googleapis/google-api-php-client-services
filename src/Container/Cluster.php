@@ -225,8 +225,11 @@ class Cluster extends \Google\Collection
    * firewall and routes quota. For requests, this field should only be used in
    * lieu of a "node_pool" object, since this configuration (along with the
    * "node_config") will be used to create a "NodePool" object with an auto-
-   * generated name. Do not use this and a node_pool at the same time. This
-   * field is deprecated, use node_pool.initial_node_count instead.
+   * generated name. Do not use this and a node_pool at the same time. If this
+   * field is unset or 0 and no "node_pool" is specified, the cluster is created
+   * without any node pool on GKE versions that support it. On earlier versions,
+   * the request is rejected with an INVALID_ARGUMENT error. This field is
+   * deprecated, use node_pool.initial_node_count instead.
    *
    * @deprecated
    * @var int
@@ -1067,8 +1070,11 @@ class Cluster extends \Google\Collection
    * firewall and routes quota. For requests, this field should only be used in
    * lieu of a "node_pool" object, since this configuration (along with the
    * "node_config") will be used to create a "NodePool" object with an auto-
-   * generated name. Do not use this and a node_pool at the same time. This
-   * field is deprecated, use node_pool.initial_node_count instead.
+   * generated name. Do not use this and a node_pool at the same time. If this
+   * field is unset or 0 and no "node_pool" is specified, the cluster is created
+   * without any node pool on GKE versions that support it. On earlier versions,
+   * the request is rejected with an INVALID_ARGUMENT error. This field is
+   * deprecated, use node_pool.initial_node_count instead.
    *
    * @deprecated
    * @param int $initialNodeCount
@@ -1453,10 +1459,12 @@ class Cluster extends \Google\Collection
    * should only be used in lieu of a "node_pool" object, since this
    * configuration (along with the "initial_node_count") will be used to create
    * a "NodePool" object with an auto-generated name. Do not use this and a
-   * node_pool at the same time. For responses, this field will be populated
-   * with the node configuration of the first node pool. (For configuration of
-   * each node pool, see `node_pool.config`) If unspecified, the defaults are
-   * used. This field is deprecated, use node_pool.config instead.
+   * node_pool at the same time. If no node pool is created (see
+   * "initial_node_count"), this field is ignored. For responses, this field
+   * will be populated with the node configuration of the first node pool, and
+   * is unset if the cluster has no node pools. (For configuration of each node
+   * pool, see `node_pool.config`) If unspecified, the defaults are used. This
+   * field is deprecated, use node_pool.config instead.
    *
    * @deprecated
    * @param NodeConfig $nodeConfig
@@ -1544,7 +1552,9 @@ class Cluster extends \Google\Collection
   }
   /**
    * The node pools associated with this cluster. This field should not be set
-   * if "node_config" or "initial_node_count" are specified.
+   * if "node_config" or "initial_node_count" are specified. This list can be
+   * empty, for example for a cluster created without a node pool (see
+   * "initial_node_count").
    *
    * @param NodePool[] $nodePools
    */

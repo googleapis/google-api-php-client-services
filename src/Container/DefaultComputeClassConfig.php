@@ -20,12 +20,34 @@ namespace Google\Service\Container;
 class DefaultComputeClassConfig extends \Google\Model
 {
   /**
+   * Optional. Name of the default compute class.
+   *
+   * @var string
+   */
+  public $computeClass;
+  /**
    * Enables default compute class.
    *
    * @var bool
    */
   public $enabled;
 
+  /**
+   * Optional. Name of the default compute class.
+   *
+   * @param string $computeClass
+   */
+  public function setComputeClass($computeClass)
+  {
+    $this->computeClass = $computeClass;
+  }
+  /**
+   * @return string
+   */
+  public function getComputeClass()
+  {
+    return $this->computeClass;
+  }
   /**
    * Enables default compute class.
    *

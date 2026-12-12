@@ -32,6 +32,10 @@ class WindowsNodeConfig extends \Google\Model
    */
   public const OS_VERSION_OS_VERSION_LTSC2022 = 'OS_VERSION_LTSC2022';
   /**
+   * LTSC2025 specifies to use LTSC2025 as the Windows Servercore Base Image.
+   */
+  public const OS_VERSION_OS_VERSION_LTSC2025 = 'OS_VERSION_LTSC2025';
+  /**
    * OSVersion specifies the Windows node config to be used on the node.
    *
    * @var string
@@ -42,7 +46,7 @@ class WindowsNodeConfig extends \Google\Model
    * OSVersion specifies the Windows node config to be used on the node.
    *
    * Accepted values: OS_VERSION_UNSPECIFIED, OS_VERSION_LTSC2019,
-   * OS_VERSION_LTSC2022
+   * OS_VERSION_LTSC2022, OS_VERSION_LTSC2025
    *
    * @param self::OS_VERSION_* $osVersion
    */
