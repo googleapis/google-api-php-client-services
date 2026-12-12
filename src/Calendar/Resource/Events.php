@@ -46,7 +46,7 @@ class Events extends \Google\Service\Resource
    * emails might still be sent even if you set the value to false. The default is
    * false.
    * @opt_param string sendUpdates Guests who should receive notifications about
-   * the deletion of the event.
+   * the deletion of the event. The default is externalOnly.
    * @throws \Google\Service\Exception
    */
   public function delete($calendarId, $eventId, $optParams = [])
@@ -145,9 +145,8 @@ class Events extends \Google\Service\Resource
    * Whether to send notifications about the creation of the new event. Note that
    * some emails might still be sent even if you set the value to false. The
    * default is false.
-   * @opt_param string sendUpdates Whether to send notifications about the
-   * creation of the new event. Note that some emails might still be sent. The
-   * default is false.
+   * @opt_param string sendUpdates Guests who should receive notifications about
+   * the creation of the new event. The default is externalOnly.
    * @opt_param bool supportsAttachments Whether API client performing operation
    * supports event attachments. Optional. The default is False.
    * @return Event
@@ -323,7 +322,7 @@ class Events extends \Google\Service\Resource
    * that some emails might still be sent even if you set the value to false. The
    * default is false.
    * @opt_param string sendUpdates Guests who should receive notifications about
-   * the change of the event's organizer.
+   * the change of the event's organizer. The default is externalOnly.
    * @return Event
    * @throws \Google\Service\Exception
    */
@@ -366,7 +365,8 @@ class Events extends \Google\Service\Resource
    * description changes, etc.). Note that some emails might still be sent even if
    * you set the value to false. The default is false.
    * @opt_param string sendUpdates Guests who should receive notifications about
-   * the event update (for example, title changes, etc.).
+   * the event update (for example, title changes, etc.). The default is
+   * externalOnly.
    * @opt_param bool supportsAttachments Whether API client performing operation
    * supports event attachments. Optional. The default is False.
    * @return Event
@@ -393,7 +393,7 @@ class Events extends \Google\Service\Resource
    * emails might still be sent even if you set the value to false. The default is
    * false.
    * @opt_param string sendUpdates Guests who should receive notifications about
-   * the creation of the new event.
+   * the creation of the new event. The default is externalOnly.
    * @return Event
    * @throws \Google\Service\Exception
    */
@@ -436,7 +436,8 @@ class Events extends \Google\Service\Resource
    * description changes, etc.). Note that some emails might still be sent even if
    * you set the value to false. The default is false.
    * @opt_param string sendUpdates Guests who should receive notifications about
-   * the event update (for example, title changes, etc.).
+   * the event update (for example, title changes, etc.). The default is
+   * externalOnly.
    * @opt_param bool supportsAttachments Whether API client performing operation
    * supports event attachments. Optional. The default is False.
    * @return Event
