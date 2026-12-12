@@ -38,6 +38,15 @@ class DeviceRun extends \Google\Service
   /** See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.. */
   const CLOUD_PLATFORM =
       "https://www.googleapis.com/auth/cloud-platform";
+  /** View your data across Google Cloud services and see the email address of your Google Account. */
+  const CLOUD_PLATFORM_READ_ONLY =
+      "https://www.googleapis.com/auth/cloud-platform.read-only";
+  /** See, edit, configure, and delete your Google Cloud Developer Device Platform data and see the email address for your Google Account. */
+  const DEVELOPER_DEVICE_PLATFORM =
+      "https://www.googleapis.com/auth/developer-device-platform";
+  /** See your Google Cloud Developer Device Platform data and the email address of your Google Account. */
+  const DEVELOPER_DEVICE_PLATFORM_READONLY =
+      "https://www.googleapis.com/auth/developer-device-platform.readonly";
 
   public $projects_locations;
   public $projects_locations_devices;
