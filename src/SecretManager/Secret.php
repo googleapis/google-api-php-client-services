@@ -46,6 +46,19 @@ class Secret extends \Google\Collection
    * types.
    */
   public const SECRET_TYPE_OTHER = 'OTHER';
+  /**
+   * Not specified.
+   */
+  public const STATE_STATE_UNSPECIFIED = 'STATE_UNSPECIFIED';
+  /**
+   * Secret is in active state, usage is allowed.
+   */
+  public const STATE_STATE_ACTIVE = 'STATE_ACTIVE';
+  /**
+   * Secret is being restored from a backup. Operations on the secret and its
+   * versions are restricted.
+   */
+  public const STATE_STATE_RESTORING = 'STATE_RESTORING';
   protected $collection_key = 'topics';
   /**
    * Optional. Custom metadata about the secret. Annotations are distinct from
@@ -114,6 +127,12 @@ class Secret extends \Google\Collection
    * @var string
    */
   public $secretType;
+  /**
+   * Output only. The current state of the Secret.
+   *
+   * @var string
+   */
+  public $state;
   /**
    * Optional. Input only. Immutable. Mapping of Tag keys/values directly bound
    * to this resource. For example: "123/environment": "production",
@@ -359,6 +378,24 @@ class Secret extends \Google\Collection
   public function getSecretType()
   {
     return $this->secretType;
+  }
+  /**
+   * Output only. The current state of the Secret.
+   *
+   * Accepted values: STATE_UNSPECIFIED, STATE_ACTIVE, STATE_RESTORING
+   *
+   * @param self::STATE_* $state
+   */
+  public function setState($state)
+  {
+    $this->state = $state;
+  }
+  /**
+   * @return self::STATE_*
+   */
+  public function getState()
+  {
+    return $this->state;
   }
   /**
    * Optional. Input only. Immutable. Mapping of Tag keys/values directly bound
