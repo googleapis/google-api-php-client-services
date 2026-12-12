@@ -82,6 +82,13 @@ class BigLakeConfiguration extends \Google\Model
    * @var string
    */
   public $tableFormat;
+  /**
+   * Optional. The format version of the table. ICEBERG supported format
+   * versions: "2" (Default), "3".
+   *
+   * @var string
+   */
+  public $tableFormatVersion;
 
   /**
    * Optional. The connection specifying the credentials to be used to read and
@@ -173,6 +180,23 @@ class BigLakeConfiguration extends \Google\Model
   public function getTableFormat()
   {
     return $this->tableFormat;
+  }
+  /**
+   * Optional. The format version of the table. ICEBERG supported format
+   * versions: "2" (Default), "3".
+   *
+   * @param string $tableFormatVersion
+   */
+  public function setTableFormatVersion($tableFormatVersion)
+  {
+    $this->tableFormatVersion = $tableFormatVersion;
+  }
+  /**
+   * @return string
+   */
+  public function getTableFormatVersion()
+  {
+    return $this->tableFormatVersion;
   }
 }
 

@@ -20,11 +20,31 @@ namespace Google\Service\Bigquery;
 class GenAiStats extends \Google\Collection
 {
   protected $collection_key = 'functionStats';
+  protected $endpointStatsType = EndpointGenAiStats::class;
+  protected $endpointStatsDataType = 'array';
   protected $errorStatsType = GenAiErrorStats::class;
   protected $errorStatsDataType = '';
   protected $functionStatsType = GenAiFunctionStats::class;
   protected $functionStatsDataType = 'array';
 
+  /**
+   * List of GenAiStats for the query job. Each item in the list represents the
+   * token consumption for each model endpoint and traffic type that the query
+   * was inferencing against. We only reports up to 50 items.
+   *
+   * @param EndpointGenAiStats[] $endpointStats
+   */
+  public function setEndpointStats($endpointStats)
+  {
+    $this->endpointStats = $endpointStats;
+  }
+  /**
+   * @return EndpointGenAiStats[]
+   */
+  public function getEndpointStats()
+  {
+    return $this->endpointStats;
+  }
   /**
    * Job level error stats across all GenAi functions
    *

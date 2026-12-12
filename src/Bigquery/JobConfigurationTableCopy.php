@@ -69,6 +69,15 @@ class JobConfigurationTableCopy extends \Google\Collection
    * @var string
    */
   public $operationType;
+  /**
+   * Optional. Optional. Indicates whether to recover a table from fail-safe
+   * storage when copying from a source table with a time-travel decorator
+   * (`table@`). Only supported for single-region `COPY` operations
+   * (`operation_type` is `COPY` or `OPERATION_TYPE_UNSPECIFIED`).
+   *
+   * @var bool
+   */
+  public $recoverFromFailsafeStorage;
   protected $sourceTableType = TableReference::class;
   protected $sourceTableDataType = '';
   protected $sourceTablesType = TableReference::class;
@@ -176,6 +185,25 @@ class JobConfigurationTableCopy extends \Google\Collection
   public function getOperationType()
   {
     return $this->operationType;
+  }
+  /**
+   * Optional. Optional. Indicates whether to recover a table from fail-safe
+   * storage when copying from a source table with a time-travel decorator
+   * (`table@`). Only supported for single-region `COPY` operations
+   * (`operation_type` is `COPY` or `OPERATION_TYPE_UNSPECIFIED`).
+   *
+   * @param bool $recoverFromFailsafeStorage
+   */
+  public function setRecoverFromFailsafeStorage($recoverFromFailsafeStorage)
+  {
+    $this->recoverFromFailsafeStorage = $recoverFromFailsafeStorage;
+  }
+  /**
+   * @return bool
+   */
+  public function getRecoverFromFailsafeStorage()
+  {
+    return $this->recoverFromFailsafeStorage;
   }
   /**
    * [Pick one] Source table to copy.
