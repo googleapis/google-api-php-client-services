@@ -20,8 +20,7 @@ namespace Google\Service\HypercomputeCluster;
 class BootDisk extends \Google\Model
 {
   /**
-   * Optional. The size of the disk in gigabytes (GB), which must be at least 40
-   * GB.
+   * Optional. The size of the disk in gigabytes (GB).
    *
    * @var string
    */
@@ -36,8 +35,7 @@ class BootDisk extends \Google\Model
   public $type;
 
   /**
-   * Optional. The size of the disk in gigabytes (GB), which must be at least 40
-   * GB.
+   * Optional. The size of the disk in gigabytes (GB).
    *
    * @param string $sizeGb
    */
