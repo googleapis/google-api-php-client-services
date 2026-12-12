@@ -79,6 +79,8 @@ class ClusterAutoscaling extends \Google\Collection
   public $enableNodeAutoprovisioning;
   protected $resourceLimitsType = ResourceLimit::class;
   protected $resourceLimitsDataType = 'array';
+  protected $scaleToZeroConfigType = ScaleToZeroConfig::class;
+  protected $scaleToZeroConfigDataType = '';
 
   /**
    * Autopilot general profile for the cluster, which defines the configuration
@@ -217,6 +219,22 @@ class ClusterAutoscaling extends \Google\Collection
   public function getResourceLimits()
   {
     return $this->resourceLimits;
+  }
+  /**
+   * Optional. Configuration for scale-to-zero.
+   *
+   * @param ScaleToZeroConfig $scaleToZeroConfig
+   */
+  public function setScaleToZeroConfig(ScaleToZeroConfig $scaleToZeroConfig)
+  {
+    $this->scaleToZeroConfig = $scaleToZeroConfig;
+  }
+  /**
+   * @return ScaleToZeroConfig
+   */
+  public function getScaleToZeroConfig()
+  {
+    return $this->scaleToZeroConfig;
   }
 }
 

@@ -29,11 +29,31 @@ class WizSensorConfig extends \Google\Model
    */
   public $apiKeySecretUri;
   /**
+   * Output only. The image tag GKE runs for the Wiz Sensor: "v1" when
+   * `image_tag` is unset, otherwise `image_tag`, unless a pinned version is
+   * below GKE's minimum supported sensor version, in which case it is that
+   * minimum.
+   *
+   * @var string
+   */
+  public $effectiveImageTag;
+  /**
    * Optional. Whether the Wiz Sensor add-on is enabled for this cluster.
    *
    * @var bool
    */
   public $enabled;
+  /**
+   * Optional. The Wiz Sensor image tag to run. Use "v1" or "v1-prev" to follow
+   * Wiz's auto-update tags, or a sensor version such as "1.0.12603" to pin the
+   * sensor to that release. If unset, the sensor runs the "v1" tag; GKE doesn't
+   * fill in this field. If a pinned version is below GKE's minimum supported
+   * sensor version, GKE runs the minimum instead and reports it in
+   * `effective_image_tag`.
+   *
+   * @var string
+   */
+  public $imageTag;
   /**
    * Optional. The GCP Secret Manager URI for the Wiz proxy configuration.
    * Format: "projects/{project_id}/secrets/{secret_name}/versions/{version}" or
@@ -52,6 +72,15 @@ class WizSensorConfig extends \Google\Model
    * @var string
    */
   public $registrySecretUri;
+  /**
+   * Optional. When true, the Wiz Sensor DaemonSet runs with the system-node-
+   * critical priority class, so it can preempt lower-priority pods to get
+   * scheduled and is among the last pods evicted under node pressure. Defaults
+   * to false.
+   *
+   * @var bool
+   */
+  public $systemCriticalPriorityEnabled;
 
   /**
    * Optional. The GCP Secret Manager URI for the Wiz API key secret. Format:
@@ -73,6 +102,25 @@ class WizSensorConfig extends \Google\Model
     return $this->apiKeySecretUri;
   }
   /**
+   * Output only. The image tag GKE runs for the Wiz Sensor: "v1" when
+   * `image_tag` is unset, otherwise `image_tag`, unless a pinned version is
+   * below GKE's minimum supported sensor version, in which case it is that
+   * minimum.
+   *
+   * @param string $effectiveImageTag
+   */
+  public function setEffectiveImageTag($effectiveImageTag)
+  {
+    $this->effectiveImageTag = $effectiveImageTag;
+  }
+  /**
+   * @return string
+   */
+  public function getEffectiveImageTag()
+  {
+    return $this->effectiveImageTag;
+  }
+  /**
    * Optional. Whether the Wiz Sensor add-on is enabled for this cluster.
    *
    * @param bool $enabled
@@ -87,6 +135,27 @@ class WizSensorConfig extends \Google\Model
   public function getEnabled()
   {
     return $this->enabled;
+  }
+  /**
+   * Optional. The Wiz Sensor image tag to run. Use "v1" or "v1-prev" to follow
+   * Wiz's auto-update tags, or a sensor version such as "1.0.12603" to pin the
+   * sensor to that release. If unset, the sensor runs the "v1" tag; GKE doesn't
+   * fill in this field. If a pinned version is below GKE's minimum supported
+   * sensor version, GKE runs the minimum instead and reports it in
+   * `effective_image_tag`.
+   *
+   * @param string $imageTag
+   */
+  public function setImageTag($imageTag)
+  {
+    $this->imageTag = $imageTag;
+  }
+  /**
+   * @return string
+   */
+  public function getImageTag()
+  {
+    return $this->imageTag;
   }
   /**
    * Optional. The GCP Secret Manager URI for the Wiz proxy configuration.
@@ -125,6 +194,25 @@ class WizSensorConfig extends \Google\Model
   public function getRegistrySecretUri()
   {
     return $this->registrySecretUri;
+  }
+  /**
+   * Optional. When true, the Wiz Sensor DaemonSet runs with the system-node-
+   * critical priority class, so it can preempt lower-priority pods to get
+   * scheduled and is among the last pods evicted under node pressure. Defaults
+   * to false.
+   *
+   * @param bool $systemCriticalPriorityEnabled
+   */
+  public function setSystemCriticalPriorityEnabled($systemCriticalPriorityEnabled)
+  {
+    $this->systemCriticalPriorityEnabled = $systemCriticalPriorityEnabled;
+  }
+  /**
+   * @return bool
+   */
+  public function getSystemCriticalPriorityEnabled()
+  {
+    return $this->systemCriticalPriorityEnabled;
   }
 }
 
