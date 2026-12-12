@@ -34,6 +34,12 @@ use Google\Client;
  */
 class Apigateway extends \Google\Service
 {
+  /** See, edit, configure, and delete your Google Cloud API Gateway data and see the email address for your Google Account. */
+  const APIGATEWAY =
+      "https://www.googleapis.com/auth/apigateway";
+  /** See your Google Cloud API Gateway data and the email address of your Google Account. */
+  const APIGATEWAY_READONLY =
+      "https://www.googleapis.com/auth/apigateway.readonly";
   /** See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.. */
   const CLOUD_PLATFORM =
       "https://www.googleapis.com/auth/cloud-platform";
