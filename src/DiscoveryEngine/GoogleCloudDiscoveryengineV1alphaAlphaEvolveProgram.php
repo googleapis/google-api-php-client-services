@@ -75,6 +75,15 @@ class GoogleCloudDiscoveryengineV1alphaAlphaEvolveProgram extends \Google\Collec
    */
   public $parentPrograms;
   /**
+   * Output only. Position of the program in its experiment's creation order,
+   * starting at 1 and unique within the experiment. Zero for programs created
+   * before the service assigned sequence numbers, and unset on
+   * `AcquirePrograms` responses.
+   *
+   * @var string
+   */
+  public $sequenceNumber;
+  /**
    * Output only. State of the program.
    *
    * @var string
@@ -182,6 +191,25 @@ class GoogleCloudDiscoveryengineV1alphaAlphaEvolveProgram extends \Google\Collec
   public function getParentPrograms()
   {
     return $this->parentPrograms;
+  }
+  /**
+   * Output only. Position of the program in its experiment's creation order,
+   * starting at 1 and unique within the experiment. Zero for programs created
+   * before the service assigned sequence numbers, and unset on
+   * `AcquirePrograms` responses.
+   *
+   * @param string $sequenceNumber
+   */
+  public function setSequenceNumber($sequenceNumber)
+  {
+    $this->sequenceNumber = $sequenceNumber;
+  }
+  /**
+   * @return string
+   */
+  public function getSequenceNumber()
+  {
+    return $this->sequenceNumber;
   }
   /**
    * Output only. State of the program.
