@@ -24,6 +24,8 @@ class Elements extends \Google\Collection
   protected $citationsDataType = 'array';
   protected $citedSourcesType = CitedSource::class;
   protected $citedSourcesDataType = 'array';
+  protected $stepsType = Steps::class;
+  protected $stepsDataType = '';
 
   /**
    * Optional. A list of inline citations referenced within the message text
@@ -59,6 +61,23 @@ class Elements extends \Google\Collection
   public function getCitedSources()
   {
     return $this->citedSources;
+  }
+  /**
+   * Optional. A component that displays the steps taken by a Chat app to
+   * generate the message.
+   *
+   * @param Steps $steps
+   */
+  public function setSteps(Steps $steps)
+  {
+    $this->steps = $steps;
+  }
+  /**
+   * @return Steps
+   */
+  public function getSteps()
+  {
+    return $this->steps;
   }
 }
 

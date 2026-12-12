@@ -103,6 +103,11 @@ class DeprecatedEvent extends \Google\Model
    * including slash commands and quick commands.
    */
   public const TYPE_APP_COMMAND = 'APP_COMMAND';
+  /**
+   * A user invokes a system command, such as cancelling an active stream
+   * message.
+   */
+  public const TYPE_SYSTEM_COMMAND = 'SYSTEM_COMMAND';
   protected $actionType = FormAction::class;
   protected $actionDataType = '';
   protected $appCommandMetadataType = AppCommandMetadata::class;
@@ -146,6 +151,8 @@ class DeprecatedEvent extends \Google\Model
   protected $messageDataType = '';
   protected $spaceType = Space::class;
   protected $spaceDataType = '';
+  protected $systemCommandMetadataType = SystemCommandMetadata::class;
+  protected $systemCommandMetadataDataType = '';
   protected $threadType = Thread::class;
   protected $threadDataType = '';
   /**
@@ -344,6 +351,23 @@ class DeprecatedEvent extends \Google\Model
     return $this->space;
   }
   /**
+   * Metadata about a system command triggered by a user, such as cancelling an
+   * active stream message.
+   *
+   * @param SystemCommandMetadata $systemCommandMetadata
+   */
+  public function setSystemCommandMetadata(SystemCommandMetadata $systemCommandMetadata)
+  {
+    $this->systemCommandMetadata = $systemCommandMetadata;
+  }
+  /**
+   * @return SystemCommandMetadata
+   */
+  public function getSystemCommandMetadata()
+  {
+    return $this->systemCommandMetadata;
+  }
+  /**
    * The thread in which the user interacted with the Chat app. This could be in
    * a new thread created by a newly sent message. This field is populated if
    * the interaction event is associated with a specific message or thread.
@@ -407,7 +431,7 @@ class DeprecatedEvent extends \Google\Model
    * interaction with the Chat app, such as `MESSAGE` or `ADDED_TO_SPACE`.
    *
    * Accepted values: UNSPECIFIED, MESSAGE, ADDED_TO_SPACE, REMOVED_FROM_SPACE,
-   * CARD_CLICKED, WIDGET_UPDATED, APP_COMMAND
+   * CARD_CLICKED, WIDGET_UPDATED, APP_COMMAND, SYSTEM_COMMAND
    *
    * @param self::TYPE_* $type
    */

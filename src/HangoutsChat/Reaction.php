@@ -65,7 +65,10 @@ class Reaction extends \Google\Model
     return $this->name;
   }
   /**
-   * Output only. The user who created the reaction.
+   * Output only. The user who created the reaction. When a Chat app creates a
+   * reaction with [app
+   * authentication](https://developers.google.com/workspace/chat/authenticate-
+   * authorize-chat-app), the user `type` is `BOT`.
    *
    * @param User $user
    */

@@ -34,15 +34,27 @@ class SpacesMessagesReactions extends \Google\Service\Resource
   /**
    * Creates a reaction and adds it to a message. For an example, see [Add a
    * reaction to a message](https://developers.google.com/workspace/chat/create-
-   * reactions). Requires [user
+   * reactions). Supports the following types of
+   * [authentication](https://developers.google.com/workspace/chat/authenticate-
+   * authorize): - [App
    * authentication](https://developers.google.com/workspace/chat/authenticate-
-   * authorize-chat-user) with one of the following [authorization
-   * scopes](https://developers.google.com/workspace/chat/authenticate-
-   * authorize#chat-api-scopes): -
+   * authorize-chat-app) in [Developer
+   * Preview](https://developers.google.com/workspace/preview) with the
+   * authorization scope: - `https://www.googleapis.com/auth/chat.bot`. With this
+   * authorization scope, the Chat app can react to messages that it has access
+   * to, such as direct messages with the Chat app, messages that @mention the
+   * Chat app, and messages sent by the Chat app. To react to any public message
+   * in a space that the Chat app is a member of, also include the
+   * `https://www.googleapis.com/auth/chat.app.messages.readonly` authorization
+   * scope, which requires [administrator
+   * approval](https://support.google.com/a?p=chat-app-auth). - [User
+   * authentication](https://developers.google.com/workspace/chat/authenticate-
+   * authorize-chat-user) with one of the following authorization scopes: -
    * `https://www.googleapis.com/auth/chat.messages.reactions.create` -
    * `https://www.googleapis.com/auth/chat.messages.reactions` -
    * `https://www.googleapis.com/auth/chat.messages` -
-   * `https://www.googleapis.com/auth/chat.import` (import mode spaces only)
+   * `https://www.googleapis.com/auth/chat.import` (import mode spaces only) When
+   * using app authentication, reactions support only Unicode emoji.
    * (reactions.create)
    *
    * @param string $parent Required. The message where the reaction is created.
@@ -61,15 +73,27 @@ class SpacesMessagesReactions extends \Google\Service\Resource
   /**
    * Deletes a reaction to a message. For an example, see [Delete a
    * reaction](https://developers.google.com/workspace/chat/delete-reactions).
-   * Requires [user
+   * Supports the following types of
+   * [authentication](https://developers.google.com/workspace/chat/authenticate-
+   * authorize): - [App
    * authentication](https://developers.google.com/workspace/chat/authenticate-
-   * authorize-chat-user) with one of the following [authorization
-   * scopes](https://developers.google.com/workspace/chat/authenticate-
-   * authorize#chat-api-scopes): -
+   * authorize-chat-app) in [Developer
+   * Preview](https://developers.google.com/workspace/preview) with the
+   * authorization scope: - `https://www.googleapis.com/auth/chat.bot`. With this
+   * authorization scope, the Chat app can delete reactions from messages that it
+   * has access to, such as direct messages with the Chat app, messages that
+   * @mention the Chat app, and messages sent by the Chat app. To delete a
+   * reaction from any public message in a space that the Chat app is a member of,
+   * also include the `https://www.googleapis.com/auth/chat.app.messages.readonly`
+   * authorization scope, which requires [administrator
+   * approval](https://support.google.com/a?p=chat-app-auth). - [User
+   * authentication](https://developers.google.com/workspace/chat/authenticate-
+   * authorize-chat-user) with one of the following authorization scopes: -
    * `https://www.googleapis.com/auth/chat.messages.reactions` -
    * `https://www.googleapis.com/auth/chat.messages` -
-   * `https://www.googleapis.com/auth/chat.import` (import mode spaces only)
-   * (reactions.delete)
+   * `https://www.googleapis.com/auth/chat.import` (import mode spaces only) When
+   * using app authentication, requests can only delete reactions created by the
+   * calling Chat app. (reactions.delete)
    *
    * @param string $name Required. Name of the reaction to delete. Format:
    * `spaces/{space}/messages/{message}/reactions/{reaction}`
@@ -86,18 +110,29 @@ class SpacesMessagesReactions extends \Google\Service\Resource
   /**
    * Lists reactions to a message. For an example, see [List reactions for a
    * message](https://developers.google.com/workspace/chat/list-reactions).
-   * Requires [user
+   * Supports the following types of
+   * [authentication](https://developers.google.com/workspace/chat/authenticate-
+   * authorize): - [App
    * authentication](https://developers.google.com/workspace/chat/authenticate-
-   * authorize-chat-user) with one of the following [authorization
-   * scopes](https://developers.google.com/workspace/chat/authenticate-
-   * authorize#chat-api-scopes): -
+   * authorize-chat-app) in [Developer
+   * Preview](https://developers.google.com/workspace/preview) with one of the
+   * following authorization scopes: - `https://www.googleapis.com/auth/chat.bot`.
+   * With this authorization scope, this method lists reactions to messages that
+   * the Chat app has access to, such as direct messages with the Chat app,
+   * messages that @mention the Chat app, and messages sent by the Chat app. -
+   * `https://www.googleapis.com/auth/chat.app.messages.readonly` with
+   * [administrator approval](https://support.google.com/a?p=chat-app-auth). With
+   * this authorization scope, this method lists reactions to any public message
+   * in a space that the Chat app is a member of. - [User
+   * authentication](https://developers.google.com/workspace/chat/authenticate-
+   * authorize-chat-user) with one of the following authorization scopes: -
    * `https://www.googleapis.com/auth/chat.messages.reactions.readonly` -
    * `https://www.googleapis.com/auth/chat.messages.reactions` -
    * `https://www.googleapis.com/auth/chat.messages.readonly` -
    * `https://www.googleapis.com/auth/chat.messages`
    * (reactions.listSpacesMessagesReactions)
    *
-   * @param string $parent Required. The message users reacted to. Format:
+   * @param string $parent Required. The message to list reactions for. Format:
    * `spaces/{space}/messages/{message}`
    * @param array $optParams Optional parameters.
    *
