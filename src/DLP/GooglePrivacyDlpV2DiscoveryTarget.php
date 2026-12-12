@@ -19,6 +19,8 @@ namespace Google\Service\DLP;
 
 class GooglePrivacyDlpV2DiscoveryTarget extends \Google\Model
 {
+  protected $alloydbTargetType = GooglePrivacyDlpV2AlloyDBDiscoveryTarget::class;
+  protected $alloydbTargetDataType = '';
   protected $bigQueryTargetType = GooglePrivacyDlpV2BigQueryDiscoveryTarget::class;
   protected $bigQueryTargetDataType = '';
   protected $cloudSqlTargetType = GooglePrivacyDlpV2CloudSqlDiscoveryTarget::class;
@@ -32,6 +34,23 @@ class GooglePrivacyDlpV2DiscoveryTarget extends \Google\Model
   protected $vertexDatasetTargetType = GooglePrivacyDlpV2VertexDatasetDiscoveryTarget::class;
   protected $vertexDatasetTargetDataType = '';
 
+  /**
+   * AlloyDB target for Discovery. The first target to match a table will be the
+   * one applied.
+   *
+   * @param GooglePrivacyDlpV2AlloyDBDiscoveryTarget $alloydbTarget
+   */
+  public function setAlloydbTarget(GooglePrivacyDlpV2AlloyDBDiscoveryTarget $alloydbTarget)
+  {
+    $this->alloydbTarget = $alloydbTarget;
+  }
+  /**
+   * @return GooglePrivacyDlpV2AlloyDBDiscoveryTarget
+   */
+  public function getAlloydbTarget()
+  {
+    return $this->alloydbTarget;
+  }
   /**
    * BigQuery target for Discovery. The first target to match a table will be
    * the one applied.
@@ -119,12 +138,15 @@ class GooglePrivacyDlpV2DiscoveryTarget extends \Google\Model
     return $this->secretsTarget;
   }
   /**
-   * Vertex AI dataset target for Discovery. The first target to match a dataset
-   * will be the one applied. Note that discovery for Vertex AI can incur Cloud
-   * Storage Class B operation charges for storage.objects.get operations and
-   * retrieval fees. For more information, see [Cloud Storage
-   * pricing](https://cloud.google.com/storage/pricing#price-tables). Note that
-   * discovery for Vertex AI dataset will not be able to scan images unless
+   * Discovery target for [managed datasets in
+   * Gemini](https://docs.cloud.google.com/gemini-enterprise-agent-
+   * platform/machine-learning/datasets/overview) (also called _managed
+   * datasets_). The first target to match a dataset is the one applied.
+   * Discovery for managed datasets can incur Cloud Storage Class B operation
+   * charges for storage.objects.get operations and retrieval fees. For more
+   * information, see [Cloud Storage
+   * pricing](https://cloud.google.com/storage/pricing#price-tables). Discovery
+   * for managed datasets can't scan images unless
    * DiscoveryConfig.processing_location.image_fallback_location has
    * multi_region_processing or global_processing configured.
    *

@@ -259,9 +259,9 @@ class GooglePrivacyDlpV2DiscoveryConfig extends \Google\Collection
     return $this->otherCloudStartingLocation;
   }
   /**
-   * Optional. Processing location configuration. Vertex AI dataset scanning
-   * will set processing_location.image_fallback_type to MultiRegionProcessing
-   * by default.
+   * Optional. Processing location configuration. Scanning managed datasets in
+   * Gemini will set processing_location.image_fallback_type to
+   * MultiRegionProcessing by default.
    *
    * @param GooglePrivacyDlpV2ProcessingLocation $processingLocation
    */
