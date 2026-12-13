@@ -44,6 +44,13 @@ class GoogleFirebaseAppcheckV1AppAttestConfig extends \Google\Model
    * @var string
    */
   public $tokenTtl;
+  /**
+   * Output only. Timestamp when this App Attest configuration object was most
+   * recently updated.
+   *
+   * @var string
+   */
+  public $updateTime;
 
   /**
    * This checksum is computed by the server based on the value of other fields,
@@ -99,6 +106,23 @@ class GoogleFirebaseAppcheckV1AppAttestConfig extends \Google\Model
   public function getTokenTtl()
   {
     return $this->tokenTtl;
+  }
+  /**
+   * Output only. Timestamp when this App Attest configuration object was most
+   * recently updated.
+   *
+   * @param string $updateTime
+   */
+  public function setUpdateTime($updateTime)
+  {
+    $this->updateTime = $updateTime;
+  }
+  /**
+   * @return string
+   */
+  public function getUpdateTime()
+  {
+    return $this->updateTime;
   }
 }
 
