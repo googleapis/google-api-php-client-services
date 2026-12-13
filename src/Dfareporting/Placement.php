@@ -103,7 +103,7 @@ class Placement extends \Google\Collection
    * * `12`, TabMo Hawk * `13`, The Trade Desk * `14`, Xandr Invest DSP * `15`,
    * Yahoo DSP * `16`, Zeta Global * `17`, Scaleout * `18`, Bidtellect * `19`,
    * Unicorn * `20`, Teads * `21`, Quantcast * `22`, Cognitiv * `23`, AdTheorent
-   * * `24`, DeepIntent * `25`, Pulsepoint
+   * * `24`, DeepIntent * `25`, Pulsepoint * `26`, PubMatic * `27`, TikTok
    *
    * @var string
    */
@@ -405,7 +405,7 @@ class Placement extends \Google\Collection
    * * `12`, TabMo Hawk * `13`, The Trade Desk * `14`, Xandr Invest DSP * `15`,
    * Yahoo DSP * `16`, Zeta Global * `17`, Scaleout * `18`, Bidtellect * `19`,
    * Unicorn * `20`, Teads * `21`, Quantcast * `22`, Cognitiv * `23`, AdTheorent
-   * * `24`, DeepIntent * `25`, Pulsepoint
+   * * `24`, DeepIntent * `25`, Pulsepoint * `26`, PubMatic * `27`, TikTok
    *
    * @param string $adServingPlatformId
    */
