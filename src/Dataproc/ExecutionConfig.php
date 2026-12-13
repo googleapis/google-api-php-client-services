@@ -28,10 +28,10 @@ class ExecutionConfig extends \Google\Collection
    * terminate. This field cannot be set on a batch workload. Minimum value is
    * 10 minutes; maximum value is 14 days (see JSON representation of Duration
    * (https://developers.google.com/protocol-buffers/docs/proto3#json)).
-   * Defaults to 1 hour if not set. If both ttl and idle_ttl are specified for
-   * an interactive session, the conditions are treated as OR conditions: the
-   * workload will be terminated when it has been idle for idle_ttl or when ttl
-   * has been exceeded, whichever occurs first.
+   * Defaults to 1 hour if not set. For an interactive session, both ttl and
+   * idle_ttl (including their default values when omitted) apply as OR
+   * conditions: the workload will be terminated when it has been idle for
+   * idle_ttl or when ttl has been exceeded, whichever occurs first.
    *
    * @var string
    */
@@ -90,18 +90,21 @@ class ExecutionConfig extends \Google\Collection
   public $subnetworkUri;
   /**
    * Optional. The duration after which the workload will be terminated,
-   * specified as the JSON representation for Duration
+   * measured from workload creation (including provisioning and any queue wait
+   * time), specified as the JSON representation for Duration
    * (https://protobuf.dev/programming-guides/proto3/#json). When the workload
    * exceeds this duration, it will be unconditionally terminated without
-   * waiting for ongoing work to finish. If ttl is not specified for a batch
-   * workload, the workload will be allowed to run until it exits naturally (or
-   * run forever without exiting). If ttl is not specified for an interactive
-   * session, it defaults to 24 hours. If ttl is not specified for a batch that
-   * uses 2.1+ runtime version, it defaults to 4 hours. Minimum value is 10
-   * minutes; maximum value is 14 days. If both ttl and idle_ttl are specified
-   * (for an interactive session), the conditions are treated as OR conditions:
-   * the workload will be terminated when it has been idle for idle_ttl or when
-   * ttl has been exceeded, whichever occurs first.
+   * waiting for ongoing work to finish. If ttl is not specified for an
+   * interactive session, it defaults to 1 hour for 4.0+ runtime versions, or 24
+   * hours for earlier runtime versions. If ttl is not specified for a batch
+   * workload, it defaults to 1 hour for 4.0+ runtime versions, or 4 hours for
+   * earlier runtime versions (except Spark 1.0, 1.1, and 2.0 runtime versions,
+   * where the workload is allowed to run until it exits naturally, or run
+   * forever without exiting). Minimum value is 10 minutes; maximum value is 14
+   * days. For an interactive session, both ttl and idle_ttl (including their
+   * default values when omitted) apply as OR conditions: the workload will be
+   * terminated when it has been idle for idle_ttl or when ttl has been
+   * exceeded, whichever occurs first.
    *
    * @var string
    */
@@ -132,10 +135,10 @@ class ExecutionConfig extends \Google\Collection
    * terminate. This field cannot be set on a batch workload. Minimum value is
    * 10 minutes; maximum value is 14 days (see JSON representation of Duration
    * (https://developers.google.com/protocol-buffers/docs/proto3#json)).
-   * Defaults to 1 hour if not set. If both ttl and idle_ttl are specified for
-   * an interactive session, the conditions are treated as OR conditions: the
-   * workload will be terminated when it has been idle for idle_ttl or when ttl
-   * has been exceeded, whichever occurs first.
+   * Defaults to 1 hour if not set. For an interactive session, both ttl and
+   * idle_ttl (including their default values when omitted) apply as OR
+   * conditions: the workload will be terminated when it has been idle for
+   * idle_ttl or when ttl has been exceeded, whichever occurs first.
    *
    * @param string $idleTtl
    */
@@ -274,18 +277,21 @@ class ExecutionConfig extends \Google\Collection
   }
   /**
    * Optional. The duration after which the workload will be terminated,
-   * specified as the JSON representation for Duration
+   * measured from workload creation (including provisioning and any queue wait
+   * time), specified as the JSON representation for Duration
    * (https://protobuf.dev/programming-guides/proto3/#json). When the workload
    * exceeds this duration, it will be unconditionally terminated without
-   * waiting for ongoing work to finish. If ttl is not specified for a batch
-   * workload, the workload will be allowed to run until it exits naturally (or
-   * run forever without exiting). If ttl is not specified for an interactive
-   * session, it defaults to 24 hours. If ttl is not specified for a batch that
-   * uses 2.1+ runtime version, it defaults to 4 hours. Minimum value is 10
-   * minutes; maximum value is 14 days. If both ttl and idle_ttl are specified
-   * (for an interactive session), the conditions are treated as OR conditions:
-   * the workload will be terminated when it has been idle for idle_ttl or when
-   * ttl has been exceeded, whichever occurs first.
+   * waiting for ongoing work to finish. If ttl is not specified for an
+   * interactive session, it defaults to 1 hour for 4.0+ runtime versions, or 24
+   * hours for earlier runtime versions. If ttl is not specified for a batch
+   * workload, it defaults to 1 hour for 4.0+ runtime versions, or 4 hours for
+   * earlier runtime versions (except Spark 1.0, 1.1, and 2.0 runtime versions,
+   * where the workload is allowed to run until it exits naturally, or run
+   * forever without exiting). Minimum value is 10 minutes; maximum value is 14
+   * days. For an interactive session, both ttl and idle_ttl (including their
+   * default values when omitted) apply as OR conditions: the workload will be
+   * terminated when it has been idle for idle_ttl or when ttl has been
+   * exceeded, whichever occurs first.
    *
    * @param string $ttl
    */
