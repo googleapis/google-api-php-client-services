@@ -24,6 +24,8 @@ use Google\Service\Aiplatform\GoogleCloudAiplatformV1ComputeTokensRequest;
 use Google\Service\Aiplatform\GoogleCloudAiplatformV1ComputeTokensResponse;
 use Google\Service\Aiplatform\GoogleCloudAiplatformV1CountTokensRequest;
 use Google\Service\Aiplatform\GoogleCloudAiplatformV1CountTokensResponse;
+use Google\Service\Aiplatform\GoogleCloudAiplatformV1DetectContentRequest;
+use Google\Service\Aiplatform\GoogleCloudAiplatformV1DetectContentResponse;
 use Google\Service\Aiplatform\GoogleCloudAiplatformV1EmbedContentRequest;
 use Google\Service\Aiplatform\GoogleCloudAiplatformV1EmbedContentResponse;
 use Google\Service\Aiplatform\GoogleCloudAiplatformV1FetchPredictOperationRequest;
@@ -98,6 +100,25 @@ class ProjectsLocationsPublishersModels extends \Google\Service\Resource
     $params = ['endpoint' => $endpoint, 'postBody' => $postBody];
     $params = array_merge($params, $optParams);
     return $this->call('countTokens', [$params], GoogleCloudAiplatformV1CountTokensResponse::class);
+  }
+  /**
+   * Detects AI-generated content and C2PA Content Credentials in media inputs.
+   * (models.detectContent)
+   *
+   * @param string $model Required. The name of the publisher model requested to
+   * serve the prediction. Format:
+   * `projects/{project}/locations/{location}/publishers/models` or
+   * `projects/{project}/locations/{location}/publishers/models@{version}`
+   * @param GoogleCloudAiplatformV1DetectContentRequest $postBody
+   * @param array $optParams Optional parameters.
+   * @return GoogleCloudAiplatformV1DetectContentResponse
+   * @throws \Google\Service\Exception
+   */
+  public function detectContent($model, GoogleCloudAiplatformV1DetectContentRequest $postBody, $optParams = [])
+  {
+    $params = ['model' => $model, 'postBody' => $postBody];
+    $params = array_merge($params, $optParams);
+    return $this->call('detectContent', [$params], GoogleCloudAiplatformV1DetectContentResponse::class);
   }
   /**
    * Embed content with multimodal inputs. (models.embedContent)

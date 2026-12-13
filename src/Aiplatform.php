@@ -100,6 +100,7 @@ class Aiplatform extends \Google\Service
   public $projects_locations;
   public $projects_locations_agentAnomalyDetectionScopes;
   public $projects_locations_agents;
+  public $projects_locations_agents_interactions;
   public $projects_locations_batchPredictionJobs;
   public $projects_locations_cachedContents;
   public $projects_locations_customJobs;
@@ -4000,6 +4001,26 @@ class Aiplatform extends \Google\Service
                   'location' => 'query',
                   'type' => 'string',
                   'repeated' => true,
+                ],
+              ],
+            ],
+          ]
+        ]
+    );
+    $this->projects_locations_agents_interactions = new Aiplatform\Resource\ProjectsLocationsAgentsInteractions(
+        $this,
+        $this->serviceName,
+        'interactions',
+        [
+          'methods' => [
+            'delete' => [
+              'path' => 'v1/{+name}',
+              'httpMethod' => 'DELETE',
+              'parameters' => [
+                'name' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
                 ],
               ],
             ],
@@ -11970,7 +11991,22 @@ class Aiplatform extends \Google\Service
         'files',
         [
           'methods' => [
-            'delete' => [
+            'create' => [
+              'path' => 'v1/{+parent}/publishers/{publishersId}/files',
+              'httpMethod' => 'POST',
+              'parameters' => [
+                'parent' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'publishersId' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
+            ],'delete' => [
               'path' => 'v1/{+name}',
               'httpMethod' => 'DELETE',
               'parameters' => [
@@ -12023,21 +12059,6 @@ class Aiplatform extends \Google\Service
                   'type' => 'string',
                 ],
               ],
-            ],'upload' => [
-              'path' => 'v1/{+parent}/publishers/{publishersId}/files',
-              'httpMethod' => 'POST',
-              'parameters' => [
-                'parent' => [
-                  'location' => 'path',
-                  'type' => 'string',
-                  'required' => true,
-                ],
-                'publishersId' => [
-                  'location' => 'path',
-                  'type' => 'string',
-                  'required' => true,
-                ],
-              ],
             ],
           ]
         ]
@@ -12073,6 +12094,16 @@ class Aiplatform extends \Google\Service
               'httpMethod' => 'POST',
               'parameters' => [
                 'endpoint' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
+            ],'detectContent' => [
+              'path' => 'v1/{+model}:detectContent',
+              'httpMethod' => 'POST',
+              'parameters' => [
+                'model' => [
                   'location' => 'path',
                   'type' => 'string',
                   'required' => true,
@@ -13977,6 +14008,10 @@ class Aiplatform extends \Google\Service
                   'type' => 'string',
                   'required' => true,
                 ],
+                'ignoreConflicts' => [
+                  'location' => 'query',
+                  'type' => 'boolean',
+                ],
                 'semanticGovernancePolicyId' => [
                   'location' => 'query',
                   'type' => 'string',
@@ -14032,6 +14067,10 @@ class Aiplatform extends \Google\Service
                   'location' => 'path',
                   'type' => 'string',
                   'required' => true,
+                ],
+                'ignoreConflicts' => [
+                  'location' => 'query',
+                  'type' => 'boolean',
                 ],
                 'updateMask' => [
                   'location' => 'query',
