@@ -27,8 +27,7 @@ class AwsProperties extends \Google\Model
    * Optional. The Service Directory resource name for routing traffic to AWS
    * over a private network connection through Cross-Cloud Interconnect, in the
    * format `projects/{project_id}/locations/{location}/namespaces/{namespace_id
-   * }/services/{service_id}`. If both this field and
-   * `s3_service_directory_service` are set, this field takes precedence.
+   * }/services/{service_id}`.
    *
    * @var string
    */
@@ -72,8 +71,7 @@ class AwsProperties extends \Google\Model
    * Optional. The Service Directory resource name for routing traffic to AWS
    * over a private network connection through Cross-Cloud Interconnect, in the
    * format `projects/{project_id}/locations/{location}/namespaces/{namespace_id
-   * }/services/{service_id}`. If both this field and
-   * `s3_service_directory_service` are set, this field takes precedence.
+   * }/services/{service_id}`.
    *
    * @param string $serviceDirectoryService
    */

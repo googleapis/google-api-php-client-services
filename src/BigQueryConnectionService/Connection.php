@@ -70,6 +70,8 @@ class Connection extends \Google\Model
    * @var string
    */
   public $lastModifiedTime;
+  protected $mcpType = McpProperties::class;
+  protected $mcpDataType = '';
   /**
    * Output only. The resource name of the connection in the form of:
    * `projects/{project_id}/locations/{location_id}/connections/{connection_id}`
@@ -276,6 +278,22 @@ class Connection extends \Google\Model
   public function getLastModifiedTime()
   {
     return $this->lastModifiedTime;
+  }
+  /**
+   * Optional. Model Context Protocol (MCP) properties.
+   *
+   * @param McpProperties $mcp
+   */
+  public function setMcp(McpProperties $mcp)
+  {
+    $this->mcp = $mcp;
+  }
+  /**
+   * @return McpProperties
+   */
+  public function getMcp()
+  {
+    return $this->mcp;
   }
   /**
    * Output only. The resource name of the connection in the form of:
