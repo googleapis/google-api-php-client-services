@@ -87,7 +87,9 @@ class GoogleCloudAiplatformV1ImportEvaluationSetRequest extends \Google\Model
   /**
    * Required. The EvaluationSet to create. Used to specify 'display_name' and
    * 'metadata'. The 'evaluation_items' field is ignored and populated by the
-   * import process.
+   * import process. When `import_mode` is set, `name` selects the existing
+   * EvaluationSet to import into, `encryption_spec` must match its
+   * encryption_spec, and other fields are ignored.
    *
    * @param GoogleCloudAiplatformV1EvaluationSet $evaluationSet
    */

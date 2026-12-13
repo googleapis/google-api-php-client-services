@@ -34,6 +34,24 @@ use Google\Service\Aiplatform\GoogleCloudAiplatformV1ListFilesResponse;
 class ProjectsLocationsPublishersFiles extends \Google\Service\Resource
 {
   /**
+   * Uploads a file that can be referenced by ID from subsequent Claude model
+   * requests. (files.create)
+   *
+   * @param string $parent Required. The location to create the file under.
+   * Format: `projects/{project}/locations/{location}`
+   * @param string $publishersId
+   * @param GoogleCloudAiplatformV1CreateFileRequest $postBody
+   * @param array $optParams Optional parameters.
+   * @return GoogleCloudAiplatformV1ClaudeFile
+   * @throws \Google\Service\Exception
+   */
+  public function create($parent, $publishersId, GoogleCloudAiplatformV1CreateFileRequest $postBody, $optParams = [])
+  {
+    $params = ['parent' => $parent, 'publishersId' => $publishersId, 'postBody' => $postBody];
+    $params = array_merge($params, $optParams);
+    return $this->call('create', [$params], GoogleCloudAiplatformV1ClaudeFile::class);
+  }
+  /**
    * Deletes the given file. Returns the deleted file's ID rather than an empty
    * body. See `DeleteFileResponse`. (files.delete)
    *
@@ -104,24 +122,6 @@ class ProjectsLocationsPublishersFiles extends \Google\Service\Resource
     $params = ['parent' => $parent, 'publishersId' => $publishersId];
     $params = array_merge($params, $optParams);
     return $this->call('list', [$params], GoogleCloudAiplatformV1ListFilesResponse::class);
-  }
-  /**
-   * Uploads a file that can be referenced by ID from subsequent Claude model
-   * requests. (files.upload)
-   *
-   * @param string $parent Required. The location to create the file under.
-   * Format: `projects/{project}/locations/{location}`
-   * @param string $publishersId
-   * @param GoogleCloudAiplatformV1CreateFileRequest $postBody
-   * @param array $optParams Optional parameters.
-   * @return GoogleCloudAiplatformV1ClaudeFile
-   * @throws \Google\Service\Exception
-   */
-  public function upload($parent, $publishersId, GoogleCloudAiplatformV1CreateFileRequest $postBody, $optParams = [])
-  {
-    $params = ['parent' => $parent, 'publishersId' => $publishersId, 'postBody' => $postBody];
-    $params = array_merge($params, $optParams);
-    return $this->call('upload', [$params], GoogleCloudAiplatformV1ClaudeFile::class);
   }
 }
 

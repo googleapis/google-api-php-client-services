@@ -40,6 +40,12 @@ class ProjectsLocationsSemanticGovernancePolicies extends \Google\Service\Resour
    * @param GoogleCloudAiplatformV1SemanticGovernancePolicy $postBody
    * @param array $optParams Optional parameters.
    *
+   * @opt_param bool ignoreConflicts Optional. Optional. If true, the policy is
+   * saved without running the conflict check, even if it conflicts with other
+   * policies on its agent. `policy_analysis.state` is then SKIPPED, because the
+   * check didn't run. If false, the check runs when it's enabled for the project,
+   * and a conflict fails the operation. Set it after an operation failed with
+   * SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
    * @opt_param string semanticGovernancePolicyId Required. The ID to use for the
    * SemanticGovernancePolicy, which will become the final component of the
    * SemanticGovernancePolicy's resource name. This value may be up to 63
@@ -120,6 +126,13 @@ class ProjectsLocationsSemanticGovernancePolicies extends \Google\Service\Resour
    * @param GoogleCloudAiplatformV1SemanticGovernancePolicy $postBody
    * @param array $optParams Optional parameters.
    *
+   * @opt_param bool ignoreConflicts Optional. Optional. If true, the policy is
+   * updated without running the conflict check, even if the result conflicts with
+   * other policies on its agent. `policy_analysis.state` is then SKIPPED, because
+   * the check didn't run. If false, the check runs when it's enabled for the
+   * project and the update changes `natural_language_constraint`, `mcp_tools` or
+   * `agent`, and a conflict fails the operation. Set it after an operation failed
+   * with SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
    * @opt_param string updateMask Optional. `update_mask` is used to specify the
    * fields to be overwritten in the SemanticGovernancePolicy resource by the
    * update. The fields specified in the `update_mask` are relative to the

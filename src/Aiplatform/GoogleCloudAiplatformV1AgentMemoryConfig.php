@@ -28,10 +28,12 @@ class GoogleCloudAiplatformV1AgentMemoryConfig extends \Google\Model
    * while this is true; the two are OR'ed. This level wins because it is the
    * mutable one. Turning it on has to cover the tasks that already exist, whose
    * stored specs still say whatever they were created with, so the agent's
-   * current value is re-applied every time a session opens, including on a
-   * resume. Memories already stored are retained and stay readable by the
-   * agent's users; this governs only whether the agent can access and modify
-   * them.
+   * current value is read whenever a task first starts running: a new task, a
+   * queued or not-yet-started task, each run of a recurring task, or a subtask.
+   * Once a task has started running, later turns and reconnects (including
+   * resuming an idle or suspended task) keep the value it started with.
+   * Memories already stored are retained and stay readable by the agent's
+   * users; this governs only whether the agent can access and modify them.
    *
    * @var bool
    */
@@ -46,10 +48,12 @@ class GoogleCloudAiplatformV1AgentMemoryConfig extends \Google\Model
    * while this is true; the two are OR'ed. This level wins because it is the
    * mutable one. Turning it on has to cover the tasks that already exist, whose
    * stored specs still say whatever they were created with, so the agent's
-   * current value is re-applied every time a session opens, including on a
-   * resume. Memories already stored are retained and stay readable by the
-   * agent's users; this governs only whether the agent can access and modify
-   * them.
+   * current value is read whenever a task first starts running: a new task, a
+   * queued or not-yet-started task, each run of a recurring task, or a subtask.
+   * Once a task has started running, later turns and reconnects (including
+   * resuming an idle or suspended task) keep the value it started with.
+   * Memories already stored are retained and stay readable by the agent's
+   * users; this governs only whether the agent can access and modify them.
    *
    * @param bool $disableMemory
    */

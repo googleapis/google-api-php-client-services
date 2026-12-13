@@ -27,7 +27,8 @@ class GoogleCloudAiplatformV1BatchEmbedContentsRequest extends \Google\Collectio
    * Required. Embed requests for the batch. The model in each of these requests
    * must either be empty or match the model specified in
    * `BatchEmbedContentsRequest.model`. All the requests in a batch must have
-   * the same output dimensionality and auto truncation parameters.
+   * the same output dimensionality and auto truncation parameters, and the same
+   * labels.
    *
    * @param GoogleCloudAiplatformV1EmbedContentRequest[] $requests
    */

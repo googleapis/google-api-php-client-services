@@ -69,6 +69,17 @@ class GoogleCloudAiplatformV1EmbedContentRequest extends \Google\Model
   protected $embedContentConfigType = GoogleCloudAiplatformV1EmbedContentRequestEmbedContentConfig::class;
   protected $embedContentConfigDataType = '';
   /**
+   * Optional. The labels with user-defined metadata for the request. They are
+   * used for billing and reporting only. Label keys and values can be no longer
+   * than 63 characters (Unicode codepoints) and can only contain lowercase
+   * letters, numeric characters, underscores, and dashes. International
+   * characters are allowed. Label values are optional. Label keys must start
+   * with a letter.
+   *
+   * @var string[]
+   */
+  public $labels;
+  /**
    * Required. The name of the publisher model requested to serve the
    * prediction. Format:
    * `projects/{project}/locations/{location}/publishers/models`
@@ -153,6 +164,27 @@ class GoogleCloudAiplatformV1EmbedContentRequest extends \Google\Model
   public function getEmbedContentConfig()
   {
     return $this->embedContentConfig;
+  }
+  /**
+   * Optional. The labels with user-defined metadata for the request. They are
+   * used for billing and reporting only. Label keys and values can be no longer
+   * than 63 characters (Unicode codepoints) and can only contain lowercase
+   * letters, numeric characters, underscores, and dashes. International
+   * characters are allowed. Label values are optional. Label keys must start
+   * with a letter.
+   *
+   * @param string[] $labels
+   */
+  public function setLabels($labels)
+  {
+    $this->labels = $labels;
+  }
+  /**
+   * @return string[]
+   */
+  public function getLabels()
+  {
+    return $this->labels;
   }
   /**
    * Required. The name of the publisher model requested to serve the
