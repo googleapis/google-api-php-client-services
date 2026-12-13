@@ -24,7 +24,7 @@ class AccountPermissionGroupsListResponse extends \Google\Collection
   protected $accountPermissionGroupsDataType = 'array';
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "dfareporting#accountPermissionGroupGroupsListResponse".
+   * "dfareporting#accountPermissionGroupsListResponse".
    *
    * @var string
    */
@@ -48,7 +48,7 @@ class AccountPermissionGroupsListResponse extends \Google\Collection
   }
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "dfareporting#accountPermissionGroupGroupsListResponse".
+   * "dfareporting#accountPermissionGroupsListResponse".
    *
    * @param string $kind
    */
