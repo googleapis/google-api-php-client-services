@@ -92,7 +92,7 @@ class ProvisioningConfig extends \Google\Collection
    */
   public $location;
   /**
-   * Output only. The system-generated name of the provisioning config. This
+   * Identifier. The system-generated name of the provisioning config. This
    * follows the UUID format.
    *
    * @var string
@@ -243,7 +243,7 @@ class ProvisioningConfig extends \Google\Collection
     return $this->location;
   }
   /**
-   * Output only. The system-generated name of the provisioning config. This
+   * Identifier. The system-generated name of the provisioning config. This
    * follows the UUID format.
    *
    * @param string $name
