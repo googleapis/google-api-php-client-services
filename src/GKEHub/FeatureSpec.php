@@ -103,8 +103,13 @@ class FeatureSpec extends \Google\Model
     return $this->origin;
   }
   /**
-   * Policycontroller-specific FeatureSpec.
+   * Deprecated: Use Kubernetes ValidatingAdmissionPolicies, Pod Security
+   * Admission, or self-managed OPA Gatekeeper instead. Policy Controller
+   * reaches end of support on December 31, 2027. For migration steps, see
+   * https://cloud.google.com/kubernetes-engine/docs/deprecations/policy-
+   * controller. Policycontroller-specific FeatureSpec.
    *
+   * @deprecated
    * @param PolicyControllerSpec $policycontroller
    */
   public function setPolicycontroller(PolicyControllerSpec $policycontroller)
@@ -112,6 +117,7 @@ class FeatureSpec extends \Google\Model
     $this->policycontroller = $policycontroller;
   }
   /**
+   * @deprecated
    * @return PolicyControllerSpec
    */
   public function getPolicycontroller()
