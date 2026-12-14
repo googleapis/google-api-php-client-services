@@ -78,6 +78,15 @@ class FirewallEndpoint extends \Google\Collection
   protected $endpointSettingsType = FirewallEndpointEndpointSettings::class;
   protected $endpointSettingsDataType = '';
   /**
+   * Optional. Immutable. The resource name of the KMS key used for CMEK
+   * encryption. If no key is specified, Google-managed encryption keys are
+   * used. The key must be in the same region as the endpoint. Format: `projects
+   * /{project}/locations/{location}/keyRings/{key_ring}/cryptoKeys/{key}`.
+   *
+   * @var string
+   */
+  public $kmsKey;
+  /**
    * Optional. Labels as key-value pairs.
    *
    * @var string[]
@@ -230,6 +239,25 @@ class FirewallEndpoint extends \Google\Collection
   public function getEndpointSettings()
   {
     return $this->endpointSettings;
+  }
+  /**
+   * Optional. Immutable. The resource name of the KMS key used for CMEK
+   * encryption. If no key is specified, Google-managed encryption keys are
+   * used. The key must be in the same region as the endpoint. Format: `projects
+   * /{project}/locations/{location}/keyRings/{key_ring}/cryptoKeys/{key}`.
+   *
+   * @param string $kmsKey
+   */
+  public function setKmsKey($kmsKey)
+  {
+    $this->kmsKey = $kmsKey;
+  }
+  /**
+   * @return string
+   */
+  public function getKmsKey()
+  {
+    return $this->kmsKey;
   }
   /**
    * Optional. Labels as key-value pairs.

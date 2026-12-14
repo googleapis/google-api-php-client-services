@@ -143,8 +143,8 @@ class TlsInspectionPolicy extends \Google\Collection
   /**
    * Required. Name of the resource. Name is of the form projects/{project}/loca
    * tions/{location}/tlsInspectionPolicies/{tls_inspection_policy}
-   * tls_inspection_policy should match the
-   * pattern:(^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$).
+   * tls_inspection_policy should match the pattern:
+   * `(^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$)`.
    *
    * @var string
    */
@@ -319,8 +319,8 @@ class TlsInspectionPolicy extends \Google\Collection
   /**
    * Required. Name of the resource. Name is of the form projects/{project}/loca
    * tions/{location}/tlsInspectionPolicies/{tls_inspection_policy}
-   * tls_inspection_policy should match the
-   * pattern:(^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$).
+   * tls_inspection_policy should match the pattern:
+   * `(^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$)`.
    *
    * @param string $name
    */
