@@ -449,6 +449,16 @@ class BigtableAdmin extends \Google\Service
                   'type' => 'string',
                 ],
               ],
+            ],'updateNodeScalingFactor' => [
+              'path' => 'v2/{+name}:updateNodeScalingFactor',
+              'httpMethod' => 'POST',
+              'parameters' => [
+                'name' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
             ],
           ]
         ]

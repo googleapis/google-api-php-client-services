@@ -170,7 +170,8 @@ class Table extends \Google\Model
   /**
    * Output only. The effective automated backup policy applied to the table.
    * This represents the policy actually in effect, which may be a system-
-   * default policy if the user has not explicitly configured one. Views:
+   * default policy if the user has not explicitly configured one. If automated
+   * backups are disabled, only `disabled` is set to `true`. Views:
    * `SCHEMA_VIEW`, `FULL`.
    *
    * @param AutomatedBackupPolicy $effectiveAutomatedBackupPolicy
