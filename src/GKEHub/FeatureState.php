@@ -121,8 +121,13 @@ class FeatureState extends \Google\Model
     return $this->metering;
   }
   /**
-   * Policy Controller state
+   * Deprecated: Use Kubernetes ValidatingAdmissionPolicies, Pod Security
+   * Admission, or self-managed OPA Gatekeeper instead. Policy Controller
+   * reaches end of support on December 31, 2027. For migration steps, see
+   * https://cloud.google.com/kubernetes-engine/docs/deprecations/policy-
+   * controller. Policy Controller state
    *
+   * @deprecated
    * @param PolicyControllerState $policycontroller
    */
   public function setPolicycontroller(PolicyControllerState $policycontroller)
@@ -130,6 +135,7 @@ class FeatureState extends \Google\Model
     $this->policycontroller = $policycontroller;
   }
   /**
+   * @deprecated
    * @return PolicyControllerState
    */
   public function getPolicycontroller()
