@@ -137,6 +137,12 @@ class ProjectsLocationsAuthorizationPolicies extends \Google\Service\Resource
    * `ListAuthorizationPoliciesResponse` Indicates that this is a continuation of
    * a prior `ListAuthorizationPolicies` call, and that the system should return
    * the next page of data.
+   * @opt_param bool returnPartialSuccess Optional. Setting this field to `true`
+   * will opt the request into returning the resources that are reachable, and
+   * into including the names of those that were unreachable in the
+   * [ListAuthorizationPoliciesResponse.unreachable] field. This can only be
+   * `true` when reading across collections e.g. when `parent` is set to
+   * `"projects/example/locations/-"`.
    * @return ListAuthorizationPoliciesResponse
    * @throws \Google\Service\Exception
    */

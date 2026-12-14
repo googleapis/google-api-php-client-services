@@ -19,7 +19,7 @@ namespace Google\Service\NetworkSecurity;
 
 class ListAuthorizationPoliciesResponse extends \Google\Collection
 {
-  protected $collection_key = 'authorizationPolicies';
+  protected $collection_key = 'unreachable';
   protected $authorizationPoliciesType = AuthorizationPolicy::class;
   protected $authorizationPoliciesDataType = 'array';
   /**
@@ -30,6 +30,14 @@ class ListAuthorizationPoliciesResponse extends \Google\Collection
    * @var string
    */
   public $nextPageToken;
+  /**
+   * Unordered list. Unreachable resources. Populated when the request opts into
+   * `return_partial_success` and reading across collections e.g. when
+   * attempting to list all resources across all supported locations.
+   *
+   * @var string[]
+   */
+  public $unreachable;
 
   /**
    * List of AuthorizationPolicies resources.
@@ -64,6 +72,24 @@ class ListAuthorizationPoliciesResponse extends \Google\Collection
   public function getNextPageToken()
   {
     return $this->nextPageToken;
+  }
+  /**
+   * Unordered list. Unreachable resources. Populated when the request opts into
+   * `return_partial_success` and reading across collections e.g. when
+   * attempting to list all resources across all supported locations.
+   *
+   * @param string[] $unreachable
+   */
+  public function setUnreachable($unreachable)
+  {
+    $this->unreachable = $unreachable;
+  }
+  /**
+   * @return string[]
+   */
+  public function getUnreachable()
+  {
+    return $this->unreachable;
   }
 }
 
