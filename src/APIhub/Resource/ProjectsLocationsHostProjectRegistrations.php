@@ -17,6 +17,7 @@
 
 namespace Google\Service\APIhub\Resource;
 
+use Google\Service\APIhub\ApihubEmpty;
 use Google\Service\APIhub\GoogleCloudApihubV1HostProjectRegistration;
 use Google\Service\APIhub\GoogleCloudApihubV1ListHostProjectRegistrationsResponse;
 
@@ -54,6 +55,24 @@ class ProjectsLocationsHostProjectRegistrations extends \Google\Service\Resource
     $params = ['parent' => $parent, 'postBody' => $postBody];
     $params = array_merge($params, $optParams);
     return $this->call('create', [$params], GoogleCloudApihubV1HostProjectRegistration::class);
+  }
+  /**
+   * Deletes a host project registration. The registration can be deleted only if
+   * no runtime projects are attached to the host project and the host project has
+   * no API hub instance. (hostProjectRegistrations.delete)
+   *
+   * @param string $name Required. The name of the Host Project Registration to
+   * delete. Format: `projects/{project}/locations/{location}/hostProjectRegistrat
+   * ions/{host_project_registration}`
+   * @param array $optParams Optional parameters.
+   * @return ApihubEmpty
+   * @throws \Google\Service\Exception
+   */
+  public function delete($name, $optParams = [])
+  {
+    $params = ['name' => $name];
+    $params = array_merge($params, $optParams);
+    return $this->call('delete', [$params], ApihubEmpty::class);
   }
   /**
    * Get a host project registration. (hostProjectRegistrations.get)
