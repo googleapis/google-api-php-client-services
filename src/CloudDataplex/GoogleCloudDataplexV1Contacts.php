@@ -24,7 +24,8 @@ class GoogleCloudDataplexV1Contacts extends \Google\Collection
   protected $identitiesDataType = 'array';
 
   /**
-   * Required. Identities of the business contacts.
+   * Required. Identities of the business contacts. Must not be empty, and at
+   * least one contact must have the role owner.
    *
    * @param GoogleCloudDataplexV1ContactIdentity[] $identities
    */

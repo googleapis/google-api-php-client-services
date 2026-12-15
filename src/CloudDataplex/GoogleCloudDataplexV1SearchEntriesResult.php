@@ -17,8 +17,11 @@
 
 namespace Google\Service\CloudDataplex;
 
-class GoogleCloudDataplexV1SearchEntriesResult extends \Google\Model
+class GoogleCloudDataplexV1SearchEntriesResult extends \Google\Collection
 {
+  protected $collection_key = 'aspectFieldValues';
+  protected $aspectFieldValuesType = GoogleCloudDataplexV1SearchEntriesResultAspectFieldValue::class;
+  protected $aspectFieldValuesDataType = 'array';
   protected $dataplexEntryType = GoogleCloudDataplexV1Entry::class;
   protected $dataplexEntryDataType = '';
   /**
@@ -31,6 +34,23 @@ class GoogleCloudDataplexV1SearchEntriesResult extends \Google\Model
   protected $snippetsType = GoogleCloudDataplexV1SearchEntriesResultSnippets::class;
   protected $snippetsDataType = '';
 
+  /**
+   * Values of the retrievable fields of the aspects of the entry, populated for
+   * semantic search (SearchEntriesRequest.semantic_search set to true).
+   *
+   * @param GoogleCloudDataplexV1SearchEntriesResultAspectFieldValue[] $aspectFieldValues
+   */
+  public function setAspectFieldValues($aspectFieldValues)
+  {
+    $this->aspectFieldValues = $aspectFieldValues;
+  }
+  /**
+   * @return GoogleCloudDataplexV1SearchEntriesResultAspectFieldValue[]
+   */
+  public function getAspectFieldValues()
+  {
+    return $this->aspectFieldValues;
+  }
   /**
    * @param GoogleCloudDataplexV1Entry $dataplexEntry
    */

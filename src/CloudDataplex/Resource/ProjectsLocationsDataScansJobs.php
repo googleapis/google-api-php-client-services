@@ -35,7 +35,10 @@ use Google\Service\CloudDataplex\GoogleCloudDataplexV1ListDataScanJobsResponse;
 class ProjectsLocationsDataScansJobs extends \Google\Service\Resource
 {
   /**
-   * Cancels a running/pending DataScan job. (jobs.cancel)
+   * Cancels a running or pending DataScanJob resource.Canceling a job for a
+   * DataScan resource of type DATA_DOCUMENTATION is not supported. You can cancel
+   * jobs only for DataScan resources of type DATA_QUALITY, DATA_PROFILE, or
+   * DATA_DISCOVERY. (jobs.cancel)
    *
    * @param string $name Required. The resource name of the DataScanJob: projects/
    * {project_id_or_number}/locations/{location_id}/dataScans/{data_scan_id}/jobs/
