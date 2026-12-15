@@ -46,6 +46,8 @@ class GoogleCloudDataplexV1AspectTypeMetadataTemplateAnnotations extends \Google
    * @var int
    */
   public $displayOrder;
+  protected $searchType = GoogleCloudDataplexV1AspectTypeMetadataTemplateAnnotationsSearch::class;
+  protected $searchDataType = '';
   /**
    * Optional. You can use String Type annotations to specify special meaning to
    * string fields. The following values are supported: richText: The field must
@@ -129,6 +131,23 @@ class GoogleCloudDataplexV1AspectTypeMetadataTemplateAnnotations extends \Google
   public function getDisplayOrder()
   {
     return $this->displayOrder;
+  }
+  /**
+   * Optional. The Search annotation defines how a field is indexed and
+   * retrieved in search.
+   *
+   * @param GoogleCloudDataplexV1AspectTypeMetadataTemplateAnnotationsSearch $search
+   */
+  public function setSearch(GoogleCloudDataplexV1AspectTypeMetadataTemplateAnnotationsSearch $search)
+  {
+    $this->search = $search;
+  }
+  /**
+   * @return GoogleCloudDataplexV1AspectTypeMetadataTemplateAnnotationsSearch
+   */
+  public function getSearch()
+  {
+    return $this->search;
   }
   /**
    * Optional. You can use String Type annotations to specify special meaning to

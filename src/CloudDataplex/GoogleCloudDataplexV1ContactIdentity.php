@@ -20,28 +20,31 @@ namespace Google\Service\CloudDataplex;
 class GoogleCloudDataplexV1ContactIdentity extends \Google\Model
 {
   /**
-   * Optional. Email ID or freeform ID of the Contact person.
+   * Optional. Email ID or freeform ID of the Contact person. If provided, must
+   * not be blank and cannot have leading or trailing whitespace.
    *
    * @var string
    */
   public $contactId;
   /**
-   * Required. Name of the contact person for the Data Domain; unvalidated
-   * freeform text.
+   * Required. Name of the contact person for the Data Domain; freeform text.
+   * Must not be blank and cannot have leading or trailing whitespace.
    *
    * @var string
    */
   public $contactName;
   /**
    * Required. Designation of the person i.e. Data Steward or Data Analyst.
-   * Example values: owner, steward, producer, admin.
+   * Example values: owner, steward, producer, admin. Must not be blank and
+   * cannot have leading or trailing whitespace.
    *
    * @var string
    */
   public $contactRole;
 
   /**
-   * Optional. Email ID or freeform ID of the Contact person.
+   * Optional. Email ID or freeform ID of the Contact person. If provided, must
+   * not be blank and cannot have leading or trailing whitespace.
    *
    * @param string $contactId
    */
@@ -57,8 +60,8 @@ class GoogleCloudDataplexV1ContactIdentity extends \Google\Model
     return $this->contactId;
   }
   /**
-   * Required. Name of the contact person for the Data Domain; unvalidated
-   * freeform text.
+   * Required. Name of the contact person for the Data Domain; freeform text.
+   * Must not be blank and cannot have leading or trailing whitespace.
    *
    * @param string $contactName
    */
@@ -75,7 +78,8 @@ class GoogleCloudDataplexV1ContactIdentity extends \Google\Model
   }
   /**
    * Required. Designation of the person i.e. Data Steward or Data Analyst.
-   * Example values: owner, steward, producer, admin.
+   * Example values: owner, steward, producer, admin. Must not be blank and
+   * cannot have leading or trailing whitespace.
    *
    * @param string $contactRole
    */

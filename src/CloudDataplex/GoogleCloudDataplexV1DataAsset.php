@@ -19,8 +19,27 @@ namespace Google\Service\CloudDataplex;
 
 class GoogleCloudDataplexV1DataAsset extends \Google\Model
 {
+  /**
+   * Asset type is unspecified.
+   */
+  public const ASSET_TYPE_ASSET_TYPE_UNSPECIFIED = 'ASSET_TYPE_UNSPECIFIED';
+  /**
+   * Represents a data resource (e.g. BigQuery table or dataset, Cloud Storage
+   * bucket).
+   */
+  public const ASSET_TYPE_DATA = 'DATA';
+  /**
+   * Represents a context resource (e.g. Catalog Entry Group or Context Set).
+   */
+  public const ASSET_TYPE_CONTEXT = 'CONTEXT';
   protected $accessGroupConfigsType = GoogleCloudDataplexV1DataAssetAccessGroupConfig::class;
   protected $accessGroupConfigsDataType = 'map';
+  /**
+   * Output only. Type of the data asset.
+   *
+   * @var string
+   */
+  public $assetType;
   /**
    * Output only. The time at which the data asset was created.
    *
@@ -98,6 +117,24 @@ class GoogleCloudDataplexV1DataAsset extends \Google\Model
   public function getAccessGroupConfigs()
   {
     return $this->accessGroupConfigs;
+  }
+  /**
+   * Output only. Type of the data asset.
+   *
+   * Accepted values: ASSET_TYPE_UNSPECIFIED, DATA, CONTEXT
+   *
+   * @param self::ASSET_TYPE_* $assetType
+   */
+  public function setAssetType($assetType)
+  {
+    $this->assetType = $assetType;
+  }
+  /**
+   * @return self::ASSET_TYPE_*
+   */
+  public function getAssetType()
+  {
+    return $this->assetType;
   }
   /**
    * Output only. The time at which the data asset was created.
