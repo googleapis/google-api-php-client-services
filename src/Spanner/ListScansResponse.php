@@ -19,7 +19,7 @@ namespace Google\Service\Spanner;
 
 class ListScansResponse extends \Google\Collection
 {
-  protected $collection_key = 'scans';
+  protected $collection_key = 'unreachable';
   /**
    * Token to retrieve the next page of results, or empty if there are no more
    * results in the list.
@@ -29,6 +29,13 @@ class ListScansResponse extends \Google\Collection
   public $nextPageToken;
   protected $scansType = Scan::class;
   protected $scansDataType = 'array';
+  /**
+   * Unordered list. Locations that could not be reached. Populated when the
+   * request sets `return_partial_success` to true.
+   *
+   * @var string[]
+   */
+  public $unreachable;
 
   /**
    * Token to retrieve the next page of results, or empty if there are no more
@@ -62,6 +69,23 @@ class ListScansResponse extends \Google\Collection
   public function getScans()
   {
     return $this->scans;
+  }
+  /**
+   * Unordered list. Locations that could not be reached. Populated when the
+   * request sets `return_partial_success` to true.
+   *
+   * @param string[] $unreachable
+   */
+  public function setUnreachable($unreachable)
+  {
+    $this->unreachable = $unreachable;
+  }
+  /**
+   * @return string[]
+   */
+  public function getUnreachable()
+  {
+    return $this->unreachable;
   }
 }
 
