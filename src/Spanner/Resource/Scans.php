@@ -43,6 +43,9 @@ class Scans extends \Google\Service\Resource
    * @opt_param int pageSize The maximum number of items to return.
    * @opt_param string pageToken The next_page_token value returned from a
    * previous List request, if any.
+   * @opt_param bool returnPartialSuccess Optional. If true, allow partial
+   * responses for requests that span multiple locations. Otherwise, if one of the
+   * locations is unavailable, the request fails.
    * @opt_param string view Specifies which parts of the Scan should be returned
    * in the response. Note, only the SUMMARY view (the default) is currently
    * supported for ListScans.
