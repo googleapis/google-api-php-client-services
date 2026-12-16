@@ -21,7 +21,7 @@ class YoutubeIndividualCampaignStatsView extends \Google\Model
 {
   /**
    * The ID of the campaign. **Condition on `campaign_id` is required in the
-   * `WHERE` clause.**
+   * `WHERE` clause.** Cannot be selected.
    *
    * @var string
    */
@@ -115,7 +115,7 @@ class YoutubeIndividualCampaignStatsView extends \Google\Model
 
   /**
    * The ID of the campaign. **Condition on `campaign_id` is required in the
-   * `WHERE` clause.**
+   * `WHERE` clause.** Cannot be selected.
    *
    * @param string $campaignId
    */

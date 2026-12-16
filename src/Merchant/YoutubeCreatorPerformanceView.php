@@ -43,6 +43,14 @@ class YoutubeCreatorPerformanceView extends \Google\Model
   protected $dateDataType = '';
   protected $grossSalesType = Price::class;
   protected $grossSalesDataType = '';
+  /**
+   * Optional. The number of product impressions, which is the number of times
+   * your tagged products were shown to viewers on the creator's YouTube
+   * content.
+   *
+   * @var string
+   */
+  public $impressions;
   protected $netSalesType = Price::class;
   protected $netSalesDataType = '';
   /**
@@ -163,6 +171,24 @@ class YoutubeCreatorPerformanceView extends \Google\Model
   public function getGrossSales()
   {
     return $this->grossSales;
+  }
+  /**
+   * Optional. The number of product impressions, which is the number of times
+   * your tagged products were shown to viewers on the creator's YouTube
+   * content.
+   *
+   * @param string $impressions
+   */
+  public function setImpressions($impressions)
+  {
+    $this->impressions = $impressions;
+  }
+  /**
+   * @return string
+   */
+  public function getImpressions()
+  {
+    return $this->impressions;
   }
   /**
    * The net sales amount (includes both purchase and refunds).
