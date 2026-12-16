@@ -43,6 +43,14 @@ class GoogleCloudAiplatformV1Persona extends \Google\Model
    * @var string
    */
   public $role;
+  /**
+   * Optional. The ID of the prebuilt voice the agent speaks with, as listed by
+   * the voices service, for example "Puck" or "en-us-fola". Empty means the
+   * default voice. At most 64 characters, and only letters, digits and hyphens.
+   *
+   * @var string
+   */
+  public $voiceName;
 
   /**
    * Optional. The URL of the agent's avatar.
@@ -107,6 +115,24 @@ class GoogleCloudAiplatformV1Persona extends \Google\Model
   public function getRole()
   {
     return $this->role;
+  }
+  /**
+   * Optional. The ID of the prebuilt voice the agent speaks with, as listed by
+   * the voices service, for example "Puck" or "en-us-fola". Empty means the
+   * default voice. At most 64 characters, and only letters, digits and hyphens.
+   *
+   * @param string $voiceName
+   */
+  public function setVoiceName($voiceName)
+  {
+    $this->voiceName = $voiceName;
+  }
+  /**
+   * @return string
+   */
+  public function getVoiceName()
+  {
+    return $this->voiceName;
   }
 }
 

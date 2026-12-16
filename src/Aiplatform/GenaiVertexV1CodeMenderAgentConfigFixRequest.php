@@ -34,6 +34,14 @@ class GenaiVertexV1CodeMenderAgentConfigFixRequest extends \Google\Collection
    * @var string
    */
   public $findingId;
+  /**
+   * Whether pre-fix triage should evaluate reachability, mitigations, and
+   * scanner context before editing source code (used for unverified imported
+   * findings).
+   *
+   * @var bool
+   */
+  public $preFixTriage;
   protected $sourceFilesType = GenaiVertexV1CodeMenderAgentConfigFileContent::class;
   protected $sourceFilesDataType = 'array';
 
@@ -70,6 +78,24 @@ class GenaiVertexV1CodeMenderAgentConfigFixRequest extends \Google\Collection
   public function getFindingId()
   {
     return $this->findingId;
+  }
+  /**
+   * Whether pre-fix triage should evaluate reachability, mitigations, and
+   * scanner context before editing source code (used for unverified imported
+   * findings).
+   *
+   * @param bool $preFixTriage
+   */
+  public function setPreFixTriage($preFixTriage)
+  {
+    $this->preFixTriage = $preFixTriage;
+  }
+  /**
+   * @return bool
+   */
+  public function getPreFixTriage()
+  {
+    return $this->preFixTriage;
   }
   /**
    * A list of source files providing context for the remediation. These files

@@ -20,6 +20,12 @@ namespace Google\Service\Aiplatform;
 class CloudAiLargeModelsVisionGenerateVideoExperimentsLoraConfigAdapter extends \Google\Model
 {
   /**
+   * Optional checkpoint ID for dynamic LoRA adapters.
+   *
+   * @var string
+   */
+  public $checkpointId;
+  /**
    * The registered ID of the LoRA adapter (e.g. "lora_xxx").
    *
    * @var string
@@ -39,6 +45,22 @@ class CloudAiLargeModelsVisionGenerateVideoExperimentsLoraConfigAdapter extends 
    */
   public $weight;
 
+  /**
+   * Optional checkpoint ID for dynamic LoRA adapters.
+   *
+   * @param string $checkpointId
+   */
+  public function setCheckpointId($checkpointId)
+  {
+    $this->checkpointId = $checkpointId;
+  }
+  /**
+   * @return string
+   */
+  public function getCheckpointId()
+  {
+    return $this->checkpointId;
+  }
   /**
    * The registered ID of the LoRA adapter (e.g. "lora_xxx").
    *

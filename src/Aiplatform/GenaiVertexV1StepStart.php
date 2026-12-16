@@ -20,6 +20,8 @@ namespace Google\Service\Aiplatform;
 class GenaiVertexV1StepStart extends \Google\Model
 {
   /**
+   * Required. The 0-based index of the step.
+   *
    * @var int
    */
   public $index;
@@ -27,6 +29,8 @@ class GenaiVertexV1StepStart extends \Google\Model
   protected $stepDataType = '';
 
   /**
+   * Required. The 0-based index of the step.
+   *
    * @param int $index
    */
   public function setIndex($index)

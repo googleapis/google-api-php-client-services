@@ -35,6 +35,22 @@ class GoogleCloudAiplatformV1FunctionDeclaration extends \Google\Model
    */
   public const BEHAVIOR_NON_BLOCKING = 'NON_BLOCKING';
   /**
+   * Defaults to `AUTO`.
+   */
+  public const INTERIM_RESPONSE_INTERIM_RESPONSE_UNSPECIFIED = 'INTERIM_RESPONSE_UNSPECIFIED';
+  /**
+   * Uses the model's default behavior.
+   */
+  public const INTERIM_RESPONSE_AUTO = 'AUTO';
+  /**
+   * The model gives an interim response before calling the function.
+   */
+  public const INTERIM_RESPONSE_ENABLED = 'ENABLED';
+  /**
+   * The model calls the function without an interim response.
+   */
+  public const INTERIM_RESPONSE_DISABLED = 'DISABLED';
+  /**
    * Optional. Specifies the function Behavior. If not specified, the system
    * keeps the current function call behavior. This field is currently only
    * supported by the BidiGenerateContent method.
@@ -49,6 +65,15 @@ class GoogleCloudAiplatformV1FunctionDeclaration extends \Google\Model
    * @var string
    */
   public $description;
+  /**
+   * Optional. Specifies whether the model gives an interim response before
+   * calling this function. This is a hint to the model, so the behavior is best
+   * effort. This field is currently only supported by the BidiGenerateContent
+   * method.
+   *
+   * @var string
+   */
+  public $interimResponse;
   /**
    * Required. The name of the function to call. Must start with a letter or an
    * underscore. Must be a-z, A-Z, 0-9, or contain underscores, dots, colons and
@@ -118,6 +143,27 @@ class GoogleCloudAiplatformV1FunctionDeclaration extends \Google\Model
   public function getDescription()
   {
     return $this->description;
+  }
+  /**
+   * Optional. Specifies whether the model gives an interim response before
+   * calling this function. This is a hint to the model, so the behavior is best
+   * effort. This field is currently only supported by the BidiGenerateContent
+   * method.
+   *
+   * Accepted values: INTERIM_RESPONSE_UNSPECIFIED, AUTO, ENABLED, DISABLED
+   *
+   * @param self::INTERIM_RESPONSE_* $interimResponse
+   */
+  public function setInterimResponse($interimResponse)
+  {
+    $this->interimResponse = $interimResponse;
+  }
+  /**
+   * @return self::INTERIM_RESPONSE_*
+   */
+  public function getInterimResponse()
+  {
+    return $this->interimResponse;
   }
   /**
    * Required. The name of the function to call. Must start with a letter or an

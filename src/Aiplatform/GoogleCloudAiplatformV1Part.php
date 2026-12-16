@@ -49,6 +49,8 @@ class GoogleCloudAiplatformV1Part extends \Google\Model
   protected $functionCallDataType = '';
   protected $functionResponseType = GoogleCloudAiplatformV1FunctionResponse::class;
   protected $functionResponseDataType = '';
+  protected $imageMetadataType = GoogleCloudAiplatformV1ImageMetadata::class;
+  protected $imageMetadataDataType = '';
   protected $inlineDataType = GoogleCloudAiplatformV1Blob::class;
   protected $inlineDataDataType = '';
   /**
@@ -230,6 +232,23 @@ class GoogleCloudAiplatformV1Part extends \Google\Model
     return $this->functionResponse;
   }
   /**
+   * Optional. Metadata describing how the model uses an input image. Only valid
+   * on parts that contain an image.
+   *
+   * @param GoogleCloudAiplatformV1ImageMetadata $imageMetadata
+   */
+  public function setImageMetadata(GoogleCloudAiplatformV1ImageMetadata $imageMetadata)
+  {
+    $this->imageMetadata = $imageMetadata;
+  }
+  /**
+   * @return GoogleCloudAiplatformV1ImageMetadata
+   */
+  public function getImageMetadata()
+  {
+    return $this->imageMetadata;
+  }
+  /**
    * Optional. The inline data content of the part. This can be used to include
    * images, audio, or video in a request.
    *
@@ -389,9 +408,10 @@ class GoogleCloudAiplatformV1Part extends \Google\Model
     return $this->toolCall;
   }
   /**
-   * Optional. The output from a server-side `ToolCall` execution. This field is
-   * populated by the client with the results of executing the corresponding
-   * `ToolCall`.
+   * Optional. The output from a server-side `ToolCall` execution. The server
+   * populates this field with the results of executing the corresponding
+   * `ToolCall`. The client should pass this message back to the API in a
+   * subsequent turn along with the corresponding `ToolCall`.
    *
    * @param GoogleCloudAiplatformV1PartToolResponse $toolResponse
    */

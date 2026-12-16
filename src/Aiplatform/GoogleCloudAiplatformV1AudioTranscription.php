@@ -21,6 +21,15 @@ class GoogleCloudAiplatformV1AudioTranscription extends \Google\Collection
 {
   protected $collection_key = 'words';
   /**
+   * Optional. Represents the [IETF
+   * BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language code of
+   * the detected language for this audio segment (e.g. "en", "es"). Populated
+   * automatically in `VERBATIM` transcription mode.
+   *
+   * @var string
+   */
+  public $languageCode;
+  /**
    * Optional. A label identifying the speaker of this audio segment (e.g.
    * `spk_1`, `spk_2`). Present when `diarization` is set.
    *
@@ -36,6 +45,25 @@ class GoogleCloudAiplatformV1AudioTranscription extends \Google\Collection
   protected $wordsType = GoogleCloudAiplatformV1AudioTranscriptionWordInfo::class;
   protected $wordsDataType = 'array';
 
+  /**
+   * Optional. Represents the [IETF
+   * BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language code of
+   * the detected language for this audio segment (e.g. "en", "es"). Populated
+   * automatically in `VERBATIM` transcription mode.
+   *
+   * @param string $languageCode
+   */
+  public function setLanguageCode($languageCode)
+  {
+    $this->languageCode = $languageCode;
+  }
+  /**
+   * @return string
+   */
+  public function getLanguageCode()
+  {
+    return $this->languageCode;
+  }
   /**
    * Optional. A label identifying the speaker of this audio segment (e.g.
    * `spk_1`, `spk_2`). Present when `diarization` is set.
