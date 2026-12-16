@@ -19,8 +19,17 @@ namespace Google\Service\Compute;
 
 class WorkloadIdentityConfig extends \Google\Model
 {
+  /**
+   * The instance uses an agent identity as its default identity.
+   */
   public const IDENTITY_TYPE_AGENT_IDENTITY = 'AGENT_IDENTITY';
+  /**
+   * Default value. Equivalent to `SERVICE_ACCOUNT`.
+   */
   public const IDENTITY_TYPE_IDENTITY_TYPE_UNSPECIFIED = 'IDENTITY_TYPE_UNSPECIFIED';
+  /**
+   * The instance uses a service account as its default identity.
+   */
   public const IDENTITY_TYPE_SERVICE_ACCOUNT = 'SERVICE_ACCOUNT';
   /**
    * @var string
@@ -31,6 +40,13 @@ class WorkloadIdentityConfig extends \Google\Model
    */
   public $identityCertificateEnabled;
   /**
+   * The type of identity used by the instance. Supported values:
+   *
+   * * `IDENTITY_TYPE_UNSPECIFIED`: Default value. Equivalent to
+   * `SERVICE_ACCOUNT`. * `SERVICE_ACCOUNT`: The instance uses a service account
+   * as its default   identity. * `AGENT_IDENTITY`: The instance uses an agent
+   * identity as its default   identity.
+   *
    * @var string
    */
   public $identityType;
@@ -64,6 +80,15 @@ class WorkloadIdentityConfig extends \Google\Model
     return $this->identityCertificateEnabled;
   }
   /**
+   * The type of identity used by the instance. Supported values:
+   *
+   * * `IDENTITY_TYPE_UNSPECIFIED`: Default value. Equivalent to
+   * `SERVICE_ACCOUNT`. * `SERVICE_ACCOUNT`: The instance uses a service account
+   * as its default   identity. * `AGENT_IDENTITY`: The instance uses an agent
+   * identity as its default   identity.
+   *
+   * Accepted values: AGENT_IDENTITY, IDENTITY_TYPE_UNSPECIFIED, SERVICE_ACCOUNT
+   *
    * @param self::IDENTITY_TYPE_* $identityType
    */
   public function setIdentityType($identityType)
