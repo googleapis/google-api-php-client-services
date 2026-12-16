@@ -46,7 +46,7 @@ class IapResource extends \Google\Collection
    * resource.labels attribute in IAM Conditions, leave this field empty. Before
    * planning on using this attribute please: * Read go/iam-conditions-labels-
    * comm and ensure your service can meet the data availability and management
-   * requirements. * Talk to iam-conditions-eng@ about your use case.
+   * requirements. * File a go/ask-iam ticket to discuss your use case.
    *
    * @var string[]
    */
@@ -57,13 +57,20 @@ class IapResource extends \Google\Collection
    * services in-scope for Trust Boundaries. Once Trust Boundaries is GA, empty
    * values will cause the request to be rejected if customers enforce Trust
    * Boundaries on the parent CRM nodes. - For global resources: use a single
-   * value of "global". - For regional/multi-regional resources: use name of the
-   * GCP region(s) where the resource exists (e.g., ["us-east1", "us-west1"]).
-   * For multi-regional resources specify the name of each GCP region in the
-   * resource's multi-region. NOTE: Only GCP cloud region names are supported -
-   * go/cloud-region-names. - Constraints: - Individual location strings must be
-   * less than 1000 bytes. - The cumulative size of all locations must be less
-   * than 16KB.
+   * value of "global". - For regional resources: use the name of the GCP region
+   * where the resource exists (e.g., ["us-east1"]). - For zonal resources: use
+   * the name of the GCP zone where the resource exists (e.g., ["us-east1-b"])
+   * or the name of its region. Zones are resolved to their regions. - For
+   * multi-regional resources: use the name of the multi-region (e.g., ["us"])
+   * or the name of each GCP region in the resource's multi-region (e.g., ["us-
+   * east1", "us-west1"]). Accepted multi-region names are Standard Managed
+   * Multi-Regions (SMMRs, e.g., "us", "eu") and Google-Managed Multi-Regions
+   * (GMMRs, e.g., "nam4", "eur3"). Multi-regions that are not defined in
+   * Cloudspec, or that the service defines differently, must be registered with
+   * Trust Boundaries - go/gcp-rsi-sig-c2-checklist. NOTE: Only GCP cloud region
+   * names (go/cloud-region-names), cloud zone names, and multi-region names are
+   * supported. - Constraints: - Individual location strings must be less than
+   * 1000 bytes. - The cumulative size of all locations must be less than 16KB.
    *
    * @var string[]
    */
@@ -153,7 +160,7 @@ class IapResource extends \Google\Collection
    * resource.labels attribute in IAM Conditions, leave this field empty. Before
    * planning on using this attribute please: * Read go/iam-conditions-labels-
    * comm and ensure your service can meet the data availability and management
-   * requirements. * Talk to iam-conditions-eng@ about your use case.
+   * requirements. * File a go/ask-iam ticket to discuss your use case.
    *
    * @param string[] $labels
    */
@@ -174,13 +181,20 @@ class IapResource extends \Google\Collection
    * services in-scope for Trust Boundaries. Once Trust Boundaries is GA, empty
    * values will cause the request to be rejected if customers enforce Trust
    * Boundaries on the parent CRM nodes. - For global resources: use a single
-   * value of "global". - For regional/multi-regional resources: use name of the
-   * GCP region(s) where the resource exists (e.g., ["us-east1", "us-west1"]).
-   * For multi-regional resources specify the name of each GCP region in the
-   * resource's multi-region. NOTE: Only GCP cloud region names are supported -
-   * go/cloud-region-names. - Constraints: - Individual location strings must be
-   * less than 1000 bytes. - The cumulative size of all locations must be less
-   * than 16KB.
+   * value of "global". - For regional resources: use the name of the GCP region
+   * where the resource exists (e.g., ["us-east1"]). - For zonal resources: use
+   * the name of the GCP zone where the resource exists (e.g., ["us-east1-b"])
+   * or the name of its region. Zones are resolved to their regions. - For
+   * multi-regional resources: use the name of the multi-region (e.g., ["us"])
+   * or the name of each GCP region in the resource's multi-region (e.g., ["us-
+   * east1", "us-west1"]). Accepted multi-region names are Standard Managed
+   * Multi-Regions (SMMRs, e.g., "us", "eu") and Google-Managed Multi-Regions
+   * (GMMRs, e.g., "nam4", "eur3"). Multi-regions that are not defined in
+   * Cloudspec, or that the service defines differently, must be registered with
+   * Trust Boundaries - go/gcp-rsi-sig-c2-checklist. NOTE: Only GCP cloud region
+   * names (go/cloud-region-names), cloud zone names, and multi-region names are
+   * supported. - Constraints: - Individual location strings must be less than
+   * 1000 bytes. - The cumulative size of all locations must be less than 16KB.
    *
    * @param string[] $locations
    */
