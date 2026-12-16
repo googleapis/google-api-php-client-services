@@ -19,6 +19,22 @@ namespace Google\Service\AccessApproval;
 
 class ApprovalRequest extends \Google\Model
 {
+  /**
+   * Default value, do not use.
+   */
+  public const REQUESTED_PRINCIPAL_TYPE_PRINCIPAL_TYPE_UNSPECIFIED = 'PRINCIPAL_TYPE_UNSPECIFIED';
+  /**
+   * Direct access by a human employee.
+   */
+  public const REQUESTED_PRINCIPAL_TYPE_PRINCIPAL_TYPE_EMPLOYEE = 'PRINCIPAL_TYPE_EMPLOYEE';
+  /**
+   * AI agent acting with delegation on behalf of an employee.
+   */
+  public const REQUESTED_PRINCIPAL_TYPE_PRINCIPAL_TYPE_EMPLOYEE_AGENT = 'PRINCIPAL_TYPE_EMPLOYEE_AGENT';
+  /**
+   * Autonomous AI agent operating without direct human delegation.
+   */
+  public const REQUESTED_PRINCIPAL_TYPE_PRINCIPAL_TYPE_AGENT = 'PRINCIPAL_TYPE_AGENT';
   protected $approveType = ApproveDecision::class;
   protected $approveDataType = '';
   protected $dismissType = DismissDecision::class;
@@ -53,6 +69,14 @@ class ApprovalRequest extends \Google\Model
   public $requestedExpiration;
   protected $requestedLocationsType = AccessLocations::class;
   protected $requestedLocationsDataType = '';
+  protected $requestedPermissionRulesType = DataAccessPermissionRules::class;
+  protected $requestedPermissionRulesDataType = '';
+  /**
+   * The type of principal initiating access.
+   *
+   * @var string
+   */
+  public $requestedPrincipalType;
   protected $requestedReasonType = AccessReason::class;
   protected $requestedReasonDataType = '';
   /**
@@ -199,6 +223,42 @@ class ApprovalRequest extends \Google\Model
   public function getRequestedLocations()
   {
     return $this->requestedLocations;
+  }
+  /**
+   * The set of data access permission rules (e.g., metadata/customer data
+   * read/write) that apply to the approval request.
+   *
+   * @param DataAccessPermissionRules $requestedPermissionRules
+   */
+  public function setRequestedPermissionRules(DataAccessPermissionRules $requestedPermissionRules)
+  {
+    $this->requestedPermissionRules = $requestedPermissionRules;
+  }
+  /**
+   * @return DataAccessPermissionRules
+   */
+  public function getRequestedPermissionRules()
+  {
+    return $this->requestedPermissionRules;
+  }
+  /**
+   * The type of principal initiating access.
+   *
+   * Accepted values: PRINCIPAL_TYPE_UNSPECIFIED, PRINCIPAL_TYPE_EMPLOYEE,
+   * PRINCIPAL_TYPE_EMPLOYEE_AGENT, PRINCIPAL_TYPE_AGENT
+   *
+   * @param self::REQUESTED_PRINCIPAL_TYPE_* $requestedPrincipalType
+   */
+  public function setRequestedPrincipalType($requestedPrincipalType)
+  {
+    $this->requestedPrincipalType = $requestedPrincipalType;
+  }
+  /**
+   * @return self::REQUESTED_PRINCIPAL_TYPE_*
+   */
+  public function getRequestedPrincipalType()
+  {
+    return $this->requestedPrincipalType;
   }
   /**
    * The access reason for which approval is being requested.
