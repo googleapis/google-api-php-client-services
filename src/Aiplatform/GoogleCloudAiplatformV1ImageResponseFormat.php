@@ -120,6 +120,10 @@ class GoogleCloudAiplatformV1ImageResponseFormat extends \Google\Model
    */
   public const MIME_TYPE_IMAGE_JPEG = 'IMAGE_JPEG';
   /**
+   * PNG image format.
+   */
+  public const MIME_TYPE_IMAGE_PNG = 'IMAGE_PNG';
+  /**
    * Optional. The aspect ratio for the image output.
    *
    * @var string
@@ -209,7 +213,7 @@ class GoogleCloudAiplatformV1ImageResponseFormat extends \Google\Model
   /**
    * Optional. The MIME type of the image output.
    *
-   * Accepted values: MIME_TYPE_UNSPECIFIED, IMAGE_JPEG
+   * Accepted values: MIME_TYPE_UNSPECIFIED, IMAGE_JPEG, IMAGE_PNG
    *
    * @param self::MIME_TYPE_* $mimeType
    */

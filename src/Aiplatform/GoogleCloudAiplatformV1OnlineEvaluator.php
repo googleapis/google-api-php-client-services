@@ -73,6 +73,8 @@ class GoogleCloudAiplatformV1OnlineEvaluator extends \Google\Collection
    * @var string
    */
   public $displayName;
+  protected $encryptionSpecType = GoogleCloudAiplatformV1EncryptionSpec::class;
+  protected $encryptionSpecDataType = '';
   protected $metricSourcesType = GoogleCloudAiplatformV1MetricSource::class;
   protected $metricSourcesDataType = 'array';
   /**
@@ -183,6 +185,24 @@ class GoogleCloudAiplatformV1OnlineEvaluator extends \Google\Collection
   public function getDisplayName()
   {
     return $this->displayName;
+  }
+  /**
+   * Optional. Immutable. Customer-managed encryption key spec for an
+   * OnlineEvaluator. If set, this OnlineEvaluator will be secured by this key.
+   * This field is immutable. Once set, it cannot be changed.
+   *
+   * @param GoogleCloudAiplatformV1EncryptionSpec $encryptionSpec
+   */
+  public function setEncryptionSpec(GoogleCloudAiplatformV1EncryptionSpec $encryptionSpec)
+  {
+    $this->encryptionSpec = $encryptionSpec;
+  }
+  /**
+   * @return GoogleCloudAiplatformV1EncryptionSpec
+   */
+  public function getEncryptionSpec()
+  {
+    return $this->encryptionSpec;
   }
   /**
    * Required. A list of metric sources to be used for evaluating samples. At

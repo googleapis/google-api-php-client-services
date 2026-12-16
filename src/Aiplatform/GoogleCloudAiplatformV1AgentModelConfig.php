@@ -30,14 +30,6 @@ class GoogleCloudAiplatformV1AgentModelConfig extends \Google\Model
    * @var string
    */
   public $model;
-  /**
-   * Optional. Sampling temperature for the model's generation config (valid
-   * range (0.0, 2.0]); a value outside that range leaves the backend default
-   * standing.
-   *
-   * @var float
-   */
-  public $temperature;
 
   /**
    * Optional. Publisher model resource name (an
@@ -59,24 +51,6 @@ class GoogleCloudAiplatformV1AgentModelConfig extends \Google\Model
   public function getModel()
   {
     return $this->model;
-  }
-  /**
-   * Optional. Sampling temperature for the model's generation config (valid
-   * range (0.0, 2.0]); a value outside that range leaves the backend default
-   * standing.
-   *
-   * @param float $temperature
-   */
-  public function setTemperature($temperature)
-  {
-    $this->temperature = $temperature;
-  }
-  /**
-   * @return float
-   */
-  public function getTemperature()
-  {
-    return $this->temperature;
   }
 }
 

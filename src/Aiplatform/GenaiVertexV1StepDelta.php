@@ -22,6 +22,8 @@ class GenaiVertexV1StepDelta extends \Google\Model
   protected $deltaType = GenaiVertexV1StepDeltaData::class;
   protected $deltaDataType = '';
   /**
+   * Required. The 0-based index of the step to which this delta applies.
+   *
    * @var int
    */
   public $index;
@@ -41,6 +43,8 @@ class GenaiVertexV1StepDelta extends \Google\Model
     return $this->delta;
   }
   /**
+   * Required. The 0-based index of the step to which this delta applies.
+   *
    * @param int $index
    */
   public function setIndex($index)

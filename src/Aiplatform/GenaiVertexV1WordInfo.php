@@ -27,6 +27,15 @@ class GenaiVertexV1WordInfo extends \Google\Model
    */
   public $endOffset;
   /**
+   * Optional. Represents the [IETF
+   * BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language code of
+   * the detected language for this word or segment (e.g. "en", "es"). Populated
+   * automatically in `verbatim` transcription mode.
+   *
+   * @var string
+   */
+  public $languageCode;
+  /**
    * Optional. Speaker label for this word (e.g. "spk_1", "spk_2"). Present when
    * diarization_mode is set in TranscriptionConfig.
    *
@@ -63,6 +72,25 @@ class GenaiVertexV1WordInfo extends \Google\Model
   public function getEndOffset()
   {
     return $this->endOffset;
+  }
+  /**
+   * Optional. Represents the [IETF
+   * BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language code of
+   * the detected language for this word or segment (e.g. "en", "es"). Populated
+   * automatically in `verbatim` transcription mode.
+   *
+   * @param string $languageCode
+   */
+  public function setLanguageCode($languageCode)
+  {
+    $this->languageCode = $languageCode;
+  }
+  /**
+   * @return string
+   */
+  public function getLanguageCode()
+  {
+    return $this->languageCode;
   }
   /**
    * Optional. Speaker label for this word (e.g. "spk_1", "spk_2"). Present when

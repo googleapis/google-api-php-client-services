@@ -41,6 +41,15 @@ class GoogleCloudAiplatformV1AnalyzedSessionSeveritySummary extends \Google\Coll
   public const SEVERITY_LEVEL_SEVERITY_CRITICAL = 'SEVERITY_CRITICAL';
   protected $collection_key = 'detectorIds';
   /**
+   * Output only. The display names of the customer-defined detectors in
+   * `detector_ids`, keyed by detector ID. A detector ID with no entry -- a
+   * Google-managed detector, or a customer-defined detector that has since been
+   * deleted -- has no display name.
+   *
+   * @var string[]
+   */
+  public $detectorDisplayNames;
+  /**
    * The list of detectors summaries for this severity level.
    *
    * @var string[]
@@ -64,6 +73,25 @@ class GoogleCloudAiplatformV1AnalyzedSessionSeveritySummary extends \Google\Coll
    */
   public $severityLevel;
 
+  /**
+   * Output only. The display names of the customer-defined detectors in
+   * `detector_ids`, keyed by detector ID. A detector ID with no entry -- a
+   * Google-managed detector, or a customer-defined detector that has since been
+   * deleted -- has no display name.
+   *
+   * @param string[] $detectorDisplayNames
+   */
+  public function setDetectorDisplayNames($detectorDisplayNames)
+  {
+    $this->detectorDisplayNames = $detectorDisplayNames;
+  }
+  /**
+   * @return string[]
+   */
+  public function getDetectorDisplayNames()
+  {
+    return $this->detectorDisplayNames;
+  }
   /**
    * The list of detectors summaries for this severity level.
    *

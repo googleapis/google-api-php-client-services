@@ -88,11 +88,14 @@ class GoogleCloudAiplatformV1SemanticGovernancePolicy extends \Google\Collection
    */
   public $name;
   /**
-   * Required. The natural language constraint of the SemanticGovernancePolicy.
+   * Optional. The natural language constraint of the SemanticGovernancePolicy.
+   * Exactly one of this field and `tool_call_rule` must be set.
    *
    * @var string
    */
   public $naturalLanguageConstraint;
+  protected $toolCallRuleType = GoogleCloudAiplatformV1ToolCallRule::class;
+  protected $toolCallRuleDataType = '';
   /**
    * Output only. Timestamp when this SemanticGovernancePolicy was last updated.
    *
@@ -278,7 +281,8 @@ class GoogleCloudAiplatformV1SemanticGovernancePolicy extends \Google\Collection
     return $this->name;
   }
   /**
-   * Required. The natural language constraint of the SemanticGovernancePolicy.
+   * Optional. The natural language constraint of the SemanticGovernancePolicy.
+   * Exactly one of this field and `tool_call_rule` must be set.
    *
    * @param string $naturalLanguageConstraint
    */
@@ -292,6 +296,26 @@ class GoogleCloudAiplatformV1SemanticGovernancePolicy extends \Google\Collection
   public function getNaturalLanguageConstraint()
   {
     return $this->naturalLanguageConstraint;
+  }
+  /**
+   * Optional. A rule, written in Common Expression Language (CEL), that allows
+   * or blocks each call the agent makes to the MCP tool named in `mcp_tools`. A
+   * policy that sets this field must have exactly one `mcp_tools` entry, and
+   * that entry's `tools` must list exactly one tool. Exactly one of this field
+   * and `natural_language_constraint` must be set.
+   *
+   * @param GoogleCloudAiplatformV1ToolCallRule $toolCallRule
+   */
+  public function setToolCallRule(GoogleCloudAiplatformV1ToolCallRule $toolCallRule)
+  {
+    $this->toolCallRule = $toolCallRule;
+  }
+  /**
+   * @return GoogleCloudAiplatformV1ToolCallRule
+   */
+  public function getToolCallRule()
+  {
+    return $this->toolCallRule;
   }
   /**
    * Output only. Timestamp when this SemanticGovernancePolicy was last updated.

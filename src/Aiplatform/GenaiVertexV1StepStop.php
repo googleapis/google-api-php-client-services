@@ -20,6 +20,8 @@ namespace Google\Service\Aiplatform;
 class GenaiVertexV1StepStop extends \Google\Model
 {
   /**
+   * Required. The 0-based index of the step that stopped.
+   *
    * @var int
    */
   public $index;
@@ -29,6 +31,8 @@ class GenaiVertexV1StepStop extends \Google\Model
   protected $usageDataType = '';
 
   /**
+   * Required. The 0-based index of the step that stopped.
+   *
    * @param int $index
    */
   public function setIndex($index)

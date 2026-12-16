@@ -20,6 +20,27 @@ namespace Google\Service\Aiplatform;
 class GoogleCloudAiplatformV1ImageConfig extends \Google\Model
 {
   /**
+   * Default value. Treated as `AUTO`.
+   */
+  public const BACKGROUND_BACKGROUND_UNSPECIFIED = 'BACKGROUND_UNSPECIFIED';
+  /**
+   * The model automatically decides whether the background is transparent or
+   * opaque based on the prompt. Supported when the output MIME type is
+   * `image/png`, `image/jpeg`, or unset (when unset, transparent images are
+   * returned as `image/png` and opaque images as `image/jpeg`).
+   */
+  public const BACKGROUND_AUTO = 'AUTO';
+  /**
+   * Generates an image with a transparent background. Supported when the output
+   * MIME type is `image/png` or unset (unset returns `image/png`); fails with
+   * `INVALID_ARGUMENT` when the output MIME type is `image/jpeg`.
+   */
+  public const BACKGROUND_TRANSPARENT = 'TRANSPARENT';
+  /**
+   * Generates an image with an opaque background.
+   */
+  public const BACKGROUND_OPAQUE = 'OPAQUE';
+  /**
    * The default behavior is unspecified. The model will decide whether to
    * generate images of people.
    */
@@ -51,18 +72,41 @@ class GoogleCloudAiplatformV1ImageConfig extends \Google\Model
    */
   public const PROMINENT_PEOPLE_BLOCK_PROMINENT_PEOPLE = 'BLOCK_PROMINENT_PEOPLE';
   /**
-   * Optional. The desired aspect ratio for the generated images. The following
-   * aspect ratios are supported: "1:1" "2:3", "3:2" "3:4", "4:3" "4:5", "5:4"
-   * "9:16", "16:9" "21:9"
+   * The model decides what to do from the prompt and input images.
+   */
+  public const TASK_TASK_UNSPECIFIED = 'TASK_UNSPECIFIED';
+  /**
+   * Upscales the input images to `image_size` without changing their content.
+   * Returns one image per input image, in input order.
+   */
+  public const TASK_UPSCALE = 'UPSCALE';
+  /**
+   * Generates an image as separate SVG layers.
+   */
+  public const TASK_SVG_LAYERING = 'SVG_LAYERING';
+  /**
+   * Optional. The desired aspect ratio for the generated images. Supported
+   * aspect ratios depend on the model and include: "1:1" "1:4", "4:1" "1:8",
+   * "8:1" "2:3", "3:2" "3:4", "4:3" "4:5", "5:4" "9:16", "16:9" "21:9" Cannot
+   * be specified when `image_size` is set to custom pixel dimensions.
    *
    * @var string
    */
   public $aspectRatio;
+  /**
+   * Optional. Background transparency mode for generated images.
+   *
+   * @var string
+   */
+  public $background;
   protected $imageOutputOptionsType = GoogleCloudAiplatformV1ImageConfigImageOutputOptions::class;
   protected $imageOutputOptionsDataType = '';
   /**
-   * Optional. Specifies the size of generated images. Supported values are
-   * `1K`, `2K`, `4K`. If not specified, the model will use default value `1K`.
+   * Optional. Specifies the size of generated images. Supported values depend
+   * on the model and include `512`, `1K`, `2K`, `4K`, `8K`, or custom pixel
+   * dimensions in `x` format (for example, `1024x1024`). Custom pixel
+   * dimensions cannot be combined with `aspect_ratio`. If not specified, the
+   * model uses its default size.
    *
    * @var string
    */
@@ -83,11 +127,19 @@ class GoogleCloudAiplatformV1ImageConfig extends \Google\Model
    * @var string
    */
   public $prominentPeople;
+  /**
+   * Optional. Optional image task. If not set, the model decides what to do
+   * from the prompt and input images.
+   *
+   * @var string
+   */
+  public $task;
 
   /**
-   * Optional. The desired aspect ratio for the generated images. The following
-   * aspect ratios are supported: "1:1" "2:3", "3:2" "3:4", "4:3" "4:5", "5:4"
-   * "9:16", "16:9" "21:9"
+   * Optional. The desired aspect ratio for the generated images. Supported
+   * aspect ratios depend on the model and include: "1:1" "1:4", "4:1" "1:8",
+   * "8:1" "2:3", "3:2" "3:4", "4:3" "4:5", "5:4" "9:16", "16:9" "21:9" Cannot
+   * be specified when `image_size` is set to custom pixel dimensions.
    *
    * @param string $aspectRatio
    */
@@ -101,6 +153,24 @@ class GoogleCloudAiplatformV1ImageConfig extends \Google\Model
   public function getAspectRatio()
   {
     return $this->aspectRatio;
+  }
+  /**
+   * Optional. Background transparency mode for generated images.
+   *
+   * Accepted values: BACKGROUND_UNSPECIFIED, AUTO, TRANSPARENT, OPAQUE
+   *
+   * @param self::BACKGROUND_* $background
+   */
+  public function setBackground($background)
+  {
+    $this->background = $background;
+  }
+  /**
+   * @return self::BACKGROUND_*
+   */
+  public function getBackground()
+  {
+    return $this->background;
   }
   /**
    * Optional. The image output format for generated images.
@@ -119,8 +189,11 @@ class GoogleCloudAiplatformV1ImageConfig extends \Google\Model
     return $this->imageOutputOptions;
   }
   /**
-   * Optional. Specifies the size of generated images. Supported values are
-   * `1K`, `2K`, `4K`. If not specified, the model will use default value `1K`.
+   * Optional. Specifies the size of generated images. Supported values depend
+   * on the model and include `512`, `1K`, `2K`, `4K`, `8K`, or custom pixel
+   * dimensions in `x` format (for example, `1024x1024`). Custom pixel
+   * dimensions cannot be combined with `aspect_ratio`. If not specified, the
+   * model uses its default size.
    *
    * @param string $imageSize
    */
@@ -176,6 +249,25 @@ class GoogleCloudAiplatformV1ImageConfig extends \Google\Model
   public function getProminentPeople()
   {
     return $this->prominentPeople;
+  }
+  /**
+   * Optional. Optional image task. If not set, the model decides what to do
+   * from the prompt and input images.
+   *
+   * Accepted values: TASK_UNSPECIFIED, UPSCALE, SVG_LAYERING
+   *
+   * @param self::TASK_* $task
+   */
+  public function setTask($task)
+  {
+    $this->task = $task;
+  }
+  /**
+   * @return self::TASK_*
+   */
+  public function getTask()
+  {
+    return $this->task;
   }
 }
 

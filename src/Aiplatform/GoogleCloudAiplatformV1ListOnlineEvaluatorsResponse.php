@@ -19,7 +19,7 @@ namespace Google\Service\Aiplatform;
 
 class GoogleCloudAiplatformV1ListOnlineEvaluatorsResponse extends \Google\Collection
 {
-  protected $collection_key = 'onlineEvaluators';
+  protected $collection_key = 'unreachable';
   /**
    * A token to retrieve the next page. Absence of this field indicates there
    * are no subsequent pages.
@@ -29,6 +29,15 @@ class GoogleCloudAiplatformV1ListOnlineEvaluatorsResponse extends \Google\Collec
   public $nextPageToken;
   protected $onlineEvaluatorsType = GoogleCloudAiplatformV1OnlineEvaluator::class;
   protected $onlineEvaluatorsDataType = 'array';
+  /**
+   * Unordered list. OnlineEvaluators that could not be reached, for example
+   * when the customer-managed encryption key (CMEK) securing the
+   * OnlineEvaluator is disabled or destroyed. Format:
+   * projects/{project}/locations/{location}/onlineEvaluators/{id}.
+   *
+   * @var string[]
+   */
+  public $unreachable;
 
   /**
    * A token to retrieve the next page. Absence of this field indicates there
@@ -62,6 +71,25 @@ class GoogleCloudAiplatformV1ListOnlineEvaluatorsResponse extends \Google\Collec
   public function getOnlineEvaluators()
   {
     return $this->onlineEvaluators;
+  }
+  /**
+   * Unordered list. OnlineEvaluators that could not be reached, for example
+   * when the customer-managed encryption key (CMEK) securing the
+   * OnlineEvaluator is disabled or destroyed. Format:
+   * projects/{project}/locations/{location}/onlineEvaluators/{id}.
+   *
+   * @param string[] $unreachable
+   */
+  public function setUnreachable($unreachable)
+  {
+    $this->unreachable = $unreachable;
+  }
+  /**
+   * @return string[]
+   */
+  public function getUnreachable()
+  {
+    return $this->unreachable;
   }
 }
 
