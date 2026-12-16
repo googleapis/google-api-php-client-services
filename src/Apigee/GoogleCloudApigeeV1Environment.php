@@ -30,10 +30,13 @@ class GoogleCloudApigeeV1Environment extends \Google\Model
    */
   public const API_PROXY_TYPE_PROGRAMMABLE = 'PROGRAMMABLE';
   /**
-   * Configurable API Proxies enable you to develop efficient APIs using simple
-   * configuration while complex execution control flow logic is handled by
-   * Apigee. This type only works with the ARCHIVE deployment type and cannot be
-   * combined with the PROXY deployment type.
+   * Deprecated: Configurable API proxies are no longer supported. Configurable
+   * API Proxies enable you to develop efficient APIs using simple configuration
+   * while complex execution control flow logic is handled by Apigee. This type
+   * only works with the ARCHIVE deployment type and cannot be combined with the
+   * PROXY deployment type.
+   *
+   * @deprecated
    */
   public const API_PROXY_TYPE_CONFIGURABLE = 'CONFIGURABLE';
   /**

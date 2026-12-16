@@ -69,6 +69,13 @@ class OrganizationsApis extends \Google\Service\Resource
    * proxy. Any IAM policies applied to the space will affect access to this
    * proxy. Note that this field is only respected when creating a new proxy. It
    * has no effect when creating a new revision for an existing proxy.
+   * @opt_param bool treatResourceFileValidationErrorsAsWarnings Optional. If
+   * true, OpenAPI spec validation findings that are returned in
+   * `resource_file_validation_errors` don't reject the request. They're saved in
+   * that field of the created revision, each with its original severity.
+   * Validation still runs. Not every validation error is covered: other bundle
+   * and spec errors, including some OpenAPI spec errors, still reject the
+   * request. If validation can't run, the request fails.
    * @opt_param bool validate Ignored. All uploads are validated regardless of the
    * value of this field. Maintained for compatibility with Apigee Edge API.
    * @return GoogleCloudApigeeV1ApiProxyRevision
