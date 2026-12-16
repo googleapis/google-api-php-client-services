@@ -29,7 +29,7 @@ class GoogleAnalyticsAdminV1betaSearchChangeHistoryEventsRequest extends \Google
   public $action;
   /**
    * Optional. If set, only return changes if they are made by a user in this
-   * list.
+   * list. At most 100 email addresses can be specified.
    *
    * @var string[]
    */
@@ -103,7 +103,7 @@ class GoogleAnalyticsAdminV1betaSearchChangeHistoryEventsRequest extends \Google
   }
   /**
    * Optional. If set, only return changes if they are made by a user in this
-   * list.
+   * list. At most 100 email addresses can be specified.
    *
    * @param string[] $actorEmail
    */
