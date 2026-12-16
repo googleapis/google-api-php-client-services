@@ -29,7 +29,9 @@ class DriveFileShortcutDetails extends \Google\Model
   /**
    * Output only. The MIME type of the file that this shortcut points to. The
    * value of this field is a snapshot of the target's MIME type, captured when
-   * the shortcut is created.
+   * the shortcut is created. For external shortcuts, the MIME type of the
+   * linked resource, such as `text/x-url`. You can't search for external
+   * shortcuts by `targetMimeType`.
    *
    * @var string
    */
@@ -40,6 +42,14 @@ class DriveFileShortcutDetails extends \Google\Model
    * @var string
    */
   public $targetResourceKey;
+  /**
+   * Output only. The URL that this shortcut points to. Only populated for
+   * shortcuts with the MIME type `application/vnd.google-apps.external-
+   * shortcut`. Never set together with `targetId`.
+   *
+   * @var string
+   */
+  public $targetUrl;
 
   /**
    * The ID of the file that this shortcut points to. Can only be set on
@@ -61,7 +71,9 @@ class DriveFileShortcutDetails extends \Google\Model
   /**
    * Output only. The MIME type of the file that this shortcut points to. The
    * value of this field is a snapshot of the target's MIME type, captured when
-   * the shortcut is created.
+   * the shortcut is created. For external shortcuts, the MIME type of the
+   * linked resource, such as `text/x-url`. You can't search for external
+   * shortcuts by `targetMimeType`.
    *
    * @param string $targetMimeType
    */
@@ -91,6 +103,24 @@ class DriveFileShortcutDetails extends \Google\Model
   public function getTargetResourceKey()
   {
     return $this->targetResourceKey;
+  }
+  /**
+   * Output only. The URL that this shortcut points to. Only populated for
+   * shortcuts with the MIME type `application/vnd.google-apps.external-
+   * shortcut`. Never set together with `targetId`.
+   *
+   * @param string $targetUrl
+   */
+  public function setTargetUrl($targetUrl)
+  {
+    $this->targetUrl = $targetUrl;
+  }
+  /**
+   * @return string
+   */
+  public function getTargetUrl()
+  {
+    return $this->targetUrl;
   }
 }
 
