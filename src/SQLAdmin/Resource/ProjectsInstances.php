@@ -21,6 +21,7 @@ use Google\Service\SQLAdmin\Operation;
 use Google\Service\SQLAdmin\PerformDiskShrinkContext;
 use Google\Service\SQLAdmin\SqlInstancesGetDiskShrinkConfigResponse;
 use Google\Service\SQLAdmin\SqlInstancesGetLatestRecoveryTimeResponse;
+use Google\Service\SQLAdmin\SqlInstancesReconcileNetworkingRequest;
 use Google\Service\SQLAdmin\SqlInstancesRescheduleMaintenanceRequestBody;
 use Google\Service\SQLAdmin\SqlInstancesResetReplicaSizeRequest;
 use Google\Service\SQLAdmin\SqlInstancesStartExternalSyncRequest;
@@ -95,6 +96,26 @@ class ProjectsInstances extends \Google\Service\Resource
     $params = ['project' => $project, 'instance' => $instance, 'postBody' => $postBody];
     $params = array_merge($params, $optParams);
     return $this->call('performDiskShrink', [$params], Operation::class);
+  }
+  /**
+   * Repairs and recreates networking resources for a Cloud SQL instance. For
+   * Private Service Connect (PSC), this operation recreates PSC DNS write
+   * endpoints on specified VPC networks and reconciles Private Service Connect
+   * connectivity infrastructure for the instance. (instances.reconcileNetworking)
+   *
+   * @param string $project Required. Project ID of the project that contains the
+   * instance.
+   * @param string $instance Required. Cloud SQL instance ID.
+   * @param SqlInstancesReconcileNetworkingRequest $postBody
+   * @param array $optParams Optional parameters.
+   * @return Operation
+   * @throws \Google\Service\Exception
+   */
+  public function reconcileNetworking($project, $instance, SqlInstancesReconcileNetworkingRequest $postBody, $optParams = [])
+  {
+    $params = ['project' => $project, 'instance' => $instance, 'postBody' => $postBody];
+    $params = array_merge($params, $optParams);
+    return $this->call('reconcileNetworking', [$params], Operation::class);
   }
   /**
    * Reschedules the maintenance on the given instance.

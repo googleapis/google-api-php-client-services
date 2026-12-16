@@ -19,6 +19,7 @@ namespace Google\Service\SQLAdmin\Resource;
 
 use Google\Service\SQLAdmin\DatabaseInstance;
 use Google\Service\SQLAdmin\ExecuteSqlPayload;
+use Google\Service\SQLAdmin\ExecuteSqlReadOnlyPayload;
 use Google\Service\SQLAdmin\InstancesAcquireSsrsLeaseRequest;
 use Google\Service\SQLAdmin\InstancesCloneRequest;
 use Google\Service\SQLAdmin\InstancesDemoteMasterRequest;
@@ -40,6 +41,7 @@ use Google\Service\SQLAdmin\InstancesTruncateLogRequest;
 use Google\Service\SQLAdmin\Operation;
 use Google\Service\SQLAdmin\PointInTimeRestoreContext;
 use Google\Service\SQLAdmin\SqlInstancesAcquireSsrsLeaseResponse;
+use Google\Service\SQLAdmin\SqlInstancesExecuteSqlReadOnlyResponse;
 use Google\Service\SQLAdmin\SqlInstancesExecuteSqlResponse;
 use Google\Service\SQLAdmin\SqlInstancesReleaseSsrsLeaseResponse;
 
@@ -341,6 +343,26 @@ class Instances extends \Google\Service\Resource
     $params = ['project' => $project, 'instance' => $instance, 'postBody' => $postBody];
     $params = array_merge($params, $optParams);
     return $this->call('executeSql', [$params], SqlInstancesExecuteSqlResponse::class);
+  }
+  /**
+   * Execute SQL statements in read-only mode. (instances.executeSqlReadOnly)
+   *
+   * @param string $project Required. Project ID of the project that contains the
+   * instance.
+   * @param string $instance Required. Database instance ID. This does not include
+   * the project ID.
+   * @param ExecuteSqlReadOnlyPayload $postBody
+   * @param array $optParams Optional parameters.
+   *
+   * @opt_param string location Optional. Region of the Cloud SQL instance.
+   * @return SqlInstancesExecuteSqlReadOnlyResponse
+   * @throws \Google\Service\Exception
+   */
+  public function executeSqlReadOnly($project, $instance, ExecuteSqlReadOnlyPayload $postBody, $optParams = [])
+  {
+    $params = ['project' => $project, 'instance' => $instance, 'postBody' => $postBody];
+    $params = array_merge($params, $optParams);
+    return $this->call('executeSqlReadOnly', [$params], SqlInstancesExecuteSqlReadOnlyResponse::class);
   }
   /**
    * Exports data from a Cloud SQL instance to a Cloud Storage bucket as a SQL
@@ -708,6 +730,27 @@ class Instances extends \Google\Service\Resource
     return $this->call('rotateServerCa', [$params], Operation::class);
   }
   /**
+   * Starts a Cloud SQL instance. (instances.start)
+   *
+   * @param string $project Required. Project ID of the project that contains the
+   * instance to be started.
+   * @param string $instance Required. Cloud SQL instance ID. This does not
+   * include the project ID.
+   * @param array $optParams Optional parameters.
+   *
+   * @opt_param string location Optional. The region of the Cloud SQL instance,
+   * for example `us-central1`. If omitted, the region is determined from the
+   * instance.
+   * @return Operation
+   * @throws \Google\Service\Exception
+   */
+  public function start($project, $instance, $optParams = [])
+  {
+    $params = ['project' => $project, 'instance' => $instance];
+    $params = array_merge($params, $optParams);
+    return $this->call('start', [$params], Operation::class);
+  }
+  /**
    * Starts the replication in the read replica instance. (instances.startReplica)
    *
    * @param string $project ID of the project that contains the read replica.
@@ -723,6 +766,27 @@ class Instances extends \Google\Service\Resource
     $params = ['project' => $project, 'instance' => $instance];
     $params = array_merge($params, $optParams);
     return $this->call('startReplica', [$params], Operation::class);
+  }
+  /**
+   * Stops a Cloud SQL instance. (instances.stop)
+   *
+   * @param string $project Required. Project ID of the project that contains the
+   * instance to be stopped.
+   * @param string $instance Required. Cloud SQL instance ID. This does not
+   * include the project ID.
+   * @param array $optParams Optional parameters.
+   *
+   * @opt_param string location Optional. The region of the Cloud SQL instance,
+   * for example `us-central1`. If omitted, the region is determined from the
+   * instance.
+   * @return Operation
+   * @throws \Google\Service\Exception
+   */
+  public function stop($project, $instance, $optParams = [])
+  {
+    $params = ['project' => $project, 'instance' => $instance];
+    $params = array_merge($params, $optParams);
+    return $this->call('stop', [$params], Operation::class);
   }
   /**
    * Stops the replication in the read replica instance. (instances.stopReplica)

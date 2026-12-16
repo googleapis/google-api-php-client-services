@@ -19,6 +19,8 @@ namespace Google\Service\SQLAdmin;
 
 class DiskEncryptionConfiguration extends \Google\Model
 {
+  protected $autoReencryptConfigType = AutoReencryptConfig::class;
+  protected $autoReencryptConfigDataType = '';
   /**
    * Optional. Whether to enforce CMEK log encryption at source. When enforced,
    * transaction logs are encrypted prior to being uploaded to Cloud Storage. If
@@ -47,6 +49,25 @@ class DiskEncryptionConfiguration extends \Google\Model
    */
   public $kmsKeyName;
 
+  /**
+   * Optional. Automatic CMEK re-encryption configuration. If not set on create,
+   * the server applies the default (`[INSTANCE]` for CMEK instances). If not
+   * set on update, the current value is kept. Set it with an empty `resources`
+   * list to opt out.
+   *
+   * @param AutoReencryptConfig $autoReencryptConfig
+   */
+  public function setAutoReencryptConfig(AutoReencryptConfig $autoReencryptConfig)
+  {
+    $this->autoReencryptConfig = $autoReencryptConfig;
+  }
+  /**
+   * @return AutoReencryptConfig
+   */
+  public function getAutoReencryptConfig()
+  {
+    return $this->autoReencryptConfig;
+  }
   /**
    * Optional. Whether to enforce CMEK log encryption at source. When enforced,
    * transaction logs are encrypted prior to being uploaded to Cloud Storage. If

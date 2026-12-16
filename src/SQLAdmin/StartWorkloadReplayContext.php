@@ -30,6 +30,13 @@ class StartWorkloadReplayContext extends \Google\Model
    */
   public $replayInstance;
   /**
+   * Output only. The name of the source Cloud SQL instance where the workload
+   * was captured, excluding the project ID (for example, `my-source-instance`).
+   *
+   * @var string
+   */
+  public $sourceInstance;
+  /**
    * Output only. The ID of the workload to start executing on the replay
    * instance. Each workload capture generates a unique ID in the format
    * `workload-` (for example, `workload-1786046400`). Use this ID to start
@@ -58,6 +65,23 @@ class StartWorkloadReplayContext extends \Google\Model
   public function getReplayInstance()
   {
     return $this->replayInstance;
+  }
+  /**
+   * Output only. The name of the source Cloud SQL instance where the workload
+   * was captured, excluding the project ID (for example, `my-source-instance`).
+   *
+   * @param string $sourceInstance
+   */
+  public function setSourceInstance($sourceInstance)
+  {
+    $this->sourceInstance = $sourceInstance;
+  }
+  /**
+   * @return string
+   */
+  public function getSourceInstance()
+  {
+    return $this->sourceInstance;
   }
   /**
    * Output only. The ID of the workload to start executing on the replay

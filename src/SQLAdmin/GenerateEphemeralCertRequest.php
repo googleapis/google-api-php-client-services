@@ -43,7 +43,8 @@ class GenerateEphemeralCertRequest extends \Google\Model
    */
   public $readTime;
   /**
-   * Optional. If set, it will contain the cert valid duration.
+   * Optional. The valid duration of the certificate. The maximum duration is 25
+   * hours.
    *
    * @var string
    */
@@ -99,7 +100,8 @@ class GenerateEphemeralCertRequest extends \Google\Model
     return $this->readTime;
   }
   /**
-   * Optional. If set, it will contain the cert valid duration.
+   * Optional. The valid duration of the certificate. The maximum duration is 25
+   * hours.
    *
    * @param string $validDuration
    */

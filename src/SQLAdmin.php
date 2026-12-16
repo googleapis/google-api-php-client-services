@@ -45,6 +45,7 @@ class SQLAdmin extends \Google\Service
   public $backupRuns;
   public $blueGreenDeployments;
   public $connect;
+  public $customerManagedCertificates;
   public $databases;
   public $flags;
   public $instances;
@@ -375,6 +376,71 @@ class SQLAdmin extends \Google\Service
                   'required' => true,
                 ],
                 'dnsName' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
+            ],
+          ]
+        ]
+    );
+    $this->customerManagedCertificates = new SQLAdmin\Resource\CustomerManagedCertificates(
+        $this,
+        $this->serviceName,
+        'customerManagedCertificates',
+        [
+          'methods' => [
+            'delete' => [
+              'path' => 'v1/projects/{project}/instances/{instance}/customerManagedCertificates/{certificateBundle}',
+              'httpMethod' => 'DELETE',
+              'parameters' => [
+                'project' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'instance' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'certificateBundle' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
+            ],'list' => [
+              'path' => 'v1/projects/{project}/instances/{instance}/customerManagedCertificates',
+              'httpMethod' => 'GET',
+              'parameters' => [
+                'project' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'instance' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
+            ],'update' => [
+              'path' => 'v1/projects/{project}/instances/{instance}/customerManagedCertificates/{certificateBundle}',
+              'httpMethod' => 'PATCH',
+              'parameters' => [
+                'project' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'instance' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'certificateBundle' => [
                   'location' => 'path',
                   'type' => 'string',
                   'required' => true,
@@ -820,6 +886,25 @@ class SQLAdmin extends \Google\Service
                   'type' => 'string',
                 ],
               ],
+            ],'executeSqlReadOnly' => [
+              'path' => 'v1/projects/{project}/instances/{instance}/executeSqlReadOnly',
+              'httpMethod' => 'POST',
+              'parameters' => [
+                'project' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'instance' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'location' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+              ],
             ],'export' => [
               'path' => 'v1/projects/{project}/instances/{instance}/export',
               'httpMethod' => 'POST',
@@ -1152,8 +1237,46 @@ class SQLAdmin extends \Google\Service
                   'type' => 'string',
                 ],
               ],
+            ],'start' => [
+              'path' => 'v1/projects/{project}/instances/{instance}:start',
+              'httpMethod' => 'POST',
+              'parameters' => [
+                'project' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'instance' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'location' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+              ],
             ],'startReplica' => [
               'path' => 'v1/projects/{project}/instances/{instance}/startReplica',
+              'httpMethod' => 'POST',
+              'parameters' => [
+                'project' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'instance' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'location' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+              ],
+            ],'stop' => [
+              'path' => 'v1/projects/{project}/instances/{instance}:stop',
               'httpMethod' => 'POST',
               'parameters' => [
                 'project' => [
@@ -1394,6 +1517,21 @@ class SQLAdmin extends \Google\Service
                 'location' => [
                   'location' => 'query',
                   'type' => 'string',
+                ],
+              ],
+            ],'reconcileNetworking' => [
+              'path' => 'v1/projects/{project}/instances/{instance}:reconcileNetworking',
+              'httpMethod' => 'POST',
+              'parameters' => [
+                'project' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'instance' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
                 ],
               ],
             ],'rescheduleMaintenance' => [
