@@ -49,6 +49,8 @@ class AccessApprovalSettings extends \Google\Collection
    * @var string
    */
   public $activeKeyVersion;
+  protected $agentApprovalPolicyType = CustomerApprovalApprovalPolicy::class;
+  protected $agentApprovalPolicyDataType = '';
   /**
    * Output only. This field is read only (not settable via
    * UpdateAccessApprovalSettings method). If the field is true, that indicates
@@ -63,6 +65,8 @@ class AccessApprovalSettings extends \Google\Collection
   protected $ancestorsEnrolledServicesDataType = 'array';
   protected $approvalPolicyType = CustomerApprovalApprovalPolicy::class;
   protected $approvalPolicyDataType = '';
+  protected $effectiveAgentApprovalPolicyType = CustomerApprovalApprovalPolicy::class;
+  protected $effectiveAgentApprovalPolicyDataType = '';
   protected $effectiveApprovalPolicyType = CustomerApprovalApprovalPolicy::class;
   protected $effectiveApprovalPolicyDataType = '';
   /**
@@ -168,6 +172,25 @@ class AccessApprovalSettings extends \Google\Collection
     return $this->activeKeyVersion;
   }
   /**
+   * Optional. Optional policy configuration governing automated agent accesses.
+   * If no agent_approval_policy is configured anywhere in the resource
+   * hierarchy, effective_approval_policy is applied to automated agent accesses
+   * instead.
+   *
+   * @param CustomerApprovalApprovalPolicy $agentApprovalPolicy
+   */
+  public function setAgentApprovalPolicy(CustomerApprovalApprovalPolicy $agentApprovalPolicy)
+  {
+    $this->agentApprovalPolicy = $agentApprovalPolicy;
+  }
+  /**
+   * @return CustomerApprovalApprovalPolicy
+   */
+  public function getAgentApprovalPolicy()
+  {
+    return $this->agentApprovalPolicy;
+  }
+  /**
    * Output only. This field is read only (not settable via
    * UpdateAccessApprovalSettings method). If the field is true, that indicates
    * that an ancestor of this Project or Folder has set active_key_version (this
@@ -221,6 +244,25 @@ class AccessApprovalSettings extends \Google\Collection
   public function getApprovalPolicy()
   {
     return $this->approvalPolicy;
+  }
+  /**
+   * Output only. Effective policy applied for automated agent accesses,
+   * inclusive of inheritance. If no agent_approval_policy is configured
+   * anywhere in the resource hierarchy, this defaults to
+   * effective_approval_policy.
+   *
+   * @param CustomerApprovalApprovalPolicy $effectiveAgentApprovalPolicy
+   */
+  public function setEffectiveAgentApprovalPolicy(CustomerApprovalApprovalPolicy $effectiveAgentApprovalPolicy)
+  {
+    $this->effectiveAgentApprovalPolicy = $effectiveAgentApprovalPolicy;
+  }
+  /**
+   * @return CustomerApprovalApprovalPolicy
+   */
+  public function getEffectiveAgentApprovalPolicy()
+  {
+    return $this->effectiveAgentApprovalPolicy;
   }
   /**
    * Output only. Effective policy applied for Access Approval, inclusive of

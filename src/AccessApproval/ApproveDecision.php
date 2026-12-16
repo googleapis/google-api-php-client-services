@@ -43,6 +43,8 @@ class ApproveDecision extends \Google\Model
    * @var string
    */
   public $invalidateTime;
+  protected $permissionRulesType = DataAccessPermissionRules::class;
+  protected $permissionRulesDataType = '';
   /**
    * True when the request has been approved by the customer's defined policy.
    *
@@ -115,6 +117,23 @@ class ApproveDecision extends \Google\Model
   public function getInvalidateTime()
   {
     return $this->invalidateTime;
+  }
+  /**
+   * The set of data access permission rules (e.g., metadata/customer data
+   * read/write) that were approved.
+   *
+   * @param DataAccessPermissionRules $permissionRules
+   */
+  public function setPermissionRules(DataAccessPermissionRules $permissionRules)
+  {
+    $this->permissionRules = $permissionRules;
+  }
+  /**
+   * @return DataAccessPermissionRules
+   */
+  public function getPermissionRules()
+  {
+    return $this->permissionRules;
   }
   /**
    * True when the request has been approved by the customer's defined policy.
