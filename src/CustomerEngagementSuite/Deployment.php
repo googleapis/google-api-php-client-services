@@ -73,9 +73,7 @@ class Deployment extends \Google\Model
   protected $instagramCredentialsType = InstagramCredentials::class;
   protected $instagramCredentialsDataType = '';
   /**
-   * Optional. The modality of the deployment. Note: Deployment-level modality
-   * override is gated behind an allowlist. Contact the CXAS team to enable this
-   * field.
+   * Optional. The modality of the deployment.
    *
    * @var string
    */
@@ -234,9 +232,7 @@ class Deployment extends \Google\Model
     return $this->instagramCredentials;
   }
   /**
-   * Optional. The modality of the deployment. Note: Deployment-level modality
-   * override is gated behind an allowlist. Contact the CXAS team to enable this
-   * field.
+   * Optional. The modality of the deployment.
    *
    * Accepted values: MODALITY_UNSPECIFIED, MODALITY_TEXT, MODALITY_VOICE,
    * MODALITY_VIDEO
@@ -256,9 +252,7 @@ class Deployment extends \Google\Model
   }
   /**
    * Optional. Model settings for the deployment. Overrides model settings
-   * configured at the app/agent levels. Note: Deployment-level model settings
-   * override is gated behind an allowlist. Contact the CXAS team to enable this
-   * field.
+   * configured at the app/agent levels.
    *
    * @param ModelSettings $modelSettings
    */
