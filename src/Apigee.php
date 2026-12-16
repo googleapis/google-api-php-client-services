@@ -134,6 +134,7 @@ class Apigee extends \Google\Service
   public $organizations_sites_apidocs;
   public $organizations_spaces;
   public $projects;
+  public $projects_locations_authProviders;
   public $rootUrlTemplate;
 
   /**
@@ -773,6 +774,10 @@ class Apigee extends \Google\Service
                   'location' => 'query',
                   'type' => 'string',
                 ],
+                'treatResourceFileValidationErrorsAsWarnings' => [
+                  'location' => 'query',
+                  'type' => 'boolean',
+                ],
                 'validate' => [
                   'location' => 'query',
                   'type' => 'boolean',
@@ -1052,6 +1057,10 @@ class Apigee extends \Google\Service
                   'location' => 'path',
                   'type' => 'string',
                   'required' => true,
+                ],
+                'treatResourceFileValidationErrorsAsWarnings' => [
+                  'location' => 'query',
+                  'type' => 'boolean',
                 ],
                 'validate' => [
                   'location' => 'query',
@@ -5564,6 +5573,10 @@ class Apigee extends \Google\Service
                   'location' => 'query',
                   'type' => 'string',
                 ],
+                'treatResourceFileValidationErrorsAsWarnings' => [
+                  'location' => 'query',
+                  'type' => 'boolean',
+                ],
               ],
             ],'delete' => [
               'path' => 'v1/{+name}',
@@ -5679,6 +5692,10 @@ class Apigee extends \Google\Service
                   'location' => 'path',
                   'type' => 'string',
                   'required' => true,
+                ],
+                'treatResourceFileValidationErrorsAsWarnings' => [
+                  'location' => 'query',
+                  'type' => 'boolean',
                 ],
                 'validate' => [
                   'location' => 'query',
@@ -5981,6 +5998,96 @@ class Apigee extends \Google\Service
                   'location' => 'path',
                   'type' => 'string',
                   'required' => true,
+                ],
+              ],
+            ],
+          ]
+        ]
+    );
+    $this->projects_locations_authProviders = new Apigee\Resource\ProjectsLocationsAuthProviders(
+        $this,
+        $this->serviceName,
+        'authProviders',
+        [
+          'methods' => [
+            'compute' => [
+              'path' => 'v1/{+parent}/authProviders:compute',
+              'httpMethod' => 'GET',
+              'parameters' => [
+                'parent' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'etag' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+              ],
+            ],'create' => [
+              'path' => 'v1/{+parent}/authProviders',
+              'httpMethod' => 'POST',
+              'parameters' => [
+                'parent' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'authProviderId' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+              ],
+            ],'delete' => [
+              'path' => 'v1/{+name}',
+              'httpMethod' => 'DELETE',
+              'parameters' => [
+                'name' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
+            ],'get' => [
+              'path' => 'v1/{+name}',
+              'httpMethod' => 'GET',
+              'parameters' => [
+                'name' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
+            ],'list' => [
+              'path' => 'v1/{+parent}/authProviders',
+              'httpMethod' => 'GET',
+              'parameters' => [
+                'parent' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'pageSize' => [
+                  'location' => 'query',
+                  'type' => 'integer',
+                ],
+                'pageToken' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+              ],
+            ],'patch' => [
+              'path' => 'v1/{+name}',
+              'httpMethod' => 'PATCH',
+              'parameters' => [
+                'name' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'updateMask' => [
+                  'location' => 'query',
+                  'type' => 'string',
                 ],
               ],
             ],

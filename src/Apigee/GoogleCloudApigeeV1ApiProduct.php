@@ -117,6 +117,8 @@ class GoogleCloudApigeeV1ApiProduct extends \Google\Collection
   protected $graphqlOperationGroupDataType = '';
   protected $grpcOperationGroupType = GoogleCloudApigeeV1GrpcOperationGroup::class;
   protected $grpcOperationGroupDataType = '';
+  protected $identityBindingsType = GoogleCloudApigeeV1IdentityBinding::class;
+  protected $identityBindingsDataType = 'array';
   /**
    * Response only. Modified time of this environment as milliseconds since
    * epoch.
@@ -417,6 +419,31 @@ class GoogleCloudApigeeV1ApiProduct extends \Google\Collection
   public function getGrpcOperationGroup()
   {
     return $this->grpcOperationGroup;
+  }
+  /**
+   * Optional. Grants this API product to callers that an AuthProvider verifies,
+   * without a developer app. Each binding names an AuthProvider in the
+   * organization's project and a CEL expression over `identity`. The API
+   * product is granted when any binding evaluates to true. Once any API product
+   * in the organization names an AuthProvider, every API proxy that uses that
+   * AuthProvider requires a matching API product ("enforced"). Until then, the
+   * AuthProvider only verifies callers ("verify-only"). AuthProviders with an
+   * API key binding are always enforced. You can specify a maximum of 10
+   * bindings. An update replaces the whole list: an empty or omitted list
+   * removes all bindings from the API product.
+   *
+   * @param GoogleCloudApigeeV1IdentityBinding[] $identityBindings
+   */
+  public function setIdentityBindings($identityBindings)
+  {
+    $this->identityBindings = $identityBindings;
+  }
+  /**
+   * @return GoogleCloudApigeeV1IdentityBinding[]
+   */
+  public function getIdentityBindings()
+  {
+    return $this->identityBindings;
   }
   /**
    * Response only. Modified time of this environment as milliseconds since

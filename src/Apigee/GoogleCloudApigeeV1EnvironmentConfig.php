@@ -23,10 +23,12 @@ class GoogleCloudApigeeV1EnvironmentConfig extends \Google\Collection
   protected $addonsConfigType = GoogleCloudApigeeV1RuntimeAddonsConfig::class;
   protected $addonsConfigDataType = '';
   /**
-   * The location for the config blob of API Runtime Control, aka Envoy Adapter,
-   * for op-based authentication as a URI, e.g. a Cloud Storage URI. This is
-   * only used by Envoy-based gateways.
+   * Deprecated: Envoy-based configurable gateways are no longer supported. The
+   * location for the config blob of API Runtime Control, aka Envoy Adapter, for
+   * op-based authentication as a URI, e.g. a Cloud Storage URI. This is only
+   * used by Envoy-based gateways.
    *
+   * @deprecated
    * @var string
    */
   public $arcConfigLocation;
@@ -71,9 +73,11 @@ class GoogleCloudApigeeV1EnvironmentConfig extends \Google\Collection
    */
   public $forwardProxyUri;
   /**
-   * The location for the gateway config blob as a URI, e.g. a Cloud Storage
-   * URI. This is only used by Envoy-based gateways.
+   * Deprecated: Envoy-based configurable gateways are no longer supported. The
+   * location for the gateway config blob as a URI, e.g. a Cloud Storage URI.
+   * This is only used by Envoy-based gateways.
    *
+   * @deprecated
    * @var string
    */
   public $gatewayConfigLocation;
@@ -145,10 +149,12 @@ class GoogleCloudApigeeV1EnvironmentConfig extends \Google\Collection
     return $this->addonsConfig;
   }
   /**
-   * The location for the config blob of API Runtime Control, aka Envoy Adapter,
-   * for op-based authentication as a URI, e.g. a Cloud Storage URI. This is
-   * only used by Envoy-based gateways.
+   * Deprecated: Envoy-based configurable gateways are no longer supported. The
+   * location for the config blob of API Runtime Control, aka Envoy Adapter, for
+   * op-based authentication as a URI, e.g. a Cloud Storage URI. This is only
+   * used by Envoy-based gateways.
    *
+   * @deprecated
    * @param string $arcConfigLocation
    */
   public function setArcConfigLocation($arcConfigLocation)
@@ -156,6 +162,7 @@ class GoogleCloudApigeeV1EnvironmentConfig extends \Google\Collection
     $this->arcConfigLocation = $arcConfigLocation;
   }
   /**
+   * @deprecated
    * @return string
    */
   public function getArcConfigLocation()
@@ -327,9 +334,11 @@ class GoogleCloudApigeeV1EnvironmentConfig extends \Google\Collection
     return $this->forwardProxyUri;
   }
   /**
-   * The location for the gateway config blob as a URI, e.g. a Cloud Storage
-   * URI. This is only used by Envoy-based gateways.
+   * Deprecated: Envoy-based configurable gateways are no longer supported. The
+   * location for the gateway config blob as a URI, e.g. a Cloud Storage URI.
+   * This is only used by Envoy-based gateways.
    *
+   * @deprecated
    * @param string $gatewayConfigLocation
    */
   public function setGatewayConfigLocation($gatewayConfigLocation)
@@ -337,6 +346,7 @@ class GoogleCloudApigeeV1EnvironmentConfig extends \Google\Collection
     $this->gatewayConfigLocation = $gatewayConfigLocation;
   }
   /**
+   * @deprecated
    * @return string
    */
   public function getGatewayConfigLocation()

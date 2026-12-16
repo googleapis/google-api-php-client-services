@@ -58,6 +58,13 @@ class OrganizationsSharedflows extends \Google\Service\Resource
    * shared flow. Note that this field is only respected when creating a new
    * shared flow. It has no effect when creating a new revision for an existing
    * shared flow.
+   * @opt_param bool treatResourceFileValidationErrorsAsWarnings Optional. If
+   * true, OpenAPI spec validation findings that are returned in
+   * `resource_file_validation_errors` don't reject the request. They're saved in
+   * that field of the created revision, each with its original severity.
+   * Validation still runs. Not every validation error is covered: other bundle
+   * and spec errors, including some OpenAPI spec errors, still reject the
+   * request. If validation can't run, the request fails.
    * @return GoogleCloudApigeeV1SharedFlowRevision
    * @throws \Google\Service\Exception
    */

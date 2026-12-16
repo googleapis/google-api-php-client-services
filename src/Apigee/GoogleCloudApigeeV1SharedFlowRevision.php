@@ -72,6 +72,16 @@ class GoogleCloudApigeeV1SharedFlowRevision extends \Google\Collection
    * @var string[]
    */
   public $policies;
+  /**
+   * Output only. Total number of resource file validation findings from the
+   * create or update call that produced this revision, including findings left
+   * out of `resource_file_validation_errors` because of its size limit.
+   *
+   * @var int
+   */
+  public $resourceFileValidationErrorCount;
+  protected $resourceFileValidationErrorsType = GoogleRpcStatus::class;
+  protected $resourceFileValidationErrorsDataType = 'array';
   protected $resourceFilesType = GoogleCloudApigeeV1ResourceFiles::class;
   protected $resourceFilesDataType = '';
   /**
@@ -248,6 +258,52 @@ class GoogleCloudApigeeV1SharedFlowRevision extends \Google\Collection
   public function getPolicies()
   {
     return $this->policies;
+  }
+  /**
+   * Output only. Total number of resource file validation findings from the
+   * create or update call that produced this revision, including findings left
+   * out of `resource_file_validation_errors` because of its size limit.
+   *
+   * @param int $resourceFileValidationErrorCount
+   */
+  public function setResourceFileValidationErrorCount($resourceFileValidationErrorCount)
+  {
+    $this->resourceFileValidationErrorCount = $resourceFileValidationErrorCount;
+  }
+  /**
+   * @return int
+   */
+  public function getResourceFileValidationErrorCount()
+  {
+    return $this->resourceFileValidationErrorCount;
+  }
+  /**
+   * Output only. Resource file validation findings, such as problems in OpenAPI
+   * specs, from the create or update call that produced this revision. Findings
+   * are stored with the revision and returned on later `Get` calls. Each
+   * finding keeps the severity it had when the upload was checked. Without
+   * `treat_resource_file_validation_errors_as_warnings`, any finding, `WARNING`
+   * included, would have blocked the upload. The severity only says how serious
+   * the problem is. At most 100 findings are returned, errors before warnings.
+   * The total number of findings is in `resource_file_validation_error_count`.
+   * Each entry's `details` include a `google.rpc.ErrorInfo` with domain
+   * `apigee.googleapis.com`. Its `reason` is the finding category in
+   * UPPER_SNAKE_CASE (for example, `PARSE_ERROR`), and its `metadata` has the
+   * `file`, the `location` in the file as an RFC 6901 JSON Pointer (for
+   * example, `/paths/~1pets/get`), and the `severity` (`ERROR` or `WARNING`).
+   *
+   * @param GoogleRpcStatus[] $resourceFileValidationErrors
+   */
+  public function setResourceFileValidationErrors($resourceFileValidationErrors)
+  {
+    $this->resourceFileValidationErrors = $resourceFileValidationErrors;
+  }
+  /**
+   * @return GoogleRpcStatus[]
+   */
+  public function getResourceFileValidationErrors()
+  {
+    return $this->resourceFileValidationErrors;
   }
   /**
    * The resource files included in this shared flow revision.
