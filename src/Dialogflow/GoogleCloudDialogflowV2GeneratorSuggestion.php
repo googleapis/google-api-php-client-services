@@ -28,6 +28,8 @@ class GoogleCloudDialogflowV2GeneratorSuggestion extends \Google\Collection
   protected $summarySuggestionDataType = '';
   protected $toolCallInfoType = GoogleCloudDialogflowV2GeneratorSuggestionToolCallInfo::class;
   protected $toolCallInfoDataType = 'array';
+  protected $translationSuggestionType = GoogleCloudDialogflowV2TranslationSuggestion::class;
+  protected $translationSuggestionDataType = '';
 
   /**
    * @param GoogleCloudDialogflowV2AgentCoachingSuggestion $agentCoachingSuggestion
@@ -84,6 +86,20 @@ class GoogleCloudDialogflowV2GeneratorSuggestion extends \Google\Collection
   public function getToolCallInfo()
   {
     return $this->toolCallInfo;
+  }
+  /**
+   * @param GoogleCloudDialogflowV2TranslationSuggestion $translationSuggestion
+   */
+  public function setTranslationSuggestion(GoogleCloudDialogflowV2TranslationSuggestion $translationSuggestion)
+  {
+    $this->translationSuggestion = $translationSuggestion;
+  }
+  /**
+   * @return GoogleCloudDialogflowV2TranslationSuggestion
+   */
+  public function getTranslationSuggestion()
+  {
+    return $this->translationSuggestion;
   }
 }
 
