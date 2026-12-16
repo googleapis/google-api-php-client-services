@@ -22,6 +22,19 @@ class WorkloadCapture extends \Google\Model
   /**
    * Default value. This value is unused.
    */
+  public const CAPTURE_MODE_WORKLOAD_CAPTURE_MODE_UNSPECIFIED = 'WORKLOAD_CAPTURE_MODE_UNSPECIFIED';
+  /**
+   * Records and stores the workload without live replay.
+   */
+  public const CAPTURE_MODE_CAPTURE_ONLY = 'CAPTURE_ONLY';
+  /**
+   * Records the workload and simultaneously replays it on a live replay
+   * instance.
+   */
+  public const CAPTURE_MODE_CAPTURE_AND_LIVE_REPLAY = 'CAPTURE_AND_LIVE_REPLAY';
+  /**
+   * Default value. This value is unused.
+   */
   public const WORKLOAD_CAPTURE_STATE_STATE_UNSPECIFIED = 'STATE_UNSPECIFIED';
   /**
    * Workload capture is currently running.
@@ -49,11 +62,23 @@ class WorkloadCapture extends \Google\Model
    */
   public $backupId;
   /**
+   * Output only. The capture mode of the workload capture.
+   *
+   * @var string
+   */
+  public $captureMode;
+  /**
    * Output only. The end time of the workload capture.
    *
    * @var string
    */
   public $endTime;
+  /**
+   * Output only. The maximum duration for this workload capture.
+   *
+   * @var string
+   */
+  public $maxCaptureDuration;
   /**
    * Output only. The name of the replay instance, if live replay was enabled.
    *
@@ -108,6 +133,25 @@ class WorkloadCapture extends \Google\Model
     return $this->backupId;
   }
   /**
+   * Output only. The capture mode of the workload capture.
+   *
+   * Accepted values: WORKLOAD_CAPTURE_MODE_UNSPECIFIED, CAPTURE_ONLY,
+   * CAPTURE_AND_LIVE_REPLAY
+   *
+   * @param self::CAPTURE_MODE_* $captureMode
+   */
+  public function setCaptureMode($captureMode)
+  {
+    $this->captureMode = $captureMode;
+  }
+  /**
+   * @return self::CAPTURE_MODE_*
+   */
+  public function getCaptureMode()
+  {
+    return $this->captureMode;
+  }
+  /**
    * Output only. The end time of the workload capture.
    *
    * @param string $endTime
@@ -122,6 +166,22 @@ class WorkloadCapture extends \Google\Model
   public function getEndTime()
   {
     return $this->endTime;
+  }
+  /**
+   * Output only. The maximum duration for this workload capture.
+   *
+   * @param string $maxCaptureDuration
+   */
+  public function setMaxCaptureDuration($maxCaptureDuration)
+  {
+    $this->maxCaptureDuration = $maxCaptureDuration;
+  }
+  /**
+   * @return string
+   */
+  public function getMaxCaptureDuration()
+  {
+    return $this->maxCaptureDuration;
   }
   /**
    * Output only. The name of the replay instance, if live replay was enabled.

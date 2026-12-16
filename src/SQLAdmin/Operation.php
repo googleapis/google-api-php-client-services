@@ -273,6 +273,11 @@ class Operation extends \Google\Model
    */
   public const OPERATION_TYPE_DELETE_BLUE_GREEN_DEPLOYMENT = 'DELETE_BLUE_GREEN_DEPLOYMENT';
   /**
+   * Reconciles network infrastructure (e.g. Private Service Connect, Automated
+   * DNS Records).
+   */
+  public const OPERATION_TYPE_RECONCILE_NETWORKING = 'RECONCILE_NETWORKING';
+  /**
    * The state of the operation is unknown.
    */
   public const STATUS_SQL_OPERATION_STATUS_UNSPECIFIED = 'SQL_OPERATION_STATUS_UNSPECIFIED';
@@ -581,7 +586,7 @@ class Operation extends \Google\Model
    * MANAGE_BACKUP, ENHANCED_BACKUP, REPAIR_READ_POOL, CREATE_READ_POOL,
    * PRE_CHECK_MAJOR_VERSION_UPGRADE, SETUP_MIGRATION,
    * CREATE_BLUE_GREEN_DEPLOYMENT, SWITCHOVER_BLUE_GREEN_DEPLOYMENT,
-   * DELETE_BLUE_GREEN_DEPLOYMENT
+   * DELETE_BLUE_GREEN_DEPLOYMENT, RECONCILE_NETWORKING
    *
    * @param self::OPERATION_TYPE_* $operationType
    */

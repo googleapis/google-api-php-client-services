@@ -118,10 +118,10 @@ class IpConfiguration extends \Google\Collection
    */
   public $ipv4Enabled;
   /**
-   * The resource link for the VPC network from which the Cloud SQL instance is
-   * accessible for private IP. For example,
-   * `/projects/myProject/global/networks/default`. This setting can be updated,
-   * but it cannot be removed after it is set.
+   * The resource name for the VPC network that your Cloud SQL instance uses for
+   * private IP connectivity. For example:
+   * `projects/myProject/global/networks/default`. After you set this field, you
+   * can update it, but you can't remove it.
    *
    * @var string
    */
@@ -274,10 +274,10 @@ class IpConfiguration extends \Google\Collection
     return $this->ipv4Enabled;
   }
   /**
-   * The resource link for the VPC network from which the Cloud SQL instance is
-   * accessible for private IP. For example,
-   * `/projects/myProject/global/networks/default`. This setting can be updated,
-   * but it cannot be removed after it is set.
+   * The resource name for the VPC network that your Cloud SQL instance uses for
+   * private IP connectivity. For example:
+   * `projects/myProject/global/networks/default`. After you set this field, you
+   * can update it, but you can't remove it.
    *
    * @param string $privateNetwork
    */

@@ -658,6 +658,10 @@ class DatabaseInstance extends \Google\Collection
   public $tags;
   protected $upgradableDatabaseVersionsType = AvailableDatabaseVersion::class;
   protected $upgradableDatabaseVersionsDataType = 'array';
+  protected $workloadCaptureConfigType = WorkloadCaptureConfig::class;
+  protected $workloadCaptureConfigDataType = '';
+  protected $workloadReplayConfigType = WorkloadReplayConfig::class;
+  protected $workloadReplayConfigDataType = '';
   /**
    * Output only. The dns name of the primary instance in a replication group.
    *
@@ -1608,6 +1612,41 @@ class DatabaseInstance extends \Google\Collection
   public function getUpgradableDatabaseVersions()
   {
     return $this->upgradableDatabaseVersions;
+  }
+  /**
+   * Output only. The workload capture configuration for this instance. This
+   * field is set only when an active workload capture is present on the
+   * instance.
+   *
+   * @param WorkloadCaptureConfig $workloadCaptureConfig
+   */
+  public function setWorkloadCaptureConfig(WorkloadCaptureConfig $workloadCaptureConfig)
+  {
+    $this->workloadCaptureConfig = $workloadCaptureConfig;
+  }
+  /**
+   * @return WorkloadCaptureConfig
+   */
+  public function getWorkloadCaptureConfig()
+  {
+    return $this->workloadCaptureConfig;
+  }
+  /**
+   * Output only. The workload replay configuration for this instance. This
+   * field is set only for workload replay instances.
+   *
+   * @param WorkloadReplayConfig $workloadReplayConfig
+   */
+  public function setWorkloadReplayConfig(WorkloadReplayConfig $workloadReplayConfig)
+  {
+    $this->workloadReplayConfig = $workloadReplayConfig;
+  }
+  /**
+   * @return WorkloadReplayConfig
+   */
+  public function getWorkloadReplayConfig()
+  {
+    return $this->workloadReplayConfig;
   }
   /**
    * Output only. The dns name of the primary instance in a replication group.

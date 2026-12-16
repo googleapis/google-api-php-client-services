@@ -50,6 +50,20 @@ class Settings extends \Google\Collection
    */
   public const AVAILABILITY_TYPE_REGIONAL = 'REGIONAL';
   /**
+   * Unspecified, effectively the same as `DISABLED`.
+   */
+  public const CONNECT_TUNNEL_ACCESS_CONNECT_TUNNEL_ACCESS_UNSPECIFIED = 'CONNECT_TUNNEL_ACCESS_UNSPECIFIED';
+  /**
+   * Disallow connecting to the instance using the managed connect tunnel.
+   */
+  public const CONNECT_TUNNEL_ACCESS_DISABLED = 'DISABLED';
+  /**
+   * Allow connecting to the instance using the managed connect tunnel. This
+   * allows authorized users to connect to the instance through the managed
+   * connect tunnel without configuring network peering or authorized networks.
+   */
+  public const CONNECT_TUNNEL_ACCESS_ENABLED = 'ENABLED';
+  /**
    * The requirement for Cloud SQL connectors is unknown.
    */
   public const CONNECTOR_ENFORCEMENT_CONNECTOR_ENFORCEMENT_UNSPECIFIED = 'CONNECTOR_ENFORCEMENT_UNSPECIFIED';
@@ -116,6 +130,32 @@ class Settings extends \Google\Collection
    * This instance is a Cloud SQL developer edition instance.
    */
   public const EDITION_DEVELOPER = 'DEVELOPER';
+  /**
+   * Unspecified RPC authentication mode.
+   */
+  public const MSDTC_RPC_AUTH_MODE_MSDTC_RPC_AUTH_MODE_UNSPECIFIED = 'MSDTC_RPC_AUTH_MODE_UNSPECIFIED';
+  /**
+   * Allows only mutually authenticated RPC calls. The caller and the receiver
+   * each verify the other's identity, typically with Active Directory machine
+   * accounts and Kerberos service principal names (SPNs). This is equivalent to
+   * the Mutual Authentication Required setting for MSDTC on Windows.
+   */
+  public const MSDTC_RPC_AUTH_MODE_ALLOW_ONLY_SECURE_RPC_CALLS = 'ALLOW_ONLY_SECURE_RPC_CALLS';
+  /**
+   * Authenticates the caller to the receiver, but the receiver doesn't
+   * authenticate itself back to the caller. This is equivalent to the Incoming
+   * Caller Authentication Required setting for MSDTC on Windows.
+   */
+  public const MSDTC_RPC_AUTH_MODE_FALLBACK_TO_UNSECURE_RPC_IF_NECESSARY = 'FALLBACK_TO_UNSECURE_RPC_IF_NECESSARY';
+  /**
+   * Turns off RPC authentication. MSDTC accepts RPC calls without verifying the
+   * identity of the caller, so any client that can reach the instance can send
+   * MSDTC RPC calls to it. Use this mode only on a trusted network, and use VPC
+   * firewall rules to limit which clients can reach TCP ports 135 and 51999 on
+   * the instance. This is equivalent to the No Authentication Required setting
+   * for MSDTC on Windows.
+   */
+  public const MSDTC_RPC_AUTH_MODE_TURN_OFF_RPC_SECURITY = 'TURN_OFF_RPC_SECURITY';
   /**
    * This is an unknown pricing plan for this instance.
    */
@@ -201,6 +241,15 @@ class Settings extends \Google\Collection
    * @var string
    */
   public $collation;
+  /**
+   * Optional. Controls whether to allow connecting to the instance using the
+   * managed connect tunnel. When `ENABLED`, authorized users can connect to the
+   * instance through the managed connect tunnel. When `DISABLED` (the default),
+   * connections through the managed connect tunnel are rejected.
+   *
+   * @var string
+   */
+  public $connectTunnelAccess;
   protected $connectionPoolConfigType = ConnectionPoolConfig::class;
   protected $connectionPoolConfigDataType = '';
   /**
@@ -306,6 +355,8 @@ class Settings extends \Google\Collection
   protected $entraidConfigDataType = '';
   protected $finalBackupConfigType = FinalBackupConfig::class;
   protected $finalBackupConfigDataType = '';
+  protected $initialUsersConfigType = InitialUsersConfig::class;
+  protected $initialUsersConfigDataType = '';
   protected $insightsConfigType = InsightsConfig::class;
   protected $insightsConfigDataType = '';
   protected $ipConfigurationType = IpConfiguration::class;
@@ -320,6 +371,22 @@ class Settings extends \Google\Collection
   protected $locationPreferenceDataType = '';
   protected $maintenanceWindowType = MaintenanceWindow::class;
   protected $maintenanceWindowDataType = '';
+  /**
+   * Optional. Whether Microsoft Distributed Transaction Coordinator (MSDTC) is
+   * enabled for the instance. MSDTC is supported only for Cloud SQL for SQL
+   * Server instances that use private services access, with public IP and
+   * Private Service Connect disabled.
+   *
+   * @var bool
+   */
+  public $msdtcEnabled;
+  /**
+   * Optional. The RPC authentication mode for Microsoft Distributed Transaction
+   * Coordinator (MSDTC). Takes effect only when `msdtc_enabled` is `true`.
+   *
+   * @var string
+   */
+  public $msdtcRpcAuthMode;
   protected $passwordValidationPolicyType = PasswordValidationPolicy::class;
   protected $passwordValidationPolicyDataType = '';
   protected $performanceCaptureConfigType = PerformanceCaptureConfig::class;
@@ -369,6 +436,8 @@ class Settings extends \Google\Collection
   public $settingsVersion;
   protected $sqlServerAuditConfigType = SqlServerAuditConfig::class;
   protected $sqlServerAuditConfigDataType = '';
+  protected $sqlServerPasswordValidationPolicyType = SqlServerPasswordValidationPolicy::class;
+  protected $sqlServerPasswordValidationPolicyDataType = '';
   /**
    * Configuration to increase storage size automatically. The default value is
    * true.
@@ -568,6 +637,27 @@ class Settings extends \Google\Collection
   public function getCollation()
   {
     return $this->collation;
+  }
+  /**
+   * Optional. Controls whether to allow connecting to the instance using the
+   * managed connect tunnel. When `ENABLED`, authorized users can connect to the
+   * instance through the managed connect tunnel. When `DISABLED` (the default),
+   * connections through the managed connect tunnel are rejected.
+   *
+   * Accepted values: CONNECT_TUNNEL_ACCESS_UNSPECIFIED, DISABLED, ENABLED
+   *
+   * @param self::CONNECT_TUNNEL_ACCESS_* $connectTunnelAccess
+   */
+  public function setConnectTunnelAccess($connectTunnelAccess)
+  {
+    $this->connectTunnelAccess = $connectTunnelAccess;
+  }
+  /**
+   * @return self::CONNECT_TUNNEL_ACCESS_*
+   */
+  public function getConnectTunnelAccess()
+  {
+    return $this->connectTunnelAccess;
   }
   /**
    * Optional. The managed connection pooling configuration for the instance.
@@ -891,6 +981,23 @@ class Settings extends \Google\Collection
     return $this->finalBackupConfig;
   }
   /**
+   * Optional. Input only. Users to be created on the instance during instance
+   * creation.
+   *
+   * @param InitialUsersConfig $initialUsersConfig
+   */
+  public function setInitialUsersConfig(InitialUsersConfig $initialUsersConfig)
+  {
+    $this->initialUsersConfig = $initialUsersConfig;
+  }
+  /**
+   * @return InitialUsersConfig
+   */
+  public function getInitialUsersConfig()
+  {
+    return $this->initialUsersConfig;
+  }
+  /**
    * Insights configuration, for now relevant only for Postgres.
    *
    * @param InsightsConfig $insightsConfig
@@ -977,8 +1084,48 @@ class Settings extends \Google\Collection
     return $this->maintenanceWindow;
   }
   /**
+   * Optional. Whether Microsoft Distributed Transaction Coordinator (MSDTC) is
+   * enabled for the instance. MSDTC is supported only for Cloud SQL for SQL
+   * Server instances that use private services access, with public IP and
+   * Private Service Connect disabled.
+   *
+   * @param bool $msdtcEnabled
+   */
+  public function setMsdtcEnabled($msdtcEnabled)
+  {
+    $this->msdtcEnabled = $msdtcEnabled;
+  }
+  /**
+   * @return bool
+   */
+  public function getMsdtcEnabled()
+  {
+    return $this->msdtcEnabled;
+  }
+  /**
+   * Optional. The RPC authentication mode for Microsoft Distributed Transaction
+   * Coordinator (MSDTC). Takes effect only when `msdtc_enabled` is `true`.
+   *
+   * Accepted values: MSDTC_RPC_AUTH_MODE_UNSPECIFIED,
+   * ALLOW_ONLY_SECURE_RPC_CALLS, FALLBACK_TO_UNSECURE_RPC_IF_NECESSARY,
+   * TURN_OFF_RPC_SECURITY
+   *
+   * @param self::MSDTC_RPC_AUTH_MODE_* $msdtcRpcAuthMode
+   */
+  public function setMsdtcRpcAuthMode($msdtcRpcAuthMode)
+  {
+    $this->msdtcRpcAuthMode = $msdtcRpcAuthMode;
+  }
+  /**
+   * @return self::MSDTC_RPC_AUTH_MODE_*
+   */
+  public function getMsdtcRpcAuthMode()
+  {
+    return $this->msdtcRpcAuthMode;
+  }
+  /**
    * The local user password validation policy of the instance for PostgreSQL
-   * and MySQL.
+   * and MySQL. For SQL Server, see `sql_server_password_validation_policy`.
    *
    * @param PasswordValidationPolicy $passwordValidationPolicy
    */
@@ -1138,6 +1285,23 @@ class Settings extends \Google\Collection
   public function getSqlServerAuditConfig()
   {
     return $this->sqlServerAuditConfig;
+  }
+  /**
+   * Optional. Instance-level password validation policy configuration for SQL
+   * Server local logins.
+   *
+   * @param SqlServerPasswordValidationPolicy $sqlServerPasswordValidationPolicy
+   */
+  public function setSqlServerPasswordValidationPolicy(SqlServerPasswordValidationPolicy $sqlServerPasswordValidationPolicy)
+  {
+    $this->sqlServerPasswordValidationPolicy = $sqlServerPasswordValidationPolicy;
+  }
+  /**
+   * @return SqlServerPasswordValidationPolicy
+   */
+  public function getSqlServerPasswordValidationPolicy()
+  {
+    return $this->sqlServerPasswordValidationPolicy;
   }
   /**
    * Configuration to increase storage size automatically. The default value is

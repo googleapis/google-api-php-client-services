@@ -63,9 +63,9 @@ class PointInTimeRestoreContext extends \Google\Collection
    */
   public $preferredZone;
   /**
-   * Optional. The resource link for the VPC network from which the Cloud SQL
-   * instance is accessible for private IP. For example,
-   * `/projects/myProject/global/networks/default`.
+   * Optional. The resource name for the VPC network that your Cloud SQL
+   * instance uses for private IP connectivity. For example:
+   * `projects/myProject/global/networks/default`.
    *
    * @var string
    */
@@ -186,9 +186,9 @@ class PointInTimeRestoreContext extends \Google\Collection
     return $this->preferredZone;
   }
   /**
-   * Optional. The resource link for the VPC network from which the Cloud SQL
-   * instance is accessible for private IP. For example,
-   * `/projects/myProject/global/networks/default`.
+   * Optional. The resource name for the VPC network that your Cloud SQL
+   * instance uses for private IP connectivity. For example:
+   * `projects/myProject/global/networks/default`.
    *
    * @param string $privateNetwork
    */
