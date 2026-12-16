@@ -26,7 +26,7 @@ class CodeBlock extends \Google\Model
    * CallbackContext) -> Optional[dict[str, Any]]: To catch a specific tool
    * call: def fake_{tool_id}(tool: Tool, input: dict[str, Any],
    * callback_context: CallbackContext) -> Optional[dict[str, Any]]: If the
-   * function returns None, the real tool will be invoked instead.
+   * function returns None, an empty dictionary ({}) will be returned.
    *
    * @var string
    */
@@ -39,7 +39,7 @@ class CodeBlock extends \Google\Model
    * CallbackContext) -> Optional[dict[str, Any]]: To catch a specific tool
    * call: def fake_{tool_id}(tool: Tool, input: dict[str, Any],
    * callback_context: CallbackContext) -> Optional[dict[str, Any]]: If the
-   * function returns None, the real tool will be invoked instead.
+   * function returns None, an empty dictionary ({}) will be returned.
    *
    * @param string $pythonCode
    */

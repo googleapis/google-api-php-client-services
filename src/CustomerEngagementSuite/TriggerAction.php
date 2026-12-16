@@ -23,6 +23,8 @@ class TriggerAction extends \Google\Model
   protected $generativeAnswerDataType = '';
   protected $respondImmediatelyType = TriggerActionRespondImmediately::class;
   protected $respondImmediatelyDataType = '';
+  protected $setVariablesType = TriggerActionSetVariables::class;
+  protected $setVariablesDataType = '';
   protected $transferAgentType = TriggerActionTransferAgent::class;
   protected $transferAgentDataType = '';
 
@@ -57,6 +59,25 @@ class TriggerAction extends \Google\Model
   public function getRespondImmediately()
   {
     return $this->respondImmediately;
+  }
+  /**
+   * Optional. Set session variables. Can be combined with an action in the
+   * `action` oneof. Unlike the other actions, on its own it doesn't stop or
+   * replace the agent's response: the flagged response is still delivered. Only
+   * supported for Agent Supervisor guardrails.
+   *
+   * @param TriggerActionSetVariables $setVariables
+   */
+  public function setSetVariables(TriggerActionSetVariables $setVariables)
+  {
+    $this->setVariables = $setVariables;
+  }
+  /**
+   * @return TriggerActionSetVariables
+   */
+  public function getSetVariables()
+  {
+    return $this->setVariables;
   }
   /**
    * Optional. Transfer the conversation to a different agent.
