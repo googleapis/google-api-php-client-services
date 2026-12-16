@@ -105,6 +105,12 @@ class GoogleMapsPlacesV1Place extends \Google\Collection
   protected $currentSecondaryOpeningHoursType = GoogleMapsPlacesV1PlaceOpeningHours::class;
   protected $currentSecondaryOpeningHoursDataType = 'array';
   /**
+   * Background color for icon_mask in dark mode in hex format, e.g. #F0B178.
+   *
+   * @var string
+   */
+  public $darkIconBackgroundColor;
+  /**
    * Specifies if the business supports delivery.
    *
    * @var bool
@@ -655,6 +661,22 @@ class GoogleMapsPlacesV1Place extends \Google\Collection
     return $this->currentSecondaryOpeningHours;
   }
   /**
+   * Background color for icon_mask in dark mode in hex format, e.g. #F0B178.
+   *
+   * @param string $darkIconBackgroundColor
+   */
+  public function setDarkIconBackgroundColor($darkIconBackgroundColor)
+  {
+    $this->darkIconBackgroundColor = $darkIconBackgroundColor;
+  }
+  /**
+   * @return string
+   */
+  public function getDarkIconBackgroundColor()
+  {
+    return $this->darkIconBackgroundColor;
+  }
+  /**
    * Specifies if the business supports delivery.
    *
    * @param bool $delivery
@@ -722,7 +744,10 @@ class GoogleMapsPlacesV1Place extends \Google\Collection
     return $this->editorialSummary;
   }
   /**
-   * Entrances for this destination.
+   * Entrances for this destination. Entrances are only populated for public
+   * places, such as businesses, venues, or multi-unit complexes associated with
+   * a point of interest. Entrances are not populated for private residences,
+   * such as single-family homes.
    *
    * @param GoogleMapsPlacesV1PlaceEntrance[] $entrances
    */
