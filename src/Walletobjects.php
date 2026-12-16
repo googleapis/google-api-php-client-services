@@ -38,6 +38,7 @@ class Walletobjects extends \Google\Service
   const WALLET_OBJECT_ISSUER =
       "https://www.googleapis.com/auth/wallet_object.issuer";
 
+  public $analytics;
   public $eventticketclass;
   public $eventticketobject;
   public $flightclass;
@@ -77,6 +78,54 @@ class Walletobjects extends \Google\Service
     $this->version = 'v1';
     $this->serviceName = 'walletobjects';
 
+    $this->analytics = new Walletobjects\Resource\Analytics(
+        $this,
+        $this->serviceName,
+        'analytics',
+        [
+          'methods' => [
+            'queryAnalytics' => [
+              'path' => 'walletobjects/v1/analytics/{issuerId}',
+              'httpMethod' => 'GET',
+              'parameters' => [
+                'issuerId' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'classId' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+                'endDate.day' => [
+                  'location' => 'query',
+                  'type' => 'integer',
+                ],
+                'endDate.month' => [
+                  'location' => 'query',
+                  'type' => 'integer',
+                ],
+                'endDate.year' => [
+                  'location' => 'query',
+                  'type' => 'integer',
+                ],
+                'startDate.day' => [
+                  'location' => 'query',
+                  'type' => 'integer',
+                ],
+                'startDate.month' => [
+                  'location' => 'query',
+                  'type' => 'integer',
+                ],
+                'startDate.year' => [
+                  'location' => 'query',
+                  'type' => 'integer',
+                ],
+              ],
+            ],
+          ]
+        ]
+    );
     $this->eventticketclass = new Walletobjects\Resource\Eventticketclass(
         $this,
         $this->serviceName,
