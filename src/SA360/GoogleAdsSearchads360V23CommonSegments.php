@@ -20,6 +20,58 @@ namespace Google\Service\SA360;
 class GoogleAdsSearchads360V23CommonSegments extends \Google\Collection
 {
   /**
+   * Not specified.
+   */
+  public const AD_DESTINATION_TYPE_UNSPECIFIED = 'UNSPECIFIED';
+  /**
+   * The value is unknown in this version.
+   */
+  public const AD_DESTINATION_TYPE_UNKNOWN = 'UNKNOWN';
+  /**
+   * Ads that don't intend to drive users off from ads to other destinations
+   */
+  public const AD_DESTINATION_TYPE_NOT_APPLICABLE = 'NOT_APPLICABLE';
+  /**
+   * Website
+   */
+  public const AD_DESTINATION_TYPE_WEBSITE = 'WEBSITE';
+  /**
+   * App Deep Link
+   */
+  public const AD_DESTINATION_TYPE_APP_DEEP_LINK = 'APP_DEEP_LINK';
+  /**
+   * iOS App Store or Play Store
+   */
+  public const AD_DESTINATION_TYPE_APP_STORE = 'APP_STORE';
+  /**
+   * Call Dialer
+   */
+  public const AD_DESTINATION_TYPE_PHONE_CALL = 'PHONE_CALL';
+  /**
+   * Map App
+   */
+  public const AD_DESTINATION_TYPE_MAP_DIRECTIONS = 'MAP_DIRECTIONS';
+  /**
+   * Location Dedicated Page
+   */
+  public const AD_DESTINATION_TYPE_LOCATION_LISTING = 'LOCATION_LISTING';
+  /**
+   * Text Message
+   */
+  public const AD_DESTINATION_TYPE_MESSAGE = 'MESSAGE';
+  /**
+   * Lead Generation Form
+   */
+  public const AD_DESTINATION_TYPE_LEAD_FORM = 'LEAD_FORM';
+  /**
+   * YouTube
+   */
+  public const AD_DESTINATION_TYPE_YOUTUBE = 'YOUTUBE';
+  /**
+   * Ad Destination for Conversions with keys unknown
+   */
+  public const AD_DESTINATION_TYPE_UNMODELED_FOR_CONVERSIONS = 'UNMODELED_FOR_CONVERSIONS';
+  /**
    * No value has been specified.
    */
   public const AD_FORMAT_TYPE_UNSPECIFIED = 'UNSPECIFIED';
@@ -150,6 +202,266 @@ class GoogleAdsSearchads360V23CommonSegments extends \Google\Collection
    * Maps
    */
   public const AD_NETWORK_TYPE_MAPS = 'MAPS';
+  /**
+   * Not specified.
+   */
+  public const CLICK_TYPE_UNSPECIFIED = 'UNSPECIFIED';
+  /**
+   * The value is unknown in this version.
+   */
+  public const CLICK_TYPE_UNKNOWN = 'UNKNOWN';
+  /**
+   * App engagement ad deep link.
+   */
+  public const CLICK_TYPE_APP_DEEPLINK = 'APP_DEEPLINK';
+  /**
+   * Breadcrumbs.
+   */
+  public const CLICK_TYPE_BREADCRUMBS = 'BREADCRUMBS';
+  /**
+   * Broadband Plan.
+   */
+  public const CLICK_TYPE_BROADBAND_PLAN = 'BROADBAND_PLAN';
+  /**
+   * Manually dialed phone calls.
+   */
+  public const CLICK_TYPE_CALL_TRACKING = 'CALL_TRACKING';
+  /**
+   * Phone calls.
+   */
+  public const CLICK_TYPE_CALLS = 'CALLS';
+  /**
+   * Click on engagement ad.
+   */
+  public const CLICK_TYPE_CLICK_ON_ENGAGEMENT_AD = 'CLICK_ON_ENGAGEMENT_AD';
+  /**
+   * Driving direction.
+   */
+  public const CLICK_TYPE_GET_DIRECTIONS = 'GET_DIRECTIONS';
+  /**
+   * Get location details.
+   */
+  public const CLICK_TYPE_LOCATION_EXPANSION = 'LOCATION_EXPANSION';
+  /**
+   * Call.
+   */
+  public const CLICK_TYPE_LOCATION_FORMAT_CALL = 'LOCATION_FORMAT_CALL';
+  /**
+   * Directions.
+   */
+  public const CLICK_TYPE_LOCATION_FORMAT_DIRECTIONS = 'LOCATION_FORMAT_DIRECTIONS';
+  /**
+   * Image(s).
+   */
+  public const CLICK_TYPE_LOCATION_FORMAT_IMAGE = 'LOCATION_FORMAT_IMAGE';
+  /**
+   * Go to landing page.
+   */
+  public const CLICK_TYPE_LOCATION_FORMAT_LANDING_PAGE = 'LOCATION_FORMAT_LANDING_PAGE';
+  /**
+   * Map.
+   */
+  public const CLICK_TYPE_LOCATION_FORMAT_MAP = 'LOCATION_FORMAT_MAP';
+  /**
+   * Go to store info.
+   */
+  public const CLICK_TYPE_LOCATION_FORMAT_STORE_INFO = 'LOCATION_FORMAT_STORE_INFO';
+  /**
+   * Text.
+   */
+  public const CLICK_TYPE_LOCATION_FORMAT_TEXT = 'LOCATION_FORMAT_TEXT';
+  /**
+   * Mobile phone calls.
+   */
+  public const CLICK_TYPE_MOBILE_CALL_TRACKING = 'MOBILE_CALL_TRACKING';
+  /**
+   * Print offer.
+   */
+  public const CLICK_TYPE_OFFER_PRINTS = 'OFFER_PRINTS';
+  /**
+   * Other.
+   */
+  public const CLICK_TYPE_OTHER = 'OTHER';
+  /**
+   * Product plusbox offer.
+   */
+  public const CLICK_TYPE_PRODUCT_EXTENSION_CLICKS = 'PRODUCT_EXTENSION_CLICKS';
+  /**
+   * Shopping - Product - Online.
+   */
+  public const CLICK_TYPE_PRODUCT_LISTING_AD_CLICKS = 'PRODUCT_LISTING_AD_CLICKS';
+  /**
+   * Sitelink.
+   */
+  public const CLICK_TYPE_SITELINKS = 'SITELINKS';
+  /**
+   * Show nearby locations.
+   */
+  public const CLICK_TYPE_STORE_LOCATOR = 'STORE_LOCATOR';
+  /**
+   * Headline.
+   */
+  public const CLICK_TYPE_URL_CLICKS = 'URL_CLICKS';
+  /**
+   * App store.
+   */
+  public const CLICK_TYPE_VIDEO_APP_STORE_CLICKS = 'VIDEO_APP_STORE_CLICKS';
+  /**
+   * Call-to-Action overlay.
+   */
+  public const CLICK_TYPE_VIDEO_CALL_TO_ACTION_CLICKS = 'VIDEO_CALL_TO_ACTION_CLICKS';
+  /**
+   * Cards.
+   */
+  public const CLICK_TYPE_VIDEO_CARD_ACTION_HEADLINE_CLICKS = 'VIDEO_CARD_ACTION_HEADLINE_CLICKS';
+  /**
+   * End cap.
+   */
+  public const CLICK_TYPE_VIDEO_END_CAP_CLICKS = 'VIDEO_END_CAP_CLICKS';
+  /**
+   * Website.
+   */
+  public const CLICK_TYPE_VIDEO_WEBSITE_CLICKS = 'VIDEO_WEBSITE_CLICKS';
+  /**
+   * Visual Sitelinks.
+   */
+  public const CLICK_TYPE_VISUAL_SITELINKS = 'VISUAL_SITELINKS';
+  /**
+   * Wireless Plan.
+   */
+  public const CLICK_TYPE_WIRELESS_PLAN = 'WIRELESS_PLAN';
+  /**
+   * Shopping - Product - Local.
+   */
+  public const CLICK_TYPE_PRODUCT_LISTING_AD_LOCAL = 'PRODUCT_LISTING_AD_LOCAL';
+  /**
+   * Shopping - Product - MultiChannel Local.
+   */
+  public const CLICK_TYPE_PRODUCT_LISTING_AD_MULTICHANNEL_LOCAL = 'PRODUCT_LISTING_AD_MULTICHANNEL_LOCAL';
+  /**
+   * Shopping - Product - MultiChannel Online.
+   */
+  public const CLICK_TYPE_PRODUCT_LISTING_AD_MULTICHANNEL_ONLINE = 'PRODUCT_LISTING_AD_MULTICHANNEL_ONLINE';
+  /**
+   * Shopping - Product - Coupon.
+   */
+  public const CLICK_TYPE_PRODUCT_LISTING_ADS_COUPON = 'PRODUCT_LISTING_ADS_COUPON';
+  /**
+   * Shopping - Product - Sell on Google.
+   */
+  public const CLICK_TYPE_PRODUCT_LISTING_AD_TRANSACTABLE = 'PRODUCT_LISTING_AD_TRANSACTABLE';
+  /**
+   * Shopping - Product - App engagement ad deep link.
+   */
+  public const CLICK_TYPE_PRODUCT_AD_APP_DEEPLINK = 'PRODUCT_AD_APP_DEEPLINK';
+  /**
+   * Shopping - Showcase - Category.
+   */
+  public const CLICK_TYPE_SHOWCASE_AD_CATEGORY_LINK = 'SHOWCASE_AD_CATEGORY_LINK';
+  /**
+   * Shopping - Showcase - Local storefront.
+   */
+  public const CLICK_TYPE_SHOWCASE_AD_LOCAL_STOREFRONT_LINK = 'SHOWCASE_AD_LOCAL_STOREFRONT_LINK';
+  /**
+   * Shopping - Showcase - Online product.
+   */
+  public const CLICK_TYPE_SHOWCASE_AD_ONLINE_PRODUCT_LINK = 'SHOWCASE_AD_ONLINE_PRODUCT_LINK';
+  /**
+   * Shopping - Showcase - Local product.
+   */
+  public const CLICK_TYPE_SHOWCASE_AD_LOCAL_PRODUCT_LINK = 'SHOWCASE_AD_LOCAL_PRODUCT_LINK';
+  /**
+   * Promotion Extension.
+   */
+  public const CLICK_TYPE_PROMOTION_EXTENSION = 'PROMOTION_EXTENSION';
+  /**
+   * Ad Headline.
+   */
+  public const CLICK_TYPE_SWIPEABLE_GALLERY_AD_HEADLINE = 'SWIPEABLE_GALLERY_AD_HEADLINE';
+  /**
+   * Swipes.
+   */
+  public const CLICK_TYPE_SWIPEABLE_GALLERY_AD_SWIPES = 'SWIPEABLE_GALLERY_AD_SWIPES';
+  /**
+   * See More.
+   */
+  public const CLICK_TYPE_SWIPEABLE_GALLERY_AD_SEE_MORE = 'SWIPEABLE_GALLERY_AD_SEE_MORE';
+  /**
+   * Sitelink 1.
+   */
+  public const CLICK_TYPE_SWIPEABLE_GALLERY_AD_SITELINK_ONE = 'SWIPEABLE_GALLERY_AD_SITELINK_ONE';
+  /**
+   * Sitelink 2.
+   */
+  public const CLICK_TYPE_SWIPEABLE_GALLERY_AD_SITELINK_TWO = 'SWIPEABLE_GALLERY_AD_SITELINK_TWO';
+  /**
+   * Sitelink 3.
+   */
+  public const CLICK_TYPE_SWIPEABLE_GALLERY_AD_SITELINK_THREE = 'SWIPEABLE_GALLERY_AD_SITELINK_THREE';
+  /**
+   * Sitelink 4.
+   */
+  public const CLICK_TYPE_SWIPEABLE_GALLERY_AD_SITELINK_FOUR = 'SWIPEABLE_GALLERY_AD_SITELINK_FOUR';
+  /**
+   * Sitelink 5.
+   */
+  public const CLICK_TYPE_SWIPEABLE_GALLERY_AD_SITELINK_FIVE = 'SWIPEABLE_GALLERY_AD_SITELINK_FIVE';
+  /**
+   * Hotel price.
+   */
+  public const CLICK_TYPE_HOTEL_PRICE = 'HOTEL_PRICE';
+  /**
+   * Price Extension.
+   */
+  public const CLICK_TYPE_PRICE_EXTENSION = 'PRICE_EXTENSION';
+  /**
+   * Book on Google hotel room selection.
+   */
+  public const CLICK_TYPE_HOTEL_BOOK_ON_GOOGLE_ROOM_SELECTION = 'HOTEL_BOOK_ON_GOOGLE_ROOM_SELECTION';
+  /**
+   * Shopping - Comparison Listing.
+   */
+  public const CLICK_TYPE_SHOPPING_COMPARISON_LISTING = 'SHOPPING_COMPARISON_LISTING';
+  /**
+   * Cross-network. From Performance Max and Discovery Campaigns.
+   */
+  public const CLICK_TYPE_CROSS_NETWORK = 'CROSS_NETWORK';
+  /**
+   * AD Images.
+   */
+  public const CLICK_TYPE_AD_IMAGE = 'AD_IMAGE';
+  /**
+   * Travel Feed Assets.
+   */
+  public const CLICK_TYPE_TRAVEL_ASSETS = 'TRAVEL_ASSETS';
+  /**
+   * Vehicle Feed Assets.
+   */
+  public const CLICK_TYPE_VEHICLE_ASSETS = 'VEHICLE_ASSETS';
+  /**
+   * Product Feed Assets.
+   */
+  public const CLICK_TYPE_PRODUCT_ASSETS = 'PRODUCT_ASSETS';
+  /**
+   * Click on channel icon that navigates the user to the corresponding YouTube
+   * channel.
+   */
+  public const CLICK_TYPE_VIDEO_CHANNEL_CLICK = 'VIDEO_CHANNEL_CLICK';
+  /**
+   * Click on a related video that navigates the user to the video watch page.
+   */
+  public const CLICK_TYPE_VIDEO_RELATED_VIDEOS_CLICK = 'VIDEO_RELATED_VIDEOS_CLICK';
+  /**
+   * Click on message button that navigates the user to a third-party messaging
+   * app. If the app is not installed, the ad will not show on Android, and the
+   * button will redirect to the app install page on iOS.
+   */
+  public const CLICK_TYPE_CLICK_TO_MESSAGE_THIRD_PARTY_CLICK = 'CLICK_TO_MESSAGE_THIRD_PARTY_CLICK';
+  /**
+   * Click on non-button surface of message ad that navigates the user to the
+   * Google-hosted landing page.
+   */
+  public const CLICK_TYPE_CLICK_TO_MESSAGE_LANDING_PAGE_CLICK = 'CLICK_TO_MESSAGE_LANDING_PAGE_CLICK';
   /**
    * Not specified.
    */
@@ -316,6 +628,30 @@ class GoogleAdsSearchads360V23CommonSegments extends \Google\Collection
   /**
    * Not specified.
    */
+  public const MATCH_TYPE_UNSPECIFIED = 'UNSPECIFIED';
+  /**
+   * Used for return value only. Represents value unknown in this version.
+   */
+  public const MATCH_TYPE_UNKNOWN = 'UNKNOWN';
+  /**
+   * Broad match.
+   */
+  public const MATCH_TYPE_BROAD = 'BROAD';
+  /**
+   * Exact match.
+   */
+  public const MATCH_TYPE_EXACT = 'EXACT';
+  /**
+   * Phrase match.
+   */
+  public const MATCH_TYPE_PHRASE = 'PHRASE';
+  /**
+   * Match type for AI Max Search.
+   */
+  public const MATCH_TYPE_AI_MAX = 'AI_MAX';
+  /**
+   * Not specified.
+   */
   public const MOBILE_DEVICE_PLATFORM_UNSPECIFIED = 'UNSPECIFIED';
   /**
    * Used for return value only. Represents value unknown in this version. Non-
@@ -338,6 +674,62 @@ class GoogleAdsSearchads360V23CommonSegments extends \Google\Collection
    * Desktop devices.
    */
   public const MOBILE_DEVICE_PLATFORM_DESKTOP = 'DESKTOP';
+  /**
+   * Not specified.
+   */
+  public const MONTH_OF_YEAR_UNSPECIFIED = 'UNSPECIFIED';
+  /**
+   * The value is unknown in this version.
+   */
+  public const MONTH_OF_YEAR_UNKNOWN = 'UNKNOWN';
+  /**
+   * January.
+   */
+  public const MONTH_OF_YEAR_JANUARY = 'JANUARY';
+  /**
+   * February.
+   */
+  public const MONTH_OF_YEAR_FEBRUARY = 'FEBRUARY';
+  /**
+   * March.
+   */
+  public const MONTH_OF_YEAR_MARCH = 'MARCH';
+  /**
+   * April.
+   */
+  public const MONTH_OF_YEAR_APRIL = 'APRIL';
+  /**
+   * May.
+   */
+  public const MONTH_OF_YEAR_MAY = 'MAY';
+  /**
+   * June.
+   */
+  public const MONTH_OF_YEAR_JUNE = 'JUNE';
+  /**
+   * July.
+   */
+  public const MONTH_OF_YEAR_JULY = 'JULY';
+  /**
+   * August.
+   */
+  public const MONTH_OF_YEAR_AUGUST = 'AUGUST';
+  /**
+   * September.
+   */
+  public const MONTH_OF_YEAR_SEPTEMBER = 'SEPTEMBER';
+  /**
+   * October.
+   */
+  public const MONTH_OF_YEAR_OCTOBER = 'OCTOBER';
+  /**
+   * November.
+   */
+  public const MONTH_OF_YEAR_NOVEMBER = 'NOVEMBER';
+  /**
+   * December.
+   */
+  public const MONTH_OF_YEAR_DECEMBER = 'DECEMBER';
   /**
    * Not specified.
    */
@@ -415,6 +807,78 @@ class GoogleAdsSearchads360V23CommonSegments extends \Google\Collection
   /**
    * Not specified.
    */
+  public const SEARCH_TERM_MATCH_TYPE_UNSPECIFIED = 'UNSPECIFIED';
+  /**
+   * Used for return value only. Represents value unknown in this version.
+   */
+  public const SEARCH_TERM_MATCH_TYPE_UNKNOWN = 'UNKNOWN';
+  /**
+   * Broad match.
+   */
+  public const SEARCH_TERM_MATCH_TYPE_BROAD = 'BROAD';
+  /**
+   * Exact match.
+   */
+  public const SEARCH_TERM_MATCH_TYPE_EXACT = 'EXACT';
+  /**
+   * Phrase match.
+   */
+  public const SEARCH_TERM_MATCH_TYPE_PHRASE = 'PHRASE';
+  /**
+   * Exact match (close variant).
+   */
+  public const SEARCH_TERM_MATCH_TYPE_NEAR_EXACT = 'NEAR_EXACT';
+  /**
+   * Phrase match (close variant).
+   */
+  public const SEARCH_TERM_MATCH_TYPE_NEAR_PHRASE = 'NEAR_PHRASE';
+  /**
+   * Match type for AI Max Search.
+   */
+  public const SEARCH_TERM_MATCH_TYPE_AI_MAX = 'AI_MAX';
+  /**
+   * Match type for Performance Max campaigns.
+   */
+  public const SEARCH_TERM_MATCH_TYPE_PERFORMANCE_MAX = 'PERFORMANCE_MAX';
+  /**
+   * Not specified.
+   */
+  public const SLOT_UNSPECIFIED = 'UNSPECIFIED';
+  /**
+   * The value is unknown in this version.
+   */
+  public const SLOT_UNKNOWN = 'UNKNOWN';
+  /**
+   * Google search: Side.
+   */
+  public const SLOT_SEARCH_SIDE = 'SEARCH_SIDE';
+  /**
+   * Google search: Top.
+   */
+  public const SLOT_SEARCH_TOP = 'SEARCH_TOP';
+  /**
+   * Google search: Other.
+   */
+  public const SLOT_SEARCH_OTHER = 'SEARCH_OTHER';
+  /**
+   * Google Display Network.
+   */
+  public const SLOT_CONTENT = 'CONTENT';
+  /**
+   * Search partners: Top.
+   */
+  public const SLOT_SEARCH_PARTNER_TOP = 'SEARCH_PARTNER_TOP';
+  /**
+   * Search partners: Other.
+   */
+  public const SLOT_SEARCH_PARTNER_OTHER = 'SEARCH_PARTNER_OTHER';
+  /**
+   * Cross-network.
+   */
+  public const SLOT_MIXED = 'MIXED';
+  /**
+   * Not specified.
+   */
   public const VERTICAL_ADS_VERTICAL_UNSPECIFIED = 'UNSPECIFIED';
   /**
    * Used for return value only. Represents value unknown in this version.
@@ -446,6 +910,12 @@ class GoogleAdsSearchads360V23CommonSegments extends \Google\Collection
   public const VERTICAL_ADS_VERTICAL_FLIGHTS = 'FLIGHTS';
   protected $collection_key = 'rawEventConversionDimensions';
   /**
+   * Ad Destination type.
+   *
+   * @var string
+   */
+  public $adDestinationType;
+  /**
    * Ad Format type.
    *
    * @var string
@@ -457,8 +927,30 @@ class GoogleAdsSearchads360V23CommonSegments extends \Google\Collection
    * @var string
    */
   public $adNetworkType;
+  /**
+   * Indicates whether an ad is using product data from a Google Merchant Center
+   * feed. This segment is only available for PMax campaigns and will not return
+   * data when any other campaign type is selected.
+   *
+   * @var bool
+   */
+  public $adUsingProductData;
+  /**
+   * Indicates whether an ad is using a video asset. This segment is only
+   * available for PMax campaigns and will not return data when any other
+   * campaign type is selected.
+   *
+   * @var bool
+   */
+  public $adUsingVideo;
   protected $assetInteractionTargetType = GoogleAdsSearchads360V23CommonAssetInteractionTarget::class;
   protected $assetInteractionTargetDataType = '';
+  /**
+   * Click type.
+   *
+   * @var string
+   */
+  public $clickType;
   /**
    * Resource name of the conversion action.
    *
@@ -498,6 +990,18 @@ class GoogleAdsSearchads360V23CommonSegments extends \Google\Collection
    */
   public $device;
   /**
+   * Resource name of the geo target constant that represents an airport.
+   *
+   * @var string
+   */
+  public $geoTargetAirport;
+  /**
+   * Resource name of the geo target constant that represents a canton.
+   *
+   * @var string
+   */
+  public $geoTargetCanton;
+  /**
    * Resource name of the geo target constant that represents a city.
    *
    * @var string
@@ -510,11 +1014,30 @@ class GoogleAdsSearchads360V23CommonSegments extends \Google\Collection
    */
   public $geoTargetCountry;
   /**
+   * Resource name of the geo target constant that represents a county.
+   *
+   * @var string
+   */
+  public $geoTargetCounty;
+  /**
+   * Resource name of the geo target constant that represents a district.
+   *
+   * @var string
+   */
+  public $geoTargetDistrict;
+  /**
    * Resource name of the geo target constant that represents a metro.
    *
    * @var string
    */
   public $geoTargetMetro;
+  /**
+   * Resource name of the geo target constant that represents the most specific
+   * location.
+   *
+   * @var string
+   */
+  public $geoTargetMostSpecificLocation;
   /**
    * Resource name of the geo target constant that represents a postal code.
    *
@@ -522,11 +1045,23 @@ class GoogleAdsSearchads360V23CommonSegments extends \Google\Collection
    */
   public $geoTargetPostalCode;
   /**
+   * Resource name of the geo target constant that represents a province.
+   *
+   * @var string
+   */
+  public $geoTargetProvince;
+  /**
    * Resource name of the geo target constant that represents a region.
    *
    * @var string
    */
   public $geoTargetRegion;
+  /**
+   * Resource name of the geo target constant that represents a state.
+   *
+   * @var string
+   */
+  public $geoTargetState;
   /**
    * Hour of day as a number between 0 and 23, inclusive.
    *
@@ -535,6 +1070,15 @@ class GoogleAdsSearchads360V23CommonSegments extends \Google\Collection
   public $hour;
   protected $keywordType = GoogleAdsSearchads360V23CommonKeyword::class;
   protected $keywordDataType = '';
+  /**
+   * The match type of the keyword that triggered the ad. This segment is for
+   * use with keyword_view. For other resources, use search_term_match_type.
+   * While match_type is filtered to Broad, Exact, Phrase and Ai Max,
+   * search_term_match_type includes variants like Near Exact, Near Phrase.
+   *
+   * @var string
+   */
+  public $matchType;
   /**
    * Mobile device platform to which metrics apply.
    *
@@ -548,6 +1092,18 @@ class GoogleAdsSearchads360V23CommonSegments extends \Google\Collection
    * @var string
    */
   public $month;
+  /**
+   * Month of the year, for example, January.
+   *
+   * @var string
+   */
+  public $monthOfYear;
+  /**
+   * Aggregator ID of the product.
+   *
+   * @var string
+   */
+  public $productAggregatorId;
   /**
    * Bidding category (level 1) of the product.
    *
@@ -640,6 +1196,12 @@ class GoogleAdsSearchads360V23CommonSegments extends \Google\Collection
    */
   public $productCustomAttribute4;
   /**
+   * Feed label of the product.
+   *
+   * @var string
+   */
+  public $productFeedLabel;
+  /**
    * Item ID of the product.
    *
    * @var string
@@ -651,6 +1213,12 @@ class GoogleAdsSearchads360V23CommonSegments extends \Google\Collection
    * @var string
    */
   public $productLanguage;
+  /**
+   * Merchant ID of the product.
+   *
+   * @var string
+   */
+  public $productMerchantId;
   /**
    * Bidding category (level 1) of the product sold.
    *
@@ -818,6 +1386,18 @@ class GoogleAdsSearchads360V23CommonSegments extends \Google\Collection
   protected $rawEventConversionDimensionsType = GoogleAdsSearchads360V23CommonValue::class;
   protected $rawEventConversionDimensionsDataType = 'array';
   /**
+   * Match type of the keyword that triggered the ad.
+   *
+   * @var string
+   */
+  public $searchTermMatchType;
+  /**
+   * Position of the ad.
+   *
+   * @var string
+   */
+  public $slot;
+  /**
    * The display names of participants in an event listing, like performers,
    * speakers, or teams.
    *
@@ -892,6 +1472,12 @@ class GoogleAdsSearchads360V23CommonSegments extends \Google\Collection
    */
   public $verticalAdsVertical;
   /**
+   * Resource name of the ad group criterion that represents webpage criterion.
+   *
+   * @var string
+   */
+  public $webpage;
+  /**
    * Week as defined as Monday through Sunday, and represented by the date of
    * Monday. Formatted as yyyy-MM-dd.
    *
@@ -905,6 +1491,26 @@ class GoogleAdsSearchads360V23CommonSegments extends \Google\Collection
    */
   public $year;
 
+  /**
+   * Ad Destination type.
+   *
+   * Accepted values: UNSPECIFIED, UNKNOWN, NOT_APPLICABLE, WEBSITE,
+   * APP_DEEP_LINK, APP_STORE, PHONE_CALL, MAP_DIRECTIONS, LOCATION_LISTING,
+   * MESSAGE, LEAD_FORM, YOUTUBE, UNMODELED_FOR_CONVERSIONS
+   *
+   * @param self::AD_DESTINATION_TYPE_* $adDestinationType
+   */
+  public function setAdDestinationType($adDestinationType)
+  {
+    $this->adDestinationType = $adDestinationType;
+  }
+  /**
+   * @return self::AD_DESTINATION_TYPE_*
+   */
+  public function getAdDestinationType()
+  {
+    return $this->adDestinationType;
+  }
   /**
    * Ad Format type.
    *
@@ -946,6 +1552,42 @@ class GoogleAdsSearchads360V23CommonSegments extends \Google\Collection
     return $this->adNetworkType;
   }
   /**
+   * Indicates whether an ad is using product data from a Google Merchant Center
+   * feed. This segment is only available for PMax campaigns and will not return
+   * data when any other campaign type is selected.
+   *
+   * @param bool $adUsingProductData
+   */
+  public function setAdUsingProductData($adUsingProductData)
+  {
+    $this->adUsingProductData = $adUsingProductData;
+  }
+  /**
+   * @return bool
+   */
+  public function getAdUsingProductData()
+  {
+    return $this->adUsingProductData;
+  }
+  /**
+   * Indicates whether an ad is using a video asset. This segment is only
+   * available for PMax campaigns and will not return data when any other
+   * campaign type is selected.
+   *
+   * @param bool $adUsingVideo
+   */
+  public function setAdUsingVideo($adUsingVideo)
+  {
+    $this->adUsingVideo = $adUsingVideo;
+  }
+  /**
+   * @return bool
+   */
+  public function getAdUsingVideo()
+  {
+    return $this->adUsingVideo;
+  }
+  /**
    * Only used with CustomerAsset, CampaignAsset and AdGroupAsset metrics.
    * Indicates whether the interaction metrics occurred on the asset itself or a
    * different asset or ad unit. Interactions (for example, clicks) are counted
@@ -968,6 +1610,48 @@ class GoogleAdsSearchads360V23CommonSegments extends \Google\Collection
   public function getAssetInteractionTarget()
   {
     return $this->assetInteractionTarget;
+  }
+  /**
+   * Click type.
+   *
+   * Accepted values: UNSPECIFIED, UNKNOWN, APP_DEEPLINK, BREADCRUMBS,
+   * BROADBAND_PLAN, CALL_TRACKING, CALLS, CLICK_ON_ENGAGEMENT_AD,
+   * GET_DIRECTIONS, LOCATION_EXPANSION, LOCATION_FORMAT_CALL,
+   * LOCATION_FORMAT_DIRECTIONS, LOCATION_FORMAT_IMAGE,
+   * LOCATION_FORMAT_LANDING_PAGE, LOCATION_FORMAT_MAP,
+   * LOCATION_FORMAT_STORE_INFO, LOCATION_FORMAT_TEXT, MOBILE_CALL_TRACKING,
+   * OFFER_PRINTS, OTHER, PRODUCT_EXTENSION_CLICKS, PRODUCT_LISTING_AD_CLICKS,
+   * SITELINKS, STORE_LOCATOR, URL_CLICKS, VIDEO_APP_STORE_CLICKS,
+   * VIDEO_CALL_TO_ACTION_CLICKS, VIDEO_CARD_ACTION_HEADLINE_CLICKS,
+   * VIDEO_END_CAP_CLICKS, VIDEO_WEBSITE_CLICKS, VISUAL_SITELINKS,
+   * WIRELESS_PLAN, PRODUCT_LISTING_AD_LOCAL,
+   * PRODUCT_LISTING_AD_MULTICHANNEL_LOCAL,
+   * PRODUCT_LISTING_AD_MULTICHANNEL_ONLINE, PRODUCT_LISTING_ADS_COUPON,
+   * PRODUCT_LISTING_AD_TRANSACTABLE, PRODUCT_AD_APP_DEEPLINK,
+   * SHOWCASE_AD_CATEGORY_LINK, SHOWCASE_AD_LOCAL_STOREFRONT_LINK,
+   * SHOWCASE_AD_ONLINE_PRODUCT_LINK, SHOWCASE_AD_LOCAL_PRODUCT_LINK,
+   * PROMOTION_EXTENSION, SWIPEABLE_GALLERY_AD_HEADLINE,
+   * SWIPEABLE_GALLERY_AD_SWIPES, SWIPEABLE_GALLERY_AD_SEE_MORE,
+   * SWIPEABLE_GALLERY_AD_SITELINK_ONE, SWIPEABLE_GALLERY_AD_SITELINK_TWO,
+   * SWIPEABLE_GALLERY_AD_SITELINK_THREE, SWIPEABLE_GALLERY_AD_SITELINK_FOUR,
+   * SWIPEABLE_GALLERY_AD_SITELINK_FIVE, HOTEL_PRICE, PRICE_EXTENSION,
+   * HOTEL_BOOK_ON_GOOGLE_ROOM_SELECTION, SHOPPING_COMPARISON_LISTING,
+   * CROSS_NETWORK, AD_IMAGE, TRAVEL_ASSETS, VEHICLE_ASSETS, PRODUCT_ASSETS,
+   * VIDEO_CHANNEL_CLICK, VIDEO_RELATED_VIDEOS_CLICK,
+   * CLICK_TO_MESSAGE_THIRD_PARTY_CLICK, CLICK_TO_MESSAGE_LANDING_PAGE_CLICK
+   *
+   * @param self::CLICK_TYPE_* $clickType
+   */
+  public function setClickType($clickType)
+  {
+    $this->clickType = $clickType;
+  }
+  /**
+   * @return self::CLICK_TYPE_*
+   */
+  public function getClickType()
+  {
+    return $this->clickType;
   }
   /**
    * Resource name of the conversion action.
@@ -1094,6 +1778,38 @@ class GoogleAdsSearchads360V23CommonSegments extends \Google\Collection
     return $this->device;
   }
   /**
+   * Resource name of the geo target constant that represents an airport.
+   *
+   * @param string $geoTargetAirport
+   */
+  public function setGeoTargetAirport($geoTargetAirport)
+  {
+    $this->geoTargetAirport = $geoTargetAirport;
+  }
+  /**
+   * @return string
+   */
+  public function getGeoTargetAirport()
+  {
+    return $this->geoTargetAirport;
+  }
+  /**
+   * Resource name of the geo target constant that represents a canton.
+   *
+   * @param string $geoTargetCanton
+   */
+  public function setGeoTargetCanton($geoTargetCanton)
+  {
+    $this->geoTargetCanton = $geoTargetCanton;
+  }
+  /**
+   * @return string
+   */
+  public function getGeoTargetCanton()
+  {
+    return $this->geoTargetCanton;
+  }
+  /**
    * Resource name of the geo target constant that represents a city.
    *
    * @param string $geoTargetCity
@@ -1126,6 +1842,38 @@ class GoogleAdsSearchads360V23CommonSegments extends \Google\Collection
     return $this->geoTargetCountry;
   }
   /**
+   * Resource name of the geo target constant that represents a county.
+   *
+   * @param string $geoTargetCounty
+   */
+  public function setGeoTargetCounty($geoTargetCounty)
+  {
+    $this->geoTargetCounty = $geoTargetCounty;
+  }
+  /**
+   * @return string
+   */
+  public function getGeoTargetCounty()
+  {
+    return $this->geoTargetCounty;
+  }
+  /**
+   * Resource name of the geo target constant that represents a district.
+   *
+   * @param string $geoTargetDistrict
+   */
+  public function setGeoTargetDistrict($geoTargetDistrict)
+  {
+    $this->geoTargetDistrict = $geoTargetDistrict;
+  }
+  /**
+   * @return string
+   */
+  public function getGeoTargetDistrict()
+  {
+    return $this->geoTargetDistrict;
+  }
+  /**
    * Resource name of the geo target constant that represents a metro.
    *
    * @param string $geoTargetMetro
@@ -1140,6 +1888,23 @@ class GoogleAdsSearchads360V23CommonSegments extends \Google\Collection
   public function getGeoTargetMetro()
   {
     return $this->geoTargetMetro;
+  }
+  /**
+   * Resource name of the geo target constant that represents the most specific
+   * location.
+   *
+   * @param string $geoTargetMostSpecificLocation
+   */
+  public function setGeoTargetMostSpecificLocation($geoTargetMostSpecificLocation)
+  {
+    $this->geoTargetMostSpecificLocation = $geoTargetMostSpecificLocation;
+  }
+  /**
+   * @return string
+   */
+  public function getGeoTargetMostSpecificLocation()
+  {
+    return $this->geoTargetMostSpecificLocation;
   }
   /**
    * Resource name of the geo target constant that represents a postal code.
@@ -1158,6 +1923,22 @@ class GoogleAdsSearchads360V23CommonSegments extends \Google\Collection
     return $this->geoTargetPostalCode;
   }
   /**
+   * Resource name of the geo target constant that represents a province.
+   *
+   * @param string $geoTargetProvince
+   */
+  public function setGeoTargetProvince($geoTargetProvince)
+  {
+    $this->geoTargetProvince = $geoTargetProvince;
+  }
+  /**
+   * @return string
+   */
+  public function getGeoTargetProvince()
+  {
+    return $this->geoTargetProvince;
+  }
+  /**
    * Resource name of the geo target constant that represents a region.
    *
    * @param string $geoTargetRegion
@@ -1172,6 +1953,22 @@ class GoogleAdsSearchads360V23CommonSegments extends \Google\Collection
   public function getGeoTargetRegion()
   {
     return $this->geoTargetRegion;
+  }
+  /**
+   * Resource name of the geo target constant that represents a state.
+   *
+   * @param string $geoTargetState
+   */
+  public function setGeoTargetState($geoTargetState)
+  {
+    $this->geoTargetState = $geoTargetState;
+  }
+  /**
+   * @return string
+   */
+  public function getGeoTargetState()
+  {
+    return $this->geoTargetState;
   }
   /**
    * Hour of day as a number between 0 and 23, inclusive.
@@ -1204,6 +2001,27 @@ class GoogleAdsSearchads360V23CommonSegments extends \Google\Collection
   public function getKeyword()
   {
     return $this->keyword;
+  }
+  /**
+   * The match type of the keyword that triggered the ad. This segment is for
+   * use with keyword_view. For other resources, use search_term_match_type.
+   * While match_type is filtered to Broad, Exact, Phrase and Ai Max,
+   * search_term_match_type includes variants like Near Exact, Near Phrase.
+   *
+   * Accepted values: UNSPECIFIED, UNKNOWN, BROAD, EXACT, PHRASE, AI_MAX
+   *
+   * @param self::MATCH_TYPE_* $matchType
+   */
+  public function setMatchType($matchType)
+  {
+    $this->matchType = $matchType;
+  }
+  /**
+   * @return self::MATCH_TYPE_*
+   */
+  public function getMatchType()
+  {
+    return $this->matchType;
   }
   /**
    * Mobile device platform to which metrics apply.
@@ -1239,6 +2057,41 @@ class GoogleAdsSearchads360V23CommonSegments extends \Google\Collection
   public function getMonth()
   {
     return $this->month;
+  }
+  /**
+   * Month of the year, for example, January.
+   *
+   * Accepted values: UNSPECIFIED, UNKNOWN, JANUARY, FEBRUARY, MARCH, APRIL,
+   * MAY, JUNE, JULY, AUGUST, SEPTEMBER, OCTOBER, NOVEMBER, DECEMBER
+   *
+   * @param self::MONTH_OF_YEAR_* $monthOfYear
+   */
+  public function setMonthOfYear($monthOfYear)
+  {
+    $this->monthOfYear = $monthOfYear;
+  }
+  /**
+   * @return self::MONTH_OF_YEAR_*
+   */
+  public function getMonthOfYear()
+  {
+    return $this->monthOfYear;
+  }
+  /**
+   * Aggregator ID of the product.
+   *
+   * @param string $productAggregatorId
+   */
+  public function setProductAggregatorId($productAggregatorId)
+  {
+    $this->productAggregatorId = $productAggregatorId;
+  }
+  /**
+   * @return string
+   */
+  public function getProductAggregatorId()
+  {
+    return $this->productAggregatorId;
   }
   /**
    * Bidding category (level 1) of the product.
@@ -1488,6 +2341,22 @@ class GoogleAdsSearchads360V23CommonSegments extends \Google\Collection
     return $this->productCustomAttribute4;
   }
   /**
+   * Feed label of the product.
+   *
+   * @param string $productFeedLabel
+   */
+  public function setProductFeedLabel($productFeedLabel)
+  {
+    $this->productFeedLabel = $productFeedLabel;
+  }
+  /**
+   * @return string
+   */
+  public function getProductFeedLabel()
+  {
+    return $this->productFeedLabel;
+  }
+  /**
    * Item ID of the product.
    *
    * @param string $productItemId
@@ -1518,6 +2387,22 @@ class GoogleAdsSearchads360V23CommonSegments extends \Google\Collection
   public function getProductLanguage()
   {
     return $this->productLanguage;
+  }
+  /**
+   * Merchant ID of the product.
+   *
+   * @param string $productMerchantId
+   */
+  public function setProductMerchantId($productMerchantId)
+  {
+    $this->productMerchantId = $productMerchantId;
+  }
+  /**
+   * @return string
+   */
+  public function getProductMerchantId()
+  {
+    return $this->productMerchantId;
   }
   /**
    * Bidding category (level 1) of the product sold.
@@ -1972,6 +2857,44 @@ class GoogleAdsSearchads360V23CommonSegments extends \Google\Collection
     return $this->rawEventConversionDimensions;
   }
   /**
+   * Match type of the keyword that triggered the ad.
+   *
+   * Accepted values: UNSPECIFIED, UNKNOWN, BROAD, EXACT, PHRASE, NEAR_EXACT,
+   * NEAR_PHRASE, AI_MAX, PERFORMANCE_MAX
+   *
+   * @param self::SEARCH_TERM_MATCH_TYPE_* $searchTermMatchType
+   */
+  public function setSearchTermMatchType($searchTermMatchType)
+  {
+    $this->searchTermMatchType = $searchTermMatchType;
+  }
+  /**
+   * @return self::SEARCH_TERM_MATCH_TYPE_*
+   */
+  public function getSearchTermMatchType()
+  {
+    return $this->searchTermMatchType;
+  }
+  /**
+   * Position of the ad.
+   *
+   * Accepted values: UNSPECIFIED, UNKNOWN, SEARCH_SIDE, SEARCH_TOP,
+   * SEARCH_OTHER, CONTENT, SEARCH_PARTNER_TOP, SEARCH_PARTNER_OTHER, MIXED
+   *
+   * @param self::SLOT_* $slot
+   */
+  public function setSlot($slot)
+  {
+    $this->slot = $slot;
+  }
+  /**
+   * @return self::SLOT_*
+   */
+  public function getSlot()
+  {
+    return $this->slot;
+  }
+  /**
    * The display names of participants in an event listing, like performers,
    * speakers, or teams.
    *
@@ -2157,6 +3080,22 @@ class GoogleAdsSearchads360V23CommonSegments extends \Google\Collection
   public function getVerticalAdsVertical()
   {
     return $this->verticalAdsVertical;
+  }
+  /**
+   * Resource name of the ad group criterion that represents webpage criterion.
+   *
+   * @param string $webpage
+   */
+  public function setWebpage($webpage)
+  {
+    $this->webpage = $webpage;
+  }
+  /**
+   * @return string
+   */
+  public function getWebpage()
+  {
+    return $this->webpage;
   }
   /**
    * Week as defined as Monday through Sunday, and represented by the date of

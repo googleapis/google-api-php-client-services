@@ -52,22 +52,26 @@ class GoogleAdsSearchads360V23ResourcesGroupContentSuitabilityPlacementView exte
    */
   public const PLACEMENT_TYPE_GOOGLE_PRODUCTS = 'GOOGLE_PRODUCTS';
   /**
-   * Output only. The display name is URL for websites, YouTube video name for
-   * YouTube videos, and translated mobile app name for mobile apps.
+   * Output only. The human-readable display name of the placement: domain name
+   * for websites (for example, `example.com`), channel name for YouTube
+   * channels (for example, `My Channel Name`), or localized app name for mobile
+   * applications (for example, `Example App`).
    *
    * @var string
    */
   public $displayName;
   /**
-   * Output only. The automatic placement string at group level, for example.
-   * website url, mobile application id, or a YouTube video id.
+   * Output only. The group-level placement identifier: website domain for
+   * websites (for example, `example.com`), mobile application ID for mobile
+   * apps (for example, `mobileapp::2-com.example.app`), or YouTube channel ID
+   * for YouTube channels (for example, `UCL8ZULXASCc1I_oaOT0NaOQ`).
    *
    * @var string
    */
   public $placement;
   /**
-   * Output only. Represents the type of the placement, for example, Website,
-   * YouTubeVideo and MobileApplication.
+   * Output only. The type of the placement, such as `WEBSITE`,
+   * `YOUTUBE_CHANNEL`, or `MOBILE_APPLICATION`.
    *
    * @var string
    */
@@ -82,16 +86,24 @@ class GoogleAdsSearchads360V23ResourcesGroupContentSuitabilityPlacementView exte
    */
   public $resourceName;
   /**
-   * Output only. URL of the placement, for example, website, link to the mobile
-   * application in app store, or a YouTube video URL.
+   * Output only. URL of the placement. This is a historical reporting field and
+   * does not indicate a targeting rule or guarantee that ads will serve on this
+   * URL in the future. Examples: website domain for websites (for example,
+   * `example.com`), app store link for mobile apps (for example,
+   * `https://play.google.com/store/apps/details?id=com.example.app` or
+   * `https://itunes.apple.com/us/app/id123456789`), or YouTube channel URL for
+   * YouTube channels (for example,
+   * `youtube.com/channel/UCL8ZULXASCc1I_oaOT0NaOQ`).
    *
    * @var string
    */
   public $targetUrl;
 
   /**
-   * Output only. The display name is URL for websites, YouTube video name for
-   * YouTube videos, and translated mobile app name for mobile apps.
+   * Output only. The human-readable display name of the placement: domain name
+   * for websites (for example, `example.com`), channel name for YouTube
+   * channels (for example, `My Channel Name`), or localized app name for mobile
+   * applications (for example, `Example App`).
    *
    * @param string $displayName
    */
@@ -107,8 +119,10 @@ class GoogleAdsSearchads360V23ResourcesGroupContentSuitabilityPlacementView exte
     return $this->displayName;
   }
   /**
-   * Output only. The automatic placement string at group level, for example.
-   * website url, mobile application id, or a YouTube video id.
+   * Output only. The group-level placement identifier: website domain for
+   * websites (for example, `example.com`), mobile application ID for mobile
+   * apps (for example, `mobileapp::2-com.example.app`), or YouTube channel ID
+   * for YouTube channels (for example, `UCL8ZULXASCc1I_oaOT0NaOQ`).
    *
    * @param string $placement
    */
@@ -124,8 +138,8 @@ class GoogleAdsSearchads360V23ResourcesGroupContentSuitabilityPlacementView exte
     return $this->placement;
   }
   /**
-   * Output only. Represents the type of the placement, for example, Website,
-   * YouTubeVideo and MobileApplication.
+   * Output only. The type of the placement, such as `WEBSITE`,
+   * `YOUTUBE_CHANNEL`, or `MOBILE_APPLICATION`.
    *
    * Accepted values: UNSPECIFIED, UNKNOWN, WEBSITE, MOBILE_APP_CATEGORY,
    * MOBILE_APPLICATION, YOUTUBE_VIDEO, YOUTUBE_CHANNEL, GOOGLE_PRODUCTS
@@ -163,8 +177,14 @@ class GoogleAdsSearchads360V23ResourcesGroupContentSuitabilityPlacementView exte
     return $this->resourceName;
   }
   /**
-   * Output only. URL of the placement, for example, website, link to the mobile
-   * application in app store, or a YouTube video URL.
+   * Output only. URL of the placement. This is a historical reporting field and
+   * does not indicate a targeting rule or guarantee that ads will serve on this
+   * URL in the future. Examples: website domain for websites (for example,
+   * `example.com`), app store link for mobile apps (for example,
+   * `https://play.google.com/store/apps/details?id=com.example.app` or
+   * `https://itunes.apple.com/us/app/id123456789`), or YouTube channel URL for
+   * YouTube channels (for example,
+   * `youtube.com/channel/UCL8ZULXASCc1I_oaOT0NaOQ`).
    *
    * @param string $targetUrl
    */

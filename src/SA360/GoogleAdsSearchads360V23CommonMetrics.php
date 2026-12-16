@@ -88,6 +88,30 @@ class GoogleAdsSearchads360V23CommonMetrics extends \Google\Collection
    */
   public $absoluteTopImpressionPercentage;
   /**
+   * All average cart size is the average number of products in each order
+   * attributed to your ads. Includes the amount from the average_cart_size
+   * metric, plus avg. cart size from all your conversion actions, even if your
+   * campaigns are not actively optimizing towards them. It's calculated using
+   * product info from cart data to give more detail than conversion value
+   * alone. In Search Ads 360, this includes both client account conversions and
+   * Search Ads 360 conversions.
+   *
+   * @var 
+   */
+  public $allAverageCartSize;
+  /**
+   * All average order value is the average revenue you made per order
+   * attributed to your ads. Includes the amount from the average_order_value
+   * metric, plus avg. order value from all your conversion actions, even if
+   * your campaigns are not actively optimizing towards them. It's calculated
+   * using product info from cart data to give more detail than conversion value
+   * alone. In Search Ads 360, this includes both client account conversions and
+   * Search Ads 360 conversions.
+   *
+   * @var string
+   */
+  public $allAverageOrderValueMicros;
+  /**
    * The total number of conversions. This includes all conversions regardless
    * of the value of include_in_conversions_metric.
    *
@@ -134,6 +158,60 @@ class GoogleAdsSearchads360V23CommonMetrics extends \Google\Collection
    * @var 
    */
   public $allConversionsFromInteractionsValuePerInteraction;
+  /**
+   * Number of call button clicks on any location surface after a chargeable ad
+   * event (click or impression). This measure is coming from Asset based
+   * location.
+   *
+   * @var 
+   */
+  public $allConversionsFromLocationAssetClickToCall;
+  /**
+   * Number of driving directions clicks on any location surface after a
+   * chargeable ad event (click or impression). This measure is coming from
+   * Asset based location.
+   *
+   * @var 
+   */
+  public $allConversionsFromLocationAssetDirections;
+  /**
+   * Number of menu link clicks on any location surface after a chargeable ad
+   * event (click or impression). This measure is coming from Asset based
+   * location.
+   *
+   * @var 
+   */
+  public $allConversionsFromLocationAssetMenu;
+  /**
+   * Number of order clicks on any location surface after a chargeable ad event
+   * (click or impression). This measure is coming from Asset based location.
+   *
+   * @var 
+   */
+  public $allConversionsFromLocationAssetOrder;
+  /**
+   * Number of other types of local action clicks on any location surface after
+   * a chargeable ad event (click or impression). This measure is coming from
+   * Asset based location.
+   *
+   * @var 
+   */
+  public $allConversionsFromLocationAssetOtherEngagement;
+  /**
+   * Estimated number of visits to the business after a chargeable ad event
+   * (click or impression). This measure is coming from Asset based location.
+   *
+   * @var 
+   */
+  public $allConversionsFromLocationAssetStoreVisits;
+  /**
+   * Number of website URL clicks on any location surface after a chargeable ad
+   * event (click or impression). This measure is coming from Asset based
+   * location.
+   *
+   * @var 
+   */
+  public $allConversionsFromLocationAssetWebsite;
   /**
    * The number of times people clicked a link to view a business's menu after
    * clicking an ad. This metric applies to feed items only.
@@ -193,13 +271,194 @@ class GoogleAdsSearchads360V23CommonMetrics extends \Google\Collection
    */
   public $allConversionsValuePerCost;
   /**
+   * All cost of goods sold is the total cost of the products you sold in orders
+   * attributed to your ads. Includes the amount from the
+   * cost_of_goods_sold_micros metric, plus cost of goods sold from all
+   * conversion actions, even if your campaigns are not actively optimizing
+   * towards them. It's calculated using product info from cart data to give
+   * more detail than conversion value alone. In Search Ads 360, this includes
+   * both client account conversions and Search Ads 360 conversions.
+   *
+   * @var string
+   */
+  public $allCostOfGoodsSoldMicros;
+  /**
+   * All cross-sell cost of goods sold is the total cost of products sold as a
+   * result of advertising a different product. Includes the amount from the
+   * client_account_cross_sell_cost_of_goods_sold_micros metric, plus cross-sell
+   * cost of goods sold from all your conversion actions, even if your campaigns
+   * are not actively optimizing towards them. It's calculated using product
+   * info from cart data to give more detail than conversion value alone. In
+   * Search Ads 360, this includes both client account conversions and Search
+   * Ads 360 conversions.
+   *
+   * @var string
+   */
+  public $allCrossSellCostOfGoodsSoldMicros;
+  /**
+   * All cross-sell gross profit is the profit you made from products sold as a
+   * result of advertising a different product, minus cost of goods sold (COGS).
+   * Includes the amount from the client_account_cross_sell_gross_profit_micros
+   * metric, plus cross-sell gross profit from all your conversion actions, even
+   * if your campaigns are not actively optimizing towards them. It's calculated
+   * using product info from cart data to give more detail than conversion value
+   * alone. In Search Ads 360, this includes both client account conversions and
+   * Search Ads 360 conversions.
+   *
+   * @var string
+   */
+  public $allCrossSellGrossProfitMicros;
+  /**
+   * All cross-sell revenue is the total amount you made from products sold as a
+   * result of advertising a different product. Includes the amount from the
+   * client_account_cross_sell_revenue_micros metric, plus cross-sell revenue
+   * from all your conversion actions, even if your campaigns are not actively
+   * optimizing towards them. It's calculated using product info from cart data
+   * to give more detail than conversion value alone. In Search Ads 360, this
+   * includes both client account conversions and Search Ads 360 conversions.
+   *
+   * @var string
+   */
+  public $allCrossSellRevenueMicros;
+  /**
+   * All cross-sell units sold is the total number of products sold as a result
+   * of advertising a different product. Includes the amount shown in the
+   * client_account_cross_sell_units_sold metric, plus cross-sell units sold
+   * from all your conversion actions, even if your campaigns are not actively
+   * optimizing towards them. It's calculated using product info from cart data
+   * to give more detail than conversion value alone. In Search Ads 360, this
+   * includes both client account conversions and Search Ads 360 conversions.
+   *
+   * @var 
+   */
+  public $allCrossSellUnitsSold;
+  /**
+   * All gross profit margin is the percentage gross profit you made from orders
+   * attributed to your ads, after taking out the cost of goods sold (COGS).
+   * This value is between 0.0 and 1.0, where 1.0 means 100%. Includes the
+   * amount from the gross_profit_margin metric, plus gross profit margin across
+   * all conversion actions, even if your campaigns are not actively optimizing
+   * towards them. It's calculated using product info from cart data to give
+   * more detail than conversion value alone. In Search Ads 360, this includes
+   * both client account conversions and Search Ads 360 conversions.
+   *
+   * @var 
+   */
+  public $allGrossProfitMargin;
+  /**
+   * All gross profit is the total profit made from orders attributed to your
+   * ads minus the cost of goods sold (COGS). Includes the amount from the
+   * gross_profit_micros metric, plus gross profit from all your conversion
+   * actions, even if your campaigns are not actively optimizing towards them.
+   * It's calculated using product info from cart data to give more detail than
+   * conversion value alone. In Search Ads 360, this includes both client
+   * account conversions and Search Ads 360 conversions.
+   *
+   * @var string
+   */
+  public $allGrossProfitMicros;
+  /**
+   * All lead cost of goods sold is the total cost of products sold as a result
+   * of advertising the same product. Includes the amount shown in the
+   * client_account_lead_cost_of_goods_sold_micros metric, plus lead cost of
+   * goods sold from all your conversion actions, even if your campaigns are not
+   * actively optimizing towards them. It's calculated using product info from
+   * cart data to give more detail than conversion value alone. In Search Ads
+   * 360, this includes both client account conversions and Search Ads 360
+   * conversions.
+   *
+   * @var string
+   */
+  public $allLeadCostOfGoodsSoldMicros;
+  /**
+   * All lead gross profit is the profit you made from products sold as a result
+   * of advertising the same product, minus cost of goods sold (COGS). Includes
+   * the amount from the client_account_lead_gross_profit_micros metric, plus
+   * lead gross profit from all your conversion actions, even if your campaigns
+   * are not actively optimizing towards them. It's calculated using product
+   * info from cart data to give more detail than conversion value alone. In
+   * Search Ads 360, this includes both client account conversions and Search
+   * Ads 360 conversions.
+   *
+   * @var string
+   */
+  public $allLeadGrossProfitMicros;
+  /**
+   * All lead revenue is the total amount you made from products sold as a
+   * result of advertising the same product. Includes the amount shown in the
+   * client_account_lead_revenue_micros metric, plus lead revenue from all your
+   * conversion actions, even if your campaigns are not actively optimizing
+   * towards them. It's calculated using product info from cart data to give
+   * more detail than conversion value alone. In Search Ads 360, this includes
+   * both client account conversions and Search Ads 360 conversions.
+   *
+   * @var string
+   */
+  public $allLeadRevenueMicros;
+  /**
+   * All lead units sold is the total number of products sold as a result of
+   * advertising the same product. Includes the amount shown in the
+   * client_account_lead_units_sold metric, plus lead units sold from all your
+   * conversion actions, even if your campaigns are not actively optimizing
+   * towards them. It's calculated using product info from cart data to give
+   * more detail than conversion value alone. In Search Ads 360, this includes
+   * both client account conversions and Search Ads 360 conversions.
+   *
+   * @var 
+   */
+  public $allLeadUnitsSold;
+  /**
+   * All orders is total number of purchase conversions attributed to your ads.
+   * Includes the amount from the orders metric, plus orders from all your
+   * conversion actions, even if your campaigns are not actively optimizing
+   * towards them. It's calculated using product info from cart data to give
+   * more detail than conversion value alone. In Search Ads 360, this includes
+   * both client account conversions and Search Ads 360 conversions.
+   *
+   * @var 
+   */
+  public $allOrders;
+  /**
+   * All revenue is the total you made from orders attributed to your ads.
+   * Includes the amount from the revenue_micros metric, plus revenue from all
+   * your conversion actions, even if your campaigns are not actively optimizing
+   * towards them. It's calculated using product info from cart data to give
+   * more detail than conversion value alone. In Search Ads 360, this includes
+   * both client account conversions and Search Ads 360 conversions.
+   *
+   * @var string
+   */
+  public $allRevenueMicros;
+  /**
+   * All units sold is the total number of products sold from orders attributed
+   * to your ads. Includes the amount from the units_sold metric, plus units
+   * sold from all your conversion actions, even if your campaigns are not
+   * actively optimizing towards them. It's calculated using product info from
+   * cart data to give more detail than conversion value alone. In Search Ads
+   * 360, this includes both client account conversions and Search Ads 360
+   * conversions.
+   *
+   * @var 
+   */
+  public $allUnitsSold;
+  /**
+   * The conversion value rule adjustment from all conversions in all conversion
+   * categories.
+   *
+   * @var 
+   */
+  public $allValueAdjustment;
+  /**
    * Average cart size is the average number of products in each order
    * attributed to your ads. How it works: You report conversions with cart data
    * for completed purchases on your website. Average cart size is the total
    * number of products sold divided by the total number of orders you received.
    * Example: You received 2 orders, the first included 3 products and the
    * second included 2. The average cart size is 2.5 products = (3+2)/2. This
-   * metric is only available if you report conversions with cart data.
+   * metric is only available if you report conversions with cart data. This
+   * metric only includes client account conversion actions whose
+   * `include_in_client_account_conversions_metric` attribute is set to `true`.
+   * For Search Ads 360 conversions, use `search_ads360_average_cart_size`.
    *
    * @var 
    */
@@ -234,8 +493,8 @@ class GoogleAdsSearchads360V23CommonMetrics extends \Google\Collection
   /**
    * The average number of times a unique user saw your ad during the requested
    * time period. This metric cannot be aggregated, and can only be requested
-   * for date ranges of 92 days or less. This metric is available for following
-   * campaign types - Display, Video, Discovery and App.
+   * for date ranges of 92 days or less. Data is only available for the last 3
+   * years.
    *
    * @var 
    */
@@ -247,7 +506,10 @@ class GoogleAdsSearchads360V23CommonMetrics extends \Google\Collection
    * your orders divided by the total number of orders. Example: You received 3
    * orders which made $10, $15 and $20 worth of revenue. The average order
    * value is $15 = ($10 + $15 + $20)/3. This metric is only available if you
-   * report conversions with cart data.
+   * report conversions with cart data. This metric only includes client account
+   * conversion actions whose `include_in_client_account_conversions_metric`
+   * attribute is set to `true`. For Search Ads 360 conversions, use
+   * `search_ads360_average_order_value_micros`.
    *
    * @var string
    */
@@ -259,11 +521,45 @@ class GoogleAdsSearchads360V23CommonMetrics extends \Google\Collection
    */
   public $averageQualityScore;
   /**
+   * The average Target CPA, or unset if not available (for example, for
+   * campaigns that had traffic from portfolio bidding strategies or non-tCPA).
+   *
+   * @var string
+   */
+  public $averageTargetCpaMicros;
+  /**
+   * The average Target ROAS, or unset if not available (for example, for
+   * campaigns that had traffic from portfolio bidding strategies or non-tROAS).
+   *
+   * @var 
+   */
+  public $averageTargetRoas;
+  /**
+   * An indication of how other advertisers are bidding on similar products.
+   *
+   * @var 
+   */
+  public $benchmarkAverageMaxCpc;
+  /**
+   * An indication on how other advertisers' Shopping ads for similar products
+   * are performing based on the frequency with which people who see their ad
+   * click on it.
+   *
+   * @var 
+   */
+  public $benchmarkCtr;
+  /**
    * The number of clicks.
    *
    * @var string
    */
   public $clicks;
+  /**
+   * Unique query intent cluster count for clicks.
+   *
+   * @var string
+   */
+  public $clicksUniqueQueryClusters;
   /**
    * The number of client account conversions. This only includes conversion
    * actions which `include_in_client_account_conversions_metric` attribute is
@@ -273,6 +569,12 @@ class GoogleAdsSearchads360V23CommonMetrics extends \Google\Collection
    * @var 
    */
   public $clientAccountConversions;
+  /**
+   * Unique query intent cluster count for client account conversions.
+   *
+   * @var string
+   */
+  public $clientAccountConversionsUniqueQueryClusters;
   /**
    * The value of client account conversions. This only includes conversion
    * actions which `include_in_client_account_conversions_metric` attribute is
@@ -365,6 +667,36 @@ class GoogleAdsSearchads360V23CommonMetrics extends \Google\Collection
    */
   public $clientAccountCrossSellUnitsSold;
   /**
+   * Shows how your historic client account conversions data would look under
+   * the attribution model you've currently selected. This only includes
+   * conversion actions which include_in_client_account_conversions_metric
+   * attribute is set to true. If you use conversion-based bidding, your bid
+   * strategies will optimize for these conversions.
+   *
+   * @var 
+   */
+  public $clientAccountCurrentModelAttributedConversions;
+  /**
+   * The value of client account current model attributed conversions. This only
+   * includes conversion actions which
+   * include_in_client_account_conversions_metric attribute is set to true. If
+   * you use conversion-based bidding, your bid strategies will optimize for
+   * these conversions.
+   *
+   * @var 
+   */
+  public $clientAccountCurrentModelAttributedConversionsValue;
+  /**
+   * The value of client account current model attributed conversions divided by
+   * the cost of ad interactions. This only includes conversion actions which
+   * include_in_client_account_conversions_metric attribute is set to true. If
+   * you use conversion-based bidding, your bid strategies will optimize for
+   * these conversions.
+   *
+   * @var 
+   */
+  public $clientAccountCurrentModelAttributedConversionsValuePerCost;
+  /**
    * Client account lead cost of goods sold (COGS) is the total cost of products
    * sold as a result of advertising the same product. How it works: You report
    * conversions with cart data for completed purchases on your website. If the
@@ -442,6 +774,30 @@ class GoogleAdsSearchads360V23CommonMetrics extends \Google\Collection
    */
   public $clientAccountLeadUnitsSold;
   /**
+   * The amount of business visits attributed by the last click model. This
+   * metric only includes client account conversions.
+   *
+   * @var 
+   */
+  public $clientAccountStoreVisitsLastClickModelAttributedConversions;
+  /**
+   * The conversion value rule adjustment from client account conversions in all
+   * conversion categories.
+   *
+   * @var 
+   */
+  public $clientAccountValueAdjustment;
+  /**
+   * The value of client account current model attributed conversions divided by
+   * the number of the conversions. This only includes conversion actions for
+   * which the `include_in_client_account_conversions_metric` attribute is set
+   * to `true`. If you use conversion-based bidding, your bid strategies will
+   * optimize for these conversions.
+   *
+   * @var 
+   */
+  public $clientAccountValuePerCurrentModelAttributedConversion;
+  /**
    * The total number of view-through conversions. These happen when a customer
    * sees an image or rich media ad, then later completes a conversion on your
    * site without interacting with (for example, clicking on) another ad.
@@ -450,7 +806,39 @@ class GoogleAdsSearchads360V23CommonMetrics extends \Google\Collection
    */
   public $clientAccountViewThroughConversions;
   /**
-   * The estimated percent of times that your ad was eligible to show on the
+   * Number of driving directions clicks on any location surface after an
+   * impression. This measure is coming from Asset based location. This metric
+   * only includes client account conversions.
+   *
+   * @var 
+   */
+  public $clientAccountViewThroughConversionsFromLocationAssetDirections;
+  /**
+   * Number of menu link clicks on any location surface after an impression.
+   * This measure is coming from Asset based location. This metric only includes
+   * client account conversions.
+   *
+   * @var 
+   */
+  public $clientAccountViewThroughConversionsFromLocationAssetMenu;
+  /**
+   * Number of order clicks on any location surface after an impression. This
+   * measure is coming from Asset based location. This metric only includes
+   * client account conversions.
+   *
+   * @var 
+   */
+  public $clientAccountViewThroughConversionsFromLocationAssetOrder;
+  /**
+   * Number of website URL clicks on any location surface after an impression.
+   * This measure is coming from Asset based location. This metric only includes
+   * client account conversions.
+   *
+   * @var 
+   */
+  public $clientAccountViewThroughConversionsFromLocationAssetWebsite;
+  /**
+   * The estimated percentage of times that your ad was eligible to show on the
    * Display Network but didn't because your budget was too low. Note: Content
    * budget lost impression share is reported in the range of 0 to 0.9. Any
    * value above 0.9 is reported as 0.9001.
@@ -478,6 +866,25 @@ class GoogleAdsSearchads360V23CommonMetrics extends \Google\Collection
   public $contentRankLostImpressionShare;
   protected $conversionCustomMetricsType = GoogleAdsSearchads360V23CommonValue::class;
   protected $conversionCustomMetricsDataType = 'array';
+  /**
+   * The date of the most recent conversion for this conversion action. The date
+   * is in the customer's time zone.
+   *
+   * @var string
+   */
+  public $conversionLastConversionDate;
+  /**
+   * The last date/time a conversion tag for this conversion action successfully
+   * fired and was seen by Google Ads. This firing event may not have been the
+   * result of an attributable conversion (for example, because the tag was
+   * fired from a browser that did not previously click an ad from an
+   * appropriate advertiser). The date/time is in the customer's time zone. In
+   * Search Ads 360, this only reflects Google Ads conversion tags, not
+   * Floodlight tags.
+   *
+   * @var string
+   */
+  public $conversionLastReceivedRequestDateTime;
   /**
    * The number of conversions. This only includes conversion actions which
    * include_in_conversions_metric attribute is set to true. If you use
@@ -555,7 +962,10 @@ class GoogleAdsSearchads360V23CommonMetrics extends \Google\Collection
    * the same hat and a shirt. The hat has a cost of goods sold value of $3, the
    * shirt has a cost of goods sold value of $5. The cost of goods sold for this
    * order is $8 = $3 + $5. This metric is only available if you report
-   * conversions with cart data.
+   * conversions with cart data. This metric only includes client account
+   * conversion actions whose `include_in_client_account_conversions_metric`
+   * attribute is set to `true`. For Search Ads 360 conversions, use
+   * `search_ads360_cost_of_goods_sold_micros`.
    *
    * @var string
    */
@@ -699,6 +1109,14 @@ class GoogleAdsSearchads360V23CommonMetrics extends \Google\Collection
    */
   public $ctr;
   /**
+   * Number of impressions in which the business location was shown or the
+   * location was used for targeting. This measure is coming from Asset based
+   * location.
+   *
+   * @var string
+   */
+  public $eligibleImpressionsFromLocationAssetStoreReach;
+  /**
    * The percentage of clicks that have been filtered out of your total number
    * of clicks (filtered + non-filtered clicks) due to being general invalid
    * clicks. These are clicks Google considers illegitimate that are detected
@@ -734,7 +1152,9 @@ class GoogleAdsSearchads360V23CommonMetrics extends \Google\Collection
    * The shirt is priced $20 but has no cost of goods sold value. Gross profit
    * margin for this order will only take into account the hat because it has a
    * cost of goods sold value, so it's 70% = ($10 - $3)/$10 x 100%. This metric
-   * is only available if you report conversions with cart data.
+   * is only available if you report conversions with cart data. This metric
+   * only includes client account conversion actions whose
+   * `include_in_client_account_conversions_metric` attribute is set to `true`.
    *
    * @var 
    */
@@ -750,7 +1170,10 @@ class GoogleAdsSearchads360V23CommonMetrics extends \Google\Collection
    * cost of goods sold value of $3, but the shirt has no cost of goods sold
    * value. Gross profit for this order will only take into account the hat, so
    * it's $7 = $10 - $3. This metric is only available if you report conversions
-   * with cart data.
+   * with cart data. This metric only includes client account conversion actions
+   * whose `include_in_client_account_conversions_metric` attribute is set to
+   * `true`. For Search Ads 360 conversions, use
+   * `search_ads360_gross_profit_micros`.
    *
    * @var string
    */
@@ -786,6 +1209,12 @@ class GoogleAdsSearchads360V23CommonMetrics extends \Google\Collection
    * @var string
    */
   public $impressions;
+  /**
+   * Unique query intent cluster count for impressions.
+   *
+   * @var string
+   */
+  public $impressionsUniqueQueryClusters;
   /**
    * The types of payable and free interactions.
    *
@@ -912,11 +1341,32 @@ class GoogleAdsSearchads360V23CommonMetrics extends \Google\Collection
    * Shopping ad for a hat then bought the same hat and a shirt in an order on
    * your website. Even though they bought 2 products, this would count as 1
    * order. This metric is only available if you report conversions with cart
-   * data.
+   * data. This metric only includes client account conversion actions whose
+   * `include_in_client_account_conversions_metric` attribute is set to `true`.
+   * For Search Ads 360 conversions, use `search_ads360_orders`.
    *
    * @var 
    */
   public $orders;
+  /**
+   * Number of offline phone calls.
+   *
+   * @var string
+   */
+  public $phoneCalls;
+  /**
+   * Number of offline phone impressions.
+   *
+   * @var string
+   */
+  public $phoneImpressions;
+  /**
+   * Number of phone calls received (`phone_calls`) divided by the number of
+   * times your phone number is shown (`phone_impressions`).
+   *
+   * @var 
+   */
+  public $phoneThroughRate;
   protected $rawEventConversionMetricsType = GoogleAdsSearchads360V23CommonValue::class;
   protected $rawEventConversionMetricsDataType = 'array';
   /**
@@ -928,30 +1378,159 @@ class GoogleAdsSearchads360V23CommonMetrics extends \Google\Collection
    * your website. The hat is priced $10 and the shirt is priced $20. The entire
    * order has a $5 discount. The revenue from this order is $25 = ($10 + $20) -
    * $5. This metric is only available if you report conversions with cart data.
+   * This metric only includes client account conversion actions whose
+   * `include_in_client_account_conversions_metric` attribute is set to `true`.
+   * For Search Ads 360 conversions, use `search_ads360_revenue_micros`.
    *
    * @var string
    */
   public $revenueMicros;
   /**
    * The percentage of the customer's Shopping or Search ad impressions that are
-   * shown in the most prominent Shopping position. See [About top and absolute
-   * top metrics](https://support.google.com/sa360/answer/9566729) for details.
-   * Any value below 0.1 is reported as 0.0999.
+   * shown in the absolute top position (Position 1). See [About top and
+   * absolute top metrics](https://support.google.com/sa360/answer/9566729) for
+   * details. Any value below 0.1 is reported as 0.0999.
    *
    * @var 
    */
   public $searchAbsoluteTopImpressionShare;
   /**
-   * The number estimating how often your ad wasn't the very first ad among the
-   * top ads in the search results due to a low budget. Note: Search budget lost
-   * absolute top impression share is reported in the range of 0 to 0.9. Any
-   * value above 0.9 is reported as 0.9001.
+   * Search Ads 360 average cart size is the average number of products in each
+   * order attributed to your ads. How it works: You report conversions with
+   * cart data for completed purchases on your website. Average cart size is the
+   * total number of products sold divided by the total number of orders you
+   * received. Example: You received 2 orders, the first included 3 products and
+   * the second included 2. The average cart size is 2.5 products = (3+2)/2.
+   * This metric is only available if you report conversions with cart data.
+   * This metric only includes conversion actions whose
+   * `include_in_conversions_metric` attribute is set to `true`. For client
+   * account conversions, use `average_cart_size`.
+   *
+   * @var 
+   */
+  public $searchAds360AverageCartSize;
+  /**
+   * Search Ads 360 average order value is the average revenue you made per
+   * order attributed to your ads. How it works: You report conversions with
+   * cart data for completed purchases on your website. Average order value is
+   * the total revenue from your orders divided by the total number of orders.
+   * Example: You received 3 orders which made $10, $15 and $20 worth of
+   * revenue. The average order value is $15 = ($10 + $15 + $20)/3. This metric
+   * is only available if you report conversions with cart data. This metric
+   * only includes conversion actions whose `include_in_conversions_metric`
+   * attribute is set to `true`. For client account conversions, use
+   * `average_order_value_micros`. This metric is a monetary value and returned
+   * in the customer's currency by default. See the `metrics_currency` parameter
+   * at [PARAMETERS clause](https://developers.google.com/search-
+   * ads/reporting/query/query-structure#parameters_clause).
+   *
+   * @var string
+   */
+  public $searchAds360AverageOrderValueMicros;
+  /**
+   * Search Ads 360 cost of goods sold (COGS) is the total cost of the products
+   * you sold in orders attributed to your ads. How it works: You can add a cost
+   * of goods sold value to every product in Merchant Center. If you report
+   * conversions with cart data, the products you sold are matched with their
+   * cost of goods sold value and this can be used to calculate the gross profit
+   * you made on each order. Example: Someone clicked on a Shopping ad for a hat
+   * then bought the same hat and a shirt. The hat has a cost of goods sold
+   * value of $3, the shirt has a cost of goods sold value of $5. The cost of
+   * goods sold for this order is $8 = $3 + $5. This metric is only available if
+   * you report conversions with cart data. This metric only includes conversion
+   * actions whose `include_in_conversions_metric` attribute is set to `true`.
+   * For client account conversions, use `cost_of_goods_sold_micros`. This
+   * metric is a monetary value and returned in the customer's currency by
+   * default. See the `metrics_currency` parameter at [PARAMETERS
+   * clause](https://developers.google.com/search-ads/reporting/query/query-
+   * structure#parameters_clause).
+   *
+   * @var string
+   */
+  public $searchAds360CostOfGoodsSoldMicros;
+  /**
+   * Search Ads 360 gross profit is the profit you made from orders attributed
+   * to your ads minus the cost of goods sold (COGS). How it works: Gross profit
+   * is the revenue you made from sales attributed to your ads minus cost of
+   * goods sold. Gross profit calculations only include products that have a
+   * cost of goods sold value in Merchant Center. Example: Someone clicked on a
+   * Shopping ad for a hat then bought the same hat and a shirt in an order from
+   * your website. The hat is priced $10 and the shirt is priced $20. The hat
+   * has a cost of goods sold value of $3, but the shirt has no cost of goods
+   * sold value. Gross profit for this order will only take into account the
+   * hat, so it's $7 = $10 - $3. This metric is only available if you report
+   * conversions with cart data. This metric only includes conversion actions
+   * whose `include_in_conversions_metric` attribute is set to `true`. For
+   * client account conversions, use `gross_profit_micros`. This metric is a
+   * monetary value and returned in the customer's currency by default. See the
+   * `metrics_currency` parameter at [PARAMETERS
+   * clause](https://developers.google.com/search-ads/reporting/query/query-
+   * structure#parameters_clause).
+   *
+   * @var string
+   */
+  public $searchAds360GrossProfitMicros;
+  /**
+   * Search Ads 360 orders is the total number of purchase conversions you
+   * received attributed to your ads. How it works: You report conversions with
+   * cart data for completed purchases on your website. If a conversion is
+   * attributed to previous interactions with your ads (clicks for text or
+   * Shopping ads, views for video ads etc.) it's counted as an order. Example:
+   * Someone clicked on a Shopping ad for a hat then bought the same hat and a
+   * shirt in an order on your website. Even though they bought 2 products, this
+   * would count as 1 order. This metric is only available if you report
+   * conversions with cart data. This metric only includes conversion actions
+   * whose `include_in_conversions_metric` attribute is set to `true`. For
+   * client account conversions, use `orders`.
+   *
+   * @var 
+   */
+  public $searchAds360Orders;
+  /**
+   * Search Ads 360 revenue is the total amount you made from orders attributed
+   * to your ads. How it works: You report conversions with cart data for
+   * completed purchases on your website. Revenue is the total value of all the
+   * orders you received attributed to your ads, minus any discount. Example:
+   * Someone clicked on a Shopping ad for a hat then bought the same hat and a
+   * shirt in an order from your website. The hat is priced $10 and the shirt is
+   * priced $20. The entire order has a $5 discount. The revenue from this order
+   * is $25 = ($10 + $20) - $5. This metric is only available if you report
+   * conversions with cart data. This metric only includes conversion actions
+   * whose `include_in_conversions_metric` attribute is set to `true`. For
+   * client account conversions, use `revenue_micros`. This metric is a monetary
+   * value and returned in the customer's currency by default. See the
+   * `metrics_currency` parameter at [PARAMETERS
+   * clause](https://developers.google.com/search-ads/reporting/query/query-
+   * structure#parameters_clause).
+   *
+   * @var string
+   */
+  public $searchAds360RevenueMicros;
+  /**
+   * Search Ads 360 units sold is the total number of products sold from orders
+   * attributed to your ads. How it works: You report conversions with cart data
+   * for completed purchases on your website. Units sold is the total number of
+   * products sold from all orders attributed to your ads. Example: Someone
+   * clicked on a Shopping ad for a hat then bought the same hat, a shirt and a
+   * jacket. The units sold in this order is 3. This metric is only available if
+   * you report conversions with cart data. This metric only includes conversion
+   * actions whose `include_in_conversions_metric` attribute is set to `true`.
+   * For client account conversions, use `units_sold`.
+   *
+   * @var 
+   */
+  public $searchAds360UnitsSold;
+  /**
+   * The estimated percentage of times your ad wasn't the very first ad among
+   * the top ads in the search results due to a low budget. Note: Search budget
+   * lost absolute top impression share is reported in the range of 0 to 0.9.
+   * Any value above 0.9 is reported as 0.9001.
    *
    * @var 
    */
   public $searchBudgetLostAbsoluteTopImpressionShare;
   /**
-   * The estimated percent of times that your ad was eligible to show on the
+   * The estimated percentage of times that your ad was eligible to show on the
    * Search Network but didn't because your budget was too low. Note: Search
    * budget lost impression share is reported in the range of 0 to 0.9. Any
    * value above 0.9 is reported as 0.9001.
@@ -1028,7 +1607,7 @@ class GoogleAdsSearchads360V23CommonMetrics extends \Google\Collection
    * The impressions you've received among the top ads compared to the estimated
    * number of impressions you were eligible to receive among the top ads. Note:
    * Search top impression share is reported in the range of 0.1 to 1. Any value
-   * below 0.1 is reported as 0.0999. Top ads are generally above the top
+   * below 0.1 is reported as 0.0999. Top ads are typically above the top
    * organic results, although they may show below the top organic results on
    * certain queries.
    *
@@ -1036,7 +1615,14 @@ class GoogleAdsSearchads360V23CommonMetrics extends \Google\Collection
    */
   public $searchTopImpressionShare;
   /**
-   * The percent of your ad impressions that are shown adjacent to the top
+   * A measure of how quickly your page loads after clicks on your mobile ads.
+   * The score is a range from 1 to 10, 10 being the fastest.
+   *
+   * @var string
+   */
+  public $speedScore;
+  /**
+   * The percentage of your ad impressions that are shown adjacent to the top
    * organic search results.
    *
    * @var 
@@ -1045,8 +1631,8 @@ class GoogleAdsSearchads360V23CommonMetrics extends \Google\Collection
   /**
    * The number of unique users who saw your ad during the requested time
    * period. This metric cannot be aggregated, and can only be requested for
-   * date ranges of 92 days or less. This metric is available for following
-   * campaign types - Display, Video, Discovery and App.
+   * date ranges of 92 days or less. Data is only available for the last 3
+   * years.
    *
    * @var string
    */
@@ -1058,11 +1644,21 @@ class GoogleAdsSearchads360V23CommonMetrics extends \Google\Collection
    * from all orders attributed to your ads. Example: Someone clicked on a
    * Shopping ad for a hat then bought the same hat, a shirt and a jacket. The
    * units sold in this order is 3. This metric is only available if you report
-   * conversions with cart data.
+   * conversions with cart data. This metric only includes client account
+   * conversion actions whose `include_in_client_account_conversions_metric`
+   * attribute is set to `true`. For Search Ads 360 conversions, use
+   * `search_ads360_units_sold`.
    *
    * @var 
    */
   public $unitsSold;
+  /**
+   * The percentage of ad clicks to Accelerated Mobile Pages (AMP) landing pages
+   * that reach a valid AMP page.
+   *
+   * @var 
+   */
+  public $validAcceleratedMobilePagesClicksPercentage;
   /**
    * The value of all conversions divided by the number of all conversions.
    *
@@ -1112,6 +1708,36 @@ class GoogleAdsSearchads360V23CommonMetrics extends \Google\Collection
   {
     return $this->absoluteTopImpressionPercentage;
   }
+  public function setAllAverageCartSize($allAverageCartSize)
+  {
+    $this->allAverageCartSize = $allAverageCartSize;
+  }
+  public function getAllAverageCartSize()
+  {
+    return $this->allAverageCartSize;
+  }
+  /**
+   * All average order value is the average revenue you made per order
+   * attributed to your ads. Includes the amount from the average_order_value
+   * metric, plus avg. order value from all your conversion actions, even if
+   * your campaigns are not actively optimizing towards them. It's calculated
+   * using product info from cart data to give more detail than conversion value
+   * alone. In Search Ads 360, this includes both client account conversions and
+   * Search Ads 360 conversions.
+   *
+   * @param string $allAverageOrderValueMicros
+   */
+  public function setAllAverageOrderValueMicros($allAverageOrderValueMicros)
+  {
+    $this->allAverageOrderValueMicros = $allAverageOrderValueMicros;
+  }
+  /**
+   * @return string
+   */
+  public function getAllAverageOrderValueMicros()
+  {
+    return $this->allAverageOrderValueMicros;
+  }
   public function setAllConversions($allConversions)
   {
     $this->allConversions = $allConversions;
@@ -1159,6 +1785,62 @@ class GoogleAdsSearchads360V23CommonMetrics extends \Google\Collection
   public function getAllConversionsFromInteractionsValuePerInteraction()
   {
     return $this->allConversionsFromInteractionsValuePerInteraction;
+  }
+  public function setAllConversionsFromLocationAssetClickToCall($allConversionsFromLocationAssetClickToCall)
+  {
+    $this->allConversionsFromLocationAssetClickToCall = $allConversionsFromLocationAssetClickToCall;
+  }
+  public function getAllConversionsFromLocationAssetClickToCall()
+  {
+    return $this->allConversionsFromLocationAssetClickToCall;
+  }
+  public function setAllConversionsFromLocationAssetDirections($allConversionsFromLocationAssetDirections)
+  {
+    $this->allConversionsFromLocationAssetDirections = $allConversionsFromLocationAssetDirections;
+  }
+  public function getAllConversionsFromLocationAssetDirections()
+  {
+    return $this->allConversionsFromLocationAssetDirections;
+  }
+  public function setAllConversionsFromLocationAssetMenu($allConversionsFromLocationAssetMenu)
+  {
+    $this->allConversionsFromLocationAssetMenu = $allConversionsFromLocationAssetMenu;
+  }
+  public function getAllConversionsFromLocationAssetMenu()
+  {
+    return $this->allConversionsFromLocationAssetMenu;
+  }
+  public function setAllConversionsFromLocationAssetOrder($allConversionsFromLocationAssetOrder)
+  {
+    $this->allConversionsFromLocationAssetOrder = $allConversionsFromLocationAssetOrder;
+  }
+  public function getAllConversionsFromLocationAssetOrder()
+  {
+    return $this->allConversionsFromLocationAssetOrder;
+  }
+  public function setAllConversionsFromLocationAssetOtherEngagement($allConversionsFromLocationAssetOtherEngagement)
+  {
+    $this->allConversionsFromLocationAssetOtherEngagement = $allConversionsFromLocationAssetOtherEngagement;
+  }
+  public function getAllConversionsFromLocationAssetOtherEngagement()
+  {
+    return $this->allConversionsFromLocationAssetOtherEngagement;
+  }
+  public function setAllConversionsFromLocationAssetStoreVisits($allConversionsFromLocationAssetStoreVisits)
+  {
+    $this->allConversionsFromLocationAssetStoreVisits = $allConversionsFromLocationAssetStoreVisits;
+  }
+  public function getAllConversionsFromLocationAssetStoreVisits()
+  {
+    return $this->allConversionsFromLocationAssetStoreVisits;
+  }
+  public function setAllConversionsFromLocationAssetWebsite($allConversionsFromLocationAssetWebsite)
+  {
+    $this->allConversionsFromLocationAssetWebsite = $allConversionsFromLocationAssetWebsite;
+  }
+  public function getAllConversionsFromLocationAssetWebsite()
+  {
+    return $this->allConversionsFromLocationAssetWebsite;
   }
   public function setAllConversionsFromMenu($allConversionsFromMenu)
   {
@@ -1224,6 +1906,255 @@ class GoogleAdsSearchads360V23CommonMetrics extends \Google\Collection
   {
     return $this->allConversionsValuePerCost;
   }
+  /**
+   * All cost of goods sold is the total cost of the products you sold in orders
+   * attributed to your ads. Includes the amount from the
+   * cost_of_goods_sold_micros metric, plus cost of goods sold from all
+   * conversion actions, even if your campaigns are not actively optimizing
+   * towards them. It's calculated using product info from cart data to give
+   * more detail than conversion value alone. In Search Ads 360, this includes
+   * both client account conversions and Search Ads 360 conversions.
+   *
+   * @param string $allCostOfGoodsSoldMicros
+   */
+  public function setAllCostOfGoodsSoldMicros($allCostOfGoodsSoldMicros)
+  {
+    $this->allCostOfGoodsSoldMicros = $allCostOfGoodsSoldMicros;
+  }
+  /**
+   * @return string
+   */
+  public function getAllCostOfGoodsSoldMicros()
+  {
+    return $this->allCostOfGoodsSoldMicros;
+  }
+  /**
+   * All cross-sell cost of goods sold is the total cost of products sold as a
+   * result of advertising a different product. Includes the amount from the
+   * client_account_cross_sell_cost_of_goods_sold_micros metric, plus cross-sell
+   * cost of goods sold from all your conversion actions, even if your campaigns
+   * are not actively optimizing towards them. It's calculated using product
+   * info from cart data to give more detail than conversion value alone. In
+   * Search Ads 360, this includes both client account conversions and Search
+   * Ads 360 conversions.
+   *
+   * @param string $allCrossSellCostOfGoodsSoldMicros
+   */
+  public function setAllCrossSellCostOfGoodsSoldMicros($allCrossSellCostOfGoodsSoldMicros)
+  {
+    $this->allCrossSellCostOfGoodsSoldMicros = $allCrossSellCostOfGoodsSoldMicros;
+  }
+  /**
+   * @return string
+   */
+  public function getAllCrossSellCostOfGoodsSoldMicros()
+  {
+    return $this->allCrossSellCostOfGoodsSoldMicros;
+  }
+  /**
+   * All cross-sell gross profit is the profit you made from products sold as a
+   * result of advertising a different product, minus cost of goods sold (COGS).
+   * Includes the amount from the client_account_cross_sell_gross_profit_micros
+   * metric, plus cross-sell gross profit from all your conversion actions, even
+   * if your campaigns are not actively optimizing towards them. It's calculated
+   * using product info from cart data to give more detail than conversion value
+   * alone. In Search Ads 360, this includes both client account conversions and
+   * Search Ads 360 conversions.
+   *
+   * @param string $allCrossSellGrossProfitMicros
+   */
+  public function setAllCrossSellGrossProfitMicros($allCrossSellGrossProfitMicros)
+  {
+    $this->allCrossSellGrossProfitMicros = $allCrossSellGrossProfitMicros;
+  }
+  /**
+   * @return string
+   */
+  public function getAllCrossSellGrossProfitMicros()
+  {
+    return $this->allCrossSellGrossProfitMicros;
+  }
+  /**
+   * All cross-sell revenue is the total amount you made from products sold as a
+   * result of advertising a different product. Includes the amount from the
+   * client_account_cross_sell_revenue_micros metric, plus cross-sell revenue
+   * from all your conversion actions, even if your campaigns are not actively
+   * optimizing towards them. It's calculated using product info from cart data
+   * to give more detail than conversion value alone. In Search Ads 360, this
+   * includes both client account conversions and Search Ads 360 conversions.
+   *
+   * @param string $allCrossSellRevenueMicros
+   */
+  public function setAllCrossSellRevenueMicros($allCrossSellRevenueMicros)
+  {
+    $this->allCrossSellRevenueMicros = $allCrossSellRevenueMicros;
+  }
+  /**
+   * @return string
+   */
+  public function getAllCrossSellRevenueMicros()
+  {
+    return $this->allCrossSellRevenueMicros;
+  }
+  public function setAllCrossSellUnitsSold($allCrossSellUnitsSold)
+  {
+    $this->allCrossSellUnitsSold = $allCrossSellUnitsSold;
+  }
+  public function getAllCrossSellUnitsSold()
+  {
+    return $this->allCrossSellUnitsSold;
+  }
+  public function setAllGrossProfitMargin($allGrossProfitMargin)
+  {
+    $this->allGrossProfitMargin = $allGrossProfitMargin;
+  }
+  public function getAllGrossProfitMargin()
+  {
+    return $this->allGrossProfitMargin;
+  }
+  /**
+   * All gross profit is the total profit made from orders attributed to your
+   * ads minus the cost of goods sold (COGS). Includes the amount from the
+   * gross_profit_micros metric, plus gross profit from all your conversion
+   * actions, even if your campaigns are not actively optimizing towards them.
+   * It's calculated using product info from cart data to give more detail than
+   * conversion value alone. In Search Ads 360, this includes both client
+   * account conversions and Search Ads 360 conversions.
+   *
+   * @param string $allGrossProfitMicros
+   */
+  public function setAllGrossProfitMicros($allGrossProfitMicros)
+  {
+    $this->allGrossProfitMicros = $allGrossProfitMicros;
+  }
+  /**
+   * @return string
+   */
+  public function getAllGrossProfitMicros()
+  {
+    return $this->allGrossProfitMicros;
+  }
+  /**
+   * All lead cost of goods sold is the total cost of products sold as a result
+   * of advertising the same product. Includes the amount shown in the
+   * client_account_lead_cost_of_goods_sold_micros metric, plus lead cost of
+   * goods sold from all your conversion actions, even if your campaigns are not
+   * actively optimizing towards them. It's calculated using product info from
+   * cart data to give more detail than conversion value alone. In Search Ads
+   * 360, this includes both client account conversions and Search Ads 360
+   * conversions.
+   *
+   * @param string $allLeadCostOfGoodsSoldMicros
+   */
+  public function setAllLeadCostOfGoodsSoldMicros($allLeadCostOfGoodsSoldMicros)
+  {
+    $this->allLeadCostOfGoodsSoldMicros = $allLeadCostOfGoodsSoldMicros;
+  }
+  /**
+   * @return string
+   */
+  public function getAllLeadCostOfGoodsSoldMicros()
+  {
+    return $this->allLeadCostOfGoodsSoldMicros;
+  }
+  /**
+   * All lead gross profit is the profit you made from products sold as a result
+   * of advertising the same product, minus cost of goods sold (COGS). Includes
+   * the amount from the client_account_lead_gross_profit_micros metric, plus
+   * lead gross profit from all your conversion actions, even if your campaigns
+   * are not actively optimizing towards them. It's calculated using product
+   * info from cart data to give more detail than conversion value alone. In
+   * Search Ads 360, this includes both client account conversions and Search
+   * Ads 360 conversions.
+   *
+   * @param string $allLeadGrossProfitMicros
+   */
+  public function setAllLeadGrossProfitMicros($allLeadGrossProfitMicros)
+  {
+    $this->allLeadGrossProfitMicros = $allLeadGrossProfitMicros;
+  }
+  /**
+   * @return string
+   */
+  public function getAllLeadGrossProfitMicros()
+  {
+    return $this->allLeadGrossProfitMicros;
+  }
+  /**
+   * All lead revenue is the total amount you made from products sold as a
+   * result of advertising the same product. Includes the amount shown in the
+   * client_account_lead_revenue_micros metric, plus lead revenue from all your
+   * conversion actions, even if your campaigns are not actively optimizing
+   * towards them. It's calculated using product info from cart data to give
+   * more detail than conversion value alone. In Search Ads 360, this includes
+   * both client account conversions and Search Ads 360 conversions.
+   *
+   * @param string $allLeadRevenueMicros
+   */
+  public function setAllLeadRevenueMicros($allLeadRevenueMicros)
+  {
+    $this->allLeadRevenueMicros = $allLeadRevenueMicros;
+  }
+  /**
+   * @return string
+   */
+  public function getAllLeadRevenueMicros()
+  {
+    return $this->allLeadRevenueMicros;
+  }
+  public function setAllLeadUnitsSold($allLeadUnitsSold)
+  {
+    $this->allLeadUnitsSold = $allLeadUnitsSold;
+  }
+  public function getAllLeadUnitsSold()
+  {
+    return $this->allLeadUnitsSold;
+  }
+  public function setAllOrders($allOrders)
+  {
+    $this->allOrders = $allOrders;
+  }
+  public function getAllOrders()
+  {
+    return $this->allOrders;
+  }
+  /**
+   * All revenue is the total you made from orders attributed to your ads.
+   * Includes the amount from the revenue_micros metric, plus revenue from all
+   * your conversion actions, even if your campaigns are not actively optimizing
+   * towards them. It's calculated using product info from cart data to give
+   * more detail than conversion value alone. In Search Ads 360, this includes
+   * both client account conversions and Search Ads 360 conversions.
+   *
+   * @param string $allRevenueMicros
+   */
+  public function setAllRevenueMicros($allRevenueMicros)
+  {
+    $this->allRevenueMicros = $allRevenueMicros;
+  }
+  /**
+   * @return string
+   */
+  public function getAllRevenueMicros()
+  {
+    return $this->allRevenueMicros;
+  }
+  public function setAllUnitsSold($allUnitsSold)
+  {
+    $this->allUnitsSold = $allUnitsSold;
+  }
+  public function getAllUnitsSold()
+  {
+    return $this->allUnitsSold;
+  }
+  public function setAllValueAdjustment($allValueAdjustment)
+  {
+    $this->allValueAdjustment = $allValueAdjustment;
+  }
+  public function getAllValueAdjustment()
+  {
+    return $this->allValueAdjustment;
+  }
   public function setAverageCartSize($averageCartSize)
   {
     $this->averageCartSize = $averageCartSize;
@@ -1271,7 +2202,10 @@ class GoogleAdsSearchads360V23CommonMetrics extends \Google\Collection
    * your orders divided by the total number of orders. Example: You received 3
    * orders which made $10, $15 and $20 worth of revenue. The average order
    * value is $15 = ($10 + $15 + $20)/3. This metric is only available if you
-   * report conversions with cart data.
+   * report conversions with cart data. This metric only includes client account
+   * conversion actions whose `include_in_client_account_conversions_metric`
+   * attribute is set to `true`. For Search Ads 360 conversions, use
+   * `search_ads360_average_order_value_micros`.
    *
    * @param string $averageOrderValueMicros
    */
@@ -1295,6 +2229,47 @@ class GoogleAdsSearchads360V23CommonMetrics extends \Google\Collection
     return $this->averageQualityScore;
   }
   /**
+   * The average Target CPA, or unset if not available (for example, for
+   * campaigns that had traffic from portfolio bidding strategies or non-tCPA).
+   *
+   * @param string $averageTargetCpaMicros
+   */
+  public function setAverageTargetCpaMicros($averageTargetCpaMicros)
+  {
+    $this->averageTargetCpaMicros = $averageTargetCpaMicros;
+  }
+  /**
+   * @return string
+   */
+  public function getAverageTargetCpaMicros()
+  {
+    return $this->averageTargetCpaMicros;
+  }
+  public function setAverageTargetRoas($averageTargetRoas)
+  {
+    $this->averageTargetRoas = $averageTargetRoas;
+  }
+  public function getAverageTargetRoas()
+  {
+    return $this->averageTargetRoas;
+  }
+  public function setBenchmarkAverageMaxCpc($benchmarkAverageMaxCpc)
+  {
+    $this->benchmarkAverageMaxCpc = $benchmarkAverageMaxCpc;
+  }
+  public function getBenchmarkAverageMaxCpc()
+  {
+    return $this->benchmarkAverageMaxCpc;
+  }
+  public function setBenchmarkCtr($benchmarkCtr)
+  {
+    $this->benchmarkCtr = $benchmarkCtr;
+  }
+  public function getBenchmarkCtr()
+  {
+    return $this->benchmarkCtr;
+  }
+  /**
    * The number of clicks.
    *
    * @param string $clicks
@@ -1310,6 +2285,22 @@ class GoogleAdsSearchads360V23CommonMetrics extends \Google\Collection
   {
     return $this->clicks;
   }
+  /**
+   * Unique query intent cluster count for clicks.
+   *
+   * @param string $clicksUniqueQueryClusters
+   */
+  public function setClicksUniqueQueryClusters($clicksUniqueQueryClusters)
+  {
+    $this->clicksUniqueQueryClusters = $clicksUniqueQueryClusters;
+  }
+  /**
+   * @return string
+   */
+  public function getClicksUniqueQueryClusters()
+  {
+    return $this->clicksUniqueQueryClusters;
+  }
   public function setClientAccountConversions($clientAccountConversions)
   {
     $this->clientAccountConversions = $clientAccountConversions;
@@ -1317,6 +2308,22 @@ class GoogleAdsSearchads360V23CommonMetrics extends \Google\Collection
   public function getClientAccountConversions()
   {
     return $this->clientAccountConversions;
+  }
+  /**
+   * Unique query intent cluster count for client account conversions.
+   *
+   * @param string $clientAccountConversionsUniqueQueryClusters
+   */
+  public function setClientAccountConversionsUniqueQueryClusters($clientAccountConversionsUniqueQueryClusters)
+  {
+    $this->clientAccountConversionsUniqueQueryClusters = $clientAccountConversionsUniqueQueryClusters;
+  }
+  /**
+   * @return string
+   */
+  public function getClientAccountConversionsUniqueQueryClusters()
+  {
+    return $this->clientAccountConversionsUniqueQueryClusters;
   }
   public function setClientAccountConversionsValue($clientAccountConversionsValue)
   {
@@ -1429,6 +2436,30 @@ class GoogleAdsSearchads360V23CommonMetrics extends \Google\Collection
   {
     return $this->clientAccountCrossSellUnitsSold;
   }
+  public function setClientAccountCurrentModelAttributedConversions($clientAccountCurrentModelAttributedConversions)
+  {
+    $this->clientAccountCurrentModelAttributedConversions = $clientAccountCurrentModelAttributedConversions;
+  }
+  public function getClientAccountCurrentModelAttributedConversions()
+  {
+    return $this->clientAccountCurrentModelAttributedConversions;
+  }
+  public function setClientAccountCurrentModelAttributedConversionsValue($clientAccountCurrentModelAttributedConversionsValue)
+  {
+    $this->clientAccountCurrentModelAttributedConversionsValue = $clientAccountCurrentModelAttributedConversionsValue;
+  }
+  public function getClientAccountCurrentModelAttributedConversionsValue()
+  {
+    return $this->clientAccountCurrentModelAttributedConversionsValue;
+  }
+  public function setClientAccountCurrentModelAttributedConversionsValuePerCost($clientAccountCurrentModelAttributedConversionsValuePerCost)
+  {
+    $this->clientAccountCurrentModelAttributedConversionsValuePerCost = $clientAccountCurrentModelAttributedConversionsValuePerCost;
+  }
+  public function getClientAccountCurrentModelAttributedConversionsValuePerCost()
+  {
+    return $this->clientAccountCurrentModelAttributedConversionsValuePerCost;
+  }
   /**
    * Client account lead cost of goods sold (COGS) is the total cost of products
    * sold as a result of advertising the same product. How it works: You report
@@ -1528,6 +2559,30 @@ class GoogleAdsSearchads360V23CommonMetrics extends \Google\Collection
   {
     return $this->clientAccountLeadUnitsSold;
   }
+  public function setClientAccountStoreVisitsLastClickModelAttributedConversions($clientAccountStoreVisitsLastClickModelAttributedConversions)
+  {
+    $this->clientAccountStoreVisitsLastClickModelAttributedConversions = $clientAccountStoreVisitsLastClickModelAttributedConversions;
+  }
+  public function getClientAccountStoreVisitsLastClickModelAttributedConversions()
+  {
+    return $this->clientAccountStoreVisitsLastClickModelAttributedConversions;
+  }
+  public function setClientAccountValueAdjustment($clientAccountValueAdjustment)
+  {
+    $this->clientAccountValueAdjustment = $clientAccountValueAdjustment;
+  }
+  public function getClientAccountValueAdjustment()
+  {
+    return $this->clientAccountValueAdjustment;
+  }
+  public function setClientAccountValuePerCurrentModelAttributedConversion($clientAccountValuePerCurrentModelAttributedConversion)
+  {
+    $this->clientAccountValuePerCurrentModelAttributedConversion = $clientAccountValuePerCurrentModelAttributedConversion;
+  }
+  public function getClientAccountValuePerCurrentModelAttributedConversion()
+  {
+    return $this->clientAccountValuePerCurrentModelAttributedConversion;
+  }
   /**
    * The total number of view-through conversions. These happen when a customer
    * sees an image or rich media ad, then later completes a conversion on your
@@ -1545,6 +2600,38 @@ class GoogleAdsSearchads360V23CommonMetrics extends \Google\Collection
   public function getClientAccountViewThroughConversions()
   {
     return $this->clientAccountViewThroughConversions;
+  }
+  public function setClientAccountViewThroughConversionsFromLocationAssetDirections($clientAccountViewThroughConversionsFromLocationAssetDirections)
+  {
+    $this->clientAccountViewThroughConversionsFromLocationAssetDirections = $clientAccountViewThroughConversionsFromLocationAssetDirections;
+  }
+  public function getClientAccountViewThroughConversionsFromLocationAssetDirections()
+  {
+    return $this->clientAccountViewThroughConversionsFromLocationAssetDirections;
+  }
+  public function setClientAccountViewThroughConversionsFromLocationAssetMenu($clientAccountViewThroughConversionsFromLocationAssetMenu)
+  {
+    $this->clientAccountViewThroughConversionsFromLocationAssetMenu = $clientAccountViewThroughConversionsFromLocationAssetMenu;
+  }
+  public function getClientAccountViewThroughConversionsFromLocationAssetMenu()
+  {
+    return $this->clientAccountViewThroughConversionsFromLocationAssetMenu;
+  }
+  public function setClientAccountViewThroughConversionsFromLocationAssetOrder($clientAccountViewThroughConversionsFromLocationAssetOrder)
+  {
+    $this->clientAccountViewThroughConversionsFromLocationAssetOrder = $clientAccountViewThroughConversionsFromLocationAssetOrder;
+  }
+  public function getClientAccountViewThroughConversionsFromLocationAssetOrder()
+  {
+    return $this->clientAccountViewThroughConversionsFromLocationAssetOrder;
+  }
+  public function setClientAccountViewThroughConversionsFromLocationAssetWebsite($clientAccountViewThroughConversionsFromLocationAssetWebsite)
+  {
+    $this->clientAccountViewThroughConversionsFromLocationAssetWebsite = $clientAccountViewThroughConversionsFromLocationAssetWebsite;
+  }
+  public function getClientAccountViewThroughConversionsFromLocationAssetWebsite()
+  {
+    return $this->clientAccountViewThroughConversionsFromLocationAssetWebsite;
   }
   public function setContentBudgetLostImpressionShare($contentBudgetLostImpressionShare)
   {
@@ -1585,6 +2672,45 @@ class GoogleAdsSearchads360V23CommonMetrics extends \Google\Collection
   public function getConversionCustomMetrics()
   {
     return $this->conversionCustomMetrics;
+  }
+  /**
+   * The date of the most recent conversion for this conversion action. The date
+   * is in the customer's time zone.
+   *
+   * @param string $conversionLastConversionDate
+   */
+  public function setConversionLastConversionDate($conversionLastConversionDate)
+  {
+    $this->conversionLastConversionDate = $conversionLastConversionDate;
+  }
+  /**
+   * @return string
+   */
+  public function getConversionLastConversionDate()
+  {
+    return $this->conversionLastConversionDate;
+  }
+  /**
+   * The last date/time a conversion tag for this conversion action successfully
+   * fired and was seen by Google Ads. This firing event may not have been the
+   * result of an attributable conversion (for example, because the tag was
+   * fired from a browser that did not previously click an ad from an
+   * appropriate advertiser). The date/time is in the customer's time zone. In
+   * Search Ads 360, this only reflects Google Ads conversion tags, not
+   * Floodlight tags.
+   *
+   * @param string $conversionLastReceivedRequestDateTime
+   */
+  public function setConversionLastReceivedRequestDateTime($conversionLastReceivedRequestDateTime)
+  {
+    $this->conversionLastReceivedRequestDateTime = $conversionLastReceivedRequestDateTime;
+  }
+  /**
+   * @return string
+   */
+  public function getConversionLastReceivedRequestDateTime()
+  {
+    return $this->conversionLastReceivedRequestDateTime;
   }
   public function setConversions($conversions)
   {
@@ -1672,7 +2798,10 @@ class GoogleAdsSearchads360V23CommonMetrics extends \Google\Collection
    * the same hat and a shirt. The hat has a cost of goods sold value of $3, the
    * shirt has a cost of goods sold value of $5. The cost of goods sold for this
    * order is $8 = $3 + $5. This metric is only available if you report
-   * conversions with cart data.
+   * conversions with cart data. This metric only includes client account
+   * conversion actions whose `include_in_client_account_conversions_metric`
+   * attribute is set to `true`. For Search Ads 360 conversions, use
+   * `search_ads360_cost_of_goods_sold_micros`.
    *
    * @param string $costOfGoodsSoldMicros
    */
@@ -1851,6 +2980,24 @@ class GoogleAdsSearchads360V23CommonMetrics extends \Google\Collection
   {
     return $this->ctr;
   }
+  /**
+   * Number of impressions in which the business location was shown or the
+   * location was used for targeting. This measure is coming from Asset based
+   * location.
+   *
+   * @param string $eligibleImpressionsFromLocationAssetStoreReach
+   */
+  public function setEligibleImpressionsFromLocationAssetStoreReach($eligibleImpressionsFromLocationAssetStoreReach)
+  {
+    $this->eligibleImpressionsFromLocationAssetStoreReach = $eligibleImpressionsFromLocationAssetStoreReach;
+  }
+  /**
+   * @return string
+   */
+  public function getEligibleImpressionsFromLocationAssetStoreReach()
+  {
+    return $this->eligibleImpressionsFromLocationAssetStoreReach;
+  }
   public function setGeneralInvalidClickRate($generalInvalidClickRate)
   {
     $this->generalInvalidClickRate = $generalInvalidClickRate;
@@ -1899,7 +3046,10 @@ class GoogleAdsSearchads360V23CommonMetrics extends \Google\Collection
    * cost of goods sold value of $3, but the shirt has no cost of goods sold
    * value. Gross profit for this order will only take into account the hat, so
    * it's $7 = $10 - $3. This metric is only available if you report conversions
-   * with cart data.
+   * with cart data. This metric only includes client account conversion actions
+   * whose `include_in_client_account_conversions_metric` attribute is set to
+   * `true`. For Search Ads 360 conversions, use
+   * `search_ads360_gross_profit_micros`.
    *
    * @param string $grossProfitMicros
    */
@@ -2003,6 +3153,22 @@ class GoogleAdsSearchads360V23CommonMetrics extends \Google\Collection
   public function getImpressions()
   {
     return $this->impressions;
+  }
+  /**
+   * Unique query intent cluster count for impressions.
+   *
+   * @param string $impressionsUniqueQueryClusters
+   */
+  public function setImpressionsUniqueQueryClusters($impressionsUniqueQueryClusters)
+  {
+    $this->impressionsUniqueQueryClusters = $impressionsUniqueQueryClusters;
+  }
+  /**
+   * @return string
+   */
+  public function getImpressionsUniqueQueryClusters()
+  {
+    return $this->impressionsUniqueQueryClusters;
   }
   /**
    * The types of payable and free interactions.
@@ -2186,6 +3352,46 @@ class GoogleAdsSearchads360V23CommonMetrics extends \Google\Collection
     return $this->orders;
   }
   /**
+   * Number of offline phone calls.
+   *
+   * @param string $phoneCalls
+   */
+  public function setPhoneCalls($phoneCalls)
+  {
+    $this->phoneCalls = $phoneCalls;
+  }
+  /**
+   * @return string
+   */
+  public function getPhoneCalls()
+  {
+    return $this->phoneCalls;
+  }
+  /**
+   * Number of offline phone impressions.
+   *
+   * @param string $phoneImpressions
+   */
+  public function setPhoneImpressions($phoneImpressions)
+  {
+    $this->phoneImpressions = $phoneImpressions;
+  }
+  /**
+   * @return string
+   */
+  public function getPhoneImpressions()
+  {
+    return $this->phoneImpressions;
+  }
+  public function setPhoneThroughRate($phoneThroughRate)
+  {
+    $this->phoneThroughRate = $phoneThroughRate;
+  }
+  public function getPhoneThroughRate()
+  {
+    return $this->phoneThroughRate;
+  }
+  /**
    * The raw event conversion metrics.
    *
    * @param GoogleAdsSearchads360V23CommonValue[] $rawEventConversionMetrics
@@ -2210,6 +3416,9 @@ class GoogleAdsSearchads360V23CommonMetrics extends \Google\Collection
    * your website. The hat is priced $10 and the shirt is priced $20. The entire
    * order has a $5 discount. The revenue from this order is $25 = ($10 + $20) -
    * $5. This metric is only available if you report conversions with cart data.
+   * This metric only includes client account conversion actions whose
+   * `include_in_client_account_conversions_metric` attribute is set to `true`.
+   * For Search Ads 360 conversions, use `search_ads360_revenue_micros`.
    *
    * @param string $revenueMicros
    */
@@ -2231,6 +3440,151 @@ class GoogleAdsSearchads360V23CommonMetrics extends \Google\Collection
   public function getSearchAbsoluteTopImpressionShare()
   {
     return $this->searchAbsoluteTopImpressionShare;
+  }
+  public function setSearchAds360AverageCartSize($searchAds360AverageCartSize)
+  {
+    $this->searchAds360AverageCartSize = $searchAds360AverageCartSize;
+  }
+  public function getSearchAds360AverageCartSize()
+  {
+    return $this->searchAds360AverageCartSize;
+  }
+  /**
+   * Search Ads 360 average order value is the average revenue you made per
+   * order attributed to your ads. How it works: You report conversions with
+   * cart data for completed purchases on your website. Average order value is
+   * the total revenue from your orders divided by the total number of orders.
+   * Example: You received 3 orders which made $10, $15 and $20 worth of
+   * revenue. The average order value is $15 = ($10 + $15 + $20)/3. This metric
+   * is only available if you report conversions with cart data. This metric
+   * only includes conversion actions whose `include_in_conversions_metric`
+   * attribute is set to `true`. For client account conversions, use
+   * `average_order_value_micros`. This metric is a monetary value and returned
+   * in the customer's currency by default. See the `metrics_currency` parameter
+   * at [PARAMETERS clause](https://developers.google.com/search-
+   * ads/reporting/query/query-structure#parameters_clause).
+   *
+   * @param string $searchAds360AverageOrderValueMicros
+   */
+  public function setSearchAds360AverageOrderValueMicros($searchAds360AverageOrderValueMicros)
+  {
+    $this->searchAds360AverageOrderValueMicros = $searchAds360AverageOrderValueMicros;
+  }
+  /**
+   * @return string
+   */
+  public function getSearchAds360AverageOrderValueMicros()
+  {
+    return $this->searchAds360AverageOrderValueMicros;
+  }
+  /**
+   * Search Ads 360 cost of goods sold (COGS) is the total cost of the products
+   * you sold in orders attributed to your ads. How it works: You can add a cost
+   * of goods sold value to every product in Merchant Center. If you report
+   * conversions with cart data, the products you sold are matched with their
+   * cost of goods sold value and this can be used to calculate the gross profit
+   * you made on each order. Example: Someone clicked on a Shopping ad for a hat
+   * then bought the same hat and a shirt. The hat has a cost of goods sold
+   * value of $3, the shirt has a cost of goods sold value of $5. The cost of
+   * goods sold for this order is $8 = $3 + $5. This metric is only available if
+   * you report conversions with cart data. This metric only includes conversion
+   * actions whose `include_in_conversions_metric` attribute is set to `true`.
+   * For client account conversions, use `cost_of_goods_sold_micros`. This
+   * metric is a monetary value and returned in the customer's currency by
+   * default. See the `metrics_currency` parameter at [PARAMETERS
+   * clause](https://developers.google.com/search-ads/reporting/query/query-
+   * structure#parameters_clause).
+   *
+   * @param string $searchAds360CostOfGoodsSoldMicros
+   */
+  public function setSearchAds360CostOfGoodsSoldMicros($searchAds360CostOfGoodsSoldMicros)
+  {
+    $this->searchAds360CostOfGoodsSoldMicros = $searchAds360CostOfGoodsSoldMicros;
+  }
+  /**
+   * @return string
+   */
+  public function getSearchAds360CostOfGoodsSoldMicros()
+  {
+    return $this->searchAds360CostOfGoodsSoldMicros;
+  }
+  /**
+   * Search Ads 360 gross profit is the profit you made from orders attributed
+   * to your ads minus the cost of goods sold (COGS). How it works: Gross profit
+   * is the revenue you made from sales attributed to your ads minus cost of
+   * goods sold. Gross profit calculations only include products that have a
+   * cost of goods sold value in Merchant Center. Example: Someone clicked on a
+   * Shopping ad for a hat then bought the same hat and a shirt in an order from
+   * your website. The hat is priced $10 and the shirt is priced $20. The hat
+   * has a cost of goods sold value of $3, but the shirt has no cost of goods
+   * sold value. Gross profit for this order will only take into account the
+   * hat, so it's $7 = $10 - $3. This metric is only available if you report
+   * conversions with cart data. This metric only includes conversion actions
+   * whose `include_in_conversions_metric` attribute is set to `true`. For
+   * client account conversions, use `gross_profit_micros`. This metric is a
+   * monetary value and returned in the customer's currency by default. See the
+   * `metrics_currency` parameter at [PARAMETERS
+   * clause](https://developers.google.com/search-ads/reporting/query/query-
+   * structure#parameters_clause).
+   *
+   * @param string $searchAds360GrossProfitMicros
+   */
+  public function setSearchAds360GrossProfitMicros($searchAds360GrossProfitMicros)
+  {
+    $this->searchAds360GrossProfitMicros = $searchAds360GrossProfitMicros;
+  }
+  /**
+   * @return string
+   */
+  public function getSearchAds360GrossProfitMicros()
+  {
+    return $this->searchAds360GrossProfitMicros;
+  }
+  public function setSearchAds360Orders($searchAds360Orders)
+  {
+    $this->searchAds360Orders = $searchAds360Orders;
+  }
+  public function getSearchAds360Orders()
+  {
+    return $this->searchAds360Orders;
+  }
+  /**
+   * Search Ads 360 revenue is the total amount you made from orders attributed
+   * to your ads. How it works: You report conversions with cart data for
+   * completed purchases on your website. Revenue is the total value of all the
+   * orders you received attributed to your ads, minus any discount. Example:
+   * Someone clicked on a Shopping ad for a hat then bought the same hat and a
+   * shirt in an order from your website. The hat is priced $10 and the shirt is
+   * priced $20. The entire order has a $5 discount. The revenue from this order
+   * is $25 = ($10 + $20) - $5. This metric is only available if you report
+   * conversions with cart data. This metric only includes conversion actions
+   * whose `include_in_conversions_metric` attribute is set to `true`. For
+   * client account conversions, use `revenue_micros`. This metric is a monetary
+   * value and returned in the customer's currency by default. See the
+   * `metrics_currency` parameter at [PARAMETERS
+   * clause](https://developers.google.com/search-ads/reporting/query/query-
+   * structure#parameters_clause).
+   *
+   * @param string $searchAds360RevenueMicros
+   */
+  public function setSearchAds360RevenueMicros($searchAds360RevenueMicros)
+  {
+    $this->searchAds360RevenueMicros = $searchAds360RevenueMicros;
+  }
+  /**
+   * @return string
+   */
+  public function getSearchAds360RevenueMicros()
+  {
+    return $this->searchAds360RevenueMicros;
+  }
+  public function setSearchAds360UnitsSold($searchAds360UnitsSold)
+  {
+    $this->searchAds360UnitsSold = $searchAds360UnitsSold;
+  }
+  public function getSearchAds360UnitsSold()
+  {
+    return $this->searchAds360UnitsSold;
   }
   public function setSearchBudgetLostAbsoluteTopImpressionShare($searchBudgetLostAbsoluteTopImpressionShare)
   {
@@ -2312,6 +3666,23 @@ class GoogleAdsSearchads360V23CommonMetrics extends \Google\Collection
   {
     return $this->searchTopImpressionShare;
   }
+  /**
+   * A measure of how quickly your page loads after clicks on your mobile ads.
+   * The score is a range from 1 to 10, 10 being the fastest.
+   *
+   * @param string $speedScore
+   */
+  public function setSpeedScore($speedScore)
+  {
+    $this->speedScore = $speedScore;
+  }
+  /**
+   * @return string
+   */
+  public function getSpeedScore()
+  {
+    return $this->speedScore;
+  }
   public function setTopImpressionPercentage($topImpressionPercentage)
   {
     $this->topImpressionPercentage = $topImpressionPercentage;
@@ -2323,8 +3694,8 @@ class GoogleAdsSearchads360V23CommonMetrics extends \Google\Collection
   /**
    * The number of unique users who saw your ad during the requested time
    * period. This metric cannot be aggregated, and can only be requested for
-   * date ranges of 92 days or less. This metric is available for following
-   * campaign types - Display, Video, Discovery and App.
+   * date ranges of 92 days or less. Data is only available for the last 3
+   * years.
    *
    * @param string $uniqueUsers
    */
@@ -2346,6 +3717,14 @@ class GoogleAdsSearchads360V23CommonMetrics extends \Google\Collection
   public function getUnitsSold()
   {
     return $this->unitsSold;
+  }
+  public function setValidAcceleratedMobilePagesClicksPercentage($validAcceleratedMobilePagesClicksPercentage)
+  {
+    $this->validAcceleratedMobilePagesClicksPercentage = $validAcceleratedMobilePagesClicksPercentage;
+  }
+  public function getValidAcceleratedMobilePagesClicksPercentage()
+  {
+    return $this->validAcceleratedMobilePagesClicksPercentage;
   }
   public function setValuePerAllConversions($valuePerAllConversions)
   {
