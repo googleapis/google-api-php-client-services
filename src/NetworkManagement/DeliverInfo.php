@@ -53,6 +53,11 @@ class DeliverInfo extends \Google\Model
    */
   public const GOOGLE_SERVICE_TYPE_SERVERLESS_VPC_ACCESS = 'SERVERLESS_VPC_ACCESS';
   /**
+   * Chrome Enterprise Premium secure gateway.
+   * https://cloud.google.com/vpc/docs/routes#cep-secure-gateway
+   */
+  public const GOOGLE_SERVICE_TYPE_CHROME_ENTERPRISE_PREMIUM = 'CHROME_ENTERPRISE_PREMIUM';
+  /**
    * Target not specified.
    */
   public const TARGET_TARGET_UNSPECIFIED = 'TARGET_UNSPECIFIED';
@@ -193,7 +198,7 @@ class DeliverInfo extends \Google\Model
    *
    * Accepted values: GOOGLE_SERVICE_TYPE_UNSPECIFIED, IAP,
    * GFE_PROXY_OR_HEALTH_CHECK_PROBER, CLOUD_DNS, PRIVATE_GOOGLE_ACCESS,
-   * SERVERLESS_VPC_ACCESS
+   * SERVERLESS_VPC_ACCESS, CHROME_ENTERPRISE_PREMIUM
    *
    * @param self::GOOGLE_SERVICE_TYPE_* $googleServiceType
    */
