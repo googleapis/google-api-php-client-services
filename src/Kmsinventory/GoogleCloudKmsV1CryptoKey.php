@@ -99,7 +99,7 @@ class GoogleCloudKmsV1CryptoKey extends \Google\Model
    */
   public $labels;
   /**
-   * Output only. The resource name for this CryptoKey in the format
+   * Identifier. The resource name for this CryptoKey in the format
    * `projects/locations/keyRings/cryptoKeys`.
    *
    * @var string
@@ -255,7 +255,7 @@ class GoogleCloudKmsV1CryptoKey extends \Google\Model
     return $this->labels;
   }
   /**
-   * Output only. The resource name for this CryptoKey in the format
+   * Identifier. The resource name for this CryptoKey in the format
    * `projects/locations/keyRings/cryptoKeys`.
    *
    * @param string $name
