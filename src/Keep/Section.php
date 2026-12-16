@@ -42,7 +42,7 @@ class Section extends \Google\Model
   }
   /**
    * Used if this section's content is a block of text. The length of the text
-   * content must be less than 20,000 characters.
+   * content must be less than 20,000 characters when creating a note.
    *
    * @param TextContent $text
    */
