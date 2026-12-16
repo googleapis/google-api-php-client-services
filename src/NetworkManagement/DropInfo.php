@@ -152,9 +152,10 @@ class DropInfo extends \Google\Model
    */
   public const CAUSE_FIREWALL_BLOCKING_LOAD_BALANCER_ENVOY_PROXY_HEALTH_CHECK = 'FIREWALL_BLOCKING_LOAD_BALANCER_ENVOY_PROXY_HEALTH_CHECK';
   /**
-   * Matching ingress firewall rules by network tags for packets sent via
-   * serverless VPC direct egress is unsupported. Behavior is undefined.
-   * https://cloud.google.com/run/docs/configuring/vpc-direct-vpc#limitations
+   * Matching ingress firewall rules by network tags or service accounts for
+   * packets sent via serverless VPC direct egress is unsupported. Behavior is
+   * undefined. https://cloud.google.com/run/docs/configuring/vpc-direct-
+   * vpc#limitations
    */
   public const CAUSE_INGRESS_FIREWALL_TAGS_UNSUPPORTED_BY_DIRECT_VPC_EGRESS = 'INGRESS_FIREWALL_TAGS_UNSUPPORTED_BY_DIRECT_VPC_EGRESS';
   /**
@@ -189,6 +190,13 @@ class DropInfo extends \Google\Model
    * more details.
    */
   public const CAUSE_TRAFFIC_TYPE_BLOCKED = 'TRAFFIC_TYPE_BLOCKED';
+  /**
+   * Egress SMTP traffic (TCP port 25) to external IP addresses via the default
+   * internet gateway is blocked. See [Blocked and limited
+   * traffic](https://cloud.google.com/firewall/docs/firewalls#blockedtraffic)
+   * for more details.
+   */
+  public const CAUSE_SMTP_EGRESS_BLOCKED = 'SMTP_EGRESS_BLOCKED';
   /**
    * Access to Google Kubernetes Engine cluster master's endpoint is not
    * authorized. See [Access to the cluster
@@ -637,7 +645,7 @@ class DropInfo extends \Google\Model
    * INGRESS_FIREWALL_TAGS_UNSUPPORTED_BY_DIRECT_VPC_EGRESS,
    * INSTANCE_NOT_RUNNING, GKE_CLUSTER_NOT_RUNNING, GKE_POD_NOT_RUNNING,
    * CLOUD_SQL_INSTANCE_NOT_RUNNING, REDIS_INSTANCE_NOT_RUNNING,
-   * REDIS_CLUSTER_NOT_RUNNING, TRAFFIC_TYPE_BLOCKED,
+   * REDIS_CLUSTER_NOT_RUNNING, TRAFFIC_TYPE_BLOCKED, SMTP_EGRESS_BLOCKED,
    * GKE_MASTER_UNAUTHORIZED_ACCESS, CLOUD_SQL_INSTANCE_UNAUTHORIZED_ACCESS,
    * DROPPED_INSIDE_GKE_SERVICE, DROPPED_INSIDE_CLOUD_SQL_SERVICE,
    * DROPPED_INSIDE_DMS_PRIVATE_CONNECTION,
