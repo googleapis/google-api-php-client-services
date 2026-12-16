@@ -47,13 +47,15 @@ class YoutubeCampaignVideosStatsView extends \Google\Model
    */
   public const CONTENT_TYPE_POST = 'POST';
   /**
-   * The ID of the campaign. Required filter in `WHERE` clause.
+   * The ID of the campaign. Required filter in `WHERE` clause. Cannot be
+   * selected.
    *
    * @var string
    */
   public $campaignId;
   /**
-   * The ID of the creator channel. Required filter in `WHERE` clause.
+   * The ID of the creator channel. Required filter in `WHERE` clause. Cannot be
+   * selected.
    *
    * @var string
    */
@@ -124,7 +126,8 @@ class YoutubeCampaignVideosStatsView extends \Google\Model
   public $views;
 
   /**
-   * The ID of the campaign. Required filter in `WHERE` clause.
+   * The ID of the campaign. Required filter in `WHERE` clause. Cannot be
+   * selected.
    *
    * @param string $campaignId
    */
@@ -140,7 +143,8 @@ class YoutubeCampaignVideosStatsView extends \Google\Model
     return $this->campaignId;
   }
   /**
-   * The ID of the creator channel. Required filter in `WHERE` clause.
+   * The ID of the creator channel. Required filter in `WHERE` clause. Cannot be
+   * selected.
    *
    * @param string $channelId
    */

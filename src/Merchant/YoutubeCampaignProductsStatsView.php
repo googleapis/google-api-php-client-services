@@ -47,7 +47,8 @@ class YoutubeCampaignProductsStatsView extends \Google\Model
    */
   public const CONTENT_TYPE_POST = 'POST';
   /**
-   * Required. The id of the campaign. Required filter in `WHERE` clause.
+   * Required. The id of the campaign. Required filter in `WHERE` clause. Cannot
+   * be selected.
    *
    * @var string
    */
@@ -128,7 +129,8 @@ class YoutubeCampaignProductsStatsView extends \Google\Model
   public $views;
 
   /**
-   * Required. The id of the campaign. Required filter in `WHERE` clause.
+   * Required. The id of the campaign. Required filter in `WHERE` clause. Cannot
+   * be selected.
    *
    * @param string $campaignId
    */
