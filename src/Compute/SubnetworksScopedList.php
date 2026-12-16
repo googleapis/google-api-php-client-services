@@ -26,7 +26,9 @@ class SubnetworksScopedList extends \Google\Collection
   protected $warningDataType = '';
 
   /**
-   * A list of subnetworks contained in this scope.
+   * A list of subnetworks contained in this scope. If there are no subnetworks
+   * created within the specified scope, then this field is not included in the
+   * results.
    *
    * @param Subnetwork[] $subnetworks
    */
