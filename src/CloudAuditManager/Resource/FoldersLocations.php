@@ -17,6 +17,8 @@
 
 namespace Google\Service\CloudAuditManager\Resource;
 
+use Google\Service\CloudAuditManager\DownloadCertificationsRequest;
+use Google\Service\CloudAuditManager\DownloadCertificationsResponse;
 use Google\Service\CloudAuditManager\EnrollResourceRequest;
 use Google\Service\CloudAuditManager\Enrollment;
 
@@ -30,6 +32,25 @@ use Google\Service\CloudAuditManager\Enrollment;
  */
 class FoldersLocations extends \Google\Service\Resource
 {
+  /**
+   * Download multiple compliance documents in a single zip file.
+   * (locations.downloadCertifications)
+   *
+   * @param string $name Required. The name of the organization, folder, or
+   * project that you want to download compliance documents for. Supported formats
+   * include: `organizations/{organization}/locations/global`
+   * `folders/{folder}/locations/global` `projects/{project}/locations/global`
+   * @param DownloadCertificationsRequest $postBody
+   * @param array $optParams Optional parameters.
+   * @return DownloadCertificationsResponse
+   * @throws \Google\Service\Exception
+   */
+  public function downloadCertifications($name, DownloadCertificationsRequest $postBody, $optParams = [])
+  {
+    $params = ['name' => $name, 'postBody' => $postBody];
+    $params = array_merge($params, $optParams);
+    return $this->call('downloadCertifications', [$params], DownloadCertificationsResponse::class);
+  }
   /**
    * Adds your project, folder, or organization to Audit Manager. This method
    * creates the Audit Manager service agent in your workload and grants required
