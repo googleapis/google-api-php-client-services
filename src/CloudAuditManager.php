@@ -92,7 +92,17 @@ class CloudAuditManager extends \Google\Service
         'locations',
         [
           'methods' => [
-            'enrollResource' => [
+            'downloadCertifications' => [
+              'path' => 'v1/{+name}:downloadCertifications',
+              'httpMethod' => 'POST',
+              'parameters' => [
+                'name' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
+            ],'enrollResource' => [
               'path' => 'v1/{+scope}:enrollResource',
               'httpMethod' => 'POST',
               'parameters' => [
@@ -360,7 +370,17 @@ class CloudAuditManager extends \Google\Service
         'locations',
         [
           'methods' => [
-            'enrollResource' => [
+            'downloadCertifications' => [
+              'path' => 'v1/{+name}:downloadCertifications',
+              'httpMethod' => 'POST',
+              'parameters' => [
+                'name' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
+            ],'enrollResource' => [
               'path' => 'v1/{+scope}:enrollResource',
               'httpMethod' => 'POST',
               'parameters' => [
@@ -694,7 +714,17 @@ class CloudAuditManager extends \Google\Service
         'locations',
         [
           'methods' => [
-            'enrollResource' => [
+            'downloadCertifications' => [
+              'path' => 'v1/{+name}:downloadCertifications',
+              'httpMethod' => 'POST',
+              'parameters' => [
+                'name' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
+            ],'enrollResource' => [
               'path' => 'v1/{+scope}:enrollResource',
               'httpMethod' => 'POST',
               'parameters' => [
