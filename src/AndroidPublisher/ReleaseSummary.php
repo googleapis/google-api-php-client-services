@@ -49,6 +49,11 @@ class ReleaseSummary extends \Google\Collection
    * out releases and any halted release that can be resumed.
    */
   public const RELEASE_LIFECYCLE_STATE_RELEASE_LIFECYCLE_STATE_PUBLISHED = 'RELEASE_LIFECYCLE_STATE_PUBLISHED';
+  /**
+   * Queued to be sent for review once the release in review gets a review
+   * decision.
+   */
+  public const RELEASE_LIFECYCLE_STATE_RELEASE_LIFECYCLE_STATE_QUEUED = 'RELEASE_LIFECYCLE_STATE_QUEUED';
   protected $collection_key = 'activeArtifacts';
   protected $activeArtifactsType = ArtifactSummary::class;
   protected $activeArtifactsDataType = 'array';
@@ -95,7 +100,8 @@ class ReleaseSummary extends \Google\Collection
    * RELEASE_LIFECYCLE_STATE_DRAFT, RELEASE_LIFECYCLE_STATE_NOT_SENT_FOR_REVIEW,
    * RELEASE_LIFECYCLE_STATE_IN_REVIEW,
    * RELEASE_LIFECYCLE_STATE_APPROVED_NOT_PUBLISHED,
-   * RELEASE_LIFECYCLE_STATE_NOT_APPROVED, RELEASE_LIFECYCLE_STATE_PUBLISHED
+   * RELEASE_LIFECYCLE_STATE_NOT_APPROVED, RELEASE_LIFECYCLE_STATE_PUBLISHED,
+   * RELEASE_LIFECYCLE_STATE_QUEUED
    *
    * @param self::RELEASE_LIFECYCLE_STATE_* $releaseLifecycleState
    */
