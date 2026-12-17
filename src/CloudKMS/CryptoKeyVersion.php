@@ -409,7 +409,7 @@ class CryptoKeyVersion extends \Google\Model
    */
   public $importTime;
   /**
-   * Output only. The resource name for this CryptoKeyVersion in the format
+   * Identifier. The resource name for this CryptoKeyVersion in the format
    * `projects/locations/keyRings/cryptoKeys/cryptoKeyVersions`.
    *
    * @var string
@@ -692,7 +692,7 @@ class CryptoKeyVersion extends \Google\Model
     return $this->importTime;
   }
   /**
-   * Output only. The resource name for this CryptoKeyVersion in the format
+   * Identifier. The resource name for this CryptoKeyVersion in the format
    * `projects/locations/keyRings/cryptoKeys/cryptoKeyVersions`.
    *
    * @param string $name

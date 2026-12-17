@@ -224,7 +224,7 @@ class ImportJob extends \Google\Model
    */
   public $importMethod;
   /**
-   * Output only. The resource name for this ImportJob in the format
+   * Identifier. The resource name for this ImportJob in the format
    * `projects/locations/keyRings/importJobs`.
    *
    * @var string
@@ -386,7 +386,7 @@ class ImportJob extends \Google\Model
     return $this->importMethod;
   }
   /**
-   * Output only. The resource name for this ImportJob in the format
+   * Identifier. The resource name for this ImportJob in the format
    * `projects/locations/keyRings/importJobs`.
    *
    * @param string $name

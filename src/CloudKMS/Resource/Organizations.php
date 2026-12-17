@@ -31,7 +31,9 @@ class Organizations extends \Google\Service\Resource
 {
   /**
    * Gets the KeyAccessJustificationsPolicyConfig for a given organization,
-   * folder, or project. (organizations.getKajPolicyConfig)
+   * folder, or project. # IAM Permissions Authorization requires the following
+   * IAM permission on the specified resource `name`: -
+   * `cloudkms.kajPolicyConfigs.get` (organizations.getKajPolicyConfig)
    *
    * @param string $name Required. Specifies the name of the
    * KeyAccessJustificationsPolicyConfig to get.
@@ -47,7 +49,10 @@ class Organizations extends \Google\Service\Resource
   }
   /**
    * Updates the KeyAccessJustificationsPolicyConfig for a given organization,
-   * folder, or project. (organizations.updateKajPolicyConfig)
+   * folder, or project. # IAM Permissions Authorization requires the following
+   * IAM permission on the specified resource
+   * `key_access_justifications_policy_config.name`: -
+   * `cloudkms.kajPolicyConfigs.update` (organizations.updateKajPolicyConfig)
    *
    * @param string $name Identifier. Represents the resource name for this
    * KeyAccessJustificationsPolicyConfig in the format of

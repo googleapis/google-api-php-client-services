@@ -27,7 +27,7 @@ class EkmConfig extends \Google\Model
    */
   public $defaultEkmConnection;
   /**
-   * Output only. The resource name for the EkmConfig in the format
+   * Identifier. The resource name for the EkmConfig in the format
    * `projects/locations/ekmConfig`.
    *
    * @var string
@@ -52,7 +52,7 @@ class EkmConfig extends \Google\Model
     return $this->defaultEkmConnection;
   }
   /**
-   * Output only. The resource name for the EkmConfig in the format
+   * Identifier. The resource name for the EkmConfig in the format
    * `projects/locations/ekmConfig`.
    *
    * @param string $name

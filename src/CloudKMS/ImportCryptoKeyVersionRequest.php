@@ -279,7 +279,7 @@ class ImportCryptoKeyVersionRequest extends \Google\Model
   public $rsaAesWrappedKey;
   /**
    * Optional. Whether trusted wrapping will be enabled on the imported
-   * [CryptoKeyVersion]. This field is only supported for keys with
+   * CryptoKeyVersion. This field is only supported for keys with
    * CryptoKeyVersionTemplate.protection_level HSM_SINGLE_TENANT. This field is
    * supported for all CryptoKeyPurposes besides ENCRYPT_DECRYPT.
    *
@@ -406,7 +406,7 @@ class ImportCryptoKeyVersionRequest extends \Google\Model
   }
   /**
    * Optional. Whether trusted wrapping will be enabled on the imported
-   * [CryptoKeyVersion]. This field is only supported for keys with
+   * CryptoKeyVersion. This field is only supported for keys with
    * CryptoKeyVersionTemplate.protection_level HSM_SINGLE_TENANT. This field is
    * supported for all CryptoKeyPurposes besides ENCRYPT_DECRYPT.
    *

@@ -26,7 +26,7 @@ class KeyRing extends \Google\Model
    */
   public $createTime;
   /**
-   * Output only. The resource name for the KeyRing in the format
+   * Identifier. The resource name for the KeyRing in the format
    * `projects/locations/keyRings`.
    *
    * @var string
@@ -50,7 +50,7 @@ class KeyRing extends \Google\Model
     return $this->createTime;
   }
   /**
-   * Output only. The resource name for the KeyRing in the format
+   * Identifier. The resource name for the KeyRing in the format
    * `projects/locations/keyRings`.
    *
    * @param string $name

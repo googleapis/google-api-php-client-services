@@ -42,7 +42,20 @@ class ProjectsLocationsKeyRingsCryptoKeys extends \Google\Service\Resource
 {
   /**
    * Create a new CryptoKey within a KeyRing. CryptoKey.purpose and
-   * CryptoKey.version_template.algorithm are required. (cryptoKeys.create)
+   * CryptoKey.version_template.algorithm are required. # IAM Permissions
+   * Authorization requires the following IAM permission on the specified resource
+   * `parent`: - `cloudkms.cryptoKeys.create` Some key configurations require the
+   * following additional permissions: - `cloudkms.ekmConnections.use` on the
+   * `EkmConnection` specified in crypto_key_backend when protection_level is
+   * `EXTERNAL_VPC` and crypto_key_backend is set -
+   * `cloudkms.singleTenantHsmInstances.use` on the `SingleTenantHsmInstance`
+   * specified in crypto_key_backend when protection_level is `HSM_SINGLE_TENANT`
+   * - `cloudkms.cryptoKeyVersions.manageRawPKCS1Keys` on `parent` when algorithm
+   * is `RSA_SIGN_RAW_PKCS1_2048`, `RSA_SIGN_RAW_PKCS1_3072`, or
+   * `RSA_SIGN_RAW_PKCS1_4096` - `cloudkms.cryptoKeyVersions.manageRawAesCbcKeys`
+   * on `parent` when algorithm is `AES_128_CBC` or `AES_256_CBC` -
+   * `cloudkms.cryptoKeyVersions.manageRawAesCtrKeys` on `parent` when algorithm
+   * is `AES_128_CTR` or `AES_256_CTR` (cryptoKeys.create)
    *
    * @param string $parent Required. The name of the KeyRing associated with the
    * CryptoKeys.
@@ -139,7 +152,15 @@ class ProjectsLocationsKeyRingsCryptoKeys extends \Google\Service\Resource
   }
   /**
    * Gets the access control policy for a resource. Returns an empty policy if the
-   * resource exists and does not have a policy set. (cryptoKeys.getIamPolicy)
+   * resource exists and does not have a policy set. # IAM Permissions
+   * Authorization requires the following IAM permission on the specified
+   * `resource`, depending on the resource type: -
+   * `cloudkms.keyRings.getIamPolicy` (for a `KeyRing`) -
+   * `cloudkms.cryptoKeys.getIamPolicy` (for a `CryptoKey`) -
+   * `cloudkms.importJobs.getIamPolicy` (for an `ImportJob`) -
+   * `cloudkms.ekmConfigs.getIamPolicy` (for an `EkmConfig`) -
+   * `cloudkms.ekmConnections.getIamPolicy` (for an `EkmConnection`)
+   * (cryptoKeys.getIamPolicy)
    *
    * @param string $resource REQUIRED: The resource for which the policy is being
    * requested. See [Resource
@@ -200,9 +221,18 @@ class ProjectsLocationsKeyRingsCryptoKeys extends \Google\Service\Resource
     return $this->call('list', [$params], ListCryptoKeysResponse::class);
   }
   /**
-   * Update a CryptoKey. (cryptoKeys.patch)
+   * Update a CryptoKey. # IAM Permissions Authorization requires the following
+   * IAM permission on the specified resource `crypto_key.name`: -
+   * `cloudkms.cryptoKeys.update` In addition, when updating algorithm,
+   * authorization requires: - `cloudkms.cryptoKeyVersions.manageRawPKCS1Keys` on
+   * `crypto_key.name` when setting algorithm to `RSA_SIGN_RAW_PKCS1_2048`,
+   * `RSA_SIGN_RAW_PKCS1_3072`, or `RSA_SIGN_RAW_PKCS1_4096` -
+   * `cloudkms.cryptoKeyVersions.manageRawAesCbcKeys` on `crypto_key.name` when
+   * setting algorithm to `AES_128_CBC` or `AES_256_CBC` -
+   * `cloudkms.cryptoKeyVersions.manageRawAesCtrKeys` on `crypto_key.name` when
+   * setting algorithm to `AES_128_CTR` or `AES_256_CTR` (cryptoKeys.patch)
    *
-   * @param string $name Output only. The resource name for this CryptoKey in the
+   * @param string $name Identifier. The resource name for this CryptoKey in the
    * format `projects/locations/keyRings/cryptoKeys`.
    * @param CryptoKey $postBody
    * @param array $optParams Optional parameters.
@@ -221,7 +251,14 @@ class ProjectsLocationsKeyRingsCryptoKeys extends \Google\Service\Resource
   /**
    * Sets the access control policy on the specified resource. Replaces any
    * existing policy. Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and
-   * `PERMISSION_DENIED` errors. (cryptoKeys.setIamPolicy)
+   * `PERMISSION_DENIED` errors. # IAM Permissions Authorization requires the
+   * following IAM permission on the specified `resource`, depending on the
+   * resource type: - `cloudkms.keyRings.setIamPolicy` (for a `KeyRing`) -
+   * `cloudkms.cryptoKeys.setIamPolicy` (for a `CryptoKey`) -
+   * `cloudkms.importJobs.setIamPolicy` (for an `ImportJob`) -
+   * `cloudkms.ekmConfigs.setIamPolicy` (for an `EkmConfig`) -
+   * `cloudkms.ekmConnections.setIamPolicy` (for an `EkmConnection`)
+   * (cryptoKeys.setIamPolicy)
    *
    * @param string $resource REQUIRED: The resource for which the policy is being
    * specified. See [Resource
@@ -243,8 +280,10 @@ class ProjectsLocationsKeyRingsCryptoKeys extends \Google\Service\Resource
    * resource does not exist, this will return an empty set of permissions, not a
    * `NOT_FOUND` error. Note: This operation is designed to be used for building
    * permission-aware UIs and command-line tools, not for authorization checking.
-   * This operation may "fail open" without warning.
-   * (cryptoKeys.testIamPermissions)
+   * This operation may "fail open" without warning. # IAM Permissions Calling
+   * this method does not require any IAM permissions on `resource`. The response
+   * returns the subset of the requested `permissions` that the caller has on
+   * `resource`. (cryptoKeys.testIamPermissions)
    *
    * @param string $resource REQUIRED: The resource for which the policy detail is
    * being requested. See [Resource

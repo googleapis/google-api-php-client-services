@@ -35,7 +35,9 @@ class ProjectsLocations extends \Google\Service\Resource
 {
   /**
    * Generate random bytes using the Cloud KMS randomness source in the provided
-   * location. (locations.generateRandomBytes)
+   * location. # IAM Permissions Authorization requires the following IAM
+   * permission on the specified resource `location`: -
+   * `cloudkms.locations.generateRandomBytes` (locations.generateRandomBytes)
    *
    * @param string $location The project-specific location in which to generate
    * random bytes. For example, "projects/my-project/locations/us-central1".
@@ -115,10 +117,12 @@ class ProjectsLocations extends \Google\Service\Resource
     return $this->call('list', [$params], ListLocationsResponse::class);
   }
   /**
-   * Updates the EkmConfig singleton resource for a given project and location.
+   * Updates the EkmConfig singleton resource for a given project and location. #
+   * IAM Permissions Authorization requires the following IAM permission on the
+   * specified resource `ekm_config.name`: - `cloudkms.ekmConfigs.update`
    * (locations.updateEkmConfig)
    *
-   * @param string $name Output only. The resource name for the EkmConfig in the
+   * @param string $name Identifier. The resource name for the EkmConfig in the
    * format `projects/locations/ekmConfig`.
    * @param EkmConfig $postBody
    * @param array $optParams Optional parameters.
