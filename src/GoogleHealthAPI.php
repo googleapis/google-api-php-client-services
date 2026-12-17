@@ -74,6 +74,12 @@ class GoogleHealthAPI extends \Google\Service
   /** Add nutrition data to Google Health, and edit or delete the data it adds.. */
   const GOOGLEHEALTH_NUTRITION_WRITEONLY =
       "https://www.googleapis.com/auth/googlehealth.nutrition.writeonly";
+  /** See your Google Health pregnancy data. */
+  const GOOGLEHEALTH_PREGNANCY_READONLY =
+      "https://www.googleapis.com/auth/googlehealth.pregnancy.readonly";
+  /** Add pregnancy data to Google Health, and edit or delete the data it adds. */
+  const GOOGLEHEALTH_PREGNANCY_WRITEONLY =
+      "https://www.googleapis.com/auth/googlehealth.pregnancy.writeonly";
   /** See your Google Health profile data. */
   const GOOGLEHEALTH_PROFILE_READONLY =
       "https://www.googleapis.com/auth/googlehealth.profile.readonly";
@@ -92,6 +98,12 @@ class GoogleHealthAPI extends \Google\Service
   /** Add settings data to Google Health, and edit or delete the data it adds.. */
   const GOOGLEHEALTH_SETTINGS_WRITEONLY =
       "https://www.googleapis.com/auth/googlehealth.settings.writeonly";
+  /** See your Google Health sexual health data. */
+  const GOOGLEHEALTH_SEXUAL_HEALTH_READONLY =
+      "https://www.googleapis.com/auth/googlehealth.sexual_health.readonly";
+  /** Add sexual health data to Google Health, and edit or delete the data it adds. */
+  const GOOGLEHEALTH_SEXUAL_HEALTH_WRITEONLY =
+      "https://www.googleapis.com/auth/googlehealth.sexual_health.writeonly";
   /** See your Google Health sleep data. */
   const GOOGLEHEALTH_SLEEP_READONLY =
       "https://www.googleapis.com/auth/googlehealth.sleep.readonly";
