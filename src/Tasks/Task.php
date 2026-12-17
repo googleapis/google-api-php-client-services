@@ -23,29 +23,33 @@ class Task extends \Google\Collection
   protected $assignmentInfoType = AssignmentInfo::class;
   protected $assignmentInfoDataType = '';
   /**
-   * Completion date of the task (as a RFC 3339 timestamp). This field is
-   * omitted if the task has not been completed.
+   * Optional. Completion date of the task (as a RFC 3339 timestamp). This field
+   * is omitted if the task has not been completed.
    *
    * @var string
    */
   public $completed;
+  protected $deadlineType = Deadline::class;
+  protected $deadlineDataType = '';
   /**
-   * Flag indicating whether the task has been deleted. For assigned tasks this
-   * field is read-only. They can only be deleted by calling tasks.delete, in
-   * which case both the assigned task and the original task (in Docs or Chat
-   * Spaces) are deleted. To delete the assigned task only, navigate to the
-   * assignment surface and unassign the task from there. The default is False.
+   * Optional. Flag indicating whether the task has been deleted. For assigned
+   * tasks this field is read-only. They can only be deleted by calling
+   * tasks.delete, in which case both the assigned task and the original task
+   * (in Docs or Chat Spaces) are deleted. To delete the assigned task only,
+   * navigate to the assignment surface and unassign the task from there. The
+   * default is False.
    *
    * @var bool
    */
   public $deleted;
   /**
-   * Scheduled date for the task (as an RFC 3339 timestamp). Optional. This
+   * Optional. Scheduled date for the task (as an RFC 3339 timestamp). This
    * represents the day that the task should be done, or that the task is
    * visible on the calendar grid. It doesn't represent the deadline of the
-   * task. Only date information is recorded; the time portion of the timestamp
-   * is discarded when setting this field. It isn't possible to read or write
-   * the time that a task is scheduled for using the API.
+   * task; use `deadline` for that. Only date information is recorded; the time
+   * portion of the timestamp is discarded when setting this field. It isn't
+   * possible to read or write the time that a task is scheduled for using the
+   * API.
    *
    * @var string
    */
@@ -79,8 +83,8 @@ class Task extends \Google\Collection
   protected $linksType = TaskLinks::class;
   protected $linksDataType = 'array';
   /**
-   * Notes describing the task. Tasks assigned from Google Docs cannot have
-   * notes. Optional. Maximum length allowed: 8192 characters.
+   * Optional. Notes describing the task. Tasks assigned from Google Docs cannot
+   * have notes. Maximum length allowed: 8192 characters.
    *
    * @var string
    */
@@ -113,13 +117,13 @@ class Task extends \Google\Collection
    */
   public $selfLink;
   /**
-   * Status of the task. This is either "needsAction" or "completed".
+   * Optional. Status of the task. This is either "needsAction" or "completed".
    *
    * @var string
    */
   public $status;
   /**
-   * Title of the task. Maximum length allowed: 1024 characters.
+   * Optional. Title of the task. Maximum length allowed: 1024 characters.
    *
    * @var string
    */
@@ -157,8 +161,8 @@ class Task extends \Google\Collection
     return $this->assignmentInfo;
   }
   /**
-   * Completion date of the task (as a RFC 3339 timestamp). This field is
-   * omitted if the task has not been completed.
+   * Optional. Completion date of the task (as a RFC 3339 timestamp). This field
+   * is omitted if the task has not been completed.
    *
    * @param string $completed
    */
@@ -174,11 +178,29 @@ class Task extends \Google\Collection
     return $this->completed;
   }
   /**
-   * Flag indicating whether the task has been deleted. For assigned tasks this
-   * field is read-only. They can only be deleted by calling tasks.delete, in
-   * which case both the assigned task and the original task (in Docs or Chat
-   * Spaces) are deleted. To delete the assigned task only, navigate to the
-   * assignment surface and unassign the task from there. The default is False.
+   * Optional. The date by which the task should be completed. Not permitted to
+   * be set on recurring tasks. Clearing or omitting it never fails.
+   *
+   * @param Deadline $deadline
+   */
+  public function setDeadline(Deadline $deadline)
+  {
+    $this->deadline = $deadline;
+  }
+  /**
+   * @return Deadline
+   */
+  public function getDeadline()
+  {
+    return $this->deadline;
+  }
+  /**
+   * Optional. Flag indicating whether the task has been deleted. For assigned
+   * tasks this field is read-only. They can only be deleted by calling
+   * tasks.delete, in which case both the assigned task and the original task
+   * (in Docs or Chat Spaces) are deleted. To delete the assigned task only,
+   * navigate to the assignment surface and unassign the task from there. The
+   * default is False.
    *
    * @param bool $deleted
    */
@@ -194,12 +216,13 @@ class Task extends \Google\Collection
     return $this->deleted;
   }
   /**
-   * Scheduled date for the task (as an RFC 3339 timestamp). Optional. This
+   * Optional. Scheduled date for the task (as an RFC 3339 timestamp). This
    * represents the day that the task should be done, or that the task is
    * visible on the calendar grid. It doesn't represent the deadline of the
-   * task. Only date information is recorded; the time portion of the timestamp
-   * is discarded when setting this field. It isn't possible to read or write
-   * the time that a task is scheduled for using the API.
+   * task; use `deadline` for that. Only date information is recorded; the time
+   * portion of the timestamp is discarded when setting this field. It isn't
+   * possible to read or write the time that a task is scheduled for using the
+   * API.
    *
    * @param string $due
    */
@@ -297,8 +320,8 @@ class Task extends \Google\Collection
     return $this->links;
   }
   /**
-   * Notes describing the task. Tasks assigned from Google Docs cannot have
-   * notes. Optional. Maximum length allowed: 8192 characters.
+   * Optional. Notes describing the task. Tasks assigned from Google Docs cannot
+   * have notes. Maximum length allowed: 8192 characters.
    *
    * @param string $notes
    */
@@ -371,7 +394,7 @@ class Task extends \Google\Collection
     return $this->selfLink;
   }
   /**
-   * Status of the task. This is either "needsAction" or "completed".
+   * Optional. Status of the task. This is either "needsAction" or "completed".
    *
    * @param string $status
    */
@@ -387,7 +410,7 @@ class Task extends \Google\Collection
     return $this->status;
   }
   /**
-   * Title of the task. Maximum length allowed: 1024 characters.
+   * Optional. Title of the task. Maximum length allowed: 1024 characters.
    *
    * @param string $title
    */

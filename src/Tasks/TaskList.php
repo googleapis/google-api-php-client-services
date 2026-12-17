@@ -46,7 +46,7 @@ class TaskList extends \Google\Model
    */
   public $selfLink;
   /**
-   * Title of the task list. Maximum length allowed: 1024 characters.
+   * Optional. Title of the task list. Maximum length allowed: 1024 characters.
    *
    * @var string
    */
@@ -126,7 +126,7 @@ class TaskList extends \Google\Model
     return $this->selfLink;
   }
   /**
-   * Title of the task list. Maximum length allowed: 1024 characters.
+   * Optional. Title of the task list. Maximum length allowed: 1024 characters.
    *
    * @param string $title
    */
