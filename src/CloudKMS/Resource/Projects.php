@@ -53,7 +53,9 @@ class Projects extends \Google\Service\Resource
   }
   /**
    * Gets the KeyAccessJustificationsPolicyConfig for a given organization,
-   * folder, or project. (projects.getKajPolicyConfig)
+   * folder, or project. # IAM Permissions Authorization requires the following
+   * IAM permission on the specified resource `name`: -
+   * `cloudkms.kajPolicyConfigs.get` (projects.getKajPolicyConfig)
    *
    * @param string $name Required. Specifies the name of the
    * KeyAccessJustificationsPolicyConfig to get.
@@ -91,7 +93,9 @@ class Projects extends \Google\Service\Resource
   }
   /**
    * Returns the KeyAccessJustificationsEnrollmentConfig of the resource closest
-   * to the given project in hierarchy.
+   * to the given project in hierarchy. # IAM Permissions Authorization requires
+   * the following IAM permission on the specified resource `project`: -
+   * `cloudkms.projects.showEffectiveKajEnrollmentConfig`
    * (projects.showEffectiveKeyAccessJustificationsEnrollmentConfig)
    *
    * @param string $project Required. Specifies the number or id of the project to
@@ -108,7 +112,9 @@ class Projects extends \Google\Service\Resource
   }
   /**
    * Returns the KeyAccessJustificationsPolicyConfig of the resource closest to
-   * the given project in hierarchy.
+   * the given project in hierarchy. # IAM Permissions Authorization requires the
+   * following IAM permission on the specified resource `project`: -
+   * `cloudkms.projects.showEffectiveKajPolicyConfig`
    * (projects.showEffectiveKeyAccessJustificationsPolicyConfig)
    *
    * @param string $project Required. Specifies the number or id of the project to
@@ -152,7 +158,10 @@ class Projects extends \Google\Service\Resource
   }
   /**
    * Updates the KeyAccessJustificationsPolicyConfig for a given organization,
-   * folder, or project. (projects.updateKajPolicyConfig)
+   * folder, or project. # IAM Permissions Authorization requires the following
+   * IAM permission on the specified resource
+   * `key_access_justifications_policy_config.name`: -
+   * `cloudkms.kajPolicyConfigs.update` (projects.updateKajPolicyConfig)
    *
    * @param string $name Identifier. Represents the resource name for this
    * KeyAccessJustificationsPolicyConfig in the format of

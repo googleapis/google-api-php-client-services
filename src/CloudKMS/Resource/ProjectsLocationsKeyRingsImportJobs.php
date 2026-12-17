@@ -36,6 +36,11 @@ class ProjectsLocationsKeyRingsImportJobs extends \Google\Service\Resource
 {
   /**
    * Create a new ImportJob within a KeyRing. ImportJob.import_method is required.
+   * # IAM Permissions Authorization requires the following IAM permission on the
+   * specified resource `parent`: - `cloudkms.importJobs.create` In addition, when
+   * protection_level is `HSM_SINGLE_TENANT`, authorization requires the following
+   * IAM permission on the `SingleTenantHsmInstance` specified in
+   * crypto_key_backend: - `cloudkms.singleTenantHsmInstances.use`
    * (importJobs.create)
    *
    * @param string $parent Required. The name of the KeyRing associated with the
@@ -78,7 +83,15 @@ class ProjectsLocationsKeyRingsImportJobs extends \Google\Service\Resource
   }
   /**
    * Gets the access control policy for a resource. Returns an empty policy if the
-   * resource exists and does not have a policy set. (importJobs.getIamPolicy)
+   * resource exists and does not have a policy set. # IAM Permissions
+   * Authorization requires the following IAM permission on the specified
+   * `resource`, depending on the resource type: -
+   * `cloudkms.keyRings.getIamPolicy` (for a `KeyRing`) -
+   * `cloudkms.cryptoKeys.getIamPolicy` (for a `CryptoKey`) -
+   * `cloudkms.importJobs.getIamPolicy` (for an `ImportJob`) -
+   * `cloudkms.ekmConfigs.getIamPolicy` (for an `EkmConfig`) -
+   * `cloudkms.ekmConnections.getIamPolicy` (for an `EkmConnection`)
+   * (importJobs.getIamPolicy)
    *
    * @param string $resource REQUIRED: The resource for which the policy is being
    * requested. See [Resource
@@ -139,7 +152,14 @@ class ProjectsLocationsKeyRingsImportJobs extends \Google\Service\Resource
   /**
    * Sets the access control policy on the specified resource. Replaces any
    * existing policy. Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and
-   * `PERMISSION_DENIED` errors. (importJobs.setIamPolicy)
+   * `PERMISSION_DENIED` errors. # IAM Permissions Authorization requires the
+   * following IAM permission on the specified `resource`, depending on the
+   * resource type: - `cloudkms.keyRings.setIamPolicy` (for a `KeyRing`) -
+   * `cloudkms.cryptoKeys.setIamPolicy` (for a `CryptoKey`) -
+   * `cloudkms.importJobs.setIamPolicy` (for an `ImportJob`) -
+   * `cloudkms.ekmConfigs.setIamPolicy` (for an `EkmConfig`) -
+   * `cloudkms.ekmConnections.setIamPolicy` (for an `EkmConnection`)
+   * (importJobs.setIamPolicy)
    *
    * @param string $resource REQUIRED: The resource for which the policy is being
    * specified. See [Resource
@@ -161,8 +181,10 @@ class ProjectsLocationsKeyRingsImportJobs extends \Google\Service\Resource
    * resource does not exist, this will return an empty set of permissions, not a
    * `NOT_FOUND` error. Note: This operation is designed to be used for building
    * permission-aware UIs and command-line tools, not for authorization checking.
-   * This operation may "fail open" without warning.
-   * (importJobs.testIamPermissions)
+   * This operation may "fail open" without warning. # IAM Permissions Calling
+   * this method does not require any IAM permissions on `resource`. The response
+   * returns the subset of the requested `permissions` that the caller has on
+   * `resource`. (importJobs.testIamPermissions)
    *
    * @param string $resource REQUIRED: The resource for which the policy detail is
    * being requested. See [Resource

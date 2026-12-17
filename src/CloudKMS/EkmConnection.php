@@ -73,7 +73,7 @@ class EkmConnection extends \Google\Collection
    */
   public $keyManagementMode;
   /**
-   * Output only. The resource name for the EkmConnection in the format
+   * Identifier. The resource name for the EkmConnection in the format
    * `projects/locations/ekmConnections`.
    *
    * @var string
@@ -151,7 +151,7 @@ class EkmConnection extends \Google\Collection
     return $this->keyManagementMode;
   }
   /**
-   * Output only. The resource name for the EkmConnection in the format
+   * Identifier. The resource name for the EkmConnection in the format
    * `projects/locations/ekmConnections`.
    *
    * @param string $name
