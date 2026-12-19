@@ -61,7 +61,7 @@ class AutoscalingPolicy extends \Google\Model
    */
   public $labels;
   /**
-   * Output only. The "resource name" of the autoscaling policy, as described in
+   * Identifier. The "resource name" of the autoscaling policy, as described in
    * https://cloud.google.com/apis/design/resource_names. For
    * projects.regions.autoscalingPolicies, the resource name of the policy has
    * the following format:
@@ -151,7 +151,7 @@ class AutoscalingPolicy extends \Google\Model
     return $this->labels;
   }
   /**
-   * Output only. The "resource name" of the autoscaling policy, as described in
+   * Identifier. The "resource name" of the autoscaling policy, as described in
    * https://cloud.google.com/apis/design/resource_names. For
    * projects.regions.autoscalingPolicies, the resource name of the policy has
    * the following format:

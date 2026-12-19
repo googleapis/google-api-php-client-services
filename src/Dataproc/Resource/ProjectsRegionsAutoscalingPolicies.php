@@ -193,7 +193,7 @@ class ProjectsRegionsAutoscalingPolicies extends \Google\Service\Resource
    * Updates (replaces) autoscaling policy.Disabled check for update_mask, because
    * all updates will be full replacements. (autoscalingPolicies.update)
    *
-   * @param string $name Output only. The "resource name" of the autoscaling
+   * @param string $name Identifier. The "resource name" of the autoscaling
    * policy, as described in https://cloud.google.com/apis/design/resource_names.
    * For projects.regions.autoscalingPolicies, the resource name of the policy has
    * the following format:
