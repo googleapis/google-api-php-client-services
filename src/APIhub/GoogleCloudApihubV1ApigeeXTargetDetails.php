@@ -42,6 +42,19 @@ class GoogleCloudApihubV1ApigeeXTargetDetails extends \Google\Model
    */
   public $proxy;
   /**
+   * Optional. The base path at which the MCP server is served, for example
+   * `/payments/mcp`. The base path must: * Start with `/`. * Contain only ASCII
+   * letters, digits, `-`, `.`, `_` and `~` in each segment. * Not contain
+   * empty, `.` or `..` segments. * Not have `.well-known` (case-insensitive) as
+   * its first segment. * Be at most 255 characters long. If empty, a new proxy
+   * is served at `/mcp` and an existing MCP proxy keeps its current base path.
+   * The OAuth protected resource metadata endpoint is served at `/.well-
+   * known/oauth-protected-resource` followed by the base path.
+   *
+   * @var string
+   */
+  public $proxyBasePath;
+  /**
    * Required. The runtime project that hosts the Apigee X organization. This
    * must be one of the runtime projects attached to the API Hub host project.
    *
@@ -114,6 +127,29 @@ class GoogleCloudApihubV1ApigeeXTargetDetails extends \Google\Model
   public function getProxy()
   {
     return $this->proxy;
+  }
+  /**
+   * Optional. The base path at which the MCP server is served, for example
+   * `/payments/mcp`. The base path must: * Start with `/`. * Contain only ASCII
+   * letters, digits, `-`, `.`, `_` and `~` in each segment. * Not contain
+   * empty, `.` or `..` segments. * Not have `.well-known` (case-insensitive) as
+   * its first segment. * Be at most 255 characters long. If empty, a new proxy
+   * is served at `/mcp` and an existing MCP proxy keeps its current base path.
+   * The OAuth protected resource metadata endpoint is served at `/.well-
+   * known/oauth-protected-resource` followed by the base path.
+   *
+   * @param string $proxyBasePath
+   */
+  public function setProxyBasePath($proxyBasePath)
+  {
+    $this->proxyBasePath = $proxyBasePath;
+  }
+  /**
+   * @return string
+   */
+  public function getProxyBasePath()
+  {
+    return $this->proxyBasePath;
   }
   /**
    * Required. The runtime project that hosts the Apigee X organization. This
