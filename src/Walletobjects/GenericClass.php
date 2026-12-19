@@ -40,8 +40,7 @@ class GenericClass extends \Google\Collection
    * An object can only be saved by one user on a single device. Intended for
    * use by select partners in limited circumstances. An example use case is a
    * transit ticket that should be "device pinned", meaning it can be saved,
-   * viewed and used only by a single user on a single device. Contact support
-   * for additional information.
+   * viewed and used only by a single user on a single device.
    */
   public const MULTIPLE_DEVICES_AND_HOLDERS_ALLOWED_STATUS_ONE_USER_ONE_DEVICE = 'ONE_USER_ONE_DEVICE';
   /**
