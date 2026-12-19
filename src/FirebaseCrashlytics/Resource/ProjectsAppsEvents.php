@@ -31,7 +31,13 @@ use Google\Service\FirebaseCrashlytics\ListEventsResponse;
 class ProjectsAppsEvents extends \Google\Service\Resource
 {
   /**
-   * Fetch a batch of up to 100 events by name. (events.batchGet)
+   * Fetch a batch of up to 100 events by name. Every entry in `names` must match
+   * the `parent` app and project (`project` may be `-`), or the entire request
+   * fails with `INVALID_ARGUMENT`. Requested event IDs that do not exist for the
+   * `parent` app (including IDs belonging to another app) or lack retained
+   * details (for example, not sampled for detailed storage on mobile, deleted via
+   * `DeleteUserCrashReports`, or past the 90-day retention window) are omitted
+   * from the response. (events.batchGet)
    *
    * @param string $parent Required. The firebase application. Format:
    * "projects/{project}/apps/{app_id}".
@@ -54,7 +60,18 @@ class ProjectsAppsEvents extends \Google\Service\Resource
   }
   /**
    * List the events for an issue matching filter criteria, sorted in descending
-   * order by timestamp. (events.listProjectsAppsEvents)
+   * order by timestamp. For mobile apps, this method mirrors the Firebase console
+   * and returns only events for which full event details were retained within the
+   * 90-day retention window. When an issue and app version generate high event
+   * volume, Crashlytics retains full details for a representative sample of
+   * events rather than every occurrence; events deleted via
+   * `DeleteUserCrashReports` are also omitted. All processed events remain
+   * counted in `GetReport` aggregate metrics and exported to BigQuery, so use the
+   * [Crashlytics BigQuery
+   * export](https://firebase.google.com/docs/crashlytics/bigquery-export) for
+   * complete event-level exports or reconciliation. For web apps, this method
+   * returns up to 10,000 matching events from Cloud Logging and is subject to any
+   * configured web session sampling. (events.listProjectsAppsEvents)
    *
    * @param string $parent Required. The Firebase application. Format:
    * "projects/{project}/apps/{app_id}".
@@ -77,31 +94,40 @@ class ProjectsAppsEvents extends \Google\Service\Resource
    * @opt_param string filter.interval.startTime Optional. Inclusive start of the
    * interval. If specified, a Timestamp matching this interval will have to be
    * the same or after the start.
-   * @opt_param string filter.issue.content Optional. A space separated list of
-   * filter terms matched against the contents of the issue. Contents include the
-   * title and the stack trace. Matches must begin at alphanumeric tokens, i.e.,
-   * 'util.Sorted' matches 'java.util.SortedSet' but not 'myutil.SortedArray'. The
-   * filter matches if all filter terms match. All non-alphanumeric characters are
-   * ignored for matching. Filtering is assumed to be prefix-search and order-
-   * independent unless phrases are surrounded by "". Any terms contained in
-   * quotes are searched using exact-match (given filter term "foo", we will not
-   * return "foobar"), and must appear in the order given exactly. To get order-
-   * dependence but prefix-search, use a * within the quotes ("abc foo*" will
-   * match "abc foobar", but not "foo abc" "abcd foobar", or "abc xyz foobar").
+   * @opt_param string filter.issue.content Optional. Only available for
+   * `topIssues` reports; ignored on other reports and `ListEvents`. For mobile
+   * apps, matches substrings of the issue title and subtitle. For web apps, a
+   * space-separated list of filter terms matched against the contents of the
+   * issue (including the title and the stack trace): Matches must begin at
+   * alphanumeric tokens, i.e., 'util.Sorted' matches 'java.util.SortedSet' but
+   * not 'myutil.SortedArray'. The filter matches if all filter terms match. All
+   * non-alphanumeric characters are ignored for matching. Filtering is assumed to
+   * be prefix-search and order-independent unless phrases are surrounded by "".
+   * Any terms contained in quotes are searched using exact-match (given filter
+   * term "foo", we will not return "foobar"), and must appear in the order given
+   * exactly. To get order-dependence but prefix-search, use a * within the quotes
+   * ("abc foo*" will match "abc foobar", but not "foo abc" "abcd foobar", or "abc
+   * xyz foobar").
    * @opt_param string filter.issue.errorTypes Optional. Only counts events of the
-   * given error types. This field matches [Issue.error_type].
+   * given error types. Mobile apps only; rejected with `INVALID_ARGUMENT` for web
+   * apps. This field matches Issue.error_type.
    * @opt_param string filter.issue.id Optional. Only counts events in the given
-   * issue ID. This field matches [Issue.id].
+   * issue ID. This field matches Issue.id.
    * @opt_param string filter.issue.signals Optional. Only returns issues
-   * currently marked with the given signals. This field matches
-   * [Issue.signals.signal].
+   * currently marked with the given signals. Mobile `topIssues` reports only;
+   * ignored on other mobile reports and mobile `ListEvents`, and rejected with
+   * `INVALID_ARGUMENT` for web apps. This field matches IssueSignals.signal.
    * @opt_param string filter.issue.state Optional. Deprecated: Prefer `states`
    * field. Only includes events for issues with the given issue state. Only
-   * available for `topIssues` reports.
+   * available for `topIssues` reports; ignored on other reports and `ListEvents`.
    * @opt_param string filter.issue.states Optional. Only includes events for
-   * issues with the given issue states. Only available for `topIssues` reports.
+   * issues with the given issue states. Only available for `topIssues` reports;
+   * ignored on other reports and `ListEvents`. If omitted on `topIssues`: mobile
+   * apps default to `OPEN` issues only (specify `OPEN`, `CLOSED`, and `MUTED` to
+   * include all states), while web apps include all issue states by default.
    * @opt_param string filter.issue.variantId Optional. Only counts events for the
-   * given issue variant ID. This field matches [IssueVariant.id].
+   * given issue variant ID. Mobile apps only; rejected with `INVALID_ARGUMENT`
+   * for web apps. This field matches IssueVariant.id.
    * @opt_param string filter.operatingSystem.displayNames Only counts events in
    * the given operating system and version. This string matches
    * OperatingSystem.display_name. Format: "osName (osVersion)" e.g. "Android
@@ -110,10 +136,10 @@ class ProjectsAppsEvents extends \Google\Service\Resource
    * app version. This string matches Version.display_name. Format:
    * "display_version (build_version)" e.g. "1.2.3 (456)".
    * @opt_param string filterExpression Optional. Filters events by
-   * `crashlytics_session_id` and/or `custom_keys`
-   * (https://firebase.google.com/docs/crashlytics/customize-crash-reports#add-
-   * keys). Supported fields and forms: * `crashlytics_session_id` (mobile apps
-   * only; matches Event.crashlytics_session_id): * Equality:
+   * `crashlytics_session_id` and/or
+   * [`custom_keys`](https://firebase.google.com/docs/crashlytics/customize-crash-
+   * reports#add-keys). Supported fields and forms: * `crashlytics_session_id`
+   * (mobile apps only; matches Event.crashlytics_session_id): * Equality:
    * `crashlytics_session_id = "abc"` * Has: `crashlytics_session_id:"abc"`
    * (matches the same events as equality) * OR across session IDs:
    * `crashlytics_session_id = "abc" OR crashlytics_session_id = "def"` *
@@ -133,14 +159,15 @@ class ProjectsAppsEvents extends \Google\Service\Resource
    * comparators other than `=` and `:` are rejected with INVALID_ARGUMENT.
    * Wildcards are not supported in values; for custom keys, use `custom_keys.:*`
    * to match events that set a key to any value. This filter expression applies
-   * in addition to the `filter` field above. The syntax is a subset of AIP-160
-   * (https://google.aip.dev/160).
+   * in addition to the `filter` field above. The syntax is a subset of
+   * [AIP-160](https://google.aip.dev/160).
    * @opt_param int pageSize Optional. The maximum number of events per page. If
-   * omitted, defaults to 10.
+   * omitted, defaults to 25 for mobile apps and 10 for web apps.
    * @opt_param string pageToken Optional. A page token, received from a previous
-   * calls.
+   * call. For mobile apps, this token is valid for 10 minutes after it is issued.
    * @opt_param string readMask Optional. The list of Event fields to include in
-   * the response. If omitted, the full event is returned.
+   * the response (mobile apps only; ignored for web apps). If omitted, the full
+   * event is returned.
    * @return ListEventsResponse
    * @throws \Google\Service\Exception
    */

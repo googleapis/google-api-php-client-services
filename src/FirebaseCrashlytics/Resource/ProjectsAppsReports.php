@@ -31,7 +31,19 @@ use Google\Service\FirebaseCrashlytics\Report;
 class ProjectsAppsReports extends \Google\Service\Resource
 {
   /**
-   * Get a report with its computed results. (reports.get)
+   * Get a report with its computed results. Reports aggregate all processed
+   * events matching the requested filters within the last 90 days (defaulting to
+   * the previous 7 days when `filter.interval` is omitted). On mobile apps,
+   * `events_count` reflects all processed events (including events whose detailed
+   * payloads were not retained), while distinct user and session counts are
+   * approximate. On web apps, use `metrics_mode` to choose between observed and
+   * extrapolated counts. Individual reports may cap the number of returned groups
+   * or apply default filters (for example, `topIssues` defaults to `OPEN` issues
+   * on mobile apps); check each report's `usage` field from `ListReports` or
+   * `GetReport` for report-specific behavior and limits. For complete event-level
+   * exports and reconciliation, use the [Crashlytics BigQuery
+   * export](https://firebase.google.com/docs/crashlytics/bigquery-export).
+   * (reports.get)
    *
    * @param string $name Required. The report name. Format:
    * "projects/{project}/apps/{app_id}/reports/{report}".
@@ -54,31 +66,40 @@ class ProjectsAppsReports extends \Google\Service\Resource
    * @opt_param string filter.interval.startTime Optional. Inclusive start of the
    * interval. If specified, a Timestamp matching this interval will have to be
    * the same or after the start.
-   * @opt_param string filter.issue.content Optional. A space separated list of
-   * filter terms matched against the contents of the issue. Contents include the
-   * title and the stack trace. Matches must begin at alphanumeric tokens, i.e.,
-   * 'util.Sorted' matches 'java.util.SortedSet' but not 'myutil.SortedArray'. The
-   * filter matches if all filter terms match. All non-alphanumeric characters are
-   * ignored for matching. Filtering is assumed to be prefix-search and order-
-   * independent unless phrases are surrounded by "". Any terms contained in
-   * quotes are searched using exact-match (given filter term "foo", we will not
-   * return "foobar"), and must appear in the order given exactly. To get order-
-   * dependence but prefix-search, use a * within the quotes ("abc foo*" will
-   * match "abc foobar", but not "foo abc" "abcd foobar", or "abc xyz foobar").
+   * @opt_param string filter.issue.content Optional. Only available for
+   * `topIssues` reports; ignored on other reports and `ListEvents`. For mobile
+   * apps, matches substrings of the issue title and subtitle. For web apps, a
+   * space-separated list of filter terms matched against the contents of the
+   * issue (including the title and the stack trace): Matches must begin at
+   * alphanumeric tokens, i.e., 'util.Sorted' matches 'java.util.SortedSet' but
+   * not 'myutil.SortedArray'. The filter matches if all filter terms match. All
+   * non-alphanumeric characters are ignored for matching. Filtering is assumed to
+   * be prefix-search and order-independent unless phrases are surrounded by "".
+   * Any terms contained in quotes are searched using exact-match (given filter
+   * term "foo", we will not return "foobar"), and must appear in the order given
+   * exactly. To get order-dependence but prefix-search, use a * within the quotes
+   * ("abc foo*" will match "abc foobar", but not "foo abc" "abcd foobar", or "abc
+   * xyz foobar").
    * @opt_param string filter.issue.errorTypes Optional. Only counts events of the
-   * given error types. This field matches [Issue.error_type].
+   * given error types. Mobile apps only; rejected with `INVALID_ARGUMENT` for web
+   * apps. This field matches Issue.error_type.
    * @opt_param string filter.issue.id Optional. Only counts events in the given
-   * issue ID. This field matches [Issue.id].
+   * issue ID. This field matches Issue.id.
    * @opt_param string filter.issue.signals Optional. Only returns issues
-   * currently marked with the given signals. This field matches
-   * [Issue.signals.signal].
+   * currently marked with the given signals. Mobile `topIssues` reports only;
+   * ignored on other mobile reports and mobile `ListEvents`, and rejected with
+   * `INVALID_ARGUMENT` for web apps. This field matches IssueSignals.signal.
    * @opt_param string filter.issue.state Optional. Deprecated: Prefer `states`
    * field. Only includes events for issues with the given issue state. Only
-   * available for `topIssues` reports.
+   * available for `topIssues` reports; ignored on other reports and `ListEvents`.
    * @opt_param string filter.issue.states Optional. Only includes events for
-   * issues with the given issue states. Only available for `topIssues` reports.
+   * issues with the given issue states. Only available for `topIssues` reports;
+   * ignored on other reports and `ListEvents`. If omitted on `topIssues`: mobile
+   * apps default to `OPEN` issues only (specify `OPEN`, `CLOSED`, and `MUTED` to
+   * include all states), while web apps include all issue states by default.
    * @opt_param string filter.issue.variantId Optional. Only counts events for the
-   * given issue variant ID. This field matches [IssueVariant.id].
+   * given issue variant ID. Mobile apps only; rejected with `INVALID_ARGUMENT`
+   * for web apps. This field matches IssueVariant.id.
    * @opt_param string filter.operatingSystem.displayNames Only counts events in
    * the given operating system and version. This string matches
    * OperatingSystem.display_name. Format: "osName (osVersion)" e.g. "Android

@@ -32,7 +32,9 @@ class ListEventsResponse extends \Google\Collection
   public $nextPageToken;
 
   /**
-   * Returns one element per event, in descending order the by event timestamp.
+   * Returns one element per retained event, in descending order by event
+   * timestamp. On mobile apps, high-volume issues return a representative
+   * sample of retained events rather than every processed event.
    *
    * @param Event[] $events
    */

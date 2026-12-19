@@ -24,7 +24,9 @@ class BatchGetEventsResponse extends \Google\Collection
   protected $eventsDataType = 'array';
 
   /**
-   * The list of retrieved events.
+   * The list of retrieved events. Requested event IDs that do not exist for the
+   * parent app (including IDs belonging to another app), or that lack retained
+   * details, are expired, or were deleted, are omitted.
    *
    * @param Event[] $events
    */
