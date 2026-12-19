@@ -179,7 +179,9 @@ class Task extends \Google\Collection
   }
   /**
    * Optional. The date by which the task should be completed. Not permitted to
-   * be set on recurring tasks. Clearing or omitting it never fails.
+   * be set on recurring tasks. In `tasks.update`, omitting `deadline` leaves an
+   * existing deadline unchanged; to clear it, pass an empty `deadline` object
+   * (`{}`). Clearing or omitting it never fails.
    *
    * @param Deadline $deadline
    */
