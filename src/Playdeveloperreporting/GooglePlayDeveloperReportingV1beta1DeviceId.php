@@ -20,20 +20,20 @@ namespace Google\Service\Playdeveloperreporting;
 class GooglePlayDeveloperReportingV1beta1DeviceId extends \Google\Model
 {
   /**
-   * Value of Build.BRAND.
+   * Output only. Value of Build.BRAND.
    *
    * @var string
    */
   public $buildBrand;
   /**
-   * Value of Build.DEVICE.
+   * Output only. Value of Build.DEVICE.
    *
    * @var string
    */
   public $buildDevice;
 
   /**
-   * Value of Build.BRAND.
+   * Output only. Value of Build.BRAND.
    *
    * @param string $buildBrand
    */
@@ -49,7 +49,7 @@ class GooglePlayDeveloperReportingV1beta1DeviceId extends \Google\Model
     return $this->buildBrand;
   }
   /**
-   * Value of Build.DEVICE.
+   * Output only. Value of Build.DEVICE.
    *
    * @param string $buildDevice
    */
