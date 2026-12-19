@@ -220,6 +220,14 @@ class BooleanCondition extends \Google\Collection
   public const TYPE_FILTER_EXPRESSION = 'FILTER_EXPRESSION';
   protected $collection_key = 'values';
   /**
+   * Optional. Whether multiple selections are allowed. Supported for data
+   * validation ONE_OF_LIST and ONE_OF_RANGE conditions with chip custom UI
+   * mode.
+   *
+   * @var bool
+   */
+  public $allowMultipleSelections;
+  /**
    * The type of condition.
    *
    * @var string
@@ -228,6 +236,24 @@ class BooleanCondition extends \Google\Collection
   protected $valuesType = ConditionValue::class;
   protected $valuesDataType = 'array';
 
+  /**
+   * Optional. Whether multiple selections are allowed. Supported for data
+   * validation ONE_OF_LIST and ONE_OF_RANGE conditions with chip custom UI
+   * mode.
+   *
+   * @param bool $allowMultipleSelections
+   */
+  public function setAllowMultipleSelections($allowMultipleSelections)
+  {
+    $this->allowMultipleSelections = $allowMultipleSelections;
+  }
+  /**
+   * @return bool
+   */
+  public function getAllowMultipleSelections()
+  {
+    return $this->allowMultipleSelections;
+  }
   /**
    * The type of condition.
    *

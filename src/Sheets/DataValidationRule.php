@@ -19,8 +19,27 @@ namespace Google\Service\Sheets;
 
 class DataValidationRule extends \Google\Model
 {
+  /**
+   * By default will render as dropdown arrows.
+   */
+  public const CUSTOM_UI_MODE_CUSTOM_UI_MODE_UNSPECIFIED = 'CUSTOM_UI_MODE_UNSPECIFIED';
+  /**
+   * Arrow dropdown.
+   */
+  public const CUSTOM_UI_MODE_ARROW = 'ARROW';
+  /**
+   * Chip dropdown.
+   */
+  public const CUSTOM_UI_MODE_CHIP = 'CHIP';
   protected $conditionType = BooleanCondition::class;
   protected $conditionDataType = '';
+  /**
+   * Optional. The custom UI mode to use for dropdowns. Will only be used if
+   * show_custom_ui is true.
+   *
+   * @var string
+   */
+  public $customUiMode;
   /**
    * A message to show the user when adding data to the cell.
    *
@@ -56,6 +75,25 @@ class DataValidationRule extends \Google\Model
   public function getCondition()
   {
     return $this->condition;
+  }
+  /**
+   * Optional. The custom UI mode to use for dropdowns. Will only be used if
+   * show_custom_ui is true.
+   *
+   * Accepted values: CUSTOM_UI_MODE_UNSPECIFIED, ARROW, CHIP
+   *
+   * @param self::CUSTOM_UI_MODE_* $customUiMode
+   */
+  public function setCustomUiMode($customUiMode)
+  {
+    $this->customUiMode = $customUiMode;
+  }
+  /**
+   * @return self::CUSTOM_UI_MODE_*
+   */
+  public function getCustomUiMode()
+  {
+    return $this->customUiMode;
   }
   /**
    * A message to show the user when adding data to the cell.

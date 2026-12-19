@@ -47,6 +47,8 @@ class ConditionValue extends \Google\Model
    * The value is tomorrow.
    */
   public const RELATIVE_DATE_TOMORROW = 'TOMORROW';
+  protected $dropdownStyleType = DropdownStyle::class;
+  protected $dropdownStyleDataType = '';
   /**
    * A relative date (based on the current date). Valid only if the type is
    * DATE_BEFORE, DATE_AFTER, DATE_ON_OR_BEFORE or DATE_ON_OR_AFTER. Relative
@@ -64,6 +66,23 @@ class ConditionValue extends \Google\Model
    */
   public $userEnteredValue;
 
+  /**
+   * Optional. The dropdown styling to use for the value. Supported for data
+   * validation ONE_OF_LIST condition.
+   *
+   * @param DropdownStyle $dropdownStyle
+   */
+  public function setDropdownStyle(DropdownStyle $dropdownStyle)
+  {
+    $this->dropdownStyle = $dropdownStyle;
+  }
+  /**
+   * @return DropdownStyle
+   */
+  public function getDropdownStyle()
+  {
+    return $this->dropdownStyle;
+  }
   /**
    * A relative date (based on the current date). Valid only if the type is
    * DATE_BEFORE, DATE_AFTER, DATE_ON_OR_BEFORE or DATE_ON_OR_AFTER. Relative
