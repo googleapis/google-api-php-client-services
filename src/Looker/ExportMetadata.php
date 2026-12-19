@@ -37,6 +37,14 @@ class ExportMetadata extends \Google\Collection
   public const SOURCE_LOOKER_SELF_HOSTED = 'LOOKER_SELF_HOSTED';
   protected $collection_key = 'filePaths';
   /**
+   * Cloud SQL backup resource name (`projects/{project}/backups/{backup}`)
+   * produced by GCP-native Cloud SQL export. When populated, logical MySQL dump
+   * files are omitted and Looker Core restores directly from this backup.
+   *
+   * @var string
+   */
+  public $cloudSqlBackup;
+  /**
    * Opaque capability token for O2C Elite System Activity (ESA) direct dataset
    * migration, encrypted by the exporter with the export encryption key
    * (base64-encoded Cloud KMS ciphertext). It is minted by the exporter
@@ -107,6 +115,24 @@ class ExportMetadata extends \Google\Collection
    */
   public $source;
 
+  /**
+   * Cloud SQL backup resource name (`projects/{project}/backups/{backup}`)
+   * produced by GCP-native Cloud SQL export. When populated, logical MySQL dump
+   * files are omitted and Looker Core restores directly from this backup.
+   *
+   * @param string $cloudSqlBackup
+   */
+  public function setCloudSqlBackup($cloudSqlBackup)
+  {
+    $this->cloudSqlBackup = $cloudSqlBackup;
+  }
+  /**
+   * @return string
+   */
+  public function getCloudSqlBackup()
+  {
+    return $this->cloudSqlBackup;
+  }
   /**
    * Opaque capability token for O2C Elite System Activity (ESA) direct dataset
    * migration, encrypted by the exporter with the export encryption key
