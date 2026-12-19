@@ -60,6 +60,14 @@ class CodeCompilationConfig extends \Google\Model
    * @var string
    */
   public $defaultSchema;
+  /**
+   * Output only. Whether OpenLineage events are emitted for actions in this
+   * workflow. Reflects the `lineage.enabled` setting from
+   * `workflow_settings.yaml`.
+   *
+   * @var bool
+   */
+  public $lineageEnabled;
   protected $pipelineConfigType = PipelineConfig::class;
   protected $pipelineConfigDataType = '';
   /**
@@ -197,6 +205,24 @@ class CodeCompilationConfig extends \Google\Model
   public function getDefaultSchema()
   {
     return $this->defaultSchema;
+  }
+  /**
+   * Output only. Whether OpenLineage events are emitted for actions in this
+   * workflow. Reflects the `lineage.enabled` setting from
+   * `workflow_settings.yaml`.
+   *
+   * @param bool $lineageEnabled
+   */
+  public function setLineageEnabled($lineageEnabled)
+  {
+    $this->lineageEnabled = $lineageEnabled;
+  }
+  /**
+   * @return bool
+   */
+  public function getLineageEnabled()
+  {
+    return $this->lineageEnabled;
   }
   /**
    * Optional. The pipeline options which defines the pipeline type and path
