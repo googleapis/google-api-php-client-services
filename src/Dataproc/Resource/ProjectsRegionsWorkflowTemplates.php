@@ -273,7 +273,7 @@ class ProjectsRegionsWorkflowTemplates extends \Google\Service\Resource
    * Updates (replaces) workflow template. The updated template must contain
    * version that matches the current server version. (workflowTemplates.update)
    *
-   * @param string $name Output only. The resource name of the workflow template,
+   * @param string $name Identifier. The resource name of the workflow template,
    * as described in https://cloud.google.com/apis/design/resource_names. For
    * projects.regions.workflowTemplates, the resource name of the template has the
    * following format:

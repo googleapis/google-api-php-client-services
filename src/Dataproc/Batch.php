@@ -74,7 +74,7 @@ class Batch extends \Google\Collection
    */
   public $labels;
   /**
-   * Output only. The resource name of the batch.
+   * Identifier. The resource name of the batch.
    *
    * @var string
    */
@@ -198,7 +198,7 @@ class Batch extends \Google\Collection
     return $this->labels;
   }
   /**
-   * Output only. The resource name of the batch.
+   * Identifier. The resource name of the batch.
    *
    * @param string $name
    */

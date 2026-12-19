@@ -59,7 +59,7 @@ class WorkflowTemplate extends \Google\Collection
    */
   public $labels;
   /**
-   * Output only. The resource name of the workflow template, as described in
+   * Identifier. The resource name of the workflow template, as described in
    * https://cloud.google.com/apis/design/resource_names. For
    * projects.regions.workflowTemplates, the resource name of the template has
    * the following format:
@@ -203,7 +203,7 @@ class WorkflowTemplate extends \Google\Collection
     return $this->labels;
   }
   /**
-   * Output only. The resource name of the workflow template, as described in
+   * Identifier. The resource name of the workflow template, as described in
    * https://cloud.google.com/apis/design/resource_names. For
    * projects.regions.workflowTemplates, the resource name of the template has
    * the following format:
