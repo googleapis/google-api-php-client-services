@@ -32,10 +32,10 @@ class AnalyzeIamPolicyLongrunningRequest extends \Google\Model
    * merged together with the `saved_analysis_query` as base and the
    * `analysis_query` as overrides. For more details of the merge behavior,
    * refer to the [MergeFrom](https://developers.google.com/protocol-buffers/doc
-   * s/reference/cpp/google.protobuf.message#Message.MergeFrom.details) doc.
-   * Note that you cannot override primitive fields with default value, such as
-   * 0 or empty string, etc., because we use proto3, which doesn't support field
-   * presence yet.
+   * s/reference/cpp/google.protobuf.message#Message.MergeFrom.details) doc. You
+   * can't override scalar fields with their default value (such as `0` or an
+   * empty string) because proto3 doesn't support field presence for these
+   * fields.
    *
    * @var string
    */
@@ -83,10 +83,10 @@ class AnalyzeIamPolicyLongrunningRequest extends \Google\Model
    * merged together with the `saved_analysis_query` as base and the
    * `analysis_query` as overrides. For more details of the merge behavior,
    * refer to the [MergeFrom](https://developers.google.com/protocol-buffers/doc
-   * s/reference/cpp/google.protobuf.message#Message.MergeFrom.details) doc.
-   * Note that you cannot override primitive fields with default value, such as
-   * 0 or empty string, etc., because we use proto3, which doesn't support field
-   * presence yet.
+   * s/reference/cpp/google.protobuf.message#Message.MergeFrom.details) doc. You
+   * can't override scalar fields with their default value (such as `0` or an
+   * empty string) because proto3 doesn't support field presence for these
+   * fields.
    *
    * @param string $savedAnalysisQuery
    */

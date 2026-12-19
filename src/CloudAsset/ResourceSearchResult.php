@@ -98,13 +98,13 @@ class ResourceSearchResult extends \Google\Collection
    * The Cloud KMS [CryptoKey](https://cloud.google.com/kms/docs/reference/rest/
    * v1/projects.locations.keyRings.cryptoKeys) name or [CryptoKeyVersion](https
    * ://cloud.google.com/kms/docs/reference/rest/v1/projects.locations.keyRings.
-   * cryptoKeys.cryptoKeyVersions) name. This field only presents for the
-   * purpose of backward compatibility. Use the `kms_keys` field to retrieve
-   * Cloud KMS key information. This field is available only when the resource's
-   * Protobuf contains it and will only be populated for [these resource
+   * cryptoKeys.cryptoKeyVersions) name. This field is only present for backward
+   * compatibility. Use the `kms_keys` field to retrieve Cloud KMS key
+   * information. This field is available only when the resource's Protobuf
+   * contains it and is only populated for [these resource
    * types](https://cloud.google.com/asset-inventory/docs/legacy-field-
    * names#resource_types_with_the_to_be_deprecated_kmskey_field) for backward
-   * compatible purposes. To search against the `kms_key`: * Use a field query.
+   * compatibility. To search against the `kms_key`: * Use a field query.
    * Example: `kmsKey:key` * Use a free text query. Example: `key`
    *
    * @deprecated
@@ -495,13 +495,13 @@ class ResourceSearchResult extends \Google\Collection
    * The Cloud KMS [CryptoKey](https://cloud.google.com/kms/docs/reference/rest/
    * v1/projects.locations.keyRings.cryptoKeys) name or [CryptoKeyVersion](https
    * ://cloud.google.com/kms/docs/reference/rest/v1/projects.locations.keyRings.
-   * cryptoKeys.cryptoKeyVersions) name. This field only presents for the
-   * purpose of backward compatibility. Use the `kms_keys` field to retrieve
-   * Cloud KMS key information. This field is available only when the resource's
-   * Protobuf contains it and will only be populated for [these resource
+   * cryptoKeys.cryptoKeyVersions) name. This field is only present for backward
+   * compatibility. Use the `kms_keys` field to retrieve Cloud KMS key
+   * information. This field is available only when the resource's Protobuf
+   * contains it and is only populated for [these resource
    * types](https://cloud.google.com/asset-inventory/docs/legacy-field-
    * names#resource_types_with_the_to_be_deprecated_kmskey_field) for backward
-   * compatible purposes. To search against the `kms_key`: * Use a field query.
+   * compatibility. To search against the `kms_key`: * Use a field query.
    * Example: `kmsKey:key` * Use a free text query. Example: `key`
    *
    * @deprecated

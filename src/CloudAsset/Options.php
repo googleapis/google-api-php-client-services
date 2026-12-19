@@ -20,23 +20,22 @@ namespace Google\Service\CloudAsset;
 class Options extends \Google\Model
 {
   /**
-   * Optional. If true, the response will include access analysis from
-   * identities to resources via service account impersonation. This is a very
-   * expensive operation, because many derived queries will be executed. We
-   * highly recommend you use AssetService.AnalyzeIamPolicyLongrunning RPC
-   * instead. For example, if the request analyzes for which resources user A
-   * has permission P, and there's an IAM policy states user A has
-   * iam.serviceAccounts.getAccessToken permission to a service account SA, and
-   * there's another IAM policy states service account SA has permission P to a
-   * Google Cloud folder F, then user A potentially has access to the Google
-   * Cloud folder F. And those advanced analysis results will be included in
-   * AnalyzeIamPolicyResponse.service_account_impersonation_analysis. Another
-   * example, if the request analyzes for who has permission P to a Google Cloud
-   * folder F, and there's an IAM policy states user A has
-   * iam.serviceAccounts.actAs permission to a service account SA, and there's
-   * another IAM policy states service account SA has permission P to the Google
-   * Cloud folder F, then user A potentially has access to the Google Cloud
-   * folder F. And those advanced analysis results will be included in
+   * Optional. If `true`, the response includes access analysis from identities
+   * to resources through service account impersonation. This is a very
+   * expensive operation because many derived queries are run. Using the
+   * AssetService.AnalyzeIamPolicyLongrunning RPC instead is strongly
+   * recommended. For example, suppose a request analyzes which resources user A
+   * has permission P on. If an IAM policy grants user A the
+   * `iam.serviceAccounts.getAccessToken` permission on a service account SA,
+   * and another IAM policy grants service account SA permission P on a Google
+   * Cloud folder F, then user A potentially has access to folder F. These
+   * advanced analysis results are included in
+   * AnalyzeIamPolicyResponse.service_account_impersonation_analysis. As another
+   * example, suppose a request analyzes who has permission P on a Google Cloud
+   * folder F. If an IAM policy grants user A the `iam.serviceAccounts.actAs`
+   * permission on a service account SA, and another IAM policy grants service
+   * account SA permission P on folder F, then user A potentially has access to
+   * folder F. These advanced analysis results are included in
    * AnalyzeIamPolicyResponse.service_account_impersonation_analysis. Only the
    * following permissions are considered in this analysis: *
    * `iam.serviceAccounts.actAs` * `iam.serviceAccounts.signBlob` *
@@ -106,23 +105,22 @@ class Options extends \Google\Model
   public $outputResourceEdges;
 
   /**
-   * Optional. If true, the response will include access analysis from
-   * identities to resources via service account impersonation. This is a very
-   * expensive operation, because many derived queries will be executed. We
-   * highly recommend you use AssetService.AnalyzeIamPolicyLongrunning RPC
-   * instead. For example, if the request analyzes for which resources user A
-   * has permission P, and there's an IAM policy states user A has
-   * iam.serviceAccounts.getAccessToken permission to a service account SA, and
-   * there's another IAM policy states service account SA has permission P to a
-   * Google Cloud folder F, then user A potentially has access to the Google
-   * Cloud folder F. And those advanced analysis results will be included in
-   * AnalyzeIamPolicyResponse.service_account_impersonation_analysis. Another
-   * example, if the request analyzes for who has permission P to a Google Cloud
-   * folder F, and there's an IAM policy states user A has
-   * iam.serviceAccounts.actAs permission to a service account SA, and there's
-   * another IAM policy states service account SA has permission P to the Google
-   * Cloud folder F, then user A potentially has access to the Google Cloud
-   * folder F. And those advanced analysis results will be included in
+   * Optional. If `true`, the response includes access analysis from identities
+   * to resources through service account impersonation. This is a very
+   * expensive operation because many derived queries are run. Using the
+   * AssetService.AnalyzeIamPolicyLongrunning RPC instead is strongly
+   * recommended. For example, suppose a request analyzes which resources user A
+   * has permission P on. If an IAM policy grants user A the
+   * `iam.serviceAccounts.getAccessToken` permission on a service account SA,
+   * and another IAM policy grants service account SA permission P on a Google
+   * Cloud folder F, then user A potentially has access to folder F. These
+   * advanced analysis results are included in
+   * AnalyzeIamPolicyResponse.service_account_impersonation_analysis. As another
+   * example, suppose a request analyzes who has permission P on a Google Cloud
+   * folder F. If an IAM policy grants user A the `iam.serviceAccounts.actAs`
+   * permission on a service account SA, and another IAM policy grants service
+   * account SA permission P on folder F, then user A potentially has access to
+   * folder F. These advanced analysis results are included in
    * AnalyzeIamPolicyResponse.service_account_impersonation_analysis. Only the
    * following permissions are considered in this analysis: *
    * `iam.serviceAccounts.actAs` * `iam.serviceAccounts.signBlob` *
