@@ -271,6 +271,8 @@ class GoogleCloudDiscoveryengineV1alphaDataConnector extends \Google\Collection
    * @var string
    */
   public $connectorSourceId;
+  protected $connectorToolsType = GoogleCloudDiscoveryengineV1alphaConnectorTool::class;
+  protected $connectorToolsDataType = 'array';
   /**
    * Output only. The type of connector. Each source can only map to one type.
    * For example, salesforce, confluence and jira have THIRD_PARTY connector
@@ -705,6 +707,26 @@ class GoogleCloudDiscoveryengineV1alphaDataConnector extends \Google\Collection
   public function getConnectorSourceId()
   {
     return $this->connectorSourceId;
+  }
+  /**
+   * Optional. The connector's tools, each with whether it is available, whether
+   * agents may call it, and its HITL mode. Built when the connector is read;
+   * only the admin's choices are stored. On update, each listed tool's
+   * `enabled` and `hitl_mode` replace the admin's choice; only an available
+   * tool can change.
+   *
+   * @param GoogleCloudDiscoveryengineV1alphaConnectorTool[] $connectorTools
+   */
+  public function setConnectorTools($connectorTools)
+  {
+    $this->connectorTools = $connectorTools;
+  }
+  /**
+   * @return GoogleCloudDiscoveryengineV1alphaConnectorTool[]
+   */
+  public function getConnectorTools()
+  {
+    return $this->connectorTools;
   }
   /**
    * Output only. The type of connector. Each source can only map to one type.
