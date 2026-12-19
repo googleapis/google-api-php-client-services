@@ -622,7 +622,11 @@ class GoogleMapsPlacesV1Place extends \Google\Collection
    * truncated. For example, if a place is open from 10pm yesterday to 6am
    * today, the opening hours will be truncated to 12am today to 6am today. This
    * field includes the special_days subfield of all hours, set for dates that
-   * have exceptional hours.
+   * have exceptional hours. If the place is closed for the entire seven-day
+   * window (for example, due to special hours), `open_now` is `false`,
+   * `periods` is empty, `weekday_descriptions` lists all seven days as closed,
+   * and `next_open_time` is not set. If opening hours are unavailable for the
+   * place, `current_opening_hours` is not set.
    *
    * @param GoogleMapsPlacesV1PlaceOpeningHours $currentOpeningHours
    */
@@ -645,7 +649,10 @@ class GoogleMapsPlacesV1Place extends \Google\Collection
    * type subfield, which draws from a predefined list of opening hours types
    * (such as DRIVE_THROUGH, PICKUP, or TAKEOUT) based on the types of the
    * place. This field includes the special_days subfield of all hours, set for
-   * dates that have exceptional hours.
+   * dates that have exceptional hours. If a secondary hours schedule is closed
+   * for the entire seven-day window (for example, due to special hours),
+   * `open_now` is `false`, `periods` is empty, `weekday_descriptions` lists all
+   * seven days as closed, and `next_open_time` is not set.
    *
    * @param GoogleMapsPlacesV1PlaceOpeningHours[] $currentSecondaryOpeningHours
    */
@@ -1395,7 +1402,9 @@ class GoogleMapsPlacesV1Place extends \Google\Collection
    * [`hour`](https://developers.google.com/maps/documentation/places/web-
    * service/reference/rest/v1/places#Point) with value `0`, and
    * [`minute`](https://developers.google.com/maps/documentation/places/web-
-   * service/reference/rest/v1/places#Point) with value `0`.
+   * service/reference/rest/v1/places#Point) with value `0`. Regular opening
+   * hours do not incorporate special opening hours. Use `current_opening_hours`
+   * for the seven-day schedule incorporating special opening hours.
    *
    * @param GoogleMapsPlacesV1PlaceOpeningHours $regularOpeningHours
    */
