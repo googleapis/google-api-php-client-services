@@ -91,7 +91,8 @@ class DatacenterConnector extends \Google\Model
   public $registrationId;
   /**
    * The service account to use in the connector when communicating with the
-   * cloud.
+   * cloud. The caller must have the `iam.serviceAccounts.actAs` permission on
+   * this service account.
    *
    * @var string
    */
@@ -263,7 +264,8 @@ class DatacenterConnector extends \Google\Model
   }
   /**
    * The service account to use in the connector when communicating with the
-   * cloud.
+   * cloud. The caller must have the `iam.serviceAccounts.actAs` permission on
+   * this service account.
    *
    * @param string $serviceAccount
    */
