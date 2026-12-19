@@ -60,6 +60,10 @@ class GoogleCloudDataplexV1DataScan extends \Google\Model
    */
   public const TYPE_DATA_DOCUMENTATION = 'DATA_DOCUMENTATION';
   /**
+   * Data quality rollup scan.
+   */
+  public const TYPE_DATA_QUALITY_ROLLUP = 'DATA_QUALITY_ROLLUP';
+  /**
    * Output only. The time when the scan was created.
    *
    * @var string
@@ -81,6 +85,10 @@ class GoogleCloudDataplexV1DataScan extends \Google\Model
   protected $dataProfileSpecDataType = '';
   protected $dataQualityResultType = GoogleCloudDataplexV1DataQualityResult::class;
   protected $dataQualityResultDataType = '';
+  protected $dataQualityRollupResultType = GoogleCloudDataplexV1DataQualityRollupResult::class;
+  protected $dataQualityRollupResultDataType = '';
+  protected $dataQualityRollupSpecType = GoogleCloudDataplexV1DataQualityRollupSpec::class;
+  protected $dataQualityRollupSpecDataType = '';
   protected $dataQualitySpecType = GoogleCloudDataplexV1DataQualitySpec::class;
   protected $dataQualitySpecDataType = '';
   /**
@@ -287,6 +295,38 @@ class GoogleCloudDataplexV1DataScan extends \Google\Model
     return $this->dataQualityResult;
   }
   /**
+   * Output only. The result of a data quality rollup scan.
+   *
+   * @param GoogleCloudDataplexV1DataQualityRollupResult $dataQualityRollupResult
+   */
+  public function setDataQualityRollupResult(GoogleCloudDataplexV1DataQualityRollupResult $dataQualityRollupResult)
+  {
+    $this->dataQualityRollupResult = $dataQualityRollupResult;
+  }
+  /**
+   * @return GoogleCloudDataplexV1DataQualityRollupResult
+   */
+  public function getDataQualityRollupResult()
+  {
+    return $this->dataQualityRollupResult;
+  }
+  /**
+   * Optional. Settings for a data quality rollup scan.
+   *
+   * @param GoogleCloudDataplexV1DataQualityRollupSpec $dataQualityRollupSpec
+   */
+  public function setDataQualityRollupSpec(GoogleCloudDataplexV1DataQualityRollupSpec $dataQualityRollupSpec)
+  {
+    $this->dataQualityRollupSpec = $dataQualityRollupSpec;
+  }
+  /**
+   * @return GoogleCloudDataplexV1DataQualityRollupSpec
+   */
+  public function getDataQualityRollupSpec()
+  {
+    return $this->dataQualityRollupSpec;
+  }
+  /**
    * Settings for a data quality scan.
    *
    * @param GoogleCloudDataplexV1DataQualitySpec $dataQualitySpec
@@ -442,7 +482,7 @@ class GoogleCloudDataplexV1DataScan extends \Google\Model
    * Output only. The type of DataScan.
    *
    * Accepted values: DATA_SCAN_TYPE_UNSPECIFIED, DATA_QUALITY, DATA_PROFILE,
-   * DATA_DISCOVERY, DATA_DOCUMENTATION
+   * DATA_DISCOVERY, DATA_DOCUMENTATION, DATA_QUALITY_ROLLUP
    *
    * @param self::TYPE_* $type
    */

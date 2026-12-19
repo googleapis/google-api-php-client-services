@@ -87,7 +87,7 @@ class ProjectsLocations extends \Google\Service\Resource
   }
   /**
    * Looks up LLM Context for the specified resources.Note: For each resource,
-   * LookupContext retrieves up to 5 linked Business Glossary terms (definition
+   * LookupContext retrieves up to 10 linked Business Glossary terms (definition
    * entry links) and includes up to 25 top-level schema fields by default (when
    * all_schema_fields is false, subject to context_budget). On wide tables with
    * many column-level glossary terms, some linked terms may not be returned.

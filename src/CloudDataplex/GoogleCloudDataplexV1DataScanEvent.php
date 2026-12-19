@@ -87,6 +87,10 @@ class GoogleCloudDataplexV1DataScanEvent extends \Google\Model
    * Data scan for data discovery.
    */
   public const TYPE_DATA_DISCOVERY = 'DATA_DISCOVERY';
+  /**
+   * Data scan for data quality rollup.
+   */
+  public const TYPE_DATA_QUALITY_ROLLUP = 'DATA_QUALITY_ROLLUP';
   protected $catalogPublishingStatusType = GoogleCloudDataplexV1DataScanCatalogPublishingStatus::class;
   protected $catalogPublishingStatusDataType = '';
   /**
@@ -452,7 +456,7 @@ class GoogleCloudDataplexV1DataScanEvent extends \Google\Model
    * The type of the data scan.
    *
    * Accepted values: SCAN_TYPE_UNSPECIFIED, DATA_PROFILE, DATA_QUALITY,
-   * DATA_DISCOVERY
+   * DATA_DISCOVERY, DATA_QUALITY_ROLLUP
    *
    * @param self::TYPE_* $type
    */
