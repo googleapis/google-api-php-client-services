@@ -149,7 +149,7 @@ class ProjectsLocationsManagedidentitiesGlobalPeerings extends \Google\Service\R
   /**
    * Updates the labels for specified Peering. (peerings.patch)
    *
-   * @param string $name Output only. Unique name of the peering in this scope
+   * @param string $name Identifier. Unique name of the peering in this scope
    * including projects and location using the form:
    * `projects/{project_id}/locations/global/peerings/{peering_id}`.
    * @param Peering $postBody
