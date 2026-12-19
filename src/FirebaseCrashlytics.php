@@ -23,8 +23,11 @@ use Google\Client;
  * Service definition for FirebaseCrashlytics (v1alpha).
  *
  * <p>
- * This service provides an API for mobile app developers to request deletion of
- * user's crash reports.</p>
+ * Provides programmatic access to Firebase Crashlytics reports, issues,
+ * retained events, notes, alert policies, and user crash report deletion.
+ * Mirrors Firebase console operational views (up to 90 days of retention); for
+ * complete event-level exports and reconciliation, use the Crashlytics BigQuery
+ * export.</p>
  *
  * <p>
  * For more information about this service, see the API
