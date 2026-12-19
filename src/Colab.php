@@ -37,9 +37,6 @@ class Colab extends \Google\Service
   /** Read, write, and delete your Colab resources. */
   const COLABORATORY =
       "https://www.googleapis.com/auth/colaboratory";
-  /** Read-only access to your Colab resources. */
-  const COLABORATORY_READONLY =
-      "https://www.googleapis.com/auth/colaboratory.readonly";
 
   public $operations;
   public $rootUrlTemplate;
