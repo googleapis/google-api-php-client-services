@@ -1158,6 +1158,10 @@ class CloudIdentity extends \Google\Service
                   'location' => 'query',
                   'type' => 'string',
                 ],
+                'returnAccessibleResources' => [
+                  'location' => 'query',
+                  'type' => 'boolean',
+                ],
               ],
             ],'patch' => [
               'path' => 'v1/{+name}',

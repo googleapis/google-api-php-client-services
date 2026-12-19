@@ -103,6 +103,12 @@ class Policies extends \Google\Service\Resource
    * prior call to PoliciesService.ListPolicies to retrieve the next page of
    * results. When paginating, all other parameters provided to
    * `ListPoliciesRequest` must match the call that provided the page token.
+   * @opt_param bool returnAccessibleResources Optional. Whether to return only
+   * the policies that the caller has access to. If `true`, the response contains
+   * only those policies, which can be all or a subset of the customer's policies.
+   * If `false`, the request fails with a `PERMISSION_DENIED` error when the
+   * caller doesn't have access to all of the requested policies. Default:
+   * `false`.
    * @return ListPoliciesResponse
    * @throws \Google\Service\Exception
    */
