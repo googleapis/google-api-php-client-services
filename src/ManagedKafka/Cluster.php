@@ -48,7 +48,7 @@ class Cluster extends \Google\Collection
    * west1.managedkafka.s.cloud.goog` - `bootstrap.my-cluster.us-
    * central1.managedkafka.my-project.cloud.goog` The port number is omitted so
    * clients can connect to their target listener (for example, `:9092` for TLS
-   * or `:9094` for mTLS).
+   * or `:9192` for mTLS).
    *
    * @var string
    */
@@ -131,7 +131,7 @@ class Cluster extends \Google\Collection
    * west1.managedkafka.s.cloud.goog` - `bootstrap.my-cluster.us-
    * central1.managedkafka.my-project.cloud.goog` The port number is omitted so
    * clients can connect to their target listener (for example, `:9092` for TLS
-   * or `:9094` for mTLS).
+   * or `:9192` for mTLS).
    *
    * @param string $bootstrapAddress
    */

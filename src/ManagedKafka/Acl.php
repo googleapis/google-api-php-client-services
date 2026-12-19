@@ -78,7 +78,7 @@ class Acl extends \Google\Collection
 
   /**
    * Required. The ACL entries that apply to the resource pattern. The maximum
-   * number of allowed entries 100.
+   * number of allowed entries is 1000.
    *
    * @param AclEntry[] $aclEntries
    */
