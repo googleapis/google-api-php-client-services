@@ -173,11 +173,11 @@ class Asset extends \Google\Collection
    * A representation of the IAM policy set on a Google Cloud resource. There
    * can be a maximum of one IAM policy set on any given resource. In addition,
    * IAM policies inherit their granted access scope from any policies set on
-   * parent resources in the resource hierarchy. Therefore, the effectively
-   * policy is the union of both the policy set on this resource and each policy
-   * set on all of the resource's ancestry resource levels in the hierarchy. See
-   * [this topic](https://cloud.google.com/iam/help/allow-policies/inheritance)
-   * for more information.
+   * parent resources in the resource hierarchy. Therefore, the effective policy
+   * is the union of both the policy set on this resource and each policy set on
+   * all of the resource's ancestry resource levels in the hierarchy. See [this
+   * topic](https://cloud.google.com/iam/help/allow-policies/inheritance) for
+   * more information.
    *
    * @param Policy $iamPolicy
    */
@@ -265,10 +265,10 @@ class Asset extends \Google\Collection
     return $this->relatedAsset;
   }
   /**
-   * DEPRECATED. This field only presents for the purpose of backward-
-   * compatibility. The server will never generate responses with this field.
-   * The related assets of the asset of one relationship type. One asset only
-   * represents one type of relationship.
+   * Depricated: This field is only present for backward compatibility. The
+   * server never generates responses with this field. The related assets of the
+   * asset of one relationship type. One asset only represents one type of
+   * relationship.
    *
    * @deprecated
    * @param RelatedAssets $relatedAssets

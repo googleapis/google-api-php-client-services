@@ -66,30 +66,28 @@ class V1 extends \Google\Service\Resource
    * earlier than the current time; otherwise, an INVALID_ARGUMENT error will be
    * returned.
    * @opt_param string analysisQuery.identitySelector.identity Required. The
-   * identity appear in the form of principals in [IAM policy
-   * binding](https://cloud.google.com/iam/reference/rest/v1/Binding). The
-   * examples of supported forms are: "user:mike@example.com",
-   * "group:admins@example.com", "domain:google.com", "serviceAccount:my-project-
-   * id@appspot.gserviceaccount.com". Notice that wildcard characters (such as *
-   * and ?) are not supported. You must give a specific identity.
+   * identity, specified in the form of a principal in an [IAM policy
+   * binding](https://cloud.google.com/iam/reference/rest/v1/Binding). Examples of
+   * supported forms are: `"user:mike@example.com"`, `"group:admins@example.com"`,
+   * `"domain:google.com"`, `"serviceAccount:my-project-
+   * id@appspot.gserviceaccount.com"`. Wildcard characters (such as `*` and `?`)
+   * aren't supported. You must provide a specific identity.
    * @opt_param bool analysisQuery.options.analyzeServiceAccountImpersonation
-   * Optional. If true, the response will include access analysis from identities
-   * to resources via service account impersonation. This is a very expensive
-   * operation, because many derived queries will be executed. We highly recommend
-   * you use AssetService.AnalyzeIamPolicyLongrunning RPC instead. For example, if
-   * the request analyzes for which resources user A has permission P, and there's
-   * an IAM policy states user A has iam.serviceAccounts.getAccessToken permission
-   * to a service account SA, and there's another IAM policy states service
-   * account SA has permission P to a Google Cloud folder F, then user A
-   * potentially has access to the Google Cloud folder F. And those advanced
-   * analysis results will be included in
-   * AnalyzeIamPolicyResponse.service_account_impersonation_analysis. Another
-   * example, if the request analyzes for who has permission P to a Google Cloud
-   * folder F, and there's an IAM policy states user A has
-   * iam.serviceAccounts.actAs permission to a service account SA, and there's
-   * another IAM policy states service account SA has permission P to the Google
-   * Cloud folder F, then user A potentially has access to the Google Cloud folder
-   * F. And those advanced analysis results will be included in
+   * Optional. If `true`, the response includes access analysis from identities to
+   * resources through service account impersonation. This is a very expensive
+   * operation because many derived queries are run. Using the
+   * AssetService.AnalyzeIamPolicyLongrunning RPC instead is strongly recommended.
+   * For example, suppose a request analyzes which resources user A has permission
+   * P on. If an IAM policy grants user A the `iam.serviceAccounts.getAccessToken`
+   * permission on a service account SA, and another IAM policy grants service
+   * account SA permission P on a Google Cloud folder F, then user A potentially
+   * has access to folder F. These advanced analysis results are included in
+   * AnalyzeIamPolicyResponse.service_account_impersonation_analysis. As another
+   * example, suppose a request analyzes who has permission P on a Google Cloud
+   * folder F. If an IAM policy grants user A the `iam.serviceAccounts.actAs`
+   * permission on a service account SA, and another IAM policy grants service
+   * account SA permission P on folder F, then user A potentially has access to
+   * folder F. These advanced analysis results are included in
    * AnalyzeIamPolicyResponse.service_account_impersonation_analysis. Only the
    * following permissions are considered in this analysis: *
    * `iam.serviceAccounts.actAs` * `iam.serviceAccounts.signBlob` *
@@ -136,14 +134,14 @@ class V1 extends \Google\Service\Resource
    * inventory/docs/resource-name-format) of a resource of [supported resource
    * types](https://cloud.google.com/asset-inventory/docs/supported-asset-
    * types#analyzable_asset_types).
-   * @opt_param string executionTimeout Optional. Amount of time executable has to
-   * complete. See JSON representation of
+   * @opt_param string executionTimeout Optional. The amount of time the query
+   * execution has to complete. See the JSON representation of
    * [Duration](https://developers.google.com/protocol-buffers/docs/proto3#json).
-   * If this field is set with a value less than the RPC deadline, and the
-   * execution of your query hasn't finished in the specified execution timeout,
-   * you will get a response with partial result. Otherwise, your query's
-   * execution will continue until the RPC deadline. If it's not finished until
-   * then, you will get a DEADLINE_EXCEEDED error. Default is empty.
+   * If this field is set to a value less than the RPC deadline and the query
+   * hasn't finished within the specified execution timeout, you receive a
+   * response with a partial result. Otherwise, query execution continues until
+   * the RPC deadline. If the query hasn't finished by then, you receive a
+   * `DEADLINE_EXCEEDED` error. Default is empty.
    * @opt_param string savedAnalysisQuery Optional. The name of a saved query,
    * which must be in the format of: *
    * projects/project_number/savedQueries/saved_query_id *
@@ -154,9 +152,9 @@ class V1 extends \Google\Service\Resource
    * overrides. For more details of the merge behavior, refer to the
    * [MergeFrom](https://developers.google.com/protocol-
    * buffers/docs/reference/cpp/google.protobuf.message#Message.MergeFrom.details)
-   * page. Note that you cannot override primitive fields with default value, such
-   * as 0 or empty string, etc., because we use proto3, which doesn't support
-   * field presence yet.
+   * page. You can't override scalar fields with their default value (such as `0`
+   * or an empty string) because proto3 doesn't support field presence for these
+   * fields.
    * @return AnalyzeIamPolicyResponse
    * @throws \Google\Service\Exception
    */
