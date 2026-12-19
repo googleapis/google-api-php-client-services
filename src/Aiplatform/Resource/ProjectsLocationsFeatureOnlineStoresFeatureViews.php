@@ -249,6 +249,7 @@ class ProjectsLocationsFeatureOnlineStoresFeatureViews extends \Google\Service\R
    * `big_query_source.uri` * `big_query_source.entity_id_columns` *
    * `feature_registry_source` * `feature_registry_source.feature_groups` *
    * `sync_config` * `sync_config.cron` * `optimized_config.automatic_resources`
+   * (deprecated)
    * @return GoogleLongrunningOperation
    * @throws \Google\Service\Exception
    */
@@ -259,9 +260,11 @@ class ProjectsLocationsFeatureOnlineStoresFeatureViews extends \Google\Service\R
     return $this->call('patch', [$params], GoogleLongrunningOperation::class);
   }
   /**
-   * Search the nearest entities under a FeatureView. Search only works for
-   * indexable feature view; if a feature view isn't indexable, returns Invalid
-   * argument response. (featureViews.searchNearestEntities)
+   * Deprecated: Vector search via FeatureOnlineStoreService is deprecated along
+   * with Optimized Feature Online Store. Search the nearest entities under a
+   * FeatureView. Search only works for indexable feature view; if a feature view
+   * isn't indexable, returns Invalid argument response.
+   * (featureViews.searchNearestEntities)
    *
    * @param string $featureView Required. FeatureView resource format `projects/{p
    * roject}/locations/{location}/featureOnlineStores/{featureOnlineStore}/feature

@@ -205,11 +205,13 @@ class GoogleCloudAiplatformV1FeatureView extends \Google\Model
     return $this->featureRegistrySource;
   }
   /**
-   * Optional. Configuration for index preparation for vector search. It
-   * contains the required configurations to create an index from source data,
-   * so that approximate nearest neighbor (a.k.a ANN) algorithms search can be
-   * performed during online serving.
+   * Optional. Deprecated: Vector search indexing is deprecated along with
+   * Optimized Feature Online Store. Configuration for index preparation for
+   * vector search. It contains the required configurations to create an index
+   * from source data, so that approximate nearest neighbor (a.k.a ANN)
+   * algorithms search can be performed during online serving.
    *
+   * @deprecated
    * @param GoogleCloudAiplatformV1FeatureViewIndexConfig $indexConfig
    */
   public function setIndexConfig(GoogleCloudAiplatformV1FeatureViewIndexConfig $indexConfig)
@@ -217,6 +219,7 @@ class GoogleCloudAiplatformV1FeatureView extends \Google\Model
     $this->indexConfig = $indexConfig;
   }
   /**
+   * @deprecated
    * @return GoogleCloudAiplatformV1FeatureViewIndexConfig
    */
   public function getIndexConfig()
@@ -265,9 +268,10 @@ class GoogleCloudAiplatformV1FeatureView extends \Google\Model
     return $this->name;
   }
   /**
-   * Optional. Configuration for FeatureView created under Optimized
-   * FeatureOnlineStore.
+   * Optional. Deprecated: Optimized Feature Online Store is deprecated.
+   * Configuration for FeatureView created under Optimized FeatureOnlineStore.
    *
+   * @deprecated
    * @param GoogleCloudAiplatformV1FeatureViewOptimizedConfig $optimizedConfig
    */
   public function setOptimizedConfig(GoogleCloudAiplatformV1FeatureViewOptimizedConfig $optimizedConfig)
@@ -275,6 +279,7 @@ class GoogleCloudAiplatformV1FeatureView extends \Google\Model
     $this->optimizedConfig = $optimizedConfig;
   }
   /**
+   * @deprecated
    * @return GoogleCloudAiplatformV1FeatureViewOptimizedConfig
    */
   public function getOptimizedConfig()
@@ -390,8 +395,11 @@ class GoogleCloudAiplatformV1FeatureView extends \Google\Model
     return $this->updateTime;
   }
   /**
-   * Optional. The Vertex RAG Source that the FeatureView is linked to.
+   * Optional. Deprecated: Vertex RAG source is deprecated along with Optimized
+   * Feature Online Store. The Vertex RAG Source that the FeatureView is linked
+   * to.
    *
+   * @deprecated
    * @param GoogleCloudAiplatformV1FeatureViewVertexRagSource $vertexRagSource
    */
   public function setVertexRagSource(GoogleCloudAiplatformV1FeatureViewVertexRagSource $vertexRagSource)
@@ -399,6 +407,7 @@ class GoogleCloudAiplatformV1FeatureView extends \Google\Model
     $this->vertexRagSource = $vertexRagSource;
   }
   /**
+   * @deprecated
    * @return GoogleCloudAiplatformV1FeatureViewVertexRagSource
    */
   public function getVertexRagSource()

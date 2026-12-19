@@ -136,9 +136,11 @@ class GoogleCloudAiplatformV1FeatureOnlineStore extends \Google\Model
     return $this->createTime;
   }
   /**
-   * Optional. The dedicated serving endpoint for this FeatureOnlineStore, which
-   * is different from common Vertex service endpoint.
+   * Optional. Deprecated: Dedicated serving endpoint is deprecated along with
+   * Optimized Feature Online Store. The dedicated serving endpoint for this
+   * FeatureOnlineStore, which is different from common Vertex service endpoint.
    *
+   * @deprecated
    * @param GoogleCloudAiplatformV1FeatureOnlineStoreDedicatedServingEndpoint $dedicatedServingEndpoint
    */
   public function setDedicatedServingEndpoint(GoogleCloudAiplatformV1FeatureOnlineStoreDedicatedServingEndpoint $dedicatedServingEndpoint)
@@ -146,6 +148,7 @@ class GoogleCloudAiplatformV1FeatureOnlineStore extends \Google\Model
     $this->dedicatedServingEndpoint = $dedicatedServingEndpoint;
   }
   /**
+   * @deprecated
    * @return GoogleCloudAiplatformV1FeatureOnlineStoreDedicatedServingEndpoint
    */
   public function getDedicatedServingEndpoint()
@@ -227,12 +230,15 @@ class GoogleCloudAiplatformV1FeatureOnlineStore extends \Google\Model
     return $this->name;
   }
   /**
-   * Contains settings for the Optimized store that will be created to serve
-   * featureValues for all FeatureViews under this FeatureOnlineStore. When
-   * choose Optimized storage type, need to set
+   * Deprecated: Optimized storage type is no longer supported for new stores;
+   * use FeatureOnlineStore.bigtable instead. Contains settings for the
+   * Optimized store that will be created to serve featureValues for all
+   * FeatureViews under this FeatureOnlineStore. When choose Optimized storage
+   * type, need to set
    * PrivateServiceConnectConfig.enable_private_service_connect to use private
    * endpoint. Otherwise will use public endpoint by default.
    *
+   * @deprecated
    * @param GoogleCloudAiplatformV1FeatureOnlineStoreOptimized $optimized
    */
   public function setOptimized(GoogleCloudAiplatformV1FeatureOnlineStoreOptimized $optimized)
@@ -240,6 +246,7 @@ class GoogleCloudAiplatformV1FeatureOnlineStore extends \Google\Model
     $this->optimized = $optimized;
   }
   /**
+   * @deprecated
    * @return GoogleCloudAiplatformV1FeatureOnlineStoreOptimized
    */
   public function getOptimized()

@@ -118,6 +118,7 @@ class Aiplatform extends \Google\Service
   public $projects_locations_datasets_operations;
   public $projects_locations_datasets_savedQueries;
   public $projects_locations_datasets_savedQueries_operations;
+  public $projects_locations_decisions;
   public $projects_locations_deploymentResourcePools;
   public $projects_locations_deploymentResourcePools_operations;
   public $projects_locations_detectors;
@@ -5348,6 +5349,26 @@ class Aiplatform extends \Google\Service
                 'timeout' => [
                   'location' => 'query',
                   'type' => 'string',
+                ],
+              ],
+            ],
+          ]
+        ]
+    );
+    $this->projects_locations_decisions = new Aiplatform\Resource\ProjectsLocationsDecisions(
+        $this,
+        $this->serviceName,
+        'decisions',
+        [
+          'methods' => [
+            'create' => [
+              'path' => 'v1/{+parent}/decisions:create',
+              'httpMethod' => 'POST',
+              'parameters' => [
+                'parent' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
                 ],
               ],
             ],
@@ -12353,7 +12374,21 @@ class Aiplatform extends \Google\Service
         'v1',
         [
           'methods' => [
-            'responses' => [
+            'decisions' => [
+              'path' => 'v1/{+endpoint}/v1/decisions',
+              'httpMethod' => 'POST',
+              'parameters' => [
+                'endpoint' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'deployedModelId' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+              ],
+            ],'responses' => [
               'path' => 'v1/{+endpoint}/v1/responses',
               'httpMethod' => 'POST',
               'parameters' => [
