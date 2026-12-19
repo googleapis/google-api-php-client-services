@@ -29,7 +29,9 @@ class NetworkReference extends \Google\Model
   /**
    * Output only. Name of the particular subnetwork being used by the cluster,
    * in the format
-   * `projects/{project}/regions/{region}/subnetworks/{subnetwork}`.
+   * `projects/{project}/regions/{region}/subnetworks/{subnetwork}`. If the
+   * cluster uses multiple subnetworks of this network, this is the primary
+   * subnetwork.
    *
    * @var string
    */
@@ -55,7 +57,9 @@ class NetworkReference extends \Google\Model
   /**
    * Output only. Name of the particular subnetwork being used by the cluster,
    * in the format
-   * `projects/{project}/regions/{region}/subnetworks/{subnetwork}`.
+   * `projects/{project}/regions/{region}/subnetworks/{subnetwork}`. If the
+   * cluster uses multiple subnetworks of this network, this is the primary
+   * subnetwork.
    *
    * @param string $subnetwork
    */

@@ -27,8 +27,10 @@ class ExistingNetworkConfig extends \Google\Model
    */
   public $network;
   /**
-   * Required. Immutable. Particular subnetwork to use, in the format
-   * `projects/{project}/regions/{region}/subnetworks/{subnetwork}`.
+   * Optional. Immutable. Particular subnetwork to use, in the format
+   * `projects/{project}/regions/{region}/subnetworks/{subnetwork}`. Required
+   * unless `subnetworks` is set; `subnetwork` and `subnetworks` are mutually
+   * exclusive.
    *
    * @var string
    */
@@ -52,8 +54,10 @@ class ExistingNetworkConfig extends \Google\Model
     return $this->network;
   }
   /**
-   * Required. Immutable. Particular subnetwork to use, in the format
-   * `projects/{project}/regions/{region}/subnetworks/{subnetwork}`.
+   * Optional. Immutable. Particular subnetwork to use, in the format
+   * `projects/{project}/regions/{region}/subnetworks/{subnetwork}`. Required
+   * unless `subnetworks` is set; `subnetwork` and `subnetworks` are mutually
+   * exclusive.
    *
    * @param string $subnetwork
    */
