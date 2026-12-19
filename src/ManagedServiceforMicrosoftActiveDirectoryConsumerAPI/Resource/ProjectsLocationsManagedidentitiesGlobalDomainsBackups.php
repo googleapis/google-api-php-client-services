@@ -150,7 +150,7 @@ class ProjectsLocationsManagedidentitiesGlobalDomainsBackups extends \Google\Ser
   /**
    * Updates the labels for specified Backup. (backups.patch)
    *
-   * @param string $name Output only. The unique name of the Backup in the form of
+   * @param string $name Identifier. The unique name of the Backup in the form of
    * `projects/{project_id}/locations/global/domains/{domain_name}/backups/{name}`
    * @param Backup $postBody
    * @param array $optParams Optional parameters.

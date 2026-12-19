@@ -64,8 +64,8 @@ class Backup extends \Google\Model
    */
   public $labels;
   /**
-   * Output only. The unique name of the Backup in the form of `projects/{projec
-   * t_id}/locations/global/domains/{domain_name}/backups/{name}`
+   * Identifier. The unique name of the Backup in the form of `projects/{project
+   * _id}/locations/global/domains/{domain_name}/backups/{name}`
    *
    * @var string
    */
@@ -129,8 +129,8 @@ class Backup extends \Google\Model
     return $this->labels;
   }
   /**
-   * Output only. The unique name of the Backup in the form of `projects/{projec
-   * t_id}/locations/global/domains/{domain_name}/backups/{name}`
+   * Identifier. The unique name of the Backup in the form of `projects/{project
+   * _id}/locations/global/domains/{domain_name}/backups/{name}`
    *
    * @param string $name
    */

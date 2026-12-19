@@ -69,8 +69,8 @@ class Peering extends \Google\Model
    */
   public $labels;
   /**
-   * Output only. Unique name of the peering in this scope including projects
-   * and location using the form:
+   * Identifier. Unique name of the peering in this scope including projects and
+   * location using the form:
    * `projects/{project_id}/locations/global/peerings/{peering_id}`.
    *
    * @var string
@@ -166,8 +166,8 @@ class Peering extends \Google\Model
     return $this->labels;
   }
   /**
-   * Output only. Unique name of the peering in this scope including projects
-   * and location using the form:
+   * Identifier. Unique name of the peering in this scope including projects and
+   * location using the form:
    * `projects/{project_id}/locations/global/peerings/{peering_id}`.
    *
    * @param string $name
