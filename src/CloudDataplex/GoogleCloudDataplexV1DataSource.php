@@ -37,7 +37,9 @@ class GoogleCloudDataplexV1DataSource extends \Google\Model
    * DataProfileScan/DataQualityScan/DataDocumentationScan Format: //bigquery.go
    * ogleapis.com/projects/PROJECT_ID/datasets/DATASET_ID/tables/TABLE_ID or
    * BigQuery dataset for DataDocumentationScan only Format:
-   * //bigquery.googleapis.com/projects/PROJECT_ID/datasets/DATASET_ID
+   * //bigquery.googleapis.com/projects/PROJECT_ID/datasets/DATASET_ID or Data
+   * product for DataQualityRollupScan only Format: //dataplex.googleapis.com/pr
+   * ojects/PROJECT_ID/locations/LOCATION_ID/dataProducts/DATA_PRODUCT_ID
    *
    * @var string
    */
@@ -71,7 +73,9 @@ class GoogleCloudDataplexV1DataSource extends \Google\Model
    * DataProfileScan/DataQualityScan/DataDocumentationScan Format: //bigquery.go
    * ogleapis.com/projects/PROJECT_ID/datasets/DATASET_ID/tables/TABLE_ID or
    * BigQuery dataset for DataDocumentationScan only Format:
-   * //bigquery.googleapis.com/projects/PROJECT_ID/datasets/DATASET_ID
+   * //bigquery.googleapis.com/projects/PROJECT_ID/datasets/DATASET_ID or Data
+   * product for DataQualityRollupScan only Format: //dataplex.googleapis.com/pr
+   * ojects/PROJECT_ID/locations/LOCATION_ID/dataProducts/DATA_PRODUCT_ID
    *
    * @param string $resource
    */

@@ -63,6 +63,7 @@ class CloudDataplex extends \Google\Service
   public $projects_locations_dataTaxonomies;
   public $projects_locations_dataTaxonomies_attributes;
   public $projects_locations_entryGroups;
+  public $projects_locations_entryGroups_changeEvents;
   public $projects_locations_entryGroups_entries;
   public $projects_locations_entryGroups_entryLinks;
   public $projects_locations_entryLinkTypes;
@@ -1698,6 +1699,48 @@ class CloudDataplex extends \Google\Service
                   'location' => 'path',
                   'type' => 'string',
                   'required' => true,
+                ],
+              ],
+            ],
+          ]
+        ]
+    );
+    $this->projects_locations_entryGroups_changeEvents = new CloudDataplex\Resource\ProjectsLocationsEntryGroupsChangeEvents(
+        $this,
+        $this->serviceName,
+        'changeEvents',
+        [
+          'methods' => [
+            'get' => [
+              'path' => 'v1/{+name}',
+              'httpMethod' => 'GET',
+              'parameters' => [
+                'name' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
+            ],'list' => [
+              'path' => 'v1/{+parent}/changeEvents',
+              'httpMethod' => 'GET',
+              'parameters' => [
+                'parent' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'filter' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+                'pageSize' => [
+                  'location' => 'query',
+                  'type' => 'integer',
+                ],
+                'pageToken' => [
+                  'location' => 'query',
+                  'type' => 'string',
                 ],
               ],
             ],
