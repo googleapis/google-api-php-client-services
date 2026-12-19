@@ -71,6 +71,8 @@ class CatalogAppView extends \Google\Collection
   protected $excludedDevicesBySelectorDataType = 'array';
   protected $firstReleaseDateType = Date::class;
   protected $firstReleaseDateDataType = '';
+  protected $firstReleaseDateInTheUnitedStatesType = Date::class;
+  protected $firstReleaseDateInTheUnitedStatesDataType = '';
   /**
    * Whether the app has ads.
    *
@@ -296,6 +298,23 @@ class CatalogAppView extends \Google\Collection
   public function getFirstReleaseDate()
   {
     return $this->firstReleaseDate;
+  }
+  /**
+   * The date when the app was first released in the United States. Empty if the
+   * release date in the United States is unavailable.
+   *
+   * @param Date $firstReleaseDateInTheUnitedStates
+   */
+  public function setFirstReleaseDateInTheUnitedStates(Date $firstReleaseDateInTheUnitedStates)
+  {
+    $this->firstReleaseDateInTheUnitedStates = $firstReleaseDateInTheUnitedStates;
+  }
+  /**
+   * @return Date
+   */
+  public function getFirstReleaseDateInTheUnitedStates()
+  {
+    return $this->firstReleaseDateInTheUnitedStates;
   }
   /**
    * Whether the app has ads.
