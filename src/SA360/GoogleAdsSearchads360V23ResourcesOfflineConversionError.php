@@ -575,8 +575,12 @@ class GoogleAdsSearchads360V23ResourcesOfflineConversionError extends \Google\Mo
    */
   public const MUTATE_ERROR_RESOURCE_READ_ONLY = 'RESOURCE_READ_ONLY';
   /**
-   * Mutates are generally not allowed if the customer contains non-exempt
-   * campaigns without the EU political advertising declaration.
+   * Deprecated: Account-wide blocking for missing EU political advertising
+   * declarations is no longer enforced. Mutates are generally not allowed if
+   * the customer contains non-exempt campaigns without the EU political
+   * advertising declaration.
+   *
+   * @deprecated
    */
   public const MUTATE_ERROR_EU_POLITICAL_ADVERTISING_DECLARATION_REQUIRED = 'EU_POLITICAL_ADVERTISING_DECLARATION_REQUIRED';
   /**
