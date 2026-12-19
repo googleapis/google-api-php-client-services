@@ -95,8 +95,8 @@ class Table extends \Google\Model
     return $this->automatedBackupPolicy;
   }
   /**
-   * If specified, enable the change stream on this table. Otherwise, the change
-   * stream is disabled and the change stream is not retained.
+   * If specified, enables the change stream on every cluster of this table with
+   * the given retention. If unset, no table-level change stream is configured.
    *
    * @param ChangeStreamConfig $changeStreamConfig
    */
