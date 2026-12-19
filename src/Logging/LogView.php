@@ -45,7 +45,7 @@ class LogView extends \Google\Model
    */
   public $filter;
   /**
-   * Output only. The resource name of the view.For example:projects/my-
+   * Identifier. The resource name of the view.For example:projects/my-
    * project/locations/global/buckets/my-bucket/views/my-view
    *
    * @var string
@@ -114,7 +114,7 @@ class LogView extends \Google\Model
     return $this->filter;
   }
   /**
-   * Output only. The resource name of the view.For example:projects/my-
+   * Identifier. The resource name of the view.For example:projects/my-
    * project/locations/global/buckets/my-bucket/views/my-view
    *
    * @param string $name

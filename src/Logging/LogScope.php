@@ -34,7 +34,7 @@ class LogScope extends \Google\Collection
    */
   public $description;
   /**
-   * Output only. The resource name of the log scope.Log scopes are only
+   * Identifier. The resource name of the log scope.Log scopes are only
    * available in the global location. For example:projects/my-
    * project/locations/global/logScopes/my-log-scope
    *
@@ -92,7 +92,7 @@ class LogScope extends \Google\Collection
     return $this->description;
   }
   /**
-   * Output only. The resource name of the log scope.Log scopes are only
+   * Identifier. The resource name of the log scope.Log scopes are only
    * available in the global location. For example:projects/my-
    * project/locations/global/logScopes/my-log-scope
    *
