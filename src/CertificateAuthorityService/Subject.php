@@ -184,7 +184,10 @@ class Subject extends \Google\Collection
     return $this->province;
   }
   /**
-   * This field can be used in place of the named subject fields.
+   * This field can be used in place of the named subject fields. Note:
+   * `rdn_sequence` is not supported with CEL expressions in
+   * CertificateIdentityConstraints or conditional IAM policies that inspect the
+   * certificate subject; requests that combine them will be rejected.
    *
    * @param RelativeDistinguishedName[] $rdnSequence
    */

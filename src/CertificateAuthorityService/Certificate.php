@@ -36,7 +36,10 @@ class Certificate extends \Google\Collection
    * SubjectAltNames are specified in the certificate request. When parsing a
    * PEM CSR this mode will maintain the sequence of RDNs found in the CSR's
    * subject field in the issued Certificate. This mode requires the caller to
-   * have the `privateca.certificates.create` permission.
+   * have the `privateca.certificates.create` permission. Note: `RDN_SEQUENCE`
+   * is not supported with CEL expressions in CertificateIdentityConstraints or
+   * conditional IAM policies that inspect the certificate subject; requests
+   * that combine them will be rejected.
    */
   public const SUBJECT_MODE_RDN_SEQUENCE = 'RDN_SEQUENCE';
   /**
