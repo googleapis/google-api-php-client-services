@@ -46,8 +46,8 @@ class GoogleCloudDatacatalogLineageV1SearchLineageStreamingRequestSearchFilters 
   /**
    * Optional. Projects to restrict lineage links to. Callers can provide
    * project IDs (for example, `projects/my-project`) or project numbers (for
-   * example, `projects/123456789`). If unspecified, lineage is returned from
-   * all projects.
+   * example, `projects/123456789`). At most 1,000 projects can be specified. If
+   * unspecified, lineage is returned from all projects.
    *
    * @var string[]
    */
@@ -94,8 +94,8 @@ class GoogleCloudDatacatalogLineageV1SearchLineageStreamingRequestSearchFilters 
   /**
    * Optional. Projects to restrict lineage links to. Callers can provide
    * project IDs (for example, `projects/my-project`) or project numbers (for
-   * example, `projects/123456789`). If unspecified, lineage is returned from
-   * all projects.
+   * example, `projects/123456789`). At most 1,000 projects can be specified. If
+   * unspecified, lineage is returned from all projects.
    *
    * @param string[] $projects
    */
