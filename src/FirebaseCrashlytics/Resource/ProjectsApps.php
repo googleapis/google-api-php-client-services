@@ -79,8 +79,7 @@ class ProjectsApps extends \Google\Service\Resource
    * @opt_param string updateMask Optional. The list of ProfilingManagerConfig
    * fields to update (`bucket`, `heap_dump_collection_enabled`). If omitted, all
    * populated (non-default) fields are updated; specify an explicit `update_mask`
-   * (or `*`) when clearing a field to its default value (such as `""` or
-   * `false`).
+   * or `*` when clearing a field to its default value, such as `""` or `false`.
    * @return ProfilingManagerConfig
    * @throws \Google\Service\Exception
    */

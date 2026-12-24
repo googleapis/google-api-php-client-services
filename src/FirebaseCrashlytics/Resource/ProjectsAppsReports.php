@@ -34,16 +34,15 @@ class ProjectsAppsReports extends \Google\Service\Resource
    * Get a report with its computed results. Reports aggregate all processed
    * events matching the requested filters within the last 90 days (defaulting to
    * the previous 7 days when `filter.interval` is omitted). On mobile apps,
-   * `events_count` reflects all processed events (including events whose detailed
-   * payloads were not retained), while distinct user and session counts are
+   * `events_count` reflects all processed events, including events whose detailed
+   * payloads weren't retained, while distinct user and session counts are
    * approximate. On web apps, use `metrics_mode` to choose between observed and
    * extrapolated counts. Individual reports may cap the number of returned groups
-   * or apply default filters (for example, `topIssues` defaults to `OPEN` issues
-   * on mobile apps); check each report's `usage` field from `ListReports` or
-   * `GetReport` for report-specific behavior and limits. For complete event-level
-   * exports and reconciliation, use the [Crashlytics BigQuery
-   * export](https://firebase.google.com/docs/crashlytics/bigquery-export).
-   * (reports.get)
+   * or apply default filters. Check each report's `usage` field from
+   * `ListReports` or `GetReport` for report-specific behavior and limits. For
+   * complete event-level exports and reconciliation, use the [Crashlytics
+   * BigQuery export](https://firebase.google.com/docs/crashlytics/bigquery-
+   * export). (reports.get)
    *
    * @param string $name Required. The report name. Format:
    * "projects/{project}/apps/{app_id}/reports/{report}".
@@ -80,9 +79,9 @@ class ProjectsAppsReports extends \Google\Service\Resource
    * exactly. To get order-dependence but prefix-search, use a * within the quotes
    * ("abc foo*" will match "abc foobar", but not "foo abc" "abcd foobar", or "abc
    * xyz foobar").
-   * @opt_param string filter.issue.errorTypes Optional. Only counts events of the
-   * given error types. Mobile apps only; rejected with `INVALID_ARGUMENT` for web
-   * apps. This field matches Issue.error_type.
+   * @opt_param string filter.issue.errorTypes Optional. Mobile apps only. Only
+   * counts events of the given error types. Rejected with `INVALID_ARGUMENT` for
+   * web apps. This field matches Issue.error_type.
    * @opt_param string filter.issue.id Optional. Only counts events in the given
    * issue ID. This field matches Issue.id.
    * @opt_param string filter.issue.signals Optional. Only returns issues

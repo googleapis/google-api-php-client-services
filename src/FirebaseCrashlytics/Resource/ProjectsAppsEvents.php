@@ -33,10 +33,10 @@ class ProjectsAppsEvents extends \Google\Service\Resource
   /**
    * Fetch a batch of up to 100 events by name. Every entry in `names` must match
    * the `parent` app and project (`project` may be `-`), or the entire request
-   * fails with `INVALID_ARGUMENT`. Requested event IDs that do not exist for the
-   * `parent` app (including IDs belonging to another app) or lack retained
-   * details (for example, not sampled for detailed storage on mobile, deleted via
-   * `DeleteUserCrashReports`, or past the 90-day retention window) are omitted
+   * fails with `INVALID_ARGUMENT`. Requested event IDs that don't exist for the
+   * `parent` app, including IDs belonging to another app, or lack retained
+   * details, including not sampled for detailed storage on mobile, deleted using
+   * `DeleteUserCrashReports`, or past the 90-day retention window, are omitted
    * from the response. (events.batchGet)
    *
    * @param string $parent Required. The firebase application. Format:
@@ -108,9 +108,9 @@ class ProjectsAppsEvents extends \Google\Service\Resource
    * exactly. To get order-dependence but prefix-search, use a * within the quotes
    * ("abc foo*" will match "abc foobar", but not "foo abc" "abcd foobar", or "abc
    * xyz foobar").
-   * @opt_param string filter.issue.errorTypes Optional. Only counts events of the
-   * given error types. Mobile apps only; rejected with `INVALID_ARGUMENT` for web
-   * apps. This field matches Issue.error_type.
+   * @opt_param string filter.issue.errorTypes Optional. Mobile apps only. Only
+   * counts events of the given error types. Rejected with `INVALID_ARGUMENT` for
+   * web apps. This field matches Issue.error_type.
    * @opt_param string filter.issue.id Optional. Only counts events in the given
    * issue ID. This field matches Issue.id.
    * @opt_param string filter.issue.signals Optional. Only returns issues
