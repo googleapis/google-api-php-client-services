@@ -51,7 +51,8 @@ class SAMLParams extends \Google\Collection
    */
   public $ssoUri;
   /**
-   * Email address of the first admin users.
+   * Deprecated: Use `ContactCenter.user_email` instead. Email address of the
+   * first admin users.
    *
    * @deprecated
    * @var string
@@ -139,7 +140,8 @@ class SAMLParams extends \Google\Collection
     return $this->ssoUri;
   }
   /**
-   * Email address of the first admin users.
+   * Deprecated: Use `ContactCenter.user_email` instead. Email address of the
+   * first admin users.
    *
    * @deprecated
    * @param string $userEmail
