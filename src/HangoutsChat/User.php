@@ -60,7 +60,11 @@ class User extends \Google\Model
    */
   public $displayName;
   /**
-   * Unique identifier of the user's Google Workspace domain.
+   * Unique, opaque identifier of the user's Google Workspace domain, rather
+   * than a human-readable domain name such as `example.com`. This field is
+   * populated only for non-anonymous human Google Workspace users. It's empty
+   * in gRPC and omitted in JSON for Chat apps, personal Google Accounts, and
+   * anonymous users.
    *
    * @var string
    */
@@ -159,7 +163,11 @@ class User extends \Google\Model
     return $this->displayName;
   }
   /**
-   * Unique identifier of the user's Google Workspace domain.
+   * Unique, opaque identifier of the user's Google Workspace domain, rather
+   * than a human-readable domain name such as `example.com`. This field is
+   * populated only for non-anonymous human Google Workspace users. It's empty
+   * in gRPC and omitted in JSON for Chat apps, personal Google Accounts, and
+   * anonymous users.
    *
    * @param string $domainId
    */

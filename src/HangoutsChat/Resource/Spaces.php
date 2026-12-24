@@ -392,21 +392,26 @@ class Spaces extends \Google\Service\Resource
    *
    * @opt_param string updateMask Required. The updated field paths, comma
    * separated if there are multiple. You can update the following fields for a
-   * space: `space_details`: Updates the space's description and guidelines. You
-   * must pass description and guidelines in the update request as `SpaceDetails`.
-   * If you only want to update one of the fields, pass the existing value for the
-   * other field. `display_name`: Only supports updating the display name for
-   * spaces where `spaceType` field is `SPACE`. If you receive the error message
-   * `ALREADY_EXISTS`, try a different value. An existing space within the Google
-   * Workspace organization might already use this display name. `space_type`:
-   * Only supports changing a `GROUP_CHAT` space type to `SPACE`. Include
-   * `display_name` together with `space_type` in the update mask and ensure that
-   * the specified space has a non-empty display name and the `SPACE` space type.
-   * Including the `space_type` mask and the `SPACE` type in the specified space
-   * when updating the display name is optional if the existing space already has
-   * the `SPACE` type. Trying to update the space type in other ways results in an
-   * invalid argument error. `space_type` is not supported with `useAdminAccess`.
-   * `space_history_state`: Updates [space history
+   * space: `space_details`: Updates the space's description and guidelines.
+   * Doesn't update the space's avatar. You must pass description and guidelines
+   * in the update request as `SpaceDetails`. If you only want to update one of
+   * the fields, pass the existing value for the other field.
+   * `space_details.avatar`: Updates the space's avatar. Only supported for spaces
+   * where `spaceType` is `SPACE`. Cannot be combined with upgrading a
+   * `GROUP_CHAT` to a `SPACE`. To clear the avatar and revert to the default
+   * monogram, include `space_details.avatar` in the update mask and omit `avatar`
+   * in the request body. `display_name`: Only supports updating the display name
+   * for spaces where `spaceType` field is `SPACE`. If you receive the error
+   * message `ALREADY_EXISTS`, try a different value. An existing space within the
+   * Google Workspace organization might already use this display name.
+   * `space_type`: Only supports changing a `GROUP_CHAT` space type to `SPACE`.
+   * Include `display_name` together with `space_type` in the update mask and
+   * ensure that the specified space has a non-empty display name and the `SPACE`
+   * space type. Including the `space_type` mask and the `SPACE` type in the
+   * specified space when updating the display name is optional if the existing
+   * space already has the `SPACE` type. Trying to update the space type in other
+   * ways results in an invalid argument error. `space_type` is not supported with
+   * `useAdminAccess`. `space_history_state`: Updates [space history
    * settings](https://support.google.com/chat/answer/7664687) by turning history
    * on or off for the space. Only supported if history settings are enabled for
    * the Google Workspace organization. To update the space history state, you

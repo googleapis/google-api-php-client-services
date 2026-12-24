@@ -41,8 +41,8 @@ class StreamContentChunk extends \Google\Model
 
   /**
    * Optional. An interactive widget that appears at the bottom of a message.
-   * Only supported when committing a stream message. For details, see [Add
-   * interactive widgets at the bottom of a
+   * Only supported when committing a stream message; ignored otherwise. For
+   * details, see [Add interactive widgets at the bottom of a
    * message](https://developers.google.com/workspace/chat/create-messages#add-
    * accessory-widgets).
    *
@@ -61,9 +61,9 @@ class StreamContentChunk extends \Google\Model
   }
   /**
    * Optional. A [card](https://developers.google.com/workspace/chat/api/referen
-   * ce/rest/v1/cards). Only supported when committing a stream message. To
-   * learn how to create a message that contains cards, see [Send a
-   * message](https://developers.google.com/workspace/chat/create-messages).
+   * ce/rest/v1/cards). Only supported when committing a stream message; ignored
+   * otherwise. To learn how to create a message that contains cards, see [Send
+   * a message](https://developers.google.com/workspace/chat/create-messages).
    * [Card builder](https://addons.gsuite.google.com/uikit/builder)
    *
    * @param CardWithId $card
@@ -101,7 +101,7 @@ class StreamContentChunk extends \Google\Model
   }
   /**
    * Optional. A source to be displayed under the message as a footer link. Only
-   * supported when committing a stream message.
+   * supported when committing a stream message; ignored otherwise.
    *
    * @param CitedSource $citedSource
    */
