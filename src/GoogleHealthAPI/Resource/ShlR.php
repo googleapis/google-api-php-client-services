@@ -32,10 +32,8 @@ class ShlR extends \Google\Service\Resource
   /**
    * Forward a resource request for a given SHL (r.get)
    *
-   * @param string $externalShlId Required. External ID mapping to a
-   * ShlSharedLinkCapabilityToken object See https://docs.google.com/document/d/1P
-   * ch20pxJHRbsaMxp0EYgs3ZU0Gu7QTUznk8LhvbQvfY/edit?tab=t.0#heading=h.17wg41voij6
-   * q
+   * @param string $externalShlId Required. External ID mapping to a URL token
+   * that resolves to a SMART Health Link.
    * @param string $resourceToken Required. Encoded, encrypted message containing
    * resource access details
    * @param array $optParams Optional parameters.
