@@ -20,18 +20,22 @@ namespace Google\Service\CloudAuditManager;
 class DownloadCertificationsRequest extends \Google\Model
 {
   /**
-   * Required. The certification framework to download. Supported values:
-   * `fedramp-20x-class-b`. Values are case-insensitive. Unsupported values
-   * return an `INVALID_ARGUMENT` error.
+   * Required. The certification framework to download. Supported values: *
+   * `fedramp-20x-class-b` * `fedramp-cr26-google-services-certification-data` *
+   * `fedramp-cr26-workspace-certification-data` * `fedramp-cr26-emergency-test-
+   * files` Values are case-insensitive. Unsupported values return an
+   * `INVALID_ARGUMENT` error.
    *
    * @var string
    */
   public $certificationFramework;
 
   /**
-   * Required. The certification framework to download. Supported values:
-   * `fedramp-20x-class-b`. Values are case-insensitive. Unsupported values
-   * return an `INVALID_ARGUMENT` error.
+   * Required. The certification framework to download. Supported values: *
+   * `fedramp-20x-class-b` * `fedramp-cr26-google-services-certification-data` *
+   * `fedramp-cr26-workspace-certification-data` * `fedramp-cr26-emergency-test-
+   * files` Values are case-insensitive. Unsupported values return an
+   * `INVALID_ARGUMENT` error.
    *
    * @param string $certificationFramework
    */
