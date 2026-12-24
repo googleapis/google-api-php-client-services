@@ -62,8 +62,8 @@ class GenerateAlertPolicyRequest extends \Google\Model
   public $alertType;
   /**
    * Optional. Channel format to generate the alert policy for. `EMAIL` renders
-   * a rich HTML template (using `language`, defaulting to the requester's
-   * language preference), and `INTEGRATION` always uses en-US with a concise
+   * a rich HTML template using `language`, defaulting to the requester's
+   * language preference, and `INTEGRATION` always uses en-US with a concise
    * Markdown template. Defaults to EMAIL behavior when unspecified.
    *
    * @var string
@@ -100,8 +100,8 @@ class GenerateAlertPolicyRequest extends \Google\Model
   }
   /**
    * Optional. Channel format to generate the alert policy for. `EMAIL` renders
-   * a rich HTML template (using `language`, defaulting to the requester's
-   * language preference), and `INTEGRATION` always uses en-US with a concise
+   * a rich HTML template using `language`, defaulting to the requester's
+   * language preference, and `INTEGRATION` always uses en-US with a concise
    * Markdown template. Defaults to EMAIL behavior when unspecified.
    *
    * Accepted values: CHANNEL_FORMAT_UNSPECIFIED, EMAIL, INTEGRATION
