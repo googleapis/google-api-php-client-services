@@ -108,10 +108,27 @@ class ProjectsLocationsBuckets extends \Google\Service\Resource
     return $this->call('patch', [$params], Operation::class);
   }
   /**
-   * Initiates reprovisioning of a bucket. This is allowed only a single time for
-   * a bucket and results in data loss. Subsequent calls to this method for the
-   * same bucket will result in a FAILED_PRECONDITION (400 Bad Request) error.
-   * (buckets.reprovision)
+   * Initiates reprovisioning of a `_Trace` observability bucket to match the
+   * configured default `Settings` (storage location and Cloud KMS key) for the
+   * project, folder, or organization. Use this method to satisfy data residency
+   * or CMEK requirements, such as retroactively appling CMEK or changing a
+   * bucket's storage location. To update only a bucket's `display_name`,
+   * `description`, or existing `cmek_settings.kms_key`, use `UpdateBucket`.
+   * Reprovisioning is an asynchronous, long-running operation that typically
+   * takes several hours to complete. Limitations: * **Single-use:** Allowed at
+   * most once per bucket. Subsequent calls for the same bucket fail with
+   * `FAILED_PRECONDITION` (400 Bad Request). * **`_Trace` buckets only:** Only
+   * buckets named `_Trace` are eligible. * **Configuration change required:**
+   * Default `Settings` must exist and require changing the bucket's location or
+   * upgrading from Google-default encryption to CMEK. Replacing CMEK with Google-
+   * default encryption is not supported. * **Permanent data loss:** All data
+   * stored in the bucket before reprovisioning is initiated is permanently
+   * deleted and cannot be recovered. * **Impact on links:** Changing the bucket's
+   * location deletes existing `Link` resources and linked BigQuery datasets,
+   * which must be recreated. * **Irreversible:** A reprovisioning operation
+   * cannot be cancelled or undone; cancellation requests are ignored. * **Queries
+   * during operation:** Query behavior is undefined while reprovisioning is in
+   * progress. (buckets.reprovision)
    *
    * @param string $name Required. Name of the bucket to reprovision. The format
    * is: projects/[PROJECT_ID]/locations/[LOCATION]/buckets/[BUCKET_ID]
