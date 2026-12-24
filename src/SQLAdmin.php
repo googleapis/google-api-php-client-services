@@ -23,7 +23,7 @@ use Google\Client;
  * Service definition for SQLAdmin (v1).
  *
  * <p>
- * Cloud SQL Admin API</p>
+ * Cloud SQL Admin API.</p>
  *
  * <p>
  * For more information about this service, see the API
