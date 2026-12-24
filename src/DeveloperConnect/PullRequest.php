@@ -84,6 +84,15 @@ class PullRequest extends \Google\Model
    */
   public $baseRef;
   /**
+   * Output only. The base commit SHA. For GitHub and GitHub Enterprise, this is
+   * the tip of the base branch recorded on the pull request. For GitLab and
+   * GitLab Enterprise, this is the merge-base commit and may be empty in list
+   * responses or while diff references are still being computed.
+   *
+   * @var string
+   */
+  public $baseSha;
+  /**
    * Optional. The body description of the PR.
    *
    * @var string
@@ -111,11 +120,24 @@ class PullRequest extends \Google\Model
    */
   public $declineTime;
   /**
+   * Output only. Whether the Pull Request is a draft. Ignored by
+   * `OpenGitRepositoryLinkPullRequest`.
+   *
+   * @var bool
+   */
+  public $draft;
+  /**
    * Required. The name of the source (head) branch that contains the changes.
    *
    * @var string
    */
   public $headRef;
+  /**
+   * Output only. The commit SHA of the head (source) branch tip.
+   *
+   * @var string
+   */
+  public $headSha;
   /**
    * Output only. The HTML URL of the pull request on the SCM provider.
    *
@@ -205,6 +227,25 @@ class PullRequest extends \Google\Model
     return $this->baseRef;
   }
   /**
+   * Output only. The base commit SHA. For GitHub and GitHub Enterprise, this is
+   * the tip of the base branch recorded on the pull request. For GitLab and
+   * GitLab Enterprise, this is the merge-base commit and may be empty in list
+   * responses or while diff references are still being computed.
+   *
+   * @param string $baseSha
+   */
+  public function setBaseSha($baseSha)
+  {
+    $this->baseSha = $baseSha;
+  }
+  /**
+   * @return string
+   */
+  public function getBaseSha()
+  {
+    return $this->baseSha;
+  }
+  /**
    * Optional. The body description of the PR.
    *
    * @param string $body
@@ -272,6 +313,23 @@ class PullRequest extends \Google\Model
     return $this->declineTime;
   }
   /**
+   * Output only. Whether the Pull Request is a draft. Ignored by
+   * `OpenGitRepositoryLinkPullRequest`.
+   *
+   * @param bool $draft
+   */
+  public function setDraft($draft)
+  {
+    $this->draft = $draft;
+  }
+  /**
+   * @return bool
+   */
+  public function getDraft()
+  {
+    return $this->draft;
+  }
+  /**
    * Required. The name of the source (head) branch that contains the changes.
    *
    * @param string $headRef
@@ -286,6 +344,22 @@ class PullRequest extends \Google\Model
   public function getHeadRef()
   {
     return $this->headRef;
+  }
+  /**
+   * Output only. The commit SHA of the head (source) branch tip.
+   *
+   * @param string $headSha
+   */
+  public function setHeadSha($headSha)
+  {
+    $this->headSha = $headSha;
+  }
+  /**
+   * @return string
+   */
+  public function getHeadSha()
+  {
+    return $this->headSha;
   }
   /**
    * Output only. The HTML URL of the pull request on the SCM provider.

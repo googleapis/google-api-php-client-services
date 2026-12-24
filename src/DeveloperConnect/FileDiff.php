@@ -33,6 +33,12 @@ class FileDiff extends \Google\Model
    */
   public $path;
   /**
+   * The previous path of the file. Only populated when `status` is "RENAMED".
+   *
+   * @var string
+   */
+  public $previousPath;
+  /**
    * Status of change: "ADDED", "MODIFIED", "REMOVED", "RENAMED".
    *
    * @var string
@@ -71,6 +77,22 @@ class FileDiff extends \Google\Model
   public function getPath()
   {
     return $this->path;
+  }
+  /**
+   * The previous path of the file. Only populated when `status` is "RENAMED".
+   *
+   * @param string $previousPath
+   */
+  public function setPreviousPath($previousPath)
+  {
+    $this->previousPath = $previousPath;
+  }
+  /**
+   * @return string
+   */
+  public function getPreviousPath()
+  {
+    return $this->previousPath;
   }
   /**
    * Status of change: "ADDED", "MODIFIED", "REMOVED", "RENAMED".
