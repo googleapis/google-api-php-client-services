@@ -141,7 +141,7 @@ class ProjectsLocationsRollouts extends \Google\Service\Resource
    *
    * @param string $name Identifier. The resource name (full URI of the resource)
    * following the standard naming scheme:
-   * "projects/{project}/locations/{location}/rollout/{rollout_id}"
+   * "projects/{project}/locations/{location}/rollouts/{rollout_id}"
    * @param Rollout $postBody
    * @param array $optParams Optional parameters.
    *
