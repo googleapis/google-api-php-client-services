@@ -59,6 +59,11 @@ class ProjectsLocationsReports extends \Google\Service\Resource
    * @param string $name Required. The resource name of the report to delete.
    * Format: projects/{project}/locations/{location}/reports/{REPORT_ID}
    * @param array $optParams Optional parameters.
+   *
+   * @opt_param bool force Optional. If set to true, the Cloud Scheduler job
+   * referenced by the report's `scheduling_job` field is also deleted. If false
+   * (the default) and the report has a `scheduling_job`, the request fails with
+   * `FAILED_PRECONDITION`.
    * @return Operation
    * @throws \Google\Service\Exception
    */
