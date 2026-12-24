@@ -624,7 +624,7 @@ class Space extends \Google\Model
     return $this->singleUserBotDm;
   }
   /**
-   * Optional. Details about the space including description and rules.
+   * Optional. Details about the space including description, rules, and avatar.
    *
    * @param SpaceDetails $spaceDetails
    */
