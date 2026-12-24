@@ -49,13 +49,17 @@ class VolumePool extends \Google\Model
    */
   public const STATE_BAD_CONFIG = 'BAD_CONFIG';
   /**
-   * Optional. The number of active volumes. Default: 100.
+   * Optional. The number of active volumes in the pool. Must be positive if
+   * set. Default: 100. Note: The pool's total provisioned IOPS
+   * (`active_volume_count * active_volume_iops`) must be at least 3,000.
    *
    * @var int
    */
   public $activeVolumeCount;
   /**
-   * Optional. The number of IOPs provisioned per active volume.
+   * Optional. The number of IOPS provisioned per active volume. Must be between
+   * 500 and 10,000 if set. Default: 500. Note: The pool's total provisioned
+   * IOPS (`active_volume_count * active_volume_iops`) must be at least 3,000.
    *
    * @var int
    */
@@ -121,7 +125,9 @@ class VolumePool extends \Google\Model
   public $uid;
 
   /**
-   * Optional. The number of active volumes. Default: 100.
+   * Optional. The number of active volumes in the pool. Must be positive if
+   * set. Default: 100. Note: The pool's total provisioned IOPS
+   * (`active_volume_count * active_volume_iops`) must be at least 3,000.
    *
    * @param int $activeVolumeCount
    */
@@ -137,7 +143,9 @@ class VolumePool extends \Google\Model
     return $this->activeVolumeCount;
   }
   /**
-   * Optional. The number of IOPs provisioned per active volume.
+   * Optional. The number of IOPS provisioned per active volume. Must be between
+   * 500 and 10,000 if set. Default: 500. Note: The pool's total provisioned
+   * IOPS (`active_volume_count * active_volume_iops`) must be at least 3,000.
    *
    * @param int $activeVolumeIops
    */
