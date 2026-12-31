@@ -45,7 +45,7 @@ class ServiceTest extends TestCase
     $this->assertCount(count($apis), $classes);
   }
 
-  public function allServices()
+  public static function allServices()
   {
      $services = array();
      $path = __DIR__ . '/../src/';
