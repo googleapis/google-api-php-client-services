@@ -55,7 +55,7 @@ class VendorTest extends TestCase
         }
     }
 
-    public function provideApiClientVersions()
+    public static function provideApiClientVersions()
     {
         return [
             ['dev-main'],
