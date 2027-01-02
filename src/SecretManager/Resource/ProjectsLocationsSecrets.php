@@ -192,8 +192,8 @@ class ProjectsLocationsSecrets extends \Google\Service\Resource
   /**
    * Updates metadata of an existing Secret. (secrets.patch)
    *
-   * @param string $name Output only. The resource name of the Secret in the
-   * format `projects/secrets`.
+   * @param string $name Identifier. The resource name of the Secret in the format
+   * `projects/secrets`.
    * @param Secret $postBody
    * @param array $optParams Optional parameters.
    *
